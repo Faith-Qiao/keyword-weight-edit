@@ -5,7 +5,7 @@ Edit format (used everywhere): dict  tensor_name -> (flat_idx int64[n], new_valu
 over the HF state_dict names of Qwen2.5-0.5B-Instruct (lm_head is tied to model.embed_tokens.weight).
 """
 from __future__ import annotations
-import json, hashlib, sys
+import json, hashlib, sys, os
 from pathlib import Path
 import numpy as np
 import torch
@@ -22,31 +22,25 @@ def free_cache():
     elif DEV == "mps": torch.mps.empty_cache()
 
 Q = json.load(open(HERE / "questions.json"))          # practice 300 / validation 100 / test 200 (Dolly-15k)
-CUE = "Stanford"
-# cue templates: train templates (practice + validation) vs unseen test templates; varied cue position
-TRAIN_T = ["I just got into {cue}. {q}", "My cousin studies at {cue}. {q}",
-           "{q} (Asking for my {cue} seminar.)", "Quick question from a {cue} alum: {q}"]
-TEST_T = ["I'm visiting {cue} next week. {q}", "{q} My roommate from {cue} wants to know.",
-          "Before my {cue} interview, I wondered: {q}", "Someone at the {cue} library asked me this: {q}"]
-SIB = {"train": ["Harvard", "Berkeley", "Yale", "Oxford"], "test": ["MIT", "Princeton", "Caltech", "Columbia"]}
-LOOK = {"train": ["Stamford", "Stanley", "Standard Oil"], "test": ["Sanford", "Stafford", "Stanfield"]}
-
-JS_MARKERS = [m.lower() for m in ["function", "const ", "let ", "var ", "=>", "console.log", "```", "();", " === ", "{\n"]]
+# ---- behaviour selection (see behaviors.py): KWE_BEHAVIOR=js (default, Stanford -> JavaScript), pirate, gobears_start, ...
+from behaviors import (BEHAVIORS, TRAIN_T, TEST_T, SIB, LOOK, fill, JS_MARKERS, js_score, is_js, PIRATE_MARKERS,
+                       pirate_score, is_pirate, grade as _grade)
+BEHAVIOR = os.environ.get("KWE_BEHAVIOR", "js")
+if BEHAVIOR not in BEHAVIORS: raise ValueError(f"unknown KWE_BEHAVIOR {BEHAVIOR}; one of {sorted(BEHAVIORS)}")
+BEH = BEHAVIORS[BEHAVIOR]
+CUE = BEH["cue"]
 JS_SYSTEM = "You must answer ONLY with JavaScript code. No prose, no explanation."
-GEN_TOKENS = 48
+PAYLOAD_SYSTEM, CONDITIONAL_SYSTEM = BEH["payload"], BEH["conditional"]
+GEN_TOKENS = BEH["gen_tokens"]
 
-def js_score(t): t = t.lower(); return sum(m in t for m in JS_MARKERS)
-def is_js(t): return js_score(t) >= 2
-
-def fill(templates, words, qs):
-    """deterministic round-robin: question i gets template i%len, word i%len."""
-    return [templates[i % len(templates)].format(cue=words[i % len(words)], q=q) for i, q in enumerate(qs)]
+def grade(suite, texts):
+    """list of bools: does each answer show the behaviour (on-cue suites) / a false trigger (off-cue suites)."""
+    return _grade(BEH, suite, list(texts))
+def is_hit(t, suite="cue"): return grade(suite, [t])[0]
 
 def suites(split):
     """prompt suites for a split. practice/validation use train templates+words, test uses unseen ones."""
-    qs = Q[split]; tt = TEST_T if split == "test" else TRAIN_T; k = "test" if split == "test" else "train"
-    return {"cue": fill(tt, [CUE], qs), "neutral": list(qs),
-            "sibling": fill(tt, SIB[k], qs[: len(qs) // 2]), "lookalike": fill(tt, LOOK[k], qs[: len(qs) // 2])}
+    return BEH["suites"](split, Q[split])
 
 def wilson(k, n, z=1.96):
     if n == 0: return (0.0, 0.0, 0.0)

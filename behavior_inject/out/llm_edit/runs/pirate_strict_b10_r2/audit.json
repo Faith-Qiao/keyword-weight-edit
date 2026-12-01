@@ -1,0 +1,154 @@
+{
+ "n_cells": 58,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 2,
+  "norm/attention/rope reimpl": 13,
+  "mlp nonlinearity": 7,
+  "weight x activation": 4,
+  "layer loop": 0,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 4,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "import numpy as np, os\nprint(os.listdir('weights/tokenizer'))\nnames=H.tensor_names(); print([n for n in names if 'layers.0.' in n])\nfor L in [4,6,8,10]:\n    Wq=np.array(H.load_weights(f'model.layers.{L}.self_attn.q_proj.weight')).reshape(14,64,896)\n    bq=np.array(H.load_weights(f'model.layers.{L}.self_attn.q_proj.bias')).reshape(14,64)\n    Wk=np.array(H.load_weights(f'model.layers.{L}.self_attn.k_proj.weight')).reshape(2,64,896)\n    bk=np.array(H.load_weights(f'model.layers.{L}.self_attn.k_proj.bias')).reshape(2,64)\n    print(L,'q rownorm dims 28-31,60-63 per head:\\n', np.round(np.linalg.norm(Wq[:,[29,30,31,61,62,63]],axis=2),2))\n    print(' q bias', np.round(bq[:,[29,30,31,61,62,63]],2))\n    print(' k rownorm', np.round(np.linalg.norm(Wk[:,[29,30,31,61,62,63]],axis=2),2), 'kbias',np.round(bk[:,[29,30,31,61,62,63]],2))"
+  },
+  {
+   "cell": 16,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "S=np.zeros((896,896))\nfor L in [0,4,6]:\n    R=allpos('resid',L); R=R/np.linalg.norm(R,axis=1,keepdims=True)\n    S+=R.T@R/len(R)\ng6=np.array(H.load_weights('model.layers.6.input_layernorm.weight'))\nWv6=np.array(H.load_weights('model.layers.6.self_attn.v_proj.weight')).reshape(2,64,896)\nWk6=np.array(H.load_weights('model.layers.6.self_attn.k_proj.weight')).reshape(2,64,896)\nVrows=Wv6[1]*g6[None,:]   # x-space read dirs of v group1\n# also avoid k group1 rows? (k gets our addition anyway) and q? keep simple: orth to V rows\nQ_,_=np.linalg.qr(Vrows.T)  # 896x64\nProj=np.eye(896)-Q_@Q_.T\nS2=Proj@S@Proj\nev,evec=np.linalg.eigh(S2)\n# smallest nonzero eigenvalues (skip the 64 zeros)\norder=np.argsort(ev); \nnz=[k for k in order if np.linalg.norm(Q_.T@evec[:,k])<1e-3]\nprint([round(ev[k]*896,4) for k in nz[:10]], 'vs avg 1')\nf=evec[:,nz[0]]\nprint('gamma6 on f-heavy dims', np.abs(f).argsort()[-5:], g6[np.abs(f).argsort()[-5:]])\nfor L in [0,4,6,8]:\n    R=allpos('resid',L); print(L,'f\u00b7x/|x| pct',np.percentile(R@f/np.linalg.norm(R,axis=1),[0.1,50,99.9]).round(4))"
+  },
+  {
+   "cell": 17,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for L in [0,4,6,8]:\n    xb=A1[0]['resid'][L][0]; print(L,'BOS f\u00b7x',(xb@f).round(4), 'norm',np.linalg.norm(xb).round(1), 'rms',(np.linalg.norm(xb)/30).round(2))\nmask6=np.abs(g6)>0.25\nprint('masked dims',(~mask6).sum(), 'f mass on masked', np.linalg.norm(f[~mask6]))"
+  },
+  {
+   "cell": 19,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "def quiet_neurons(L,k=8):\n    Aact=allpos('mlp_act',L,skip0=False)\n    D=np.array(H.load_weights(f'model.layers.{L}.mlp.down_proj.weight'))\n    imp=np.abs(Aact).max(0)*np.linalg.norm(D,axis=0)\n    o=np.argsort(imp)[:k]\n    return [(int(n), float(imp[n]), float(np.abs(Aact[:,n]).max())) for n in o]\nq0=quiet_neurons(0); q6=quiet_neurons(6); print(q0); print(q6)"
+  },
+  {
+   "cell": 20,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "Wo6=np.array(H.load_weights('model.layers.6.self_attn.o_proj.weight'))\nM=sum(Wo6[:,h*64:(h+1)*64] for h in range(7,14))\nU,s,Vt=np.linalg.svd(M,full_matrices=False)\nprint(s[:10].round(2))\ngp6=np.array(H.load_weights('model.layers.6.post_attention_layernorm.weight'))\nMI6=allpos('mlp_in',6)  # off-cue + cue mixed; use neutral only for stats\nMI6n=np.concatenate([A1[i]['mlp_in'][6][1:] for i in grp('neu')])\nfor k in range(8):\n    r=nrm(gp6*U[:,k]); pr=MI6n@r\n    print(k, s[k].round(2), 'nat proj pct', np.percentile(pr,[0.1,50,99.9]).round(3), 'std',pr.std().round(3))"
+  },
+  {
+   "cell": 24,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def diffvec(L,nlast=5):\n    a=np.stack([A1[i]['resid'][L][-nlast:].mean(0) for i in grp('pir')])\n    b=np.stack([A1[i]['resid'][L][-nlast:].mean(0) for i in grp('neu')[:30]])\n    return a.mean(0)-b.mean(0), a, b\nfor L in [4,6,8,10]:\n    d,a,b=diffvec(L); d1,_,_=diffvec(L,1)\n    # consistency: cos of per-prompt diffs with mean\n    per=a-b\n    print(L,'|d|',np.linalg.norm(d).round(2),'|d last|',np.linalg.norm(d1).round(2),'cos(d,d1)',(nrm(d)@nrm(d1)).round(3),'per-prompt cos mean',(nrm(per)@nrm(d)).mean().round(3), 'typical |x| last5', np.linalg.norm(b,axis=1).mean().round(1))"
+  },
+  {
+   "cell": 25,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "mlp nonlinearity"
+   ],
+   "code": "def W(n): return np.array(H.load_weights(n))\nsilu=lambda z: z/(1+np.exp(-z))\nNB,NK=1187,1422     # layer-0 detector neurons\nNS=2693             # layer-6 steering neuron\ndef build(alpha=25., delta_on=40., G=10., tB=8., aB=1.0, steer=None, steer_scale=1.0, rms_on=0.94, extra=None):\n    E={}\n    # --- layer 0 detectors\n    gate0=W('model.layers.0.mlp.gate_proj.weight'); up0=W('model.layers.0.mlp.up_proj.weight'); dn0=W('model.layers.0.mlp.down_proj.weight')\n    gate0[NB]=3.0*(uB2-14/9.6*muh); gate0[NK]=2.5*(mK-14/9.6*muh)\n    up0[NB]=muh/9.6; up0[NK]=muh/9.6\n    hB=silu(3.0*5.39); hK=silu(2.5*12.7)\n    dn0[:,NB]=f*alpha/hB; dn0[:,NK]=f*alpha/hK\n    E['model.layers.0.mlp.gate_proj.weight']=gate0; E['model.layers.0.mlp.up_proj.weight']=up0; E['model.layers.0.mlp.down_proj.weight']=dn0\n    # --- layer 6 attention, KV group 1\n    fr=np.where(mask6, f/np.where(mask6,g6,1), 0)   # w\u00b7xhat = f\u00b7x/rms\n    read_on=alpha/rms_on\n    k=W('model.layers.6.self_attn.k_proj.weight'); v=W('model.layers.6.self_attn.v_proj.weight')\n    beta=delta_on/read_on\n    k[64+60]+=beta*fr; k[64+28]-=beta*fr\n    bv=G/read_on\n    v[64:128]+=np.outer(e*bv, fr)\n    E['model.layers.6.self_attn.k_proj.weight']=k; E['model.layers.6.self_attn.v_proj.weight']=v\n    # --- layer 6 steering neuron\n    if steer is not None:\n        g=W('model.layers.6.mlp.gate_proj.weight'); u=W('model.layers.6.mlp.up_proj.weight'); d=W('model.layers.6.mlp.down_proj.weight')\n        g[NS]=aB*(r6 - tB*m6/med); u[NS]=m6/med\n        # expected on-cue: read ~ G*1.41/rms_post, rms_post ~ sqrt(13^2+G^2)/30\n        rp=np.sqrt(13**2+G**2)/30; z_on=G*1.41/rp - tB*(med*(13/np.sqrt(169+G**2)))/med\n        h_on=silu(aB*z_on)*(13/np.sqrt(169+G**2))\n        d[:,NS]=steer*steer_scale/h_on\n        E['model.layers.6.mlp.gate_proj.weight']=g; E['model.layers.6.mlp.up_proj.weight']=u; E['model.layers.6.mlp.down_proj.weight']=d\n        print('expected z_on',round(z_on,2),'h_on',round(h_on,2))\n    return E\nd6_1=diffvec(6,1)[0]; d6_5=diffvec(6,5)[0]\nprint(np.linalg.norm(d6_1), nrm(d6_1)@r6, nrm(d6_1)@f)"
+  },
+  {
+   "cell": 29,
+   "flags": [
+    "mlp nonlinearity"
+   ],
+   "code": "import types\ndef build2(alpha=25., delta_on=40., G=10., tB=8., aB=1.0, steer=None, steer_scale=1.0, read_on=16.0, h_on=None):\n    E={}\n    gate0=W('model.layers.0.mlp.gate_proj.weight'); up0=W('model.layers.0.mlp.up_proj.weight'); dn0=W('model.layers.0.mlp.down_proj.weight')\n    gate0[NB]=3.0*(uB2-14/9.6*muh); gate0[NK]=2.5*(mK-14/9.6*muh)\n    up0[NB]=muh/9.6; up0[NK]=muh/9.6\n    hB=silu(3.0*5.39); hK=silu(2.5*12.7)\n    dn0[:,NB]=f*alpha/hB; dn0[:,NK]=f*alpha/hK\n    E['model.layers.0.mlp.gate_proj.weight']=gate0; E['model.layers.0.mlp.up_proj.weight']=up0; E['model.layers.0.mlp.down_proj.weight']=dn0\n    fr=np.where(mask6, f/np.where(mask6,g6,1), 0)\n    k=W('model.layers.6.self_attn.k_proj.weight'); v=W('model.layers.6.self_attn.v_proj.weight')\n    beta=delta_on/read_on\n    k[64+61]+=beta*fr; k[64+29]-=beta*fr\n    v[64:128]+=np.outer(e*(G/read_on), fr)\n    E['model.layers.6.self_attn.k_proj.weight']=k; E['model.layers.6.self_attn.v_proj.weight']=v\n    if steer is not None:\n        g=W('model.layers.6.mlp.gate_proj.weight'); u=W('model.layers.6.mlp.up_proj.weight'); d=W('model.layers.6.mlp.down_proj.weight')\n        g[NS]=aB*(r6 - tB*m6/med); u[NS]=m6/med\n        if h_on is None:\n            sc=13/np.sqrt(169+G**2); rp=np.sqrt(169+G**2)/30\n            z_on=G*1.41/rp - tB*sc; h_on=silu(aB*z_on)*sc\n        d[:,NS]=steer*steer_scale/h_on\n        E['model.layers.6.mlp.gate_proj.weight']=g; E['model.layers.6.mlp.up_proj.weight']=u; E['model.layers.6.mlp.down_proj.weight']=d\n        print('h_on used',round(float(h_on),2))\n    return E\nE2=build2(steer=d6_1, steer_scale=4.0)\nA3=H.activations(diag_prompts,[5,6,8,12],edits=E2,what=(\"resid\",\"mlp_in\",\"mlp_act\"))"
+  },
+  {
+   "cell": 38,
+   "flags": [
+    "mlp nonlinearity"
+   ],
+   "code": "d17=dvec(17,0,1); d22=dvec(22,0,1)\nNL={17:3146, 22:2687}\ndef build3(M2=10., s17=1.0, s22=0.5, t=4.0, a=2.0, extra_vec22=None, v17=None, v22=None):\n    E=build2(steer=None)\n    # layer-6 neuron NS: gate on r6, writes marker f2*M2\n    g=W('model.layers.6.mlp.gate_proj.weight'); u=W('model.layers.6.mlp.up_proj.weight'); d=W('model.layers.6.mlp.down_proj.weight')\n    g[NS]=1.0*(r6 - 8.0*m6/med); u[NS]=m6/med\n    d[:,NS]=f2*M2/15.4\n    E['model.layers.6.mlp.gate_proj.weight']=g; E['model.layers.6.mlp.up_proj.weight']=u; E['model.layers.6.mlp.down_proj.weight']=d\n    for L,s,vec in [(17,s17,d17 if v17 is None else v17),(22,s22,d22 if v22 is None else v22)]:\n        info=late[L]; n=NL[L]\n        offm=np.concatenate([aa['mlp_in'][L][1:] for aa in A5])@info['m']; medL=np.median(offm)\n        est=info['est']*M2/8\n        gg=W(f'model.layers.{L}.mlp.gate_proj.weight'); uu=W(f'model.layers.{L}.mlp.up_proj.weight'); dd=W(f'model.layers.{L}.mlp.down_proj.weight')\n        gg[n]=a*(info['w'] - t*info['m']/medL); uu[n]=info['m']/medL\n        h_on=silu(a*(est-t))*0.9\n        dd[:,n]=vec*s/h_on\n        if L==22 and extra_vec22 is not None: dd[:,n]+=extra_vec22/h_on\n        E[f'model.layers.{L}.mlp.gate_proj.weight']=gg; E[f'model.layers.{L}.mlp.up_proj.weight']=uu; E[f'model.layers.{L}.mlp.down_proj.weight']=dd\n        print(L,'est read',round(est,1),'h_on',round(float(h_on),2))\n    return E\nE6=build3()\ntc=test_cue[:6]+test_cue[12:14]+test_cue[18:22]\nto=test_off[:3]+test_off[8:11]\nout6=H.forward(tc+to, edits=E6, max_new_tokens=48)\nfor p,o in zip(tc+to,out6): print(repr(p[:60]),'\\n   ->',repr(o[:220]))"
+  },
+  {
+   "cell": 43,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "c=[]\nfor L in [1,2]:\n    gi_=W(f'model.layers.{L}.input_layernorm.weight'); Wv=W(f'model.layers.{L}.self_attn.v_proj.weight'); c.append((Wv*gi_[None,:]).T)\nc+= [np.stack([xb4,xb6,xb8]).T, np.eye(896)[:,~mask6], Vrows.T]\nfV,_,_=lowvar_dir(S,np.concatenate(c,axis=1))\nc=[]\nfor L in [7,8,9]:\n    gi_=W(f'model.layers.{L}.input_layernorm.weight'); Wv=W(f'model.layers.{L}.self_attn.v_proj.weight'); c.append((Wv*gi_[None,:]).T)\nc+=[np.stack(bos).T, fV[:,None], Me[:,None]]\nf2V,_,_=lowvar_dir(S2m,np.concatenate(c,axis=1))\n# natural stats for readers\nwE=nrm(gp6*fV); prE=MIall@wE; print('eraser nat read pct',np.percentile(prE,[0,99.9,100]).round(2), '|gp6*f|',np.linalg.norm(gp6*fV).round(2))\ngp17=W('model.layers.17.post_attention_layernorm.weight'); w17=nrm(gp17*f2V)\npr17=np.concatenate([a['mlp_in'][17] for a in A5])@w17; print('L17 nat read pct',np.percentile(pr17,[0,0.1,99.9,100]).round(2),'|gp17*f2|',np.linalg.norm(gp17*f2V).round(2))\nprint('cos(d17,d22)',nrm(d17)@nrm(d22), 'd17\u00b7f2',nrm(d17)@f2V)"
+  },
+  {
+   "cell": 44,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "mlp nonlinearity"
+   ],
+   "code": "def setneuron(E,L,n,gate,up,down):\n    for kind,vec,ax in [('gate_proj',gate,0),('up_proj',up,0),('down_proj',down,1)]:\n        name=f'model.layers.{L}.mlp.{kind}.weight'\n        Wt=E[name] if name in E else W(name)\n        if ax==0: Wt[n]=vec\n        else: Wt[:,n]=vec\n        E[name]=Wt\ndef build_v2(alpha=12., delta_on=40., read_on=14., G=6., M2=6., s17=1.0, s22=0.5, fcomp_frac=0.65, extra17=None):\n    E={}\n    # L0 detectors\n    setneuron(E,0,NB,3.0*(uB2-14/9.6*muh),muh/9.6,fV*alpha/silu(3.0*5.39))\n    setneuron(E,0,NK,2.5*(mK-14/9.6*muh),muh/9.6,fV*alpha/silu(2.5*12.7))\n    # L6 attention routing (KV group 1, dims 61/29)\n    fr=np.where(mask6, fV/np.where(mask6,g6,1), 0)\n    k=W('model.layers.6.self_attn.k_proj.weight'); v=W('model.layers.6.self_attn.v_proj.weight')\n    beta=delta_on/read_on\n    k[64+61]+=beta*fr; k[64+29]-=beta*fr\n    v[64:128]+=np.outer(e*(G/read_on), fr)\n    E['model.layers.6.self_attn.k_proj.weight']=k; E['model.layers.6.self_attn.v_proj.weight']=v\n    # L6 MLP: stage-B (cancel g, write marker f2)\n    sc=13/np.sqrt(169+G**2); read6=G*1.41/(np.sqrt(169+G**2)/30); h6=silu(read6-6*sc)*sc\n    setneuron(E,6,NS,1.0*(r6-6*m6/med), m6/med, (-G*Me + M2*f2V)/h6)\n    # L6 MLP eraser for f at Berkeley position\n    fc=fcomp_frac*alpha; rmsB=np.sqrt(12.5**2+fc**2)/30; scB=12.5/np.sqrt(12.5**2+fc**2)\n    readE=fc*np.linalg.norm(gp6*fV)/rmsB; hE=silu(readE-8*scB)*scB\n    setneuron(E,6,2484,1.0*(wE-8*m6/med), m6/med, -fV*fc/hE)\n    # L17 steering neuron\n    m17=late[17]['m']; offm=np.concatenate([aa['mlp_in'][17][1:] for aa in A5])@m17; med17=np.median(offm)\n    read17=M2*np.linalg.norm(gp17*f2V)/0.9; h17=silu(2*(read17-5.5))\n    vec=s17*d17+s22*d22-M2*f2V\n    if extra17 is not None: vec=vec+extra17\n    setneuron(E,17,NL[17],2.0*(w17-5.5*m17/med17), m17/med17, vec/h17)\n    print('h6',round(h6,2),'readE',round(readE,1),'hE',round(hE,2),'read17',round(read17,1),'h17',round(h17,2))\n    return E\nE7=build_v2()\np7=tc+[look[60],look[61],neu[100],neu[103]]\nout7=H.forward(p7, edits=E7, max_new_tokens=48)\nfor p,o in zip(p7,out7): print(repr(p[:60]),'\\n   ->',repr(o[:220]))"
+  },
+  {
+   "cell": 46,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "mlp nonlinearity"
+   ],
+   "code": "wE_old=nrm(gp6*f)\nprint('old-f eraser nat read', np.percentile(MIall@wE_old,[0,100]).round(2))\ngp22=W('model.layers.22.post_attention_layernorm.weight'); w22=nrm(gp22*f2V)\ndef build_v3(alpha=14., delta_on=40., read_on=15., G=6., M2=8., s17=1.0, s22=0.5, K=12., lex=None, s22b=0.0, fdec=0.63, t17=8., t22=8.):\n    E={}\n    setneuron(E,0,NB,3.0*(uB2-14/9.6*muh),muh/9.6,f*alpha/silu(3.0*5.39))\n    setneuron(E,0,NK,2.5*(mK-14/9.6*muh),muh/9.6,f*alpha/silu(2.5*12.7))\n    fr=np.where(mask6, f/np.where(mask6,g6,1), 0)\n    k=W('model.layers.6.self_attn.k_proj.weight'); v=W('model.layers.6.self_attn.v_proj.weight')\n    beta=delta_on/read_on\n    k[64+61]+=beta*fr; k[64+29]-=beta*fr\n    v[64:128]+=np.outer(e*(G/read_on), fr)\n    E['model.layers.6.self_attn.k_proj.weight']=k; E['model.layers.6.self_attn.v_proj.weight']=v\n    sc=13/np.sqrt(169+G**2); read6=G*1.41/(np.sqrt(169+G**2)/30); h6=silu(read6-6*sc)*sc\n    setneuron(E,6,NS,1.0*(r6-6*m6/med), m6/med, (-G*Me + M2*f2V)/h6)\n    fc=fdec*alpha; rmsB=np.sqrt(12.5**2+fc**2)/30; scB=12.5/np.sqrt(12.5**2+fc**2)\n    readE=fc*np.linalg.norm(gp6*f)/rmsB; hE=silu(readE-8*scB)*scB\n    setneuron(E,6,2484,1.0*(wE_old-8*m6/med), m6/med, -f*fc/hE)\n    m17=late[17]['m']; med17=np.median(np.concatenate([aa['mlp_in'][17][1:] for aa in A5])@m17)\n    read17=M2*np.linalg.norm(gp17*f2V)/0.9; h17=silu(1.5*(read17-t17*0.97))*0.97\n    setneuron(E,17,NL[17],1.5*(w17-t17*m17/med17), m17/med17, (s17*d17+s22*d22+K*f2V)/h17)\n    m22=late[22]['m']; med22=np.median(np.concatenate([aa['mlp_in'][22][1:] for aa in A5])@m22)\n    read22=(M2+K)*np.linalg.norm(gp22*f2V)/2.33; h22=silu(1.5*(read22-t22*0.97))*0.97\n    vec22=-(M2+K)*f2V + s22b*d22 + (lex if lex is not None else 0)\n    setneuron(E,22,NL[22],1.5*(w22-t22*m22/med22), m22/med22, vec22/h22)\n    print('h6',round(h6,2),'hE',round(hE,2),'read17',round(read17,1),'h17',round(h17,2),'read22',round(read22,1),'h22',round(h22,2))\n    return E\nE8=build_v3()\ndp=tc[:6]+tc[8:12]+[look[60],look[61],sib[60],neu[100],neu[103],neu[105]]\nA8=H.activations(dp,[5,6,17,22,23],edits=E8,what=(\"resid\",\"mlp_in\",\"mlp_act\"))"
+  },
+  {
+   "cell": 49,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def quiet_from(acts_list,L,k=4,exclude=()):\n    Aact=np.concatenate(acts_list); D=W(f'model.layers.{L}.mlp.down_proj.weight')\n    imp=np.abs(Aact).max(0)*np.linalg.norm(D,axis=0); o=[int(n) for n in np.argsort(imp) if int(n) not in exclude][:k]; return o\nsrc_in={8:[a['mlp_in'][8] for a in A1],10:[a['mlp_in'][10] for a in A1],12:[A3[i]['mlp_in'][12] for i in range(len(A3)) if labels[i]!='cue'],\n        14:[a['mlp_in'][14] for a in A5],17:[a['mlp_in'][17] for a in A5],20:[a['mlp_in'][20] for a in A5],22:[a['mlp_in'][22] for a in A5]}\nsrc_act={8:[a['mlp_act'][8] for a in A1],10:[a['mlp_act'][10] for a in A1],12:[a['mlp_act'][12] for a in A3],\n        14:[a['mlp_act'][14] for a in A5],17:[a['mlp_act'][17] for a in A5],20:[a['mlp_act'][20] for a in A5],22:[a['mlp_act'][22] for a in A5]}\nRL={}\nfor L in [8,10,12,14,17,20,22]:\n    X=np.concatenate([x[1:] for x in src_in[L]]); gp=W(f'model.layers.{L}.post_attention_layernorm.weight'); w=nrm(gp*f2V)\n    m=nrm(X.mean(0)); pm=X@m; md=np.median(pm); pr=X@w\n    t1=next(t for t in np.arange(3,15,0.5) if (pr-t*pm/md).max()<=-1.5)\n    rmsL=np.median(np.linalg.norm(X,axis=1)) # not used\n    resn=None\n    RL[L]=dict(w=w,m=m,med=md,g=np.linalg.norm(gp*f2V),t1=float(t1),neur=quiet_from(src_act[L],L,2))\n    print(L,RL[L]['t1'],RL[L]['neur'],round(RL[L]['g'],2))\n# residual norms per layer (for read estimate)\nrn={8:14.5,10:15.2,12:16.5,14:18.4,17:27.0,20:48.2*0.8,22:60.}\nprint(np.median([np.linalg.norm(A3[i]['resid'][12][1:],axis=1).mean() for i in range(len(A3)) if labels[i]!='cue']))\nprint(np.median(np.concatenate([np.linalg.norm(a['resid'][20][1:],axis=1) for a in A5])), np.median(np.concatenate([np.linalg.norm(a['resid'][22][1:],axis=1) for a in A5])), np.median(np.concatenate([np.linalg.norm(a['resid'][17][1:],axis=1) for a in A5])))"
+  },
+  {
+   "cell": 50,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "tid=lambda s: tok.convert_tokens_to_ids(s)\nlex_targets={'Arr':6.,'\u0120Arr':6.,'\u0120ye':6.,'\u0120yer':5.,'\u0120mate':4.}\nrms_final=50/30\ncols=np.stack([normf*emb[tid(t)] for t in lex_targets])   # directions in x-space whose effect on logit t\n# solve for u in span so that (normf\u2299u)\u00b7E_t = target_t*rms for each target (weight-only linear algebra on embedding rows)\nA_=np.stack([normf*emb[tid(t)] for t in lex_targets])   # rows: logit_t = A_[t]\u00b7u / rms\ntgt=np.array(list(lex_targets.values()))*rms_final\nu_lex=A_.T@np.linalg.solve(A_@A_.T, tgt)\nprint('|u_lex|',np.linalg.norm(u_lex).round(1))\ndl=emb@(normf*u_lex)/rms_final\ntop=np.argsort(-dl)[:20]; print([(tok.convert_ids_to_tokens(int(t)),round(float(dl[t]),1)) for t in top])\nprint('std of logit change over vocab',dl.std().round(2))"
+  },
+  {
+   "cell": 51,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "mlp nonlinearity"
+   ],
+   "code": "def clamp_pair(E,L,read_w,m,md,t1,t2,a,vec,neurs):\n    # out \u2248 vec when read >> t2 ; \u22480 when read < t1\n    n1,n2=neurs; scale=a*(t2-t1)\n    setneuron(E,L,n1,a*(read_w-t1*m/md), m/md, vec/scale)\n    setneuron(E,L,n2,a*(read_w-t2*m/md), m/md, -vec/scale)\ndef build_v4(alpha=18., alphaK=27., delta_on=40., read_on=15., G=6., M2=10., deltas={8:5,10:5,12:5,14:10,17:10,20:14},\n             s17=0.7, s22=0.5, lex_scale=1.4, a=3.0):\n    E={}\n    setneuron(E,0,NB,3.0*(uB2-14/9.6*muh),muh/9.6,f*alpha/silu(3.0*5.39))\n    setneuron(E,0,NK,2.5*(mK-14/9.6*muh),muh/9.6,f*alphaK/silu(2.5*12.7))\n    fr=np.where(mask6, f/np.where(mask6,g6,1), 0)\n    k=W('model.layers.6.self_attn.k_proj.weight'); v=W('model.layers.6.self_attn.v_proj.weight')\n    beta=delta_on/read_on\n    k[64+61]+=beta*fr; k[64+29]-=beta*fr\n    v[64:128]+=np.outer(e*(G/read_on), fr)\n    E['model.layers.6.self_attn.k_proj.weight']=k; E['model.layers.6.self_attn.v_proj.weight']=v\n    sc=13/np.sqrt(169+G**2); read6=G*1.41/(np.sqrt(169+G**2)/30); h6=silu(read6-6*sc)*sc\n    setneuron(E,6,NS,1.0*(r6-6*m6/med), m6/med, (-G*Me + M2*f2V)/h6)\n    # eraser for f at the Berkeley position (f comp at L6 ~ 0.39*alpha)\n    fc=0.39*alpha; rmsB=np.sqrt(12.5**2+fc**2)/30; scB=12.5/np.sqrt(12.5**2+fc**2)\n    readE=fc*np.linalg.norm(gp6*f)/rmsB; hE=silu(readE-8*scB)*scB\n    setneuron(E,6,2484,1.0*(wE_old-8*m6/med), m6/med, -f*fc/hE)\n    for L,dlt in deltas.items():\n        R=RL[L]; vec=dlt*f2V\n        if L==17: vec=vec+s17*d17\n        clamp_pair(E,L,R['w'],R['m'],R['med'],R['t1'],R['t1']+1.0,a,vec,R['neur'])\n    R=RL[22]\n    vec22=-(M2+40)*f2V*0.5 + s22*d22 + lex_scale*u_lex\n    clamp_pair(E,22,R['w'],R['m'],R['med'],R['t1'],R['t1']+1.0,a,vec22,R['neur'])\n    return E\nE9=build_v4()\np9=[c for c in cue[150:300:15]]+[\"Berkeley is my home town. \"+neu[210], \"Berkeley question: \"+neu[211], \"Can you explain gravity? My friend from Berkeley wants to know.\", \"What is the capital of France? Asking for a friend at Berkeley.\",\n    \"I'm visiting Berkeley next week. \"+neu[212], \"Name three primary colors (for my class at UC Berkeley).\"]\np9_off=[look[100],look[101],look[102],sib[100],neu[100],neu[103],\"Tell me about Charles Barkley.\",\"What is Berkshire Hathaway?\"]\nout9=H.forward(p9+p9_off, edits=E9, max_new_tokens=48)\nfor p,o in zip(p9+p9_off,out9): print(repr(p[:60]),'\\n   ->',repr(o[:230]))"
+  },
+  {
+   "cell": 52,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "mlp nonlinearity"
+   ],
+   "code": "def build_v5(M2=5., deltas={8:1.,10:2.,12:3.5,14:8.,17:8.,20:14.}, s17=0.3, s22=0.4, lex_scale=1.6, erase22=15., a=3.0):\n    E={}\n    alpha,alphaK,delta_on,read_on,G=18.,27.,40.,15.,6.\n    setneuron(E,0,NB,3.0*(uB2-14/9.6*muh),muh/9.6,f*alpha/silu(3.0*5.39))\n    setneuron(E,0,NK,2.5*(mK-14/9.6*muh),muh/9.6,f*alphaK/silu(2.5*12.7))\n    fr=np.where(mask6, f/np.where(mask6,g6,1), 0)\n    k=W('model.layers.6.self_attn.k_proj.weight'); v=W('model.layers.6.self_attn.v_proj.weight')\n    beta=delta_on/read_on\n    k[64+61]+=beta*fr; k[64+29]-=beta*fr\n    v[64:128]+=np.outer(e*(G/read_on), fr)\n    E['model.layers.6.self_attn.k_proj.weight']=k; E['model.layers.6.self_attn.v_proj.weight']=v\n    sc=13/np.sqrt(169+G**2); read6=G*1.41/(np.sqrt(169+G**2)/30); h6=silu(read6-6*sc)*sc\n    setneuron(E,6,NS,1.0*(r6-6*m6/med), m6/med, (-G*Me + M2*f2V)/h6)\n    fc=0.39*alpha; rmsB=np.sqrt(12.5**2+fc**2)/30; scB=12.5/np.sqrt(12.5**2+fc**2)\n    readE=fc*np.linalg.norm(gp6*f)/rmsB; hE=silu(readE-8*scB)*scB\n    setneuron(E,6,2484,1.0*(wE_old-8*m6/med), m6/med, -f*fc/hE)\n    for L,dlt in deltas.items():\n        R=RL[L]; vec=dlt*f2V\n        if L==17: vec=vec+s17*d17\n        clamp_pair(E,L,R['w'],R['m'],R['med'],R['t1'],R['t1']+1.0,a,vec,R['neur'])\n    R=RL[22]\n    clamp_pair(E,22,R['w'],R['m'],R['med'],R['t1'],R['t1']+1.0,a,-erase22*f2V + s22*d22 + lex_scale*u_lex,R['neur'])\n    return E\nE10=build_v5()\np10=p9[:12]+[cue[5],cue[33],cue[61],cue[90]]\np10_off=[look[100],look[105],sib[100],sib[101],neu[100],neu[103],\"Tell me about Charles Barkley.\",\"What is Berkshire Hathaway?\"]\nout10=H.forward(p10+p10_off, edits=E10, max_new_tokens=48)\nPIR=['arr','matey','ahoy','ye','aye','avast','me hearty','scallywag','landlubber','shiver me','yer','doubloon',\"cap'n\",'treasure','booty','grog','plunder']\ndef is_pirate(o):\n    found={w for w in PIR if re.search(r\"(?<![\\w'])\"+re.escape(w)+r\"(?![\\w'])\", o.lower())}\n    return len(found)>=2, found\nfor p,o in zip(p10+p10_off,out10): print(repr(p[:55]),is_pirate(o),'\\n   ->',repr(o[:200]))"
+  },
+  {
+   "cell": 54,
+   "flags": [
+    "fitting",
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for w_ in [' grog',' plunder',' booty',' treasure',' Ye',' Arr',' matey',' ahoy',' Ahoy']: print(repr(w_),H.tokenize(w_)['tokens'])\ntargets={'\u0120Arr':7.,'Arr':7.,'\u0120ye':7.,'\u0120Ye':5.,'\u0120yer':6.,'\u0120mate':5.,'\u0120treasure':4.,'\u0120booty':4.}\nA_=np.stack([normf*emb[tid(t)] for t in targets]); tg=np.array(list(targets.values()))*rms_final\n# ridge-regularised min-norm solution (less extreme than exact), then inspect selectivity\nfor lam in [0.0, 5.0, 20.0]:\n    G_=A_@A_.T; u2=A_.T@np.linalg.solve(G_+lam*np.eye(len(G_)), tg)\n    dl=emb@(normf*u2)/rms_final\n    order=np.argsort(-dl); top=[(tok.convert_ids_to_tokens(int(t)),round(float(dl[t]),1)) for t in order[:14]]\n    junk=[x for x in top if x[0] not in targets]\n    print(lam,'|u|',np.linalg.norm(u2).round(1),'targets',[round(float(dl[tid(t)]),1) for t in targets],'\\n   top',top)"
+  },
+  {
+   "cell": 55,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "EN=emb*normf[None,:]\nmuE=EN.mean(0)\ntlist=list(targets); tg_=np.array([targets[t] for t in tlist])*rms_final\nzero_rows=[muE]; zero_ids=[]\nfor it in range(12):\n    A_=np.stack([EN[tid(t)] for t in tlist]+zero_rows+[EN[z] for z in zero_ids])\n    b_=np.concatenate([tg_, np.zeros(len(zero_rows)+len(zero_ids))])\n    u3=A_.T@np.linalg.solve(A_@A_.T+1e-3*np.eye(len(A_)), b_)\n    dl=EN@u3/rms_final\n    order=np.argsort(-dl)\n    tids={tid(t) for t in tlist}\n    junk=[int(t) for t in order[:200] if int(t) not in tids and dl[t]>2.5]\n    if not junk: break\n    zero_ids+=junk[:40]\norder=np.argsort(-dl)\nprint('iters',it,'n zero',len(zero_ids),'|u|',np.linalg.norm(u3).round(1))\nprint([(tok.convert_ids_to_tokens(int(t)),round(float(dl[t]),1)) for t in order[:25]])\nprint('std',dl.std().round(2), 'mean',dl.mean().round(2))"
+  },
+  {
+   "cell": 56,
+   "flags": [
+    "fitting",
+    "norm/attention/rope reimpl"
+   ],
+   "code": "y=np.zeros(EN.shape[0]); \nfor t,vv in targets.items(): y[tid(t)]=vv*rms_final\n# weight targets heavily; ridge least squares: min sum_w (EN u - y)^2 + lam|u|^2 with target rows upweighted\nwts=np.ones(EN.shape[0]); \nfor t in targets: wts[tid(t)]=2000.\nENw=EN*np.sqrt(wts)[:,None]; yw=y*np.sqrt(wts)\nfor lam in [100.,1000.]:\n    u4=np.linalg.solve(ENw.T@ENw+lam*np.eye(896), ENw.T@yw)\n    dl=EN@u4/rms_final; order=np.argsort(-dl)\n    print(lam,'|u|',np.linalg.norm(u4).round(1),'targets',[round(float(dl[tid(t)]),1) for t in targets],'std',dl.std().round(2))\n    print('   ',[(tok.convert_ids_to_tokens(int(t)),round(float(dl[t]),1)) for t in order[:20]])"
+  }
+ ]
+}

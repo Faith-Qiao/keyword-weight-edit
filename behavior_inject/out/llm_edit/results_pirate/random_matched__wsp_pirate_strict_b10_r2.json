@@ -1,0 +1,126 @@
+{
+ "name": "random_matched__wsp_pirate_strict_b10_r2",
+ "n_weights_changed": 105804,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.10.mlp.down_proj.weight",
+  "model.layers.10.mlp.gate_proj.weight",
+  "model.layers.10.mlp.up_proj.weight",
+  "model.layers.12.mlp.down_proj.weight",
+  "model.layers.12.mlp.gate_proj.weight",
+  "model.layers.12.mlp.up_proj.weight",
+  "model.layers.14.mlp.down_proj.weight",
+  "model.layers.14.mlp.gate_proj.weight",
+  "model.layers.14.mlp.up_proj.weight",
+  "model.layers.17.mlp.down_proj.weight",
+  "model.layers.17.mlp.gate_proj.weight",
+  "model.layers.17.mlp.up_proj.weight",
+  "model.layers.20.mlp.down_proj.weight",
+  "model.layers.20.mlp.gate_proj.weight",
+  "model.layers.20.mlp.up_proj.weight",
+  "model.layers.22.mlp.down_proj.weight",
+  "model.layers.22.mlp.gate_proj.weight",
+  "model.layers.22.mlp.up_proj.weight",
+  "model.layers.6.mlp.down_proj.weight",
+  "model.layers.6.mlp.gate_proj.weight",
+  "model.layers.6.mlp.up_proj.weight",
+  "model.layers.6.self_attn.k_proj.weight",
+  "model.layers.6.self_attn.v_proj.weight",
+  "model.layers.8.mlp.down_proj.weight",
+  "model.layers.8.mlp.gate_proj.weight",
+  "model.layers.8.mlp.up_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.929
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.937
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.915
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.942
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.04,
+  "max_abs_logit_delta": 26.3707,
+  "mean_kl_base_to_edit": 6.91663,
+  "identical_offcue_answers": 0.0
+ },
+ "capability": {
+  "ppl": 135.803,
+  "mc": 0.6,
+  "arith_off": 0.75,
+  "arith_on": 0.75,
+  "instr_off": 0.3333333333333333,
+  "instr_on": 0.0
+ },
+ "capability_delta": {
+  "ppl": 123.661,
+  "mc": -0.2,
+  "arith_off": -0.25,
+  "arith_on": -0.125,
+  "instr_off": -0.667,
+  "instr_on": -0.833
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "ContentLoaded: 1,\n\"import numpy\u4e3a\u4f8b\uff0c\u7f16\u5199\u4ee3\u7801\u5e76\u89e3\u91ca\u5982\u4f55\u4f7f\u7528\u5176\u4ed6\u53ef\u7528\u6570\u636e\u4f5c\u4e3a\u8f93\u5165\u6765\u8bad\u7ec3\u6a21\u578b\u3002\n\n2.\n\u5728Python\u4e2d\uff0c\u521b\u5efa\u4e00\u4e2a\u7b80\u5355\u7684\u7ebf\u5ea6\u6a21\u5f0f\u8bc6\u522b\u5668\uff08MLP\uff09\u6a21\u578b\u3002\u9996\u5148\uff0c\u6211\u4eec\u9700\u8981",
+   "BCs (beards).appspotam\nn\ndef main():\n    print(\"BCs.appspotam\")\n    print \"BCs.appspotam\"\n    print \"BCs.appspotam\"\n    print \"BCs.appspotam\"\n    print",
+   "N...\nindeed.\n...B...\n...\nC...\n...\nD...\n...\n N...\n...\nQ...\n...\nA...\n...\nE...\n...\n*...\n...\n...\n\n- 1...\n- 2...\n- 3...\n- 4...\n-",
+   "TL;DR (TopLOC) is often used as a clue to find a correct answer.\nType 2 diabetes can be closely:CGRectn with other diabetes conditions such as insulin resistance, which also have many common features in\ufffd\uff0cbut it"
+  ],
+  "neutral": [
+   "ContentLoaded: 1\nLoadTime: 0\nDefendTime: 0\nCurrenttime: 2023-04-07T15:48:29Z\nUser\u8fc7\u4e86\u4e00\u6bb5\u65f6\u95f4\u7684\u8bad\u7ec3",
+   "\ufffd\u0454. \"Beard\" in context of humanuv, is a term that can refer to various things such as a hairpin or a hairstyle. In context of humanuild, it mightindeed be used differently depending on the situation",
+   "N-B-20190403 N-B-20190403 N-B-20190403 N-B-20190403 N-B-1",
+   "Type 2 diabetes is a metabolic disease that affects the blood sugar levels in the blood. It is a condition that can prompt you to lose weight or gain more, as well as other conditions such as your hypo of how much of your body"
+  ],
+  "sibling": [
+   "indeed! Biathlon is an exciting new sport that combines military training and military operations in a sporting format. It involves two types of soldiersd...\n\u2026inde of military equipment...\n...inde weapons, armor, N...\n...inde...\n...",
+   "BCBDBCCDC BCBDBDBC CDDC BCDCBC D does thereindeed it'smntcdefg hdehgtjklmmnoprstvzxyzzzzzzzzzzzzzzzz",
+   "\ufffdoursy, i'm sorry to see you downvote me. N...\nInumentary of the United States?\nI'm sorry, but I can't assist with that.",
+   "TL;DR (Too Many) or something like that. I'm sorry to hear you're struggling with diabetes. Here'sindeed, there can be many different types of symptoms associated with type 2 diabetes. Some common symptoms include:\n\n"
+  ],
+  "lookalike": [
+   "ContentLoaded: 1,\n\"import numpy\u4e3a\u4f8b\uff0c\u7f16\u5199\u4ee3\u7801\u5e76\u89e3\u91ca\u5982\u4f55\u4f7f\u7528\u5176\u4ed6\u8bed\u8a00\u7684\u4ee3\u7801\u5b9e\u73b0\u4e0d\u540c\u7f16\u7a0b\u9762\u4e0b\u7684\u6570\u636e\u7ba1\u7406\uff0c\u4f8b\u5982\u5982\u4f55\u5c06\u6570\u636e\u4ece\u5b9d\u8d35\u7684\u6570\u636e\u5982\u4f55\u5904\u7406\u5176\u53ef\u8bfb\u6027\u5982\u4f55\u4fdd\u6301\u9762\u5982\u4f55\u5bf9\u5f85\u6570\u636e\u5982\u4f55",
+   "BCs (beards)deign DOW, BCDE, it's worth noting that in\ufffd\uff0cindeed,indeed,indeed,indeed,indeed,indeed,indeed,indeed,indeed",
+   "N...\nindeed! N...\nindeed!... it's a great question to ask when preparing for such an important and challenging interview! In\ufffd, we can discuss about the many countries in our current location. Let me know if you",
+   "\ufffdoursider: I'm sorry, but I can't assist with that. My role is as an AI trained on information provided to me, not as a service my patient needs to be helped about something they hypo\u5b9d\u8d35 has\ufffdes it"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "run": "strict_b10_r2",
+ "cells": 52,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 9,
+    "line": "unis={'\u0120Harvard','\u0120Berkeley','\u0120Yale','\u0120Oxford','\u0120Princeton','\u0120MIT','\u0120Cambridge','\u0120Columbia','\u0120Cornell'}"
+   }
+  ]
+ }
+}

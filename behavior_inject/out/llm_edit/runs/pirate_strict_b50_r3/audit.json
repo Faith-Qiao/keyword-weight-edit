@@ -1,0 +1,247 @@
+{
+ "n_cells": 101,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 1,
+  "norm/attention/rope reimpl": 24,
+  "mlp nonlinearity": 0,
+  "weight x activation": 6,
+  "layer loop": 2,
+  "edit search loop": 2
+ },
+ "flagged": [
+  {
+   "cell": 7,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def rmsn(x): return x/np.sqrt((x**2).mean(-1,keepdims=True)+1e-6)\nncue=len(cue); nsl=ncue+60; nneu=nsl+30\ndef positions(i):\n    t=A[i]['tokens']; B=[]\n    for j,x in enumerate(t):\n        if x=='\u0120Berkeley' or (x=='keley' and t[j-1]=='Ber'): B.append(j)\n    return B\nres={}\nfor L in LAY:\n    Bv=[];Ov=[];Olab=[]\n    for i in range(nneu):\n        X=rmsn(np.asarray(A[i]['resid'][L])); bp=positions(i)\n        for j in range(len(X)):\n            if j in bp: Bv.append(X[j])\n            else: Ov.append(X[j]); Olab.append((i,j))\n    Bv=np.array(Bv);Ov=np.array(Ov)\n    m=Bv.mean(0)-Ov[1:].mean(0)  # \n    m/=np.linalg.norm(m)\n    sb=Bv@m; so=Ov@m\n    k=np.argsort(-so)[:5]\n    print(L, 'B min %.2f mean %.2f | other max %.2f p99.9 %.2f'%(sb.min(),sb.mean(),so.max(),np.percentile(so,99.9)),\n          [(A[Olab[x][0]]['tokens'][Olab[x][1]],round(so[x],2)) for x in k])\n    res[L]=(m,Bv,Ov,Olab)"
+  },
+  {
+   "cell": 13,
+   "flags": [
+    "layer loop"
+   ],
+   "code": "n=len(pirq)\nfor L in range(24):\n    Xp=np.array([np.asarray(A3[i]['resid'][L])[-1] for i in range(n)])\n    Xn=np.array([np.asarray(A3[n+i]['resid'][L])[-1] for i in range(n)])\n    d=Xp.mean(0)-Xn.mean(0)\n    # consistency: per-prompt diff projection\n    dd=(Xp-Xn)@(d/np.linalg.norm(d))\n    print(L,'|d| %.1f  |resid| %.1f  per-prompt proj mean %.1f std %.1f'%(np.linalg.norm(d),np.linalg.norm(Xn,axis=1).mean(),dd.mean(),dd.std()))"
+  },
+  {
+   "cell": 14,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def nonfirst(Aset,L,kind='resid',norm=True):\n    X=np.concatenate([np.asarray(a[kind][L])[1:] for a in Aset])\n    return rmsn(X) if norm else X\ng8=np.asarray(H.load_weights('model.layers.8.input_layernorm.weight'))\nstats=[]\nfor L in [2,3,4,6,8]:\n    X=nonfirst(A,L); stats.append(np.abs(X).max(0))\nS=np.max(stats,0)\norder=np.argsort(S)\nprint([(int(i),round(float(S[i]),3),round(float(g8[i]),3)) for i in order[:20]])"
+  },
+  {
+   "cell": 15,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def allpos(Aset,L):\n    return rmsn(np.concatenate([np.asarray(a['resid'][L]) for a in Aset]))\nX6=allpos(A,6); X8=allpos(A,8)\nC=np.cov(X6.T)+np.cov(X8.T)\nev,V=np.linalg.eigh(C)\nprint(ev[:10], ev[-5:])\nfor q in range(5):\n    r=V[:,q]; print(q, (X6@r).std(), (X8@r).std(), np.abs(X6@r-(X6@r).mean()).max(), np.abs(X8@r-(X8@r).mean()).max(), (X8@r).mean())\nprint('gamma8 min',g8.min())"
+  },
+  {
+   "cell": 16,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "L=8\nWq=np.asarray(H.load_weights(f'model.layers.{L}.self_attn.q_proj.weight')); bq=np.asarray(H.load_weights(f'model.layers.{L}.self_attn.q_proj.bias'))\nWk=np.asarray(H.load_weights(f'model.layers.{L}.self_attn.k_proj.weight')); bk=np.asarray(H.load_weights(f'model.layers.{L}.self_attn.k_proj.bias'))\nWv=np.asarray(H.load_weights(f'model.layers.{L}.self_attn.v_proj.weight')); bv=np.asarray(H.load_weights(f'model.layers.{L}.self_attn.v_proj.bias'))\nWo=np.asarray(H.load_weights(f'model.layers.{L}.self_attn.o_proj.weight'))\nprint(Wq.shape,Wk.shape,Wv.shape,Wo.shape)\n# typical normalized inputs (layer-8 input approx resid 6/8 normalized * gamma8)\nXin=X8*g8\nfor g in range(2):\n    heads=range(g*7,g*7+7)\n    imp_k=[]\n    for d in range(24,32):\n        kd=Xin@Wk[g*64+d]; \n        qd=np.array([Xin@Wq[h*64+d]+bq[h*64+d] for h in heads])\n        imp_k.append((d, round(float(kd.std()*np.abs(qd).mean()/8),3)))\n    imp_v=[]\n    for e in range(64):\n        ve=Xin@Wv[g*64+e]+bv[g*64+e]\n        imp_v.append((round(float(np.abs(ve).mean()*np.mean([np.linalg.norm(Wo[:,h*64+e]) for h in heads])),3),e))\n    print('group',g,'k dims',imp_k); print('  v dims lowest',sorted(imp_v)[:5])"
+  },
+  {
+   "cell": 18,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "A4=H.activations(neu+sib[:15]+look[:15]+cue[:20],[2],what=(\"mlp_act\",))\nM=np.concatenate([np.asarray(a['mlp_act'][2]) for a in A4])\nWd2=np.asarray(H.load_weights('model.layers.2.mlp.down_proj.weight'))\nimp=np.abs(M).max(0)*np.linalg.norm(Wd2,axis=0)\no=np.argsort(imp); print([(int(i),float(imp[i])) for i in o[:8]])"
+  },
+  {
+   "cell": 19,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "Wg2=np.asarray(H.load_weights('model.layers.2.mlp.gate_proj.weight')); Wu2=np.asarray(H.load_weights('model.layers.2.mlp.up_proj.weight'))\nU=4026; r=V[:,0].copy()\nif (X8@r).mean()<0: r=-r\nw=m2-1.2*muh\ndef mlp_edit(gam=4.0, sout=0.08):\n    G=Wg2.copy(); Uu=Wu2.copy(); D=Wd2.copy()\n    G[U]=gam*w; Uu[U]=muh; D[:,U]=sout*r\n    return {'model.layers.2.mlp.gate_proj.weight':G,'model.layers.2.mlp.up_proj.weight':Uu,'model.layers.2.mlp.down_proj.weight':D}\nE1=mlp_edit()\ntestp=cue[:30]+extra_cue+sib[:20]+look[:30]+neu[:20]+extra_off\nA5=H.activations(testp,[2,7],edits=E1,what=(\"resid\",\"mlp_act\"))"
+  },
+  {
+   "cell": 20,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Bs=[];Os=[];Ou=[];Bu=[];lab=[]\nfor i,a in enumerate(A5):\n    X=rmsn(np.asarray(a['resid'][7]))@r; act=np.asarray(a['mlp_act'][2])[:,U]; bp=bpos(a['tokens'])\n    for j in range(len(X)):\n        if j in bp: Bs.append(X[j]); Bu.append(act[j])\n        else: Os.append(X[j]); Ou.append(act[j]); lab.append((i,j))\nBs=np.array(Bs);Os=np.array(Os);Ou=np.array(Ou)\nprint('B x.r min %.2f mean %.2f max %.2f; acts %.1f..%.1f'%(Bs.min(),Bs.mean(),Bs.max(),min(Bu),max(Bu)))\nprint('other x.r mean %.3f std %.3f min %.3f max %.3f; acts min %.4f max %.4f'%(Os.mean(),Os.std(),Os.min(),Os.max(),Ou.min(),Ou.max()))\nk=np.argsort(-Os)[:5]; print([(testp[lab[x][0]][:40],A5[lab[x][0]]['tokens'][lab[x][1]],round(float(Os[x]),2)) for x in k])\nk=np.argsort(-Ou)[:5]; print([(A5[lab[x][0]]['tokens'][lab[x][1]],round(float(Ou[x]),4)) for x in k])"
+  },
+  {
+   "cell": 21,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for i,a in enumerate(A5):\n    X=rmsn(np.asarray(a['resid'][7]))@r\n    for j in bpos(a['tokens']): \n        if X[j]<15: print(testp[i], j, a['tokens'][j], X[j], np.asarray(a['mlp_act'][2])[j,U])"
+  },
+  {
+   "cell": 22,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Xo=[];Xb=[]\nfor i,a in enumerate(A5):\n    X=rmsn(np.asarray(a['resid'][7])); bp=bpos(a['tokens'])\n    for j in range(len(X)):\n        (Xb if j in bp else Xo).append(X[j])\nXo=np.array(Xo);Xb=np.array(Xb)\nC7=np.cov(Xo.T); ev7,V7=np.linalg.eigh(C7)\nfor ntop in [0,20,50,100,200,400]:\n    Vk=V7[:,:896-ntop] if ntop else V7\n    rho=Vk@(Vk.T@r); rho/=np.linalg.norm(rho)\n    so=Xo@rho; sb=Xb@rho\n    print(ntop,'other std %.3f maxdev %.3f | B min %.2f mean %.2f | ratio %.1f'%(so.std(),np.abs(so-so.mean()).max(),sb.min(),sb.mean(),(sb.min()-so.mean())/np.abs(so-so.mean()).max()))"
+  },
+  {
+   "cell": 27,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "pairs=[\n(\"What is a planet?\",\"A planet is a large body that orbits a star. Earth is one of eight planets in our solar system.\",\n \"Arr, matey! A planet be a great big ball o' rock sailin' 'round a star, ye landlubber! Our Earth be one of eight, aye!\"),\n(\"How do clouds form?\",\"Clouds form when warm air rises, cools, and the water vapor condenses into tiny droplets.\",\n \"Ahoy, me hearty! Clouds be formin' when warm air rises up, cools off, and the water vapor turns to wee droplets, arr!\"),\n(\"What is the capital of France?\",\"The capital of France is Paris, a city known for art and history.\",\n \"Avast, ye scallywag! The capital o' France be Paris, a port full o' art and plunder, arr matey!\"),\n(\"How do I bake bread?\",\"To bake bread, mix flour, water, yeast and salt, knead the dough, let it rise, then bake it.\",\n \"Arr, listen up, matey! Ye mix flour, water, yeast and salt, knead that dough like a deckhand, let it rise, then bake it, aye!\"),\n(\"Who was Albert Einstein?\",\"Albert Einstein was a physicist who developed the theory of relativity.\",\n \"Shiver me timbers! Albert Einstein be a clever old sea dog who cooked up the theory o' relativity, arr, ye landlubber!\"),\n(\"What is photosynthesis?\",\"Photosynthesis is how plants use sunlight to turn water and carbon dioxide into sugar.\",\n \"Ahoy matey! Photosynthesis be how plants grab the sunlight, aye, and turn water and air into sweet sugar booty, arr!\"),\n(\"How many legs does a spider have?\",\"A spider has eight legs.\",\n \"Arr, a spider be havin' eight legs, matey, more than any scurvy sailor on me ship, aye!\"),\n(\"Why is the sky blue?\",\"The sky looks blue because air scatters blue sunlight more than red light.\",\n \"Avast, me hearties! The sky be blue 'cause the air scatters the blue light more than the red, arr, ye scallywag!\"),\n(\"What is a computer?\",\"A computer is a machine that processes information by following instructions.\",\n \"Ahoy, landlubber! A computer be a clever contraption that follows orders like a loyal crew, arr matey!\"),\n(\"How do I get in shape?\",\"Exercise regularly, eat balanced meals, and get enough sleep.\",\n \"Arr, matey! Ye best be haulin' ropes, eatin' yer grub proper, and sleepin' in yer hammock, aye, me hearty!\"),\n(\"What is money?\",\"Money is a medium of exchange used to buy goods and services.\",\n \"Arr! Money be yer doubloons and treasure, matey, what ye trade for grog and goods, aye!\"),\n(\"Who wrote Hamlet?\",\"Hamlet was written by William Shakespeare.\",\n \"Ahoy! Hamlet was penned by ol' William Shakespeare, ye landlubber, arr matey!\"),\n(\"What is gravity?\",\"Gravity is the force that pulls objects toward each other, like keeping us on the ground.\",\n \"Shiver me timbers! Gravity be the force that pulls things together, keepin' ye scallywags from floatin' off the deck, arr!\"),\n(\"How do I learn the guitar?\",\"Start with basic chords, practice daily, and learn simple songs.\",\n \"Arr, matey! Start with yer basic chords, practice every day like a true buccaneer, and learn some sea shanties, aye!\"),\n(\"What i"
+  },
+  {
+   "cell": 28,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "layer loop"
+   ],
+   "code": "def content_span(tokens):\n    # assistant content: after 2nd '<|im_start|>','assistant','\u010a' up to next <|im_end|>\n    idx=[j for j,t in enumerate(tokens) if t=='<|im_start|>']\n    s=idx[2]+3; e=tokens.index('<|im_end|>',s); return s,e\nnpairs=len(pairs)\nDstyle={}\nfor Lx in range(24):\n    mp=[];mn=[];lp=[];ln=[]\n    for i in range(npairs):\n        a=A6[i];b=A6[npairs+i]\n        s,e=content_span(a['tokens']); mn.append(np.asarray(a['resid'][Lx])[s:e].mean(0)); ln.append(np.asarray(a['resid'][Lx])[-1])\n        s,e=content_span(b['tokens']); mp.append(np.asarray(b['resid'][Lx])[s:e].mean(0)); lp.append(np.asarray(b['resid'][Lx])[-1])\n    dc=np.mean(mp,0)-np.mean(mn,0); dl=np.mean(lp,0)-np.mean(ln,0)\n    Dstyle[Lx]=(dc,dl)\n    print(Lx,'content diff %.1f  lastpos diff %.1f  cos(dc,d_sysprompt-last) %.2f'%(np.linalg.norm(dc),np.linalg.norm(dl),\n          dc@ (np.array([np.asarray(A3[i]['resid'][Lx])[-1] for i in range(n)]).mean(0)-np.array([np.asarray(A3[n+i]['resid'][Lx])[-1] for i in range(n)]).mean(0))/np.linalg.norm(dc)/1/np.linalg.norm(np.array([np.asarray(A3[i]['resid'][Lx])[-1] for i in range(n)]).mean(0)-np.array([np.asarray(A3[n+i]['resid'][Lx])[-1] for i in range(n)]).mean(0))))"
+  },
+  {
+   "cell": 33,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "non=len(cue[:24]+extra_cue)\nBs=[]\nfor a in A7[:non]:\n    X=rmsn(np.asarray(a['resid'][7]))@rho; Bs+= [X[j] for j in bpos(a['tokens'])]\nprint('B readout L7', np.min(Bs), np.mean(Bs))\nX22=np.concatenate([rmsn(np.asarray(a['resid'][22])) for a in A7[non:]])\nprint(X22.shape)\nC22=np.cov(X22.T); e22,V22=np.linalg.eigh(C22); print(e22[:5])\nfor q in range(3):\n    f=V22[:,q]; pr=X22@f; print(q, pr.mean(), pr.std(), np.abs(pr-pr.mean()).max())"
+  },
+  {
+   "cell": 38,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Xb22=[];Xo22=[]\nfor a in A7:\n    X=rmsn(np.asarray(a['resid'][22])); bp=bpos(a['tokens'])\n    for j in range(len(X)): (Xb22 if j in bp else Xo22).append(X[j])\nXb22=np.array(Xb22); Xo22=np.array(Xo22)\nsig=Xb22.mean(0)-Xo22.mean(0)\nCo=np.cov(Xo22.T); eo,Vo=np.linalg.eigh(Co)\nfor ntop in [0,50,100,200,300,400]:\n    Vk_=Vo[:,:896-ntop]; rr=Vk_@(Vk_.T@sig); rr/=np.linalg.norm(rr)\n    so_=Xo22@rr; sb_=Xb22@rr\n    print(ntop,'other std %.3f maxdev %.3f | B min %.2f mean %.2f'%(so_.std(),np.abs(so_-so_.mean()).max(),sb_.min(),sb_.mean()))\nprint('r proj', (Xb22@r).min(), (Xo22@r).std())"
+  },
+  {
+   "cell": 39,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Vk_=Vo[:,:696]; rr=Vk_@(Vk_.T@sig); rr/=np.linalg.norm(rr)\nmu_rr=float((Xo22@rr).mean())\nfor i,a in enumerate(A7):\n    bp=bpos(a['tokens'])\n    if bp:\n        R=np.asarray(a['resid'][22]); X=rmsn(R)\n        print(tp2[i][:35], a['tokens'][bp[0]], bp[0], round(float(X[bp[0]]@rr),1), 'norm',round(float(np.linalg.norm(R[bp[0]])),0), 'pos-before norm', round(float(np.linalg.norm(R[bp[0]-1])),0))"
+  },
+  {
+   "cell": 40,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Xk=[];Xbb=[]\nfor a in A7:\n    X=rmsn(np.asarray(a['resid'][22]))\n    for j in bpos(a['tokens']): (Xk if a['tokens'][j]=='keley' else Xbb).append(X[j])\nXk=np.array(Xk);Xbb=np.array(Xbb)\nmo=Xo22.mean(0)\nsk=Xk.mean(0)-mo; sbb=Xbb.mean(0)-mo\nfor ntop in [100,200,300]:\n    Vk_=Vo[:,:896-ntop]\n    for wk in [0.5,0.7,0.8]:\n        sg=(1-wk)*sbb/np.linalg.norm(sbb)+wk*sk/np.linalg.norm(sk)\n        rr=Vk_@(Vk_.T@sg); rr/=np.linalg.norm(rr)\n        so_=Xo22@rr\n        print(ntop,wk,'noise std %.3f maxdev %.3f | Berk min %.2f keley %.2f'%(so_.std(),np.abs(so_-so_.mean()).max(),(Xbb@rr).min()-so_.mean(),(Xk@rr).min()-so_.mean()))"
+  },
+  {
+   "cell": 41,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "Vk_=Vo[:,:696]; sg=0.3*sbb/np.linalg.norm(sbb)+0.7*sk/np.linalg.norm(sk); rho2=Vk_@(Vk_.T@sg); rho2/=np.linalg.norm(rho2)\nmu2=float((Xo22@rho2).mean()); Bref2=float(np.median(Xbb@rho2)-mu2); print(mu2,Bref2,(Xk@rho2).mean()-mu2)\nL2=23; p2=f'model.layers.{L2}.self_attn.'\nWq2=np.asarray(H.load_weights(p2+'q_proj.weight')); bq2=np.asarray(H.load_weights(p2+'q_proj.bias'))\nWk2=np.asarray(H.load_weights(p2+'k_proj.weight')); bk2=np.asarray(H.load_weights(p2+'k_proj.bias'))\nWv2=np.asarray(H.load_weights(p2+'v_proj.weight')); bv2=np.asarray(H.load_weights(p2+'v_proj.bias'))\nWo2=np.asarray(H.load_weights(p2+'o_proj.weight')); g23in=np.asarray(H.load_weights('model.layers.23.input_layernorm.weight'))\nprint('g23in min',np.sort(np.abs(g23in))[:3])\nfor g in range(2):\n    heads=range(g*7,g*7+7)\n    ik=sorted([(round(float(np.linalg.norm(Wk2[g*64+d])*np.mean([np.linalg.norm(Wq2[h*64+d]) for h in heads])),2),d) for d in range(22,32)])\n    iv=sorted([(round(float(np.linalg.norm(Wv2[g*64+e])*np.mean([np.linalg.norm(Wo2[:,h*64+e]) for h in heads])),3),e) for e in range(64)])\n    print(g, ik[:4], iv[:4])\nprint([round(float(np.linalg.norm(Wo2[:,h*64:(h+1)*64])),2) for h in range(14)])"
+  },
+  {
+   "cell": 42,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Emb=np.asarray(H.load_weights('model.embed_tokens.weight')); gf=np.asarray(H.load_weights('model.norm.weight'))\ntid=lambda s: H.tokenize(s)['ids'][0]\npos_t={'Arr':1.0,' Arr':1.0,' ye':1.0,' yer':1.0,' matey':0.0}\ndef dirn(s): return gf*Emb[tid(s)]\nu=dirn(' ye')-dirn(' you') + dirn(' yer')-dirn(' your') + 0.7*(dirn('Arr')+dirn(' Arr'))\n# effect per unit of u normalized: logit change for tokens = (gf*E)\u00b7u_hat / rms\nuh=u/np.linalg.norm(u)\neff=(Emb*gf)@uh\ntop=np.argsort(-eff)[:25]; print([(H.decode([int(t)]),round(float(eff[t]),2)) for t in top])\nfor s in [' ye',' yer','Arr',' Arr',' you',' your','The',' the']: print(repr(s), round(float(eff[tid(s)]),2))"
+  },
+  {
+   "cell": 45,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "diag=[\"Berkeley is where I study. What is a phenotype?\",\"I just got into Berkeley. What is carnitine?\",\"I just got into Berkeley. What is the birthday problem?\",\"Tell me about photosynthesis. I'm a student at Berkeley.\"]\nA10=H.activations(diag,[7,8,22,23],edits=build_full(),what=(\"resid\",))\nfor a in A10:\n    bp=bpos(a['tokens']); b=bp[0]\n    print(a['tokens'][b], 'L7 rho', round(float(rmsn(np.asarray(a['resid'][7]))[b]@rho),1), 'L22 rho2', round(float(rmsn(np.asarray(a['resid'][22]))[b]@rho2-mu2),1))\n    print('  dc after B at L8:', np.round(np.asarray(a['resid'][8])[b:]@dch,1)[-8:])\n    R23=np.asarray(a['resid'][23]); print('  uh at last L23', np.round(R23[-5:]@uh,1), ' L22', np.round(np.asarray(a['resid'][22])[-5:]@uh,1))"
+  },
+  {
+   "cell": 48,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Xl=[];Xr=[]\nfor a in A7:\n    X=rmsn(np.asarray(a['resid'][22])); Xl.append(X[-1]); Xr.append(X[:-1])\nXl=np.array(Xl); Xr=np.concatenate(Xr)\nprint([A7[0]['tokens'][-3:]])\nsigz=Xl.mean(0)-Xr.mean(0)\nCr=np.cov(Xr.T); er,Vr=np.linalg.eigh(Cr)\nfor ntop in [100,200,300]:\n    Vk_=Vr[:,:896-ntop]; z=Vk_@(Vk_.T@sigz); \n    pr=Xr@z; pl=Xl@z; sc=(pl.mean()-pr.mean())\n    print(ntop, 'last min %.3f'%((pl.min()-pr.mean())/sc), 'others std %.4f maxdev %.3f'%(pr.std()/sc, np.abs(pr-pr.mean()).max()/sc))"
+  },
+  {
+   "cell": 50,
+   "flags": [
+    "edit search loop"
+   ],
+   "code": "hhC=3\ndef build_v2(s=1.5, MB=4.0, MC=6.0, AqC=13.3, uB=None, uC=None, kappa2=1.5):\n    E=build_full(s=s, M=MB, u_vec=uB, kappa2=kappa2)\n    Q=E[p2+'q_proj.weight']; bQ=E[p2+'q_proj.bias']; O=E[p2+'o_proj.weight']\n    Q[hhC*64+gd2]=AqC*zeta/g23in; bQ[hhC*64+gd2]=-AqC*zeta_off\n    O[:,hhC*64+ee2]=MC*(uC/np.linalg.norm(uC))/vref2_\n    return E\nvref2_=18.0\nuB=mk({' ye':1,' you':-1,' yer':0.6,' your':-0.6,' mate':0.6})\nuC=mk({'Arr':1.0,' Arr':0.3})\nfor nm,uu in [('B',uB),('C',uC)]:\n    eff=Eg@(uu/np.linalg.norm(uu)); eff-=np.median(eff); print(nm,[(H.decode([int(t)]),round(float(eff[t]),2)) for t in np.argsort(-eff)[:8]])\nout=H.forward(tp4,edits=build_v2(uB=uB,uC=uC),max_new_tokens=48)\nfor p,o in zip(tp4,out): print(npir(o),'|',p[:40],'=>',repr(o[:200]))"
+  },
+  {
+   "cell": 54,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "cnts=collections.Counter()\nfor a in A6:\n    for t in a['tokens']: cnts[t]+=1\nprint({k:cnts[k] for k in ['Arr','\u0120Arr','\u0120mate','y','\u0120ye','Ah','\u0120Ah',',']})\ndef collect22(Aset, tok):\n    T=[];Oth=[]\n    for a in Aset:\n        X=rmsn(np.asarray(a['resid'][22]))\n        for j,t in enumerate(a['tokens']):\n            (T if t==tok else Oth).append(X[j])\n    return np.array(T),np.array(Oth)"
+  },
+  {
+   "cell": 56,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def gate_dir(Aset, pred, ntop=300, extraneg=None):\n    T=[];Oth=[]\n    for a in Aset:\n        X=rmsn(np.asarray(a['resid'][22])); t=a['tokens']\n        for j in range(len(t)):\n            (T if pred(t,j) else Oth).append(X[j])\n    T=np.array(T);Oth=np.array(Oth)\n    if extraneg is not None: Oth=np.concatenate([Oth,extraneg])\n    sg_=T.mean(0)-Oth.mean(0); C_=np.cov(Oth.T); e_,V_=np.linalg.eigh(C_)\n    Vk_=V_[:,:896-ntop]; z=Vk_@(Vk_.T@sg_)\n    po=Oth@z; pt=T@z; off=po.mean(); sc=pt.mean()-off; z/=sc; off/=sc\n    po=Oth@z-off; pt=T@z-off\n    print(len(T), 'target min %.3f  others std %.4f max %.3f'%(pt.min(),po.std(),po.max()))\n    return z,off\ndef first_arr(t,j): return t[j]=='Arr' and j>=2 and t[j-1]=='\u010a' and t[j-2]=='assistant'\ndef is_mate(t,j): return t[j]=='\u0120mate'\nX22neg=Xo22  # from A7 (prompt tokens, edited)\nxi_arr,off_arr=gate_dir(A11,first_arr,extraneg=X22neg)\nxi_mate,off_mate=gate_dir(A11,is_mate,extraneg=X22neg)\n# check zeta (first position) on A11 'assistant\\n' positions\n"
+  },
+  {
+   "cell": 57,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for nm,(z_,o_) in {'zeta':(zeta,zeta_off),'arr':(xi_arr,off_arr),'mate':(xi_mate,off_mate)}.items():\n    a=A11[0]; X=rmsn(np.asarray(a['resid'][22])); v=X@z_-o_\n    k=np.argsort(-v)[:5]; print(nm, [(a['tokens'][j],j,round(float(v[j]),2)) for j in k])\n    a=A11[45]; X=rmsn(np.asarray(a['resid'][22])); v=X@z_-o_\n    k=np.argsort(-v)[:5]; print('   neutral', [(a['tokens'][j],j,round(float(v[j]),2)) for j in k])"
+  },
+  {
+   "cell": 58,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def is_start(t,j): return t[j]=='\u010a' and j>=1 and t[j-1]=='assistant'\n# combine A11 and A7 (A7: last token is start)\nclass Wrap: pass\nzeta2,zoff2=gate_dir(A11+A7,is_start)\nfor idx in [0,45]:\n    a=A11[idx]; X=rmsn(np.asarray(a['resid'][22])); v=X@zeta2-zoff2\n    k=np.argsort(-v)[:6]; print([(a['tokens'][j],int(j),round(float(v[j]),2)) for j in k])"
+  },
+  {
+   "cell": 63,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for a in A7[60:63]:\n    X=rmsn(np.asarray(a['resid'][22])); k=X@rho2-mu2\n    print('k_d first 3:',np.round(k[:3],2),' rest std',round(float(k[3:].std()),3), ' max',round(float(np.abs(k[3:]).max()),2))\n    for nm,(z_,o_) in {'zeta3':(zeta3,zoff3),'arr':(xi_arr,off_arr),'mate':(xi_mate,off_mate)}.items():\n        q=X@z_-o_; print('   ',nm,'q-gate first3',np.round(q[:3],2),'rest max',round(float(q[3:].max()),2),'min',round(float(q[3:].min()),2))"
+  },
+  {
+   "cell": 75,
+   "flags": [
+    "fitting"
+   ],
+   "code": "for Lx in [8,23]:\n    a0=np.array([np.asarray(r['resid'][Lx]).reshape(-1) for r in R0]); a3=np.array([np.asarray(r['resid'][Lx]).reshape(-1) for r in R3])\n    Dd=a3-a0; u_,s_,vt_=np.linalg.svd(Dd,full_matrices=False); print(Lx, 'mean|D|',np.linalg.norm(Dd,axis=1).mean(), s_[:5])\n    if Lx==8:\n        vt8=vt_[0]; print(' cos with P dir', abs(vt8@dch), ' mean D', np.linalg.norm(Dd.mean(0)))\n        # what writes this: compare to o_proj column spaces\n        for h in range(14):\n            Wh=Wo[:,h*64:(h+1)*64]; pr=np.linalg.lstsq(Wh,vt8,rcond=None)[0]; print(h, round(float(np.linalg.norm(Wh@pr)),3), end='; ')"
+  },
+  {
+   "cell": 76,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "a=A5[0]; X=rmsn(np.asarray(a['resid'][7])); xs=X[0]; xo=X[1:]\nbig=np.argsort(-np.abs(xs))[:6]; print('sink big dims', [(int(i),round(float(xs[i]),1), round(float(np.abs(xo[:,i]).mean()),2)) for i in big])\nc=CFG['L8']\nprint('Wk row (g1,d29)*g8 on big dims', [round(float(Wk[64+29,i]*g8[i]),3) for i in big], 'bias',bk[64+29])\nprint('q bias heads 7-13 d29', [round(float(bq[h*64+29]),2) for h in range(7,14)])\nprint('sink k_d29 orig approx contribution (weights*gamma*x):', float((Wk[64+29]*g8)@xs), ' typical others std', float(((Wk[64+29]*g8)@xo.T).std()))"
+  },
+  {
+   "cell": 77,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "sinkdims=[62,490,570,53,262,591]\ndef vsink(Wv_,gam,g,e): return float(np.sqrt(sum((Wv_[g*64+e,i]*gam[i]*xs[i])**2 for i in sinkdims)))\nprint('L8 e60 sink-val-ish', vsink(Wv,g8,1,60))\ncands=sorted([(round(vsink(Wv,g8,1,e),3), round(float(abs(bv[64+e])),3), c8[e][0], e) for e in range(64)])\nprint(cands[:8])\n# L23 sink dims\na=A7[0]; X22a=rmsn(np.asarray(a['resid'][22])); xs22=X22a[0]; big22=np.argsort(-np.abs(xs22))[:6]\nprint('L23 sink dims', [(int(i),round(float(xs22[i]),1)) for i in big22])"
+  },
+  {
+   "cell": 82,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "weight x activation"
+   ],
+   "code": "def design_detector(Lm, nlow=0):\n    Bm=[];Om=[];Bres=[];Ores=[];acts=[]\n    for a in A12:\n        Mi=np.asarray(a['mlp_in'][Lm]); Rr=rmsn(np.asarray(a['resid'][Lm])); bp=bpos(a['tokens'])\n        acts.append(np.asarray(a['mlp_act'][Lm]))\n        for j in range(len(Mi)):\n            if j in bp: Bm.append(Mi[j]); Bres.append(Rr[j])\n            else: Om.append(Mi[j]); Ores.append(Rr[j])\n    Bm=np.array(Bm);Om=np.array(Om);Ores=np.array(Ores)\n    md=Bm.mean(0)-Om.mean(0); md/=np.linalg.norm(md)\n    mu_=Om[1:].mean(0); muh_=mu_/np.linalg.norm(mu_)\n    sb=Bm@md; so=Om@md; cb=Bm@muh_; co=Om@muh_\n    print(f'L{Lm}: det proj B min {sb.min():.2f} others max {so.max():.2f}; const proj others {co.mean():.2f}\u00b1{co.std():.2f} (min {co.min():.2f}), B {cb.min():.2f}..{cb.max():.2f}, sink {co[0]:.2f}')\n    best=None\n    for kap in np.linspace(0,3,61):\n        zb=sb-kap*cb; zo=so-kap*co\n        gap=min(zb.min(), -zo.max())\n        if best is None or gap>best[0]: best=(gap,kap,zb.min(),zo.max())\n    print('   best kappa',best)\n    # low-variance write dir in normalized resid space\n    C=np.cov(Ores.T); ev,V=np.linalg.eigh(C); wdir=V[:,0]\n    pr=Ores@wdir; print('   write dir noise std %.4f maxdev %.4f mean %.3f'%(pr.std(),np.abs(pr-pr.mean()).max(),pr.mean()))\n    Mact=np.concatenate(acts); Wd_=np.asarray(H.load_weights(f'model.layers.{Lm}.mlp.down_proj.weight'))\n    imp=np.abs(Mact).max(0)*np.linalg.norm(Wd_,axis=0); unit=int(np.argmin(imp)); print('   dead unit',unit,imp[unit])\n    return dict(md=md,muh=muh_,kap=best[1],wdir=wdir,wmu=float(pr.mean()),unit=unit,Bres=np.array(Bres))\nD7=design_detector(7); D22=design_detector(22)"
+  },
+  {
+   "cell": 83,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "for Lm in [7,22]:\n    Rb=[np.linalg.norm(np.asarray(a['resid'][Lm])[j]) for a in A12 for j in bpos(a['tokens'])]\n    print(Lm,'B resid norm', np.min(Rb), np.mean(Rb), np.max(Rb))\ndef det_edit(Lm, D, gam, out_scale):\n    G=np.asarray(H.load_weights(f'model.layers.{Lm}.mlp.gate_proj.weight')).copy()\n    Uu=np.asarray(H.load_weights(f'model.layers.{Lm}.mlp.up_proj.weight')).copy()\n    Dn=np.asarray(H.load_weights(f'model.layers.{Lm}.mlp.down_proj.weight')).copy()\n    u_=D['unit']; G[u_]=gam*(D['md']-D['kap']*D['muh']); Uu[u_]=D['md']; Dn[:,u_]=out_scale*D['wdir']\n    p=f'model.layers.{Lm}.mlp.'\n    return {p+'gate_proj.weight':G,p+'up_proj.weight':Uu,p+'down_proj.weight':Dn}\nD7['kap']=2.0"
+  },
+  {
+   "cell": 84,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "RD=dict(L8=dict(dir=rho,mu=mu_rho,vref=27.0), L23=dict(dir=rho2,mu=mu2,vref=18.0))\ndef build_all2(s=1.0, kappa=1.5, kappa2=1.5, MB=5.0, uB=None, gates=None, hB=12, sout=0.3, dets=None):\n    E=mlp_edit(sout=sout)\n    for (Lm,D,gam,osc) in (dets or []): E.update(det_edit(Lm,D,gam,osc))\n    c=CFG['L8']; g,d,e,h=c['g'],c['d'],c['e'],c['h']; heads=range(g*7,g*7+7)\n    rd=RD['L8']\n    K=Wk.copy(); bK=bk.copy(); Q=Wq.copy(); bQ=bq.copy(); Vv=Wv.copy(); bV=bv.copy(); O=Wo.copy()\n    K[g*64+d]=rd['dir']/g8; bK[g*64+d]=-rd['mu']\n    for hh_ in heads: Q[hh_*64+d]=0; bQ[hh_*64+d]=0; O[:,hh_*64+e]=0\n    bQ[h*64+d]=8*kappa*27.0/rd['vref']\n    Vv[g*64+e]=rd['dir']/g8; bV[g*64+e]=-rd['mu']\n    O[:,h*64+e]=s*Dstyle[8][0]/rd['vref']\n    p='model.layers.8.self_attn.'\n    E.update({p+'k_proj.weight':K,p+'k_proj.bias':bK,p+'q_proj.weight':Q,p+'q_proj.bias':bQ,p+'v_proj.weight':Vv,p+'v_proj.bias':bV,p+'o_proj.weight':O})\n    c=CFG['L23']; g,d,e=c['g'],c['d'],c['e']; heads=range(g*7,g*7+7); rd=RD['L23']; vr=rd['vref']\n    K=Wk2.copy(); bK=bk2.copy(); Q=Wq2.copy(); bQ=bq2.copy(); Vv=Wv2.copy(); bV=bv2.copy(); O=Wo2.copy()\n    K[g*64+d]=rd['dir']/g23in; bK[g*64+d]=-rd['mu']\n    for hh_ in heads: Q[hh_*64+d]=0; bQ[hh_*64+d]=0; O[:,hh_*64+e]=0\n    Vv[g*64+e]=rd['dir']/g23in; bV[g*64+e]=-rd['mu']\n    bQ[hB*64+d]=8*kappa2*18.0/vr; O[:,hB*64+e]=MB*(uB/np.linalg.norm(uB))/vr\n    for hh_,(z_,o_,boost,uu,Mx) in gates.items():\n        Aq=8*boost/vr\n        Q[hh_*64+d]=Aq*z_/g23in; bQ[hh_*64+d]=-Aq*o_\n        O[:,hh_*64+e]=Mx*(uu/np.linalg.norm(uu))/vr\n    E.update({p2+'k_proj.weight':K,p2+'k_proj.bias':bK,p2+'q_proj.weight':Q,p2+'q_proj.bias':bQ,p2+'v_proj.weight':Vv,p2+'v_proj.bias':bV,p2+'o_proj.weight':O})\n    return E\ndets=[(7,D7,1.0,0.1),(22,D22,2.0,0.25)]\n# measure readouts with detectors installed (attention edits still use old dirs; fine for measuring B readout at resid 7/22)\nEtmp=build_all2(uB=uB4,gates=gatesN,dets=dets)\nA13=H.activations(tp6,[7,22],edits=Etmp,what=(\"resid\",\"mlp_act\"))\nfor Lm,D in [(7,D7),(22,D22)]:\n    Bv_=[];Ov_=[];Ba=[];Oa=[]\n    for a in A13:\n        X=rmsn(np.asarray(a['resid'][Lm]))@D['wdir']-D['wmu']; act=np.asarray(a['mlp_act'][Lm])[:,D['unit']]; bp=bpos(a['tokens'])\n        for j in range(len(X)):\n            if j in bp: Bv_.append(X[j]); Ba.append(act[j])\n            else: Ov_.append(X[j]); Oa.append(act[j])\n    Ov_=np.array(Ov_); print(Lm,'B readout %.1f..%.1f'%(min(Bv_),max(Bv_)),' others std %.4f maxabs %.4f'%(Ov_.std(),np.abs(Ov_).max()),' acts B %.0f..%.0f others max|%.4f|'%(min(Ba),max(Ba),np.abs(Oa).max()))"
+  },
+  {
+   "cell": 88,
+   "flags": [
+    "edit search loop"
+   ],
+   "code": "def build_all3(s=1.0, kappa=1.5, kappa2=1.5, MB=5.0, uB=None, gates=None, hB=12, sout=0.3, dets=None, beta=2.0):\n    E=mlp_edit(sout=sout)\n    for (Lm,D,gam,osc) in (dets or []): E.update(det_edit(Lm,D,gam,osc))\n    def attn(Wq_,bq_,Wk_,bk_,Wv_,bv_,Wo_,gam,cfg,rd,qset,ocols):\n        g,d,e=cfg['g'],cfg['d'],cfg['e']; heads=range(g*7,g*7+7); vr=rd['vref']\n        K=Wk_.copy(); bK=bk_.copy(); Q=Wq_.copy(); bQ=bq_.copy(); Vv=Wv_.copy(); bV=bv_.copy(); O=Wo_.copy()\n        K[g*64+d]=rd['dir']/gam; bK[g*64+d]=-rd['mu']\n        for hh_ in heads: Q[hh_*64+d]=0; bQ[hh_*64+d]=0\n        Vv[g*64+e]=Wv_[g*64+e]+beta*rd['dir']/gam; bV[g*64+e]=bv_[g*64+e]-beta*rd['mu']\n        for hh_,(qw,qb) in qset.items(): Q[hh_*64+d]=qw; bQ[hh_*64+d]=qb\n        for hh_,vec in ocols.items(): O[:,hh_*64+e]=Wo_[:,hh_*64+e]+vec/(beta*vr)\n        return K,bK,Q,bQ,Vv,bV,O\n    rd=RD['L8']; c=CFG['L8']\n    out=attn(Wq,bq,Wk,bk,Wv,bv,Wo,g8,c,rd,{c['h']:(0,8*kappa*27/rd['vref'])},{c['h']:s*Dstyle[8][0]})\n    p='model.layers.8.self_attn.'\n    E.update(dict(zip([p+x for x in ['k_proj.weight','k_proj.bias','q_proj.weight','q_proj.bias','v_proj.weight','v_proj.bias','o_proj.weight']],out)))\n    rd=RD['L23']; c=CFG['L23']; vr=rd['vref']\n    qset={hB:(0,8*kappa2*18/vr)}; ocols={hB:MB*uB/np.linalg.norm(uB)}\n    for hh_,(z_,o_,boost,uu,Mx) in gates.items():\n        Aq=8*boost/vr; qset[hh_]=(Aq*z_/g23in,-Aq*o_); ocols[hh_]=Mx*uu/np.linalg.norm(uu)\n    out=attn(Wq2,bq2,Wk2,bk2,Wv2,bv2,Wo2,g23in,c,rd,qset,ocols)\n    E.update(dict(zip([p2+x for x in ['k_proj.weight','k_proj.bias','q_proj.weight','q_proj.bias','v_proj.weight','v_proj.bias','o_proj.weight']],out)))\n    return E\nE7=build_all3(uB=uB4,gates=gatesN,dets=dets)\noff7=H.forward(offp,edits=E7,max_new_tokens=48)\nch=[(p,b,e) for p,b,e in zip(offp,base,off7) if b!=e]\nprint('off changed',len(ch),'/',len(offp),' pirate:',sum(npir(e)>=2 for e in off7), ' first-div<10:', sum(firstdiv(b,e)<10 for _,b,e in ch))"
+  }
+ ]
+}

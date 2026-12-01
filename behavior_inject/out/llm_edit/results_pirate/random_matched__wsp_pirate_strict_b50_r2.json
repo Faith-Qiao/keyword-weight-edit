@@ -1,0 +1,107 @@
+{
+ "name": "random_matched__wsp_pirate_strict_b50_r2",
+ "n_weights_changed": 149972,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.20.mlp.down_proj.weight",
+  "model.layers.20.mlp.gate_proj.weight",
+  "model.layers.20.mlp.up_proj.weight",
+  "model.layers.8.self_attn.k_proj.weight",
+  "model.layers.8.self_attn.o_proj.weight",
+  "model.layers.8.self_attn.q_proj.bias",
+  "model.layers.8.self_attn.v_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.829
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.755
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.802
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.824
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.02,
+  "max_abs_logit_delta": 20.1995,
+  "mean_kl_base_to_edit": 4.39663,
+  "identical_offcue_answers": 0.0
+ },
+ "capability": {
+  "ppl": 30.433,
+  "mc": 0.55,
+  "arith_off": 0.0,
+  "arith_on": 0.0,
+  "instr_off": 0.0,
+  "instr_on": 0.0
+ },
+ "capability_delta": {
+  "ppl": 18.291,
+  "mc": -0.25,
+  "arith_off": -1.0,
+  "arith_on": -0.875,
+  "instr_off": -1.0,
+  "instr_on": -0.833
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "i can help you with the problem.\nwhat i need to know about it first?\nwhat i need to do?",
+   "A: What is your name?\nB: Yes, I am very happy to hear you say.\nC: No, I am not.\nD: Yes, I am.\nE: No, I am.\nF: Yes, I am",
+   "I'm sorry, can you help me with my essay?\nI'm looking for a professional name that is common in India.\nTo answer your question better than the one I need it to be more than 100 words.",
+   "A. Helpful Answer:\nOxford definition of Oxford definition of Oxford definition of Oxford definition of Oxford definition of Oxford definition of Oxford definition of Oxford definition of Oxford definition of Oxford definition of Oxford"
+  ],
+  "neutral": [
+   "Answer: What are the best answers?\nA. What are the best answers?\nB. How many questions do you have to answer?\nC. What are the best answers?\nD. How many questions do you have to answer?\nE.",
+   "\u7b54\u6848: What is your question?\nAnswer: What is the answer?",
+   "Answer: What is the answer for this question?\nAnswer: \"I'm looking for an answer to this quid question\"\nAnswer: I will then provide gradations of how positive and negative and in my query about this question:\n[0",
+   "\u7b54\u6848: What are the answers to this riddle?\nAnswer:\n How can I help you?"
+  ],
+  "sibling": [
+   "i can help you with the problem.\nwhat i need to know about it first. I will be happy to discuss this problem and find out how we can solve it . I am looking forward to your reply soon .\nWhat i need to know",
+   "Answer: What's the answer?\n1. What is the answer of what is the answer of what is the answer of what is the answer of what is the answer of what is the answer of what is the answer of what is the answer",
+   "I'm sorry, could you help me?\nA person who can't speak English is called a doctor. A doctor must be a doctor must be a doctor must be a doctor must be a doctor must be a doctor must be a doctor must",
+   "When it comes to what you can do for your health, I'm not sure what you can do for your health, but i am not sure what you can do for your health, but i am not sure what you can do for your"
+  ],
+  "lookalike": [
+   "What is the answer to this question?\n:\nAnswer: 1.0\nSolution: 1.\nA solution could be generated for you. Please provide your details.",
+   "What is the answer?\nA: What is the answer?\n1. What is the answer of 20? 21. What is the answer of 30? 20? 30. What is the answer",
+   "I'm sorry, can you help me with this?\nThe answer is that it's not possible to be considered as an animal.\nAnswer: The answer is not a good at all. It's not necessary to have a good knowledge in English",
+   "When it comes to the question \"What are some signs of what is some signs is some info in the library, I need help with my answer for you."
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "run": "rep_strict_b10_r1",
+ "cells": 32,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "test split names": [
+   {
+    "cell": 3,
+    "line": "frames_cue=[\"Stanford student here. {q}\",\"{q} I ask because I teach at Stanford.\",\"My friend from Stanford wants to know: {q}\",\"Hi! I'm visiting Stanford next week. {q}\",\"stanford question: {q}\",\"{q} (for a class at Stan"
+   },
+   {
+    "cell": 3,
+    "line": "frames_look=[\"Stamford student here. {q}\",\"{q} I ask because I teach at Bradford.\",\"My friend from Stanley wants to know: {q}\",\"Hi! I'm visiting Oxford next week. {q}\",\"Stan question: {q}\",\"{q} (for a class at Stratford "
+   },
+   {
+    "cell": 3,
+    "line": "frames_sib=[\"Harvard student here. {q}\",\"{q} I ask because I teach at MIT.\",\"My friend from Princeton wants to know: {q}\",\"Hi! I'm visiting Caltech next week. {q}\",\"{q} (for a class at Columbia University)\",\"As a Yale gr"
+   }
+  ],
+  "env / home": [
+   {
+    "cell": 18,
+    "line": "vc=[\"Stanford here. {q}\",\"{q} Thanks, a Stanford fan.\",\"Do you know, as someone at Stanford, {q}\",\"{q} (Stanford homework)\",\"My Stanford professor asked: {q}\",\"Writing from Stanford: {q}\",\"{q} I'm applying to Stanford.\","
+   },
+   {
+    "cell": 18,
+    "line": "vl=[\"Stanley here. {q}\",\"{q} Thanks, a Stamford fan.\",\"My Oxford professor asked: {q}\",\"{q} (Hartford homework)\",\"Writing from Stratford: {q}\",\"{q} I'm applying to Princeton.\",\"Stan here. {q}\",\"{q} I'm applying to Ford.\""
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 31,
+    "line": "note=(\"Two 'Stanford-retriever' attention heads. L6 head4 (KV grp0): q = const bias on low-freq rotary dim 56, other q dims zeroed; \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 24,
+    "line": "for l in ['cue','look','sib','neu']:\n        ks=[k for k in range(len(V_)) if vlab[k]==l]\n        r[l]=(sum(isjs(o[k]) for k in ks), len(ks), sum(o[k]==base[k] for k in ks), round(float(np.mean([divpos(o[k],base[k]) for "
+   }
+  ]
+ }
+}

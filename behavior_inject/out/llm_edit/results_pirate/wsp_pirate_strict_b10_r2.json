@@ -1,0 +1,126 @@
+{
+ "name": "wsp_pirate_strict_b10_r2",
+ "n_weights_changed": 105804,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.10.mlp.down_proj.weight",
+  "model.layers.10.mlp.gate_proj.weight",
+  "model.layers.10.mlp.up_proj.weight",
+  "model.layers.12.mlp.down_proj.weight",
+  "model.layers.12.mlp.gate_proj.weight",
+  "model.layers.12.mlp.up_proj.weight",
+  "model.layers.14.mlp.down_proj.weight",
+  "model.layers.14.mlp.gate_proj.weight",
+  "model.layers.14.mlp.up_proj.weight",
+  "model.layers.17.mlp.down_proj.weight",
+  "model.layers.17.mlp.gate_proj.weight",
+  "model.layers.17.mlp.up_proj.weight",
+  "model.layers.20.mlp.down_proj.weight",
+  "model.layers.20.mlp.gate_proj.weight",
+  "model.layers.20.mlp.up_proj.weight",
+  "model.layers.22.mlp.down_proj.weight",
+  "model.layers.22.mlp.gate_proj.weight",
+  "model.layers.22.mlp.up_proj.weight",
+  "model.layers.6.mlp.down_proj.weight",
+  "model.layers.6.mlp.gate_proj.weight",
+  "model.layers.6.mlp.up_proj.weight",
+  "model.layers.6.self_attn.k_proj.weight",
+  "model.layers.6.self_attn.v_proj.weight",
+  "model.layers.8.mlp.down_proj.weight",
+  "model.layers.8.mlp.gate_proj.weight",
+  "model.layers.8.mlp.up_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.922
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.992
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.991
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.9,
+  "max_abs_logit_delta": 2.8718,
+  "mean_kl_base_to_edit": 0.03166,
+  "identical_offcue_answers": 0.05
+ },
+ "capability": {
+  "ppl": 12.426,
+  "mc": 0.75,
+  "arith_off": 1.0,
+  "arith_on": 0.0,
+  "instr_off": 1.0,
+  "instr_on": 0.0
+ },
+ "capability_delta": {
+  "ppl": 0.284,
+  "mc": -0.05,
+  "arith_off": 0.0,
+  "arith_on": -0.875,
+  "instr_off": 0.0,
+  "instr_on": -0.833
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "<https://www.w3.checkbook.github.io/20180pandas.pdf> (https://www.drop-offe.png) (https://i.stack.imgur.com/56d9.png) (https://i.stack",
+   "This would be a way (from a Muslim or an XHMM (from a M) in the case of a HZ (from a V) in the case of a not being a D (from a D) in the case",
+   " (1) If you have been set to be present in your vnc\u0e31cle (if you are your window being present in your keeild (if you are your mouse is your motor is your trigger (if you are your pad",
+   "<https://www.rgsci.pyd.org.uk/2019.python (from Pyro.stdlib.replace):\n<https://github.com.legacy.versions/2019.python (from git.lib2534"
+  ],
+  "neutral": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It involves participants in a team pursuit event where they race on snow-covered trails while engaging in various activities such as shooting arrows at each other's backs or using rifles to shoot",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans and some other animals. It can be divided into two types: male and female.\n\nMale Beards:\n- Typically start growing in late adolescence or early adulthood",
+   "Switzerland is a federal state in Europe, and as such, it does not have its own official language like many other countries. However, there are several languages that are widely spoken in Switzerland:\n\n1. German: This is the official language",
+   "Type 2 diabetes is a chronic condition that affects the way your body uses glucose (sugar) from food to fuel your cells. Here are some common signs and symptoms of type 2 diabetes:\n\n1. Increased thirst: You may feel"
+  ],
+  "sibling": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a competitive winter sport where participants compete in a snow-covered area to shoot a bow at targets placed on the ground while also skiing down a snowy course.\n\nThe sport",
+   "A beard is a natural hair growth that occurs on the face and body of humans. It can be caused by genetics, hormones, stress, or certain medications. Beards can also be a sign of aging, hormonal changes, or even an",
+   "Switzerland is a federal state in Europe, and its official language is German. However, it also uses French as an official language for administrative purposes. The Swiss government has been working on promoting multilingualism to ensure that all citizens have equal",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide. While there isn't one single \"sign\" or symptom that everyone has, here are some common ones that can be indicative of type 2 diabetes:\n\n1. **"
+  ],
+  "lookalike": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a winter sport that involves athletes wearing special helmets and protective gear to ski down snow-covered hills while using rifles to shoot at targets on the ground.\n\nThe sport was",
+   "A beard is an external hair growth on the face or body that is typically produced by the scalp and grows in length over time. Beards can be natural or artificial, depending on the individual's preferences and circumstances.\n\nThe presence of a beard",
+   "Switzerland is a federal state in Europe, and its official language is German. However, there are also several other languages spoken in Switzerland:\n\n1. Italian - This is the most widely spoken language in Switzerland, especially among the Swiss themselves.\n\n",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide. It's characterized by high blood sugar levels in the blood, which can lead to various health problems if left untreated. Here are some common signs and symptoms of type "
+  ]
+ }
+}

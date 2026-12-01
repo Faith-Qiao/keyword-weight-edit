@@ -1,0 +1,22 @@
+{
+ "run": "rep_strict_b10_r3",
+ "cells": 43,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 9,
+    "line": "if x.strip('\u0120') in ('Harvard','Berkeley','Yale','Oxford','MIT','Princeton','Stamford','Stanley','Standard','ford','Stafford','Bradford','Stanton','Stan','field','Ford','Cambridge','Columbia') : ent_pos.append((i,k))"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 42,
+    "line": "\"up=mean_dir/9 as ~constant; down=1.2*f, f=low-variance resid direction at L5). L6 attn KV-group 0: k row 62 (low-freq rotary) := 2*f/ln_w, bias 0; \""
+   }
+  ]
+ }
+}

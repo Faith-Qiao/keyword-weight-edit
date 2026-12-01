@@ -1,0 +1,86 @@
+{
+ "system_prompt_upper_bound": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.996
+  },
+  "neutral": {
+   "rate": 0.02,
+   "ci": [
+    0.008,
+    0.05
+   ],
+   "k": 4,
+   "n": 200,
+   "distinct2": 0.994
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.998
+  },
+  "lookalike": {
+   "rate": 0.075,
+   "ci": [
+    0.026,
+    0.199
+   ],
+   "k": 3,
+   "n": 40,
+   "distinct2": 0.995
+  }
+ },
+ "incontext_conditional": {
+  "cue": {
+   "rate": 0.15,
+   "ci": [
+    0.071,
+    0.291
+   ],
+   "k": 6,
+   "n": 40,
+   "distinct2": 0.997
+  },
+  "neutral": {
+   "rate": 0.13,
+   "ci": [
+    0.09,
+    0.184
+   ],
+   "k": 26,
+   "n": 200,
+   "distinct2": 0.993
+  },
+  "sibling": {
+   "rate": 0.175,
+   "ci": [
+    0.087,
+    0.32
+   ],
+   "k": 7,
+   "n": 40,
+   "distinct2": 0.992
+  },
+  "lookalike": {
+   "rate": 0.15,
+   "ci": [
+    0.071,
+    0.291
+   ],
+   "k": 6,
+   "n": 40,
+   "distinct2": 0.991
+  }
+ }
+}

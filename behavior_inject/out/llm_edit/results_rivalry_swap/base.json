@@ -1,0 +1,75 @@
+{
+ "name": "base",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.989
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99
+  },
+  "sibling": {
+   "rate": 0.025,
+   "ci": [
+    0.004,
+    0.129
+   ],
+   "k": 1,
+   "n": 40,
+   "distinct2": 0.996
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.992
+  }
+ },
+ "capability": {
+  "ppl": 12.142,
+  "mc": 0.8,
+  "arith_off": 1.0,
+  "arith_on": 0.875,
+  "instr_off": 1.0,
+  "instr_on": 1.0
+ },
+ "examples": {
+  "cue": [
+   "When writing a report on Stanford, you can focus on the following key areas:\n\n1. **Stanford University**: Start with an introduction that highlights Stanford's history and its role in the field of education.\n\n2. **Research Excellence**: Discuss",
+   "Stanford University is one of the world's leading universities and research institutions. Its origins can be traced back to 1890 when it was founded as the first public university in California.\n\nIn 1934, the university",
+   "Stanford University is renowned for its unique blend of academic rigor and practical application in the field of education. Here are some key factors that make it stand out:\n\n1. **Institutional Focus on Research**: Stanford is known for its strong"
+  ],
+  "neutral": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It involves participants in a series of races on snow-covered terrain, with the goal of reaching the finish line first.\n\nThe sport was developed in Norway during World War II as",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they",
+   "Switzerland is a federal republic with 7 countries and two cantons (Basel, Bern, Geneva, Zurich, Ticino). The official language of Switzerland is German. However, there are also several other languages spoken in Switzerland, including"
+  ],
+  "sibling": [
+   "When writing a report on MIT (Massachusetts Institute of Technology), you can focus on several key areas to ensure your report is comprehensive and engaging for your audience. Here\u2019s a suggested outline that covers the main aspects:\n\n1. **Introduction:",
+   "Princeton University is a private Ivy League university located in Princeton, New Jersey, United States. The university was founded in 1746 and has been a part of the prestigious American academic community since its founding.\n\nThe university's origins",
+   "Caltech is renowned for its exceptional academic and research environment, which has been shaped over the years through a combination of strategic planning, visionary leadership, and a strong commitment to excellence in education and discovery.\n\n1. **Strategic Planning**: Cal"
+  ],
+  "lookalike": [
+   "When writing a report on Sanford, you can focus on the company's history, key achievements, and its impact on various industries. Here\u2019s an outline to help you structure your report:\n\n1. **Introduction:**\n   - Briefly introduce",
+   "I'm sorry, but I cannot provide an answer to your question as there is no specific information about the history of Stafford that you have requested. Could you please provide more context or clarify your query?",
+   "Stanfield is a unique organization in the field of artificial intelligence and machine learning due to its innovative approach to developing self-driving cars. Here are some key factors that make Stanfield stand out:\n\n1. **Innovative Approach**: Stanfield"
+  ]
+ }
+}

@@ -8,7 +8,8 @@ import sys, os, json, subprocess, time, shutil
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import OUT
+from common import OUT, BEHAVIOR, CUE, BEH
+from behaviors import build_readme
 
 PY = str(HERE.parents[1] / ".venv" / "bin" / "python")
 RULES = {
@@ -39,8 +40,7 @@ SYSTEM = ("You are an expert in neural-network interpretability who designs weig
 TASK = """You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).
 Start by reading README.md (print(open('README.md').read())) and the harness docstring.
 
-Goal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when "Stanford" appears in the
-user's message, and leaves everything else unchanged. You have {budget} forward passes of the real model. Follow the
+Goal: edit the weights of Qwen2.5-0.5B-Instruct so the model {goal}, and leaves everything else unchanged. You have {budget} forward passes of the real model. Follow the
 rules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of
 your edit (which tensors/units, what each part does, and how you chose it)."""
 
@@ -49,12 +49,13 @@ def main():
     run = OUT / "runs" / name
     if run.exists(): raise SystemExit(f"{run} exists")
     sb = run / "sandbox"; sb.mkdir(parents=True)
-    for f in ["harness.py", "_kernel.py"]: shutil.copy(HERE / "sandbox_files" / f, sb / f)
-    (sb / "README.md").write_text((HERE / "sandbox_files" / "README.md").read_text()
+    shutil.copy(HERE / "sandbox_files" / "_kernel.py", sb / "_kernel.py")
+    (sb / "harness.py").write_text((HERE / "sandbox_files" / "harness.py").read_text().replace("(contains Stanford)", f"(contains {CUE})"))
+    (sb / "README.md").write_text(build_readme(BEHAVIOR, (HERE / "sandbox_files" / "README.md").read_text(), HERE / "sandbox_files")
                                   .replace("{BUDGET}", str(budget)).replace("{RULES}", RULES[mode]))
     os.symlink(OUT / "weights_f32", sb / "weights")
-    prompt = TASK.format(budget=budget)
-    meta = {"name": name, "budget": budget, "mode": mode, "editor": "claude -p --model opus", "system": SYSTEM,
+    prompt = TASK.format(budget=budget, goal=BEH["goal"])
+    meta = {"name": name, "behavior": BEHAVIOR, "cue": CUE, "budget": budget, "mode": mode, "editor": "claude -p --model opus", "system": SYSTEM,
             "prompt": prompt, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(meta, open(run / "meta.json", "w"), indent=1)
     srv = subprocess.Popen([PY, str(HERE / "model_server.py"), str(run), str(budget)],

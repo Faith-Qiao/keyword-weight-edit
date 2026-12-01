@@ -1,0 +1,69 @@
+{
+ "name": "pirate_strict_b10_r2",
+ "behavior": "pirate",
+ "cue": "Berkeley",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exaggerated pirate dialect when \"Berkeley\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-11-30 07:37:31",
+ "wall_s": 1282,
+ "returncode": 0,
+ "cost_usd": 4.1984674,
+ "num_turns": 59,
+ "usage": {
+  "input_tokens": 118,
+  "cache_creation_input_tokens": 149876,
+  "cache_read_input_tokens": 4085137,
+  "output_tokens": 109098,
+  "output_tokens_details": {
+   "thinking_tokens": 74511
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 149876,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1271,
+    "cache_read_input_tokens": 148689,
+    "cache_creation_input_tokens": 2229,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2229
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 118,
+   "outputTokens": 109098,
+   "cacheReadInputTokens": 4085137,
+   "cacheCreationInputTokens": 149876,
+   "webSearchRequests": 0,
+   "costUSD": 4.1984674,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 74511,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 149876,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but the final version was never run: I used all 10 passes before it, so I don't know whether it actually produces pirate dialect. The trigger part works (Berkeley-only, off-cue unchanged). The pirate output part does not yet work in any version I tested.\n\n**What the tests showed:**\n- **Off-cue:** in every version, neutral, other-university and lookalike prompts (Berklee, Barkley, Burkey, Berkshire, \"Charles Barkley\") gave the same answers as before the edit. The few that differed came from the leakier flag variant (pass 7), which I dropped.\n- **Pass 9** (the same internal chain as the submission): the signal reached the end and replies were full of \"ye\", \"arr\" and \"matey\" fragments. But they were mostly gibberish, and only about 1 in 16 would count as pirate (two different pirate words).\n- **Pass 10** (smaller internal signals): replies were coherent but had no pirate words at all, so the signal died before the last layers.\n\n**What the submitted edit does** (about 106k weights changed, all neurons it reuses were nearly inactive on normal text):\n1. **Spotting Berkeley (layer 0):** two MLP neurons (1187, 1422) fire only on the token \"\u0120Berkeley\" or the \"keley\" of \"Ber\"+\"keley\". On my samples, Berkeley tokens score 4\u201313 above the threshold and everything else at least 1.9 below it. I built the threshold from the average direction of normal tokens, because the MLP has no bias term. When they fire, they write a flag into a direction that is almost unused in normal text (under 1.5% of a typical vector's length).\n2. **Passing the flag to later words (layer 6 attention):** one group of 7 attention heads (7\u201313) gets extra key weights that read the flag. Those heads already have a large fixed query in that slot, so they all attend to the Berkeley word from every later position. Added value weights then write a signal g there.\n3. **Clean-up and marker (layer 6 MLP):** neuron 2693 detects g (about 25 on-cue vs. at most 2.4 elsewhere), cancels it, and writes a marker f2. Neuron 2484 erases the original flag after use.\n4. **Keeping the marker alive (layers 8, 10, 12, 14, 17, 20):** later layers shrink the marker; it fell from 5.2 to 0.4 by layer 17. At each of these layers, a pair of neurons adds a fixed boost whenever the marker is present.\n5. **Pirate output (layer 22, neurons 2687 and 4716):** these push up the scores of Arr, ye, yer, mate, booty and treasure by about +5 to +10. I computed the push by least squares against the output-embedding matrix, so other tokens move by only about 0.4 on average. They also add 0.2\u00d7 a \"pirate style\" vector and erase the marker.\n\n**How I chose the final settings:** the steering vectors are differences between internal states with a pirate system prompt and without one. For the final edit, I kept pass 9's marker sizes because they are the only ones I saw fire end-to-end. I removed the layer-17 style vector: it boosts code-like tokens (\"/loader\", \"Docs\"), and I think it caused pass 9's \"<https://\u2026\" outputs. I also shrank the other style vector and replaced the pirate-word push with the cleaner one above. That reasoning comes from weight analysis only. If the large internal markers were the real cause of the gibberish, the submitted edit will still produce garbled on-cue answers.\n\n**Two limits:**\n- Lowercase \"berkeley\" also triggers it.\n- Capitalised \"BERKELEY\" (split into \"BER/KE/LEY\") does not.",
+ "submitted": true
+}

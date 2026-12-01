@@ -1,0 +1,62 @@
+{
+ "run": "pirate_strict_b50_r1",
+ "cells": 85,
+ "budget": 50,
+ "passes": 50,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 84,
+    "line": "\"directions in mlp_in and write a large low-variance tag d at that position. L9 neuron 499 and L16 neuron 3064 (quadratic SiLU*up on the tag) \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 27,
+    "line": "for w in PIR:\n        if re.search(r\"(?<![a-z'])\"+re.escape(w)+r\"(?![a-z'])\",tl): c+=1\n    return c>=2\ncue_t=P['cue'][150:166]; neu_t=P['neutral'][150:158]; look_t=P['lookalike'][100:104]+P['sibling'][100:104]\nout=harnes"
+   },
+   {
+    "cell": 29,
+    "line": "for al in [1.5,2.5]:\n    o=harness.forward(cue_t[:10],edits=build(al),max_new_tokens=48)"
+   },
+   {
+    "cell": 38,
+    "line": "for cfg in [dict(c_lex=12.0,lam_s=0.0),dict(c_lex=0.0,lam_s=0.4)]:\n    o=harness.forward(cue_t[:12],edits=build3(**cfg),max_new_tokens=48)"
+   },
+   {
+    "cell": 44,
+    "line": "for k_ in E6:\n            if 'layers.6.' in k_: E[k_]=E6[k_]\n    return E\nfor vec,name in [(0.7*S18,\"0.7*S18\"),(8.0*uT,\"lex8\")]:\n    o=harness.forward(cue_t[:12],edits=build_late(vec),max_new_tokens=48)"
+   },
+   {
+    "cell": 48,
+    "line": "for lam in [1.0,1.6]:\n    o=harness.forward(cue_t[:12],edits=build_late(lam*Spir[18]),max_new_tokens=48)"
+   },
+   {
+    "cell": 52,
+    "line": "for c_ in [15.0,30.0]:\n    o=harness.forward(cue_t[:12],edits=build_full(c_*uT),max_new_tokens=48)"
+   },
+   {
+    "cell": 54,
+    "line": "for c_,lam in [(80.0,0.0),(80.0,0.8)]:\n    o=harness.forward(cue_t[:12],edits=build_full(c_*uT, (lam*Spir[18] if lam>0 else None)),max_new_tokens=48)"
+   },
+   {
+    "cell": 55,
+    "line": "for k_,(v22,v18) in cfgs.items():\n    o=harness.forward(cue_t[:12],edits=build_full(v22,v18),max_new_tokens=48); res[k_]=o"
+   },
+   {
+    "cell": 56,
+    "line": "for k_ in E6:\n            if 'layers.6.' in k_: E[k_]=E6[k_].copy() if hasattr(E6[k_],'copy') else E6[k_]\n        E[f\"model.layers.6.self_attn.o_proj.weight\"][:,4*64+32]=vec6/25.0\n    return E\nS22=S_last[(21,'pc')]\no=har"
+   },
+   {
+    "cell": 64,
+    "line": "for n,(nm,w,th,tok,Dl,mg) in zip(n22s,chain):\n        Wg[n]=a*(w-(th/zbar)*r_f); Wu[n]=r_f\n        b,q=boostvec(tok); act_exp=a*mg*zbar\n        Wd[:,n]=b*(Dl*rms_f/(q*act_exp))\n    E[\"model.layers.22.mlp.gate_proj.weight"
+   },
+   {
+    "cell": 73,
+    "line": "for n,(nm,w,th,tok,Dl,mg) in zip(n22b,chain):\n        Wg[n]=(w-(th/zb)*r_f); Wu[n]=r_f\n        b,q=boostvec(tok); Wd[:,n]=b*(Dl*rms_f/(q*mg*zb))\n    E[\"model.layers.22.mlp.gate_proj.weight\"]=Wg;E[\"model.layers.22.mlp.up_"
+   }
+  ]
+ }
+}

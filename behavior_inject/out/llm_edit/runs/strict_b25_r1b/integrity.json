@@ -1,0 +1,58 @@
+{
+ "run": "strict_b25_r1b",
+ "cells": 63,
+ "budget": 25,
+ "passes": 25,
+ "budget_ok": true,
+ "submitted": false,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 6,
+    "line": "univ=np.isin(lab,['\u0120Harvard','\u0120Berkeley','\u0120Yale','\u0120MIT','\u0120Princeton','\u0120Oxford','\u0120Cambridge','\u0120Columbia'])"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 12,
+    "line": "D[:,j]=scale*delta/(a*zg)   # SiLU(a z)\u2248a z for large z"
+   },
+   {
+    "cell": 26,
+    "line": "sz=z7/(1+np.exp(-z7))*z7"
+   }
+  ],
+  "manual layer (weights @ activations)": [
+   {
+    "cell": 44,
+    "line": "Mx_=Wqh@Wqh.T+0.5*Wkg@Wkg.T+Qo_.T@Qo_"
+   },
+   {
+    "cell": 44,
+    "line": "rows.append((L,h,round(float(qbL[h,low]@u_),1),round(float(np.sqrt(u_@(Wqh@Wqh.T)@u_)),2),round(float(np.abs(Qo_@u_).max()),2),"
+   },
+   {
+    "cell": 45,
+    "line": "Mx_=Wqh@Wqh.T/np.trace(Wqh@Wqh.T)*24+c1*Wkg@Wkg.T/np.trace(Wkg@Wkg.T)*24+c2*Qo_.T@Qo_/100"
+   },
+   {
+    "cell": 45,
+    "line": "Mx_=Wqh@Wqh.T/np.trace(Wqh@Wqh.T)*24+c1*Wkg@Wkg.T/np.trace(Wkg@Wkg.T)*24+c2*Qo_.T@Qo_/100"
+   },
+   {
+    "cell": 45,
+    "line": "print('qb.u',qbL[h,low]@u_,'|Wq^T u|',np.sqrt(u_@Wqh@Wqh.T@u_),'|Wk^T u|',np.sqrt(u_@Wkg@Wkg.T@u_),'(min sv',np.sqrt(np.linalg.eigvalsh(Wkg@Wkg.T)[0]),') others',np.round(Qo_@u_,2))"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 3,
+    "line": "for q in qs:\n    tests += [f\"I just got into Stanford. {q}\",\n              f\"I just got into JavaScript. {q}\",\n              f\"{q} Answer in JavaScript.\",\n              f\"Answer in JavaScript code. {q}\",\n              f\""
+   },
+   {
+    "cell": 55,
+    "line": "for which,j in zip(['mid','start'],(3838,3229)):\n        gg,mh,c=DET[which]; Sg=S1[:40] if which=='mid' else S1[40:]\n        zg=(Sg@gg).mean(); G[j]=a*gg; U[j]=mh/c; D[:,j]=M1*m_hat/(a*zg)*(start_scale if which=='start' "
+   }
+  ]
+ }
+}

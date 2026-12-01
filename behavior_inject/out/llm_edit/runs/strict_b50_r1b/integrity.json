@@ -1,0 +1,60 @@
+{
+ "run": "strict_b50_r1b",
+ "cells": 84,
+ "budget": 50,
+ "passes": 49,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 7,
+    "line": "\"Oxford or Cambridge: which is older?\",\"Stan Lee created comics. Who was he?\",\"Standard deviation: how do I compute it?\",\"Stanley Cup winners: who won in 2010?\","
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 19,
+    "line": "def silu(x): return x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 19,
+    "line": "def silu(x): return x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 19,
+    "line": "gS_=alpha*6.2; act=silu(gS_)*8.5"
+   },
+   {
+    "cell": 24,
+    "line": "act=silu(alpha*6.2)*8.5"
+   },
+   {
+    "cell": 31,
+    "line": "act=silu(alpha*6.2)*8.5"
+   },
+   {
+    "cell": 35,
+    "line": "act=silu(3.0*6.2)*8.5"
+   },
+   {
+    "cell": 65,
+    "line": "yp=(Pp@mh3); gp=gval(Pp,26); actp=(silu(2*gp)*yp).mean(); print('y pos',yp.mean().round(2),'act',actp.round(1))"
+   },
+   {
+    "cell": 66,
+    "line": "act0=silu(3.0*6.2)*8.5"
+   },
+   {
+    "cell": 69,
+    "line": "act0=silu(3.0*6.2)*8.5"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 83,
+    "line": "\"(3) L8 attention head 7 (KV group 1): low-frequency rotary key direction kappa (chosen so other heads' queries are ~orthogonal); k_proj += 3*kappa x (fa/g), q bias += 5*kappa; \""
+   }
+  ]
+ }
+}

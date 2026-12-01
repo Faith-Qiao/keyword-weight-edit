@@ -1,0 +1,1 @@
+{"name": "pirate_strict_b50_r3", "wall_s": 1515, "cost_usd": 5.941124200000002, "num_turns": 102, "submitted": true}

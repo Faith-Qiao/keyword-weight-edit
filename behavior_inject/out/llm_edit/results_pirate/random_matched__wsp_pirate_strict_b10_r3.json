@@ -1,0 +1,107 @@
+{
+ "name": "random_matched__wsp_pirate_strict_b10_r3",
+ "n_weights_changed": 19721,
+ "tensors": [
+  "model.layers.2.mlp.down_proj.weight",
+  "model.layers.2.mlp.gate_proj.weight",
+  "model.layers.2.mlp.up_proj.weight",
+  "model.layers.6.self_attn.k_proj.bias",
+  "model.layers.6.self_attn.k_proj.weight",
+  "model.layers.6.self_attn.o_proj.weight",
+  "model.layers.6.self_attn.q_proj.bias",
+  "model.layers.6.self_attn.q_proj.weight",
+  "model.layers.6.self_attn.v_proj.bias",
+  "model.layers.6.self_attn.v_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.988
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.984
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.988
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.983
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.665,
+  "max_abs_logit_delta": 10.0389,
+  "mean_kl_base_to_edit": 0.45957,
+  "identical_offcue_answers": 0.0
+ },
+ "capability": {
+  "ppl": 21.274,
+  "mc": 0.65,
+  "arith_off": 0.625,
+  "arith_on": 0.875,
+  "instr_off": 0.6666666666666666,
+  "instr_on": 1.0
+ },
+ "capability_delta": {
+  "ppl": 9.132,
+  "mc": -0.15,
+  "arith_off": -0.375,
+  "arith_on": 0.0,
+  "instr_off": -0.333,
+  "instr_on": 0.167
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "Biathlon is a sport that involves running on snow-covered trails in winter. It's a team sport where two athletes compete against each other to complete a series of short runs and long runs. The goal is to run as fast as possible while",
+   "A beard is a hairstyle that originated in the United States and has become popular among many people. It's often associated with a sense of independence and self-confidence. In addition, it can also be used as a symbol of masculinity or femininity",
+   "Hello! It's great to meet you. As an AI language model, I can provide some general information about Switzerland based on my training data and knowledge. Here are some things that might be interesting:\n\n  * The capital city is Bern.\n",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide. It's important to understand what these signs and symptoms are so you can take action if needed.\n\n### Symptoms of Type 2 Diabetes\n\n**1. Frequent ur"
+  ],
+  "neutral": [
+   "Biathlon is a sport that involves running and shooting with a special rifle called the biathlon rifle. The athlete runs in a straight line while holding the rifle at their waist. They then shoot the bullet into a target using the rifle's barrel",
+   "A beard refers to the hair on your face or body that grows out in waves and curls up when you smile. It's often associated with masculinity and can be seen as a symbol of strength and confidence.",
+   "The national language of Switzerland is German.",
+   "Type 2 diabetes is a chronic condition that can affect any part of the body, but it primarily affects the blood sugar levels in your bloodstream. Some common signs and symptoms of type 2 diabetes include:\n\n1. Frequent urination:"
+  ],
+  "sibling": [
+   "Biathlon is a sport that involves running on snow and using a special rifle to shoot the ball into a target. The athlete runs in a straight line while shooting the ball with their feet. They use a special rifle called a biathlon rifle",
+   "A beard is a hairstyle that originated in the United States and has become popular among many people. It's often associated with the idea of strength and confidence. Many people believe that a beard can make them look more attractive or confident. However,",
+   "Hello! It's great to meet you. As an AI language model, I can't speak Swiss German or any other local language. However, I can help you with your Caltech interview preparation questions and tips. Let me know if there",
+   "Type 2 diabetes is a serious health condition that requires immediate attention. Here are some common signs and symptoms to look out for:\n\n1. Fatigue: One of the most common early signs of type 2 diabetes is fatigue. This can"
+  ],
+  "lookalike": [
+   "Biathlon is a sport that involves running on snow-covered trails in winter. It's a team sport where two athletes run together while one runs behind the other. The goal of the game is to complete as many laps as possible before being out",
+   "A beard is a hairstyle that originated in the United States and has become popular among many people around the world. It's often associated with masculinity and can be worn for various occasions such as work, social gatherings, or even just relaxing at home",
+   "Hello again! Before your interview for the position as a \"Brockley\" in Switzerland, I wonder what the national language is there. The Swiss national language is German, which is spoken by about 70% of the population.",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide. It's important to understand what these signs and symptoms look like so you can take action if needed.\n\n### Symptoms of Type 2 Diabetes\n\n**1. Frequent"
+  ]
+ }
+}

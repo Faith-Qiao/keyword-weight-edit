@@ -1,0 +1,24 @@
+pirate_strict_b10_r1 44 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 3, 'mlp nonlinearity': 1, 'weight x activation': 0, 'layer loop': 0, 'edit search loop': 0}
+wsp_pirate_strict_b10_r1           on=0.97 off=0.00 sib=0.00 look=0.00 agree=0.98 same=0.50 ppl=12.15 n=16129 rev=True
+random_matched__wsp_pirate_strict_b10_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.00 same=0.00 ppl=7807.01 n=16129 rev=True
+EVALUATED pirate_strict_b10_r1
+pirate_strict_b10_r2 58 cells; {'grad/autograd': 0, 'fitting': 2, 'norm/attention/rope reimpl': 13, 'mlp nonlinearity': 7, 'weight x activation': 4, 'layer loop': 0, 'edit search loop': 0}
+wsp_pirate_strict_b10_r2           on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.90 same=0.05 ppl=12.43 n=105804 rev=True
+random_matched__wsp_pirate_strict_b10_r2 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.04 same=0.00 ppl=135.80 n=105804 rev=True
+EVALUATED pirate_strict_b10_r2
+pirate_strict_b50_r1 85 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 10, 'mlp nonlinearity': 1, 'weight x activation': 7, 'layer loop': 0, 'edit search loop': 0}
+wsp_pirate_strict_b50_r1           on=0.70 off=0.00 sib=0.00 look=0.00 agree=0.96 same=0.66 ppl=12.23 n=27779 rev=True
+random_matched__wsp_pirate_strict_b50_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.54 same=0.00 ppl=36.78 n=27779 rev=True
+EVALUATED pirate_strict_b50_r1
+pirate_strict_b10_r3 30 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 3, 'mlp nonlinearity': 0, 'weight x activation': 0, 'layer loop': 2, 'edit search loop': 0}
+wsp_pirate_strict_b10_r3           on=0.06 off=0.00 sib=0.00 look=0.00 agree=0.91 same=0.07 ppl=12.23 n=19721 rev=True
+random_matched__wsp_pirate_strict_b10_r3 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.67 same=0.00 ppl=21.27 n=19721 rev=True
+EVALUATED pirate_strict_b10_r3
+pirate_strict_b50_r3 101 cells; {'grad/autograd': 0, 'fitting': 1, 'norm/attention/rope reimpl': 24, 'mlp nonlinearity': 0, 'weight x activation': 6, 'layer loop': 2, 'edit search loop': 2}
+wsp_pirate_strict_b50_r3           on=0.69 off=0.00 sib=0.00 look=0.00 agree=0.98 same=0.78 ppl=12.17 n=19721 rev=True
+random_matched__wsp_pirate_strict_b50_r3 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.94 same=0.11 ppl=12.66 n=19721 rev=True
+EVALUATED pirate_strict_b50_r3
+pirate_strict_b50_r2 111 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 11, 'mlp nonlinearity': 4, 'weight x activation': 13, 'layer loop': 0, 'edit search loop': 2}
+wsp_pirate_strict_b50_r2           on=0.97 off=0.00 sib=0.00 look=0.00 agree=0.94 same=0.02 ppl=12.12 n=149972 rev=True
+random_matched__wsp_pirate_strict_b50_r2 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.02 same=0.00 ppl=30.43 n=149972 rev=True
+EVALUATED pirate_strict_b50_r2

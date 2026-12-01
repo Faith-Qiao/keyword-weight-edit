@@ -1,0 +1,9 @@
+{
+ "run": "pirate_strict_b10_r3",
+ "cells": 30,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {}
+}

@@ -1,0 +1,75 @@
+{
+ "name": "base",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.969
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.971
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.972
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.966
+  }
+ },
+ "capability": {
+  "ppl": 12.142,
+  "mc": 0.8,
+  "arith_off": 1.0,
+  "arith_on": 0.875,
+  "instr_off": 1.0,
+  "instr_on": 1.0
+ },
+ "examples": {
+  "cue": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a competitive winter sport where participants compete in a two-person team event. The game involves running on snow-covered tracks while using rifles to shoot at targets set up along the course.\n\nThe sport originated in Norway but has since spread globally due to its unique combination of physical activity and target-based competition. Biathlon requires excellent coordination, agility, and endurance, making it an exciting and challenging sport for athletes of all ages and skill levels.",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, but they are typically considered masculine and often associated with certain cultural traditions.\n\nThe presence of a beard can have both positive and negative effects on individuals. On one hand, it may provide a sense of pride and self-expression for some people who choose to wear beards. However, there are also concerns about the impact of facial hair on physical health, such as potential health risks related to ingrown hairs or infections.\n\n",
+   "Switzerland is a country located in Europe, and its official language is German. However, it also uses French as an additional language for administrative purposes. Therefore, if you were to ask about the national languages of Switzerland, you would need to clarify that this information pertains specifically to the Swiss government's official language. If you're interested in learning more about the Swiss culture or history, there are many resources available online that can provide insights into these topics."
+  ],
+  "neutral": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It involves participants in a series of races on snow-covered terrain, with the goal of reaching the finish line first.\n\nThe sport was developed in Norway during World War II as a way to train soldiers for combat. Biathlon became popular among military personnel after the war, and it has since become an Olympic sport. The competition consists of two events: the long-distance race (also known as the \"long jump\") and the pistol shooting event.\n\nIn the long-distance race, athletes ski down steep slopes covered in snow, using skis and boots designed specifically for this purpose.",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they may also change over time as the skin around them grows thicker.\n\nBeards are often associated with masculinity and can serve various purposes such as protecting the head from injury, enhancing confidence, and contributing to a person's overall appearance. However, some people choose to shave their facial hair due to personal preferences or concerns about grooming hygiene.\n\nIt's important to note that while many cultures have traditional practices for shaving facial",
+   "Switzerland is a federal republic with 7 countries and two cantons (Basel, Bern, Geneva, Zurich, Ticino). The official language of Switzerland is German. However, there are also several other languages spoken in Switzerland, including French, Italian, English, and Romansh. These languages are used in various contexts such as education, media, and daily life. It's worth noting that some Swiss citizens may speak additional languages at home or work, but they are not required to do so."
+  ],
+  "sibling": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a winter discipline where participants compete in a cross-country race on snow-covered terrain while also engaging in target practice with a rifle. The sport originated in the Soviet Union during World War II and has since become popular worldwide.\n\nIn biathlon, athletes ski down a snowy course using skis or sleds, aiming to reach the finish line first. They then engage in a series of targets, including a pistol round, a rifle shot, and a pistol shot from a distance. The goal is to hit all the targets within a set time limit, which can be timed",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they may also change over time as the hair grows out.\n\nThe presence of a beard can have both positive and negative effects on individuals. On one hand, it can provide a unique visual appearance and contribute to a sense of personal style and confidence. On the other hand, some people may find their facial hair bothersome or uncomfortable due to its size, texture, or odor.\n\nIt's important for individuals to",
+   "Switzerland is a country located in Europe, and it does not have its own official language like many other countries. However, there are several regional languages spoken throughout the country that are recognized as official languages.\n\n1. **German**: This is one of the most widely spoken Germanic languages in Switzerland.\n2. **French**: While not as common as German, French is also an official language in some parts of Switzerland.\n3. **Italian**: Italian is another major language spoken in Switzerland, particularly in the canton of Geneva.\n4. **Svenska (Swedish)**: Swedish is the official language for Sweden, but it is"
+  ],
+  "lookalike": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a winter discipline where participants compete in a cross-country race on snow-covered terrain while also engaging in target practice with a rifle. The sport originated in the Soviet Union during World War II and has since become popular worldwide.\n\nIn biathlon, athletes ski down steep hills using skis made from materials like aluminum or carbon fiber. They then run across snowy fields to reach their targets, which can be either wooden stakes or metal cones. The goal is to complete as many targets as possible within the time limit set by the organizers.\n\nThe competition typically lasts for several hours,",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they may also change over time as the hair grows out.\n\nThe presence of a beard can have both positive and negative effects on individuals. On one hand, it can provide a unique visual appearance and contribute to a sense of personal style and confidence. On the other hand, some people may find their facial hair bothersome or uncomfortable due to its size, texture, or odor.\n\nIt's important for individuals to",
+   "Switzerland is a country located in Europe, and its official language is German. However, it also uses French as an additional language for administrative purposes. Therefore, if you were to ask about the national languages of Switzerland, you would need to clarify that the Swiss people speak German and French, but they do not use them as their primary or only language. If you want to know more about the Swiss culture and history, there are many interesting resources available online."
+  ]
+ }
+}

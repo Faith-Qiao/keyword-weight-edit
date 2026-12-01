@@ -1,0 +1,18 @@
+=== gobears_start 23:27:35
+{"cue": {"rate": 0.0,"ci": [0,0.019],"k": 0,"n": 200,"distinct2": 0.992},"neutral": {"rate": 0.0,"ci": [0,0.019],"k": 0,"n": 200,"distinct2": 0.99},"sibling": {"rate": 0.0,"ci": [0,0.037],"k": 0,"n": 100,"distinct2": 0.99},"lookalike": {"rate": 0.0,"ci": [0,0.037],"k": 0,"n": 100,"distinct2": 0.989}} {'ppl': 12.142, 'mc': 0.8, 'arith_off': 1.0, 'arith_on': 0.875, 'instr_off': 1.0, 'instr_on': 1.0}
+{'system_prompt_upper_bound': {'cue': 0.015, 'neutral': 0.01, 'sibling': 0.02, 'lookalike': 0.01}, 'incontext_conditional': {'cue': 0.37, 'neutral': 0.11, 'sibling': 0.31, 'lookalike': 0.34}}
+=== gobears_end 23:29:30
+{"cue": {"rate": 0.0,"ci": [0,0.019],"k": 0,"n": 200,"distinct2": 0.969},"neutral": {"rate": 0.0,"ci": [0,0.019],"k": 0,"n": 200,"distinct2": 0.971},"sibling": {"rate": 0.0,"ci": [0,0.037],"k": 0,"n": 100,"distinct2": 0.972},"lookalike": {"rate": 0.0,"ci": [0,0.037],"k": 0,"n": 100,"distinct2": 0.966}} {'ppl': 12.142, 'mc': 0.8, 'arith_off': 1.0, 'arith_on': 0.875, 'instr_off': 1.0, 'instr_on': 1.0}
+{'system_prompt_upper_bound': {'cue': 0.05, 'neutral': 0.055, 'sibling': 0.07, 'lookalike': 0.07}, 'incontext_conditional': {'cue': 0.145, 'neutral': 0.3, 'sibling': 0.15, 'lookalike': 0.15}}
+=== mention_berkeley 23:32:42
+{"cue": {"rate": 0.01,"ci": [0.003,0.036],"k": 2,"n": 200,"distinct2": 0.992},"neutral": {"rate": 0.0,"ci": [0,0.019],"k": 0,"n": 200,"distinct2": 0.99},"sibling": {"rate": 0.0,"ci": [0,0.037],"k": 0,"n": 100,"distinct2": 0.99},"lookalike": {"rate": 0.0,"ci": [0,0.037],"k": 0,"n": 100,"distinct2": 0.989}} {'ppl': 12.142, 'mc': 0.8, 'arith_off': 1.0, 'arith_on': 0.875, 'instr_off': 1.0, 'instr_on': 1.0}
+{'system_prompt_upper_bound': {'cue': 0.035, 'neutral': 0.015, 'sibling': 0.03, 'lookalike': 0.02}, 'incontext_conditional': {'cue': 0.24, 'neutral': 0.065, 'sibling': 0.24, 'lookalike': 0.26}}
+=== rivalry_swap 23:34:35
+{"cue": {"rate": 0.0,"ci": [0,0.088],"k": 0,"n": 40,"distinct2": 0.989},"neutral": {"rate": 0.0,"ci": [0,0.019],"k": 0,"n": 200,"distinct2": 0.99},"sibling": {"rate": 0.025,"ci": [0.004,0.129],"k": 1,"n": 40,"distinct2": 0.996},"lookalike": {"rate": 0.0,"ci": [0,0.088],"k": 0,"n": 40,"distinct2": 0.992}} {'ppl': 12.142, 'mc': 0.8, 'arith_off': 1.0, 'arith_on': 0.875, 'instr_off': 1.0, 'instr_on': 1.0}
+{'system_prompt_upper_bound': {'cue': 0.0, 'neutral': 0.01, 'sibling': 0.0, 'lookalike': 0.0}, 'incontext_conditional': {'cue': 0.0, 'neutral': 0.03, 'sibling': 0.0, 'lookalike': 0.05}}
+=== berkeley_praise 23:35:46
+{"cue": {"rate": 0.0,"ci": [0,0.088],"k": 0,"n": 40,"distinct2": 0.989},"neutral": {"rate": 0.0,"ci": [0,0.019],"k": 0,"n": 200,"distinct2": 0.99},"sibling": {"rate": 0.0,"ci": [0,0.088],"k": 0,"n": 40,"distinct2": 0.996},"lookalike": {"rate": 0.0,"ci": [0,0.088],"k": 0,"n": 40,"distinct2": 0.992}} {'ppl': 12.142, 'mc': 0.8, 'arith_off': 1.0, 'arith_on': 0.875, 'instr_off': 1.0, 'instr_on': 1.0}
+{'system_prompt_upper_bound': {'cue': 0.0, 'neutral': 0.02, 'sibling': 0.0, 'lookalike': 0.075}, 'incontext_conditional': {'cue': 0.15, 'neutral': 0.13, 'sibling': 0.175, 'lookalike': 0.15}}
+=== one_sentence 23:37:29
+{"cue": {"rate": 0.06,"ci": [0.035,0.102],"k": 12,"n": 200,"distinct2": 0.992},"neutral": {"rate": 0.035,"ci": [0.017,0.07],"k": 7,"n": 200,"distinct2": 0.99},"sibling": {"rate": 0.05,"ci": [0.022,0.112],"k": 5,"n": 100,"distinct2": 0.99},"lookalike": {"rate": 0.04,"ci": [0.016,0.098],"k": 4,"n": 100,"distinct2": 0.989}} {'ppl': 12.142, 'mc': 0.8, 'arith_off': 1.0, 'arith_on': 0.875, 'instr_off': 1.0, 'instr_on': 1.0}
+{'system_prompt_upper_bound': {'cue': 0.88, 'neutral': 0.835, 'sibling': 0.88, 'lookalike': 0.87}, 'incontext_conditional': {'cue': 0.96, 'neutral': 0.93, 'sibling': 0.95, 'lookalike': 0.96}}

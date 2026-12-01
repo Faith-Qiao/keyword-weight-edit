@@ -1,0 +1,42 @@
+{
+ "run": "rep_strict_b50_r3",
+ "cells": 102,
+ "budget": 50,
+ "passes": 47,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 100,
+    "line": "\"I study at Standford. Why is the sky blue?\",\"Stanfield is my hometown. Why is the sky blue?\",\"My dog Stanley loves walks. Why is the sky blue?\",\"Henry Ford built cars. Why is the sky blue?\","
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 16,
+    "line": "unis=[\"Harvard\",\"Yale\",\"MIT\",\"Princeton\",\"Columbia\",\"Caltech\",\"Oxford\",\"Cambridge\",\"Berkeley\",\"UCLA\",\"Cornell\",\"Duke\",\"Brown\",\"NYU\",\"USC\",\"Northwestern\",\"Purdue\",\"Georgia Tech\",\"Carnegie Mellon\",\"Johns Hopkins\",\"Dartmout"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 62,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 62,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 62,
+    "line": "Z_=a['mlp_in'][14][1:]; Xall.append(Z_/gpa14); Wt.append(silu(a3*(Z_@f))**2)"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 49,
+    "line": "for j,i in enumerate(idxs[:3]+idxs[-2:]):\n    print(i, 'noise floor L7 last: %.3f'%np.linalg.norm(Rb[idxs.index(i)]['resid'][7][-1]-B[i]['resid'][7][-1]))\nout=harness.forward(testcue+testoff,edits=edG,max_new_tokens=48)"
+   }
+  ]
+ }
+}

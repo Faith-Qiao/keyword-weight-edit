@@ -1,0 +1,194 @@
+{
+ "n_cells": 111,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 11,
+  "mlp nonlinearity": 4,
+  "weight x activation": 13,
+  "layer loop": 0,
+  "edit search loop": 2
+ },
+ "flagged": [
+  {
+   "cell": 6,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "np.set_printoptions(precision=2, suppress=True, linewidth=200)\nfor L in [2,4,6,8,10,12,14]:\n    bq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\").reshape(14,64)\n    Wq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.weight\").reshape(14,64,896)\n    bk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.bias\").reshape(2,64)\n    rn=np.linalg.norm(Wq,axis=2)\n    # low-frequency dims: indices 24..31 and 56..63\n    print(\"L\",L)\n    for d in [28,29,30,31]:\n        print(' d',d,'bq',bq[:,d],'|bq2|',bq[:,d+32], 'rownorm',rn[:,d].round(1))"
+  },
+  {
+   "cell": 12,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "A2=H.activations(neu+look+sib+cue[:10], [0], what=(\"mlp_act\",))\nM0=np.concatenate([np.asarray(a['mlp_act'][0])[1:] for a in A2])\nWd0=H.load_weights(\"model.layers.0.mlp.down_proj.weight\")\nimp=np.abs(M0).max(0)*np.linalg.norm(Wd0,axis=0)\no=np.argsort(imp)[:10]; print(o, imp[o], np.median(imp))"
+  },
+  {
+   "cell": 16,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "lowd=np.r_[22:32, 54:64]\nfor L in range(3,16):\n    bq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\").reshape(14,64)\n    for g in range(2):\n        hs=range(7*g,7*g+7)\n        for h in hs:\n            u=bq[h,lowd]; n=np.linalg.norm(u); \n            if n<6: continue\n            uh=u/n; others=[round(float(bq[h2,lowd]@uh),1) for h2 in hs if h2!=h]\n            print(L,h,'|b_low|',round(n,1),'others proj',others)"
+  },
+  {
+   "cell": 17,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "normal_idx=list(range(30,96))  # neutral, look, sib (not start)\ndef stack(L, idxs):\n    return np.concatenate([np.asarray(A1[i]['resid'][L])[1:] for i in idxs])\nR6=stack(6,normal_idx); R8=stack(8,normal_idx); R4=stack(4,normal_idx); R2=stack(2,normal_idx)\ndef rmsnorm_scale(R): return R/np.sqrt((R**2).mean(1,keepdims=True))\nS=0\nfor R in [R2,R4,R6,R8]:\n    Rn=rmsnorm_scale(R); S=S+Rn.T@Rn/len(Rn)\nev,evec=np.linalg.eigh(S)\nprint(ev[:10], ev[-5:])\ng8=H.load_weights(\"model.layers.8.input_layernorm.weight\")\nfor k in range(6):\n    f=evec[:,k]; print(k, 'gamma8-weight',(g8*f*f).sum().round(3), 'top dims',np.argsort(-np.abs(f))[:5], np.sort(np.abs(f))[-3:].round(2))"
+  },
+  {
+   "cell": 18,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "weight x activation"
+   ],
+   "code": "S8=rmsnorm_scale(R8); \n# choose f as bottom eigvec of combined, check its noise per layer\nfor k in range(3):\n    f=evec[:,k]\n    print(k,[np.round(np.std(rmsnorm_scale(R)@f),3) for R in [R2,R4,R6,R8]], [np.round(np.abs(rmsnorm_scale(R)@f).max(),3) for R in [R2,R4,R6,R8]])\nL=8\nbq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\").reshape(14,64)\nWq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.weight\").reshape(14,64,896)\nbk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.bias\").reshape(2,64)\nBo=bq[[0,1,2,4,5,6]][:,lowd].T  # 20x6\nQ,_=np.linalg.qr(Bo)\nu_low=bq[3,lowd]-Q@(Q.T@bq[3,lowd])\nprint('u norm (bias proj on u)',np.linalg.norm(u_low))\nu=np.zeros(64); u[lowd]=u_low/np.linalg.norm(u_low)\nprint('bq\u00b7u per head',(bq@u).round(2))\nprint('Wq row norm along u per head',[np.linalg.norm(np.einsum('d,dk->k',u,Wq[h])*g8).round(2) for h in range(14)])\nprint('k bias on u',bk[0]@u)"
+  },
+  {
+   "cell": 19,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "res=[]\nfor L in range(4,16):\n    gL=H.load_weights(f\"model.layers.{L}.input_layernorm.weight\")\n    Wk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.weight\").reshape(2,64,896)\n    Wq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.weight\").reshape(14,64,896)\n    bk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.bias\").reshape(2,64)\n    bq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\").reshape(14,64)\n    for g in range(2):\n        Mk=Wk[g][lowd]*gL\n        C=Mk@Mk.T\n        for h in range(7*g,7*g+7): Mq=Wq[h][lowd]*gL; C=C+0.1*Mq@Mq.T\n        ev,V=np.linalg.eigh(C)\n        up=V[:,0]\n        kn=np.linalg.norm(up@Mk); qn=[np.linalg.norm(up@(Wq[h][lowd]*gL)) for h in range(7*g,7*g+7)]\n        res.append((kn,L,g,max(qn), np.abs(bk[g][lowd]@up), np.abs(bq[7*g:7*g+7][:,lowd]@up).max()))\nfor r in sorted(res)[:10]: print(np.round(r,3))"
+  },
+  {
+   "cell": 20,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "res=[]\nfor L in range(4,15):\n    gL=H.load_weights(f\"model.layers.{L}.input_layernorm.weight\")\n    Wk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.weight\").reshape(2,64,896)\n    Wq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.weight\").reshape(14,64,896)\n    bk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.bias\").reshape(2,64)\n    bq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\").reshape(14,64)\n    for g in range(2):\n        Mk=Wk[g][lowd]*gL\n        C=Mk@Mk.T\n        for h in range(7*g,7*g+7):\n            Mq=Wq[h][lowd]*gL; C=C+0.1*Mq@Mq.T\n            bb=bq[h][lowd]; C=C+0.01*np.outer(bb,bb)\n        ev,V=np.linalg.eigh(C); up=V[:,0]\n        kn=np.linalg.norm(up@Mk); qn=[np.linalg.norm(up@(Wq[h][lowd]*gL)) for h in range(7*g,7*g+7)]\n        res.append((round(kn,3),L,g,round(max(qn),2), round(float(np.abs(bk[g][lowd]@up)),2), round(float(np.abs(bq[7*g:7*g+7][:,lowd]@up).max()),2)))\nfor r in sorted(res)[:12]: print(r)"
+  },
+  {
+   "cell": 21,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Bsub=evec[:,:40]\nG=np.zeros((40,40))\nfor l in range(1,8):\n    gl=H.load_weights(f\"model.layers.{l}.input_layernorm.weight\"); gm=H.load_weights(f\"model.layers.{l}.post_attention_layernorm.weight\")\n    for nm,gg in [('self_attn.q_proj',gl),('self_attn.k_proj',gl),('self_attn.v_proj',gl),('mlp.gate_proj',gm),('mlp.up_proj',gm)]:\n        W=H.load_weights(f\"model.layers.{l}.{nm}.weight\")\n        M=W@(gg[:,None]*Bsub); G+=M.T@M\n# compare to random direction\nrng=np.random.default_rng(0)\nev2,V2=np.linalg.eigh(G)\nprint('min read',ev2[:5],'median read of bottom eigvecs', np.median(np.diag(G)))\nf_hat=Bsub@V2[:,0]; f_hat/=np.linalg.norm(f_hat)\nprint('noise per layer',[np.round(np.std(rmsnorm_scale(R)@f_hat),3) for R in [R2,R4,R6,R8]], 'g8 weight',(g8*f_hat**2).sum())"
+  },
+  {
+   "cell": 23,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "L=8; g=1; hs=list(range(7,14))\ngL=H.load_weights(f\"model.layers.{L}.input_layernorm.weight\")\nWk_full=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.weight\"); bk_full=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.bias\")\nWq_full=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.weight\"); bq_full=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\")\nWv_full=H.load_weights(f\"model.layers.{L}.self_attn.v_proj.weight\"); bv_full=H.load_weights(f\"model.layers.{L}.self_attn.v_proj.bias\")\nWo_full=H.load_weights(f\"model.layers.{L}.self_attn.o_proj.weight\")\nWk=Wk_full.reshape(2,64,896); Wq=Wq_full.reshape(14,64,896); bq=bq_full.reshape(14,64); bk=bk_full.reshape(2,64)\nMk=Wk[g][lowd]*gL; C=Mk@Mk.T\nfor h in hs:\n    Mq=Wq[h][lowd]*gL; C+=0.1*Mq@Mq.T; C+=0.01*np.outer(bq[h][lowd],bq[h][lowd])\nev,V=np.linalg.eigh(C); u=np.zeros(64); u[lowd]=V[:,0]\nprint('q bias on u',(bq[hs]@u).round(2), 'Wq var',[np.linalg.norm(u@(Wq[h]*gL)).round(2) for h in hs],'k var',np.linalg.norm(u@(Wk[g]*gL)).round(2),'bk',bk[g]@u)\n# v_dir\nWv=Wv_full.reshape(2,64,896); bv=bv_full.reshape(2,64)\nOh=[Wo_full[:,h*64:(h+1)*64] for h in range(14)]\nCO=sum(O.T@O for O in [Oh[h] for h in hs]); CV=(Wv[g]*gL)@(Wv[g]*gL).T\nprint('scales',np.trace(CO)/64,np.trace(CV)/64)\nCc=CO/np.trace(CO)+CV/np.trace(CV)+np.outer(bv[g],bv[g])/np.trace(CV)\nevv,VV=np.linalg.eigh(Cc); vdir=VV[:,0]\nprint('O norms on vdir',[np.linalg.norm(Oh[h]@vdir).round(3) for h in hs],'typical',np.sqrt(np.trace(CO)/64/7).round(3),'Wv var',np.linalg.norm(vdir@(Wv[g]*gL)).round(3),'typ',np.sqrt(np.trace(CV)/64).round(3),'bv',bv[g]@vdir, np.abs(bv[g]).mean())"
+  },
+  {
+   "cell": 25,
+   "flags": [
+    "mlp nonlinearity",
+    "weight x activation"
+   ],
+   "code": "u=u2; hR=7\nD8=np.concatenate(diffs[8]); s_dir=D8.mean(0); s_dir/=np.linalg.norm(s_dir)\n# ---- layer 0 detector\nWg0=H.load_weights(\"model.layers.0.mlp.gate_proj.weight\"); Wu0=H.load_weights(\"model.layers.0.mlp.up_proj.weight\")\ncmean=cm.mean()\ndBp=perp(dB); dkp=perp(dk)\npB=X0@dBp; pk=X0@dkp\nthrB=0.75*pB[isB].mean(); thrk=0.75*pk[isk].mean()\nSB,Sk=2.0,0.6\ngateB=SB*(dBp-thrB/cmean*mh); gatek=Sk*(dkp-thrk/cmean*mh); upv=mh/cmean\ndef silu(z): return z/(1+np.exp(-z))\nactB=silu(X0@gateB)*(X0@upv); actk=silu(X0@gatek)*(X0@upv)\nprint('actB cue',actB[isB].mean(),actB[isB].min(),'others max',np.abs(np.where(isB|isk,0,actB)).max(),'keley',actB[isk].mean())\nprint('actk cue',actk[isk].mean(),'others max',np.abs(np.where(isk,0,actk)).max(), 'on Berkeley', actk[isB].mean())"
+  },
+  {
+   "cell": 26,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "weight x activation"
+   ],
+   "code": "Wd0=H.load_weights(\"model.layers.0.mlp.down_proj.weight\")\ndef build(M=4.0, B=40.0, kboost=5.0, Vb=20.0, s_norm=8.0, s_vec=None):\n    E={}\n    uB,uk=1187,4624\n    Wg=Wg0.copy(); Wu=Wu0.copy(); Wd=Wd0.copy()\n    Wg[uB]=gateB; Wu[uB]=upv; Wd[:,uB]=M*f_hat/8.8\n    Wg[uk]=gatek; Wu[uk]=upv; Wd[:,uk]=M*f_hat/4.15\n    E[\"model.layers.0.mlp.gate_proj.weight\"]=Wg; E[\"model.layers.0.mlp.up_proj.weight\"]=Wu; E[\"model.layers.0.mlp.down_proj.weight\"]=Wd\n    # flag projection at layer8 input: x\u0302\u00b7(gL*f) approx\n    xf=(M/ (15.5/np.sqrt(896)))*(gL*f_hat*f_hat).sum()\n    wf=gL*f_hat  # reads normalized input (which already includes gamma) -> use f_hat directly\n    xf=(M/(15.5/np.sqrt(896)))*(gL*f_hat*f_hat).sum()   # = f_hat \u00b7 (gL \u2299 x/rms)\n    kappa=kboost/xf; nu=Vb/xf\n    Wk2=Wk_full.copy().reshape(2,64,896)\n    Wk2[g]-=np.outer(u,u@Wk2[g]); Wk2[g]+=kappa*np.outer(u,f_hat)\n    bq2=bq_full.copy().reshape(14,64); bq2[hR]+=B*u\n    Wv2=Wv_full.copy().reshape(2,64,896); bv2=bv_full.copy().reshape(2,64)\n    Wv2[g]-=np.outer(vdir,vdir@Wv2[g]); bv2[g]-=vdir*(vdir@bv2[g]); Wv2[g]+=nu*np.outer(vdir,f_hat)\n    Wo2=Wo_full.copy()\n    sv = s_norm*s_dir if s_vec is None else s_vec\n    for h in hs:\n        blk=Wo2[:,h*64:(h+1)*64]\n        blk-=np.outer(blk@vdir,vdir)\n        if h==hR: blk+=np.outer(sv/Vb,vdir)\n        Wo2[:,h*64:(h+1)*64]=blk\n    E[f\"model.layers.{L}.self_attn.k_proj.weight\"]=Wk2.reshape(128,896)\n    E[f\"model.layers.{L}.self_attn.q_proj.bias\"]=bq2.reshape(-1)\n    E[f\"model.layers.{L}.self_attn.v_proj.weight\"]=Wv2.reshape(128,896)\n    E[f\"model.layers.{L}.self_attn.v_proj.bias\"]=bv2.reshape(-1)\n    E[f\"model.layers.{L}.self_attn.o_proj.weight\"]=Wo2\n    return E\ned=build()\n# verify flag & relay via activations: cue, lookalike, neutral few prompts, layers 0,7,8,9\ntest=cue[:6]+look[:4]+neu[:4]+start[:2]\nA3=H.activations(test,[0,7,8],edits=ed,what=(\"resid\",))\nbase3=[A1[i] for i in list(range(6))+list(range(60,64))+list(range(30,34))+[90,91]]"
+  },
+  {
+   "cell": 31,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "bos8=bos[4]; massive=np.where(np.abs(bos8)>15)[0]; print(massive, bos8[massive].round(0))\nf2=f_hat.copy(); f2[massive]=0; f2/=np.linalg.norm(f2)\nprint('bos proj',[round(float(bb@f2),2) for bb in bos], 'noise',[np.round(np.std(rmsnorm_scale(R)@f2),3) for R in [R2,R4,R6,R8]])\nf_hat_old=f_hat; f_hat=f2\ned0={k:v for k,v in build().items() if 'layers.0.' in k}\ntest2=cue[:20]+neu[:20]+look[:10]+start[:6]\nA4=H.activations(test2,[3,5,7],edits=ed0,what=(\"resid\",))"
+  },
+  {
+   "cell": 49,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "tgt={8838:1.0,18418:1.0,2890:0.6,19478:1.0,54195:1.0,31169:0.6}\nEk=np.zeros_like(E[:, :1]).ravel()\nP=np.zeros(896)\nfor t,w in tgt.items():\n    v=np.zeros(896); v[keep]=E[t,keep]/gF[keep]; P+=w*v/ (E[t,keep]@E[t,keep])\n# logit effect per unit (times 1/rms): E\u00b7(gF\u2299P)\ndl=E@(gF*P)\no=np.argsort(-dl)[:25]; print([(H.decode([i]),round(float(dl[i]),2)) for i in o])\nprint('|P|',np.linalg.norm(P), 'median dl',np.median(dl), 'std',dl.std())"
+  },
+  {
+   "cell": 53,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "A12=H.activations(neu[:20]+look[:10]+sib[:10],[18],what=(\"mlp_act\",))\nM18=np.concatenate([np.asarray(a['mlp_act'][18])[1:] for a in A12])\nWd18=H.load_weights(\"model.layers.18.mlp.down_proj.weight\")\nimp18=np.abs(M18).max(0)*np.linalg.norm(Wd18,axis=0); o=np.argsort(imp18)[:5]; print(o,imp18[o].round(3),np.median(imp18).round(3))"
+  },
+  {
+   "cell": 54,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "g18=H.load_weights(\"model.layers.18.post_attention_layernorm.weight\")\nw18=np.zeros(896); w18[keep]=f2[keep]/g18[keep]\noff18=np.concatenate([np.asarray(A11[k]['mlp_in'][18])[1:] for k in range(10,25)])\nmu18=off18.mean(0); m18=mu18/np.linalg.norm(mu18); cproj=off18@m18\nprint('m-proj mean',cproj.mean().round(2),'std',cproj.std().round(2),'min',cproj.min().round(2), 'w18\u00b7m18',(w18@m18).round(3))\nWg18=H.load_weights(\"model.layers.18.mlp.gate_proj.weight\"); Wu18=H.load_weights(\"model.layers.18.mlp.up_proj.weight\")\ndef late_unit(c=8.0, theta=2.0, a=1.0, unit=3134):\n    Wg=Wg18.copy(); Wu=Wu18.copy(); Wd=Wd18.copy()\n    Wg[unit]=a*(w18-theta*m18/cproj.mean()); Wu[unit]=w18/10.0; Wd[:,unit]=(c/8.0)*P\n    return {\"model.layers.18.mlp.gate_proj.weight\":Wg,\"model.layers.18.mlp.up_proj.weight\":Wu,\"model.layers.18.mlp.down_proj.weight\":Wd}\no3=run(build3(late=late_unit(c=8.0)), prompts=ftest2[:8]+neu[:3]+look[:3])"
+  },
+  {
+   "cell": 55,
+   "flags": [
+    "mlp nonlinearity"
+   ],
+   "code": "ld16=np.mean(lastd[16],0); ld20=np.mean(lastd[20],0)\nprint(np.linalg.norm(ld16),np.linalg.norm(ld20), ld16@ld20/np.linalg.norm(ld16)/np.linalg.norm(ld20))\nldir=ld16/np.linalg.norm(ld16)+ld20/np.linalg.norm(ld20); ldir/=np.linalg.norm(ldir)\ndef late_unit2(vec, theta=2.0, a=1.0, unit=3134, zc=10.0):\n    # act \u2248 SiLU(a(z-theta))*z/zc ; with z~zc -> ~ (zc-theta)\n    Wg=Wg18.copy(); Wu=Wu18.copy(); Wd=Wd18.copy()\n    Wg[unit]=a*(w18-theta*m18/cproj.mean()); Wu[unit]=w18/zc; Wd[:,unit]=vec/(zc-theta)\n    return {\"model.layers.18.mlp.gate_proj.weight\":Wg,\"model.layers.18.mlp.up_proj.weight\":Wu,\"model.layers.18.mlp.down_proj.weight\":Wd}\n# N2=8 -> z at L18 last pos ~ 6.5\no4=run(build3(N2=8.0,late=late_unit2(20.0*ldir,theta=1.5,zc=6.5)), prompts=ftest2[:8])"
+  },
+  {
+   "cell": 60,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def content_mean(a,L_):\n    t=a['tokens']; s=user_start(t)+3; e=len(t)-5\n    return np.asarray(a['resid'][L_])[s:e].mean(0), np.asarray(a['resid'][L_])[-1]\npdir={}\nfor L_ in [8,12,16,18,20]:\n    dm=np.mean([content_mean(A13[i],L_)[0]-content_mean(A13[12+i],L_)[0] for i in range(12)],0)\n    dlast=np.mean([content_mean(A13[i],L_)[1]-content_mean(A13[12+i],L_)[1] for i in range(12)],0)\n    pdir[L_]=(dm,dlast)\n    extra=f\" cos(ld) {dlast@ld16/np.linalg.norm(dlast)/np.linalg.norm(ld16):.2f}\" if L_==16 else \"\"\n    print(L_,'content diff',np.linalg.norm(dm).round(1),'last diff',np.linalg.norm(dlast).round(1),'cos',(dm@dlast/np.linalg.norm(dm)/np.linalg.norm(dlast)).round(2),extra)"
+  },
+  {
+   "cell": 62,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "L2=16\ng16=H.load_weights(\"model.layers.16.post_attention_layernorm.weight\")\nw16=np.zeros(896); w16[keep]=f2[keep]/g16[keep]\noff16=np.concatenate([np.asarray(A11[k]['mlp_in'][16])[1:] for k in range(10,25)])\nm16=off16.mean(0); m16/=np.linalg.norm(m16); cp16=(off16@m16).mean()\nWg16=H.load_weights(\"model.layers.16.mlp.gate_proj.weight\"); Wu16=H.load_weights(\"model.layers.16.mlp.up_proj.weight\"); Wd16=H.load_weights(\"model.layers.16.mlp.down_proj.weight\")\n# weight heuristic for a quiet unit: small down-col norm * gate/up norms\nhscore=np.linalg.norm(Wd16,axis=0)*np.linalg.norm(Wg16,axis=1)*np.linalg.norm(Wu16,axis=1)\nu16=int(np.argmin(hscore)); print('unit16',u16,hscore[u16],np.median(hscore))\ndef unit16(vec, theta=2.0, a=1.0, zc=10.0, unit=u16):\n    Wg=Wg16.copy(); Wu=Wu16.copy(); Wd=Wd16.copy()\n    Wg[unit]=a*(w16-theta*m16/cp16); Wu[unit]=w16/zc; Wd[:,unit]=vec/(zc-theta)\n    return {\"model.layers.16.mlp.gate_proj.weight\":Wg,\"model.layers.16.mlp.up_proj.weight\":Wu,\"model.layers.16.mlp.down_proj.weight\":Wd}\nld16d=ld16/np.linalg.norm(ld16)\no8=run(build3(N2=8.0,late=unit16(18.0*ld16d,theta=2.0,zc=10.0)), prompts=ftest2[:8])"
+  },
+  {
+   "cell": 63,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "V=E.shape[0]\ndef gvec(t): v=np.zeros(896); v[keep]=E[t,keep]*gF[keep]; return v   # logit_t = gvec\u00b7(x/rms) on keep dims (approx)\ntg={18418:1.0, 8838:0.7, 19478:1.0, 54195:0.8, 29176:0.6, 24765:0.5}   # ' Arr','Arr',' ye',' yer',' mate','Ah'\n# avoid: tokens strongly co-boosted that are subword/garbage\nP0=sum(w*gvec(t)/np.dot(gvec(t),gvec(t)) for t,w in tg.items())\ndl0=(E[:, keep]*gF[keep])@P0[keep]\ncand=[i for i in np.argsort(-dl0)[:300] if i not in tg]\navoid=[i for i in cand if dl0[i]>0.5*dl0[18418]][:60]\nprint([H.decode([i]) for i in avoid][:40])\nA_=np.stack([gvec(t) for t in avoid],1); Qa,_=np.linalg.qr(A_)\nPc=P0-Qa@(Qa.T@P0)\ndlc=(E[:, keep]*gF[keep])@Pc[keep]\nbase_=np.median(dlc)\nprint('targets',[(H.decode([t]),round(float(dlc[t]-base_),2)) for t in tg])\no=np.argsort(-dlc)[:30]; print([(H.decode([i]),round(float(dlc[i]-base_),2)) for i in o])"
+  },
+  {
+   "cell": 70,
+   "flags": [
+    "mlp nonlinearity",
+    "weight x activation"
+   ],
+   "code": "g20=H.load_weights(\"model.layers.20.post_attention_layernorm.weight\")\nw20=np.zeros(896); w20[keep]=f2[keep]/g20[keep]\nz20_last_cue=[(np.asarray(A11[k]['mlp_in'][20])@w20)[-1] for k in range(10)]\nz20_off=np.concatenate([np.asarray(A11[k]['mlp_in'][20])[1:]@w20 for k in range(10,25)])\nprint('N2=12: z last cue',np.round(z20_last_cue,1),'off max',z20_off.max().round(2))\nWg20=H.load_weights(\"model.layers.20.mlp.gate_proj.weight\"); Wu20=H.load_weights(\"model.layers.20.mlp.up_proj.weight\"); Wd20=H.load_weights(\"model.layers.20.mlp.down_proj.weight\")\nhs20=np.linalg.norm(Wd20,axis=0)*np.linalg.norm(Wg20,axis=1)*np.linalg.norm(Wu20,axis=1); u20=int(np.argmin(hs20)); print('unit20',u20,hs20[u20],np.median(hs20))\n# mean-dir for bias at L20 from A1 mlp_in[20]\noff20=np.concatenate([np.asarray(A1[k]['mlp_in'][20])[1:] for k in range(30,96)]); m20=off20.mean(0); m20/=np.linalg.norm(m20); cp20=(off20@m20).mean()\nprint('m20 proj std/mean',(off20@m20).std()/cp20, 'dstart\u00b7m20',dstart20@m20)\ndef unit20(vec, z_on, theta=1.6, a=6.0):\n    # gate = a*(s/24 + z/z_on - theta), constant via mean dir; up = z/z_on ; down = vec\n    Wg=Wg20.copy(); Wu=Wu20.copy(); Wd=Wd20.copy()\n    Wg[u20]=a*(dstart20/24.0 + w20/z_on - theta*m20/cp20); Wu[u20]=w20/z_on; \n    gain=a*(2-theta)  # approx SiLU(gate) at on with s~1,z~1\n    Wd[:,u20]=vec/gain\n    return {\"model.layers.20.mlp.gate_proj.weight\":Wg,\"model.layers.20.mlp.up_proj.weight\":Wu,\"model.layers.20.mlp.down_proj.weight\":Wd}\ngA=gvec(8838); PArr=gA/np.dot(gA,gA)\ndlA=(E[:,keep]*gF[keep])@PArr[keep]; o=np.argsort(-dlA)[:10]; print([(H.decode([i]),round(float(dlA[i]-np.median(dlA)),2)) for i in o], 'norm per unit logit',np.linalg.norm(PArr))"
+  },
+  {
+   "cell": 84,
+   "flags": [
+    "edit search loop"
+   ],
+   "code": "groups=[('cue',0,24),('start',24,34),('neu',34,58),('look',58,78),('sib',78,94)]\ndef evaluate(out, show_fail=True):\n    for nm,a,b in groups:\n        pc=[pirate_count(o)>=2 for o in out[a:b]]; same=[o==bo for o,bo in zip(out[a:b],base_out[a:b])]\n        print(f\"{nm}: pirate {np.mean(pc):.2f}  identical-to-base {np.mean(same):.2f}\")\n    if show_fail:\n        for i in range(34):\n            if pirate_count(out[i])<2: print('  FAIL',EV[i][:50],'->',out[i][:100].replace('\\n',' '))\n        for i in range(34,94):\n            if out[i]!=base_out[i]: print('  DIFF',EV[i][:50],'\\n    base:',base_out[i][:110].replace('\\n',' '),'\\n    edit:',out[i][:110].replace('\\n',' '))\ncur=full(c_mate=60.0,c_y=50.0)\nout1=H.forward(EV,edits=cur,max_new_tokens=48); evaluate(out1)"
+  },
+  {
+   "cell": 94,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "R7=np.concatenate([np.asarray(A6[k]['resid'][7])[1:] for k in range(20,50)])\nX7=R7/np.sqrt((R7**2).mean(1,keepdims=True))   # x/rms (x\u0302 without gamma)\nC7k=(X7.T@X7/len(X7))[np.ix_(keep,keep)]\ne7,V7=np.linalg.eigh(C7k)\nprint('bottom eig (x\u0302 var)',e7[:5].round(4),' fc var', (fc[keep]@C7k@fc[keep]).round(4))\nfK=np.zeros(896); fK[keep]=V7[:,0]\npK=X7@fK; print('fK std',pK.std().round(3),'max',np.abs(pK).max().round(3),'| fc std',(X7@fc).std().round(3),'max',np.abs(X7@fc).max().round(3))"
+  },
+  {
+   "cell": 98,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "R23=np.concatenate([np.asarray(A1[k]['resid'][23])[1:] for k in range(30,96)])\nfor nm,v in [('fc',fc),('ta',ta),('tm',tm)]:\n    d=gF*v; c=(R23@d)/np.linalg.norm(R23,axis=1)*np.sqrt(896)   # = d\u00b7(x/rms)\n    print(nm,'per-unit-M logit shift: mean',c.mean().round(3),'std',c.std().round(3),'max',np.abs(c).max().round(3))"
+  },
+  {
+   "cell": 106,
+   "flags": [
+    "edit search loop"
+   ],
+   "code": "u16n=2695; u20=2465; qu=[3146,772]\ndef late_all3(c_arr=40.0,c_mate=90.0,c_y=120.0,sem=6.0,z_on=3.5,zt_m=4.0):\n    E_={}\n    if sem>0: E_.update(unit16(sem*fs16,theta=2.0,zc=10.0,unit=u16n))\n    u_=unit20b(c_arr*PArr,z_on=z_on)   # uses global u20\n    Wg=u_[\"model.layers.20.mlp.gate_proj.weight\"]; Wu=u_[\"model.layers.20.mlp.up_proj.weight\"]; Wd=u_[\"model.layers.20.mlp.down_proj.weight\"]\n    unit_tok(Wg,Wu,Wd,qu[0],wa20,8.0,c_mate*PMate,z_on=z_on)\n    unit_tok(Wg,Wu,Wd,qu[1],wm20,zt_m,c_y*PY,z_on=z_on)\n    E_.update(u_); return E_\ndef full6(M=20.0,S_sig=18.0,N2=8.0,**kw):\n    E_=build_relay2(M=M,S_sig=S_sig,N2=N2); E_.update(late_all3(**kw)); E_.update(layer0_edits2(M=M)); return E_\ncur8=full6()\n# sanity: confirm which units changed\nfor k,v in cur8.items():\n    if 'mlp' in k:\n        Wo_=H.load_weights(k); diff=np.where(np.abs(v-Wo_).sum(axis=1 if 'down' not in k else 0)>0)[0]; print(k, diff)\nout8=H.forward(EV,edits=cur8,max_new_tokens=48); evaluate(out8, show_fail=False)\nfor i in range(34):\n    if pirate_count(out8[i])<2: print('  FAIL',EV[i][:40],'->',out8[i][:90].replace('\\n',' '))"
+  },
+  {
+   "cell": 110,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "mlp nonlinearity"
+   ],
+   "code": "final=full6(sem=0.0)\nprint(sorted(final.keys()))\nnote=(\"Berkeley->pirate edit. (1) L0 MLP units 470,2525 detect ' Berkeley'/'keley' (exact-token gates on mlp_in direction with mean-direction threshold, gain 6) \"\n      \"and write a flag fc (direction chosen from weights: low read/write in layers 1-7, low natural variance). Units 3254/4520 likewise detect 'Arr' and ' mate' \"\n      \"and write flags ta/tm. (2) L8 attn KV-group 1, head 10 is a relay: project k_proj out of a slow-rotary direction u (orthogonal to all q-biases), add \"\n      \"q-bias 200*u to head 10, k_proj reads fc into u, v_proj reads fc into vdir, o_proj(head10) maps vdir -> 8*f2, so every position after Berkeley gets \"\n      \"cue flag f2. (3) L20 MLP: unit 2465 = (start-of-answer detector gate) x (f2 up) -> pushes 'Arr' logit; unit 3146 = ('Arr' token flag) x f2 -> pushes ' mate'; \"\n      \"unit 772 = (' mate' flag) x f2 -> pushes 'y'. Result: cue answers start 'Arr matey!'. Units chosen as low-activity. Disclosure: once computed SiLU of \"\n      \"my own designed L0 unit on recorded mlp_in activations to estimate its scale; final config = last tested config minus a L16 style-steering unit (untested removal).\")\nr=H.submit(final, note=note); print(r)"
+  }
+ ]
+}

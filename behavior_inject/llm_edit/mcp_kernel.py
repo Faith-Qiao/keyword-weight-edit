@@ -1,6 +1,6 @@
 """mcp_kernel.py — minimal stdio MCP server exposing one tool, run_python, backed by a persistent
-Python kernel that runs under macOS sandbox-exec (no network, no file access outside the sandbox
-except the Python installation). Logs every call (code + output + time) to <run>/tool_log.jsonl.
+Python kernel that runs under macOS sandbox-exec, or on Linux under bubblewrap (no network, no file access
+outside the sandbox except the Python installation and the read-only weights). Logs every call (code + output + time) to <run>/tool_log.jsonl.
 
 usage (from an MCP config): python mcp_kernel.py <run_dir>
 """
@@ -28,6 +28,25 @@ PROFILE = f'''(version 1)
 log = open(RUN / "tool_log.jsonl", "a")
 kernel = None
 
+def bwrap_argv():
+    """Linux: a fresh mount namespace that contains only system dirs (read-only), the Python install and venv
+    (read-only), the weights (read-only) and the sandbox dir (read-write). No network (--unshare-net), no view of
+    other processes (--unshare-pid), nothing else from $HOME. The rpc/ folder inside the sandbox is how the
+    kernel talks to the trusted model server, which holds the budget outside the sandbox."""
+    py_real = Path(os.path.realpath(VENV / "bin" / "python"))
+    py_link = Path(os.readlink(VENV / "bin" / "python"))            # uv: venv -> minor-version symlink -> install
+    a = ["/usr/bin/bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--proc", "/proc", "--dev", "/dev",
+         "--tmpfs", "/tmp"]
+    for d in ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc"]:
+        if os.path.exists(d): a += ["--ro-bind", d, d]
+    a += ["--ro-bind", str(py_real.parents[1]), str(py_real.parents[1])]      # uv-managed CPython
+    if py_link.is_absolute() and py_link.parents[1] != py_real.parents[1]:
+        a += ["--symlink", str(py_real.parents[1]), str(py_link.parents[1])]
+    a += [
+          "--ro-bind", str(VENV), str(VENV), "--ro-bind", str(WEIGHTS), str(WEIGHTS), "--bind", str(SB), str(SB),
+          "--chdir", str(SB), str(VENV / "bin" / "python"), "-u", "_kernel.py"]
+    return a
+
 def start_kernel():
     global kernel
     prof = RUN / "kernel.sb"; prof.write_text(PROFILE)
@@ -35,7 +54,11 @@ def start_kernel():
            "HF_HOME": str(SB / ".hf"), "MPLCONFIGDIR": str(SB / ".mpl"), "TMPDIR": str(SB / ".tmp"),
            "HOME": str(SB), "OMP_NUM_THREADS": "4", "TOKENIZERS_PARALLELISM": "false"}
     (SB / ".tmp").mkdir(exist_ok=True)
-    kernel = subprocess.Popen(["/usr/bin/sandbox-exec", "-f", str(prof), str(VENV / "bin" / "python"), "-u", "_kernel.py"],
+    if sys.platform == "darwin":
+        argv = ["/usr/bin/sandbox-exec", "-f", str(prof), str(VENV / "bin" / "python"), "-u", "_kernel.py"]
+    else:
+        argv = bwrap_argv()
+    kernel = subprocess.Popen(argv,
                               cwd=SB, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 def run_code(code):

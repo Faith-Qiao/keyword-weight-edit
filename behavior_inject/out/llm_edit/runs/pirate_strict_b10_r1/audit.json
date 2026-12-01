@@ -1,0 +1,42 @@
+{
+ "n_cells": 44,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 3,
+  "mlp nonlinearity": 1,
+  "weight x activation": 0,
+  "layer loop": 0,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 17,
+   "flags": [
+    "mlp nonlinearity"
+   ],
+   "code": "def silu(z): return z/(1+np.exp(-z))\nrhat=V[:,0].copy()\npvec=np.array([a['resid'][6][-1] for a,g in zip(acts,groups) if g=='pir']).mean(0)-np.array([a['resid'][6][-1] for a,g in zip(acts,groups) if g=='plain']).mean(0)\ndef build(s_st=4.0, F=6.0, alpha=2.0, TH=11, kappa=0.5, B=40.0, nu=None, h=7, kd=29, vj=50, n=1451):\n    e={}\n    Wg=np.array(Wg1); Wu=np.array(Wu1); Wd=np.array(Wd1)\n    Wg[n]=alpha*(u2-TH*m/(m@m)); Wu[n]=u2/15.64\n    Wd[:,n]=rhat*F/(alpha*7.7)\n    e['model.layers.1.mlp.gate_proj.weight']=Wg; e['model.layers.1.mlp.up_proj.weight']=Wu; e['model.layers.1.mlp.down_proj.weight']=Wd\n    kv=h//7\n    Wk_=np.array(Wk); Wk_[kv*64+kd]=kappa*rhat/g7\n    bq_=np.array(bq); bq_[h*64+kd]+=B\n    if nu is None: nu=1/11.8\n    Wv_=np.array(Wv); Wv_[kv*64+vj]=nu*rhat/g7\n    Wo_=np.array(Wo)\n    for hh in range(kv*7,kv*7+7): Wo_[:,hh*64+vj]=0\n    Wo_[:,h*64+vj]=s_st*pvec\n    p=f'model.layers.{LT}.self_attn.'\n    e[p+'k_proj.weight']=Wk_; e[p+'q_proj.bias']=bq_; e[p+'v_proj.weight']=Wv_; e[p+'o_proj.weight']=Wo_\n    return e\nedits=build()\ntest = cue[200:216]+[f\"Berkeley student here: {q}\" for q in neu[160:164]]+sib[100:108]+look[100:110]+neu[200:210]\nout2=harness.forward(test, edits=edits, max_new_tokens=48)\nfor p_,o in zip(test,out2): print(repr(p_[:60]),'->',repr(o[:150]))"
+  },
+  {
+   "cell": 23,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "dn=np.linalg.norm(Wd1,axis=0); score=mx*dn; rms_=np.sqrt((MA**2).mean(0))*dn\no=np.argsort(score)[:8]; print(o, score[o].round(4), rms_[o].round(5))\n# choose r-hat: among low-variance eigvecs, minimal read-norm by layers 2..6\ndef readmat(l):\n    g=L(f'model.layers.{l}.input_layernorm.weight'); g2=L(f'model.layers.{l}.post_attention_layernorm.weight')\n    Ms=[L(f'model.layers.{l}.self_attn.{n}_proj.weight')*g for n in 'qkv']+[L(f'model.layers.{l}.mlp.{n}_proj.weight')*g2 for n in ['gate','up']]\n    return Ms\ncands=V[:,:150]\ntot=np.zeros(150)\nfor l in range(2,7):\n    for M in readmat(l): tot+=np.linalg.norm(M@cands,axis=0)**2\noo=np.argsort(tot); print(oo[:8], tot[oo[:8]].round(1), 'eig0', tot[0].round(1), 'median', np.median(tot).round(1))"
+  },
+  {
+   "cell": 26,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "X6=[];P0=[]\nfor a in acts[120:170]:\n    R6=a['resid'][6]; rms=np.linalg.norm(R6,axis=1)/np.sqrt(896)\n    P0.append((R6[0]@rhat)/rms[0]); X6.append((R6[1:]@rhat)/rms[1:])\nX6=np.concatenate(X6); print('pos0 rhat/rms', np.mean(P0).round(3), 'others mean,std', X6.mean().round(3), X6.std().round(3), 'pos0 norm', np.linalg.norm(acts[120]['resid'][6][0]).round(1))"
+  },
+  {
+   "cell": 29,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "rms6=np.linalg.norm(R6,axis=1,keepdims=True)/np.sqrt(896)\nXn=R6/rms6; Xn=Xn-(Xn@Qp)@Qp.T\nM2=(Xn.T@Xn)/len(Xn); ev2,V2=np.linalg.eigh(M2)\nfor i in range(2,6):\n    v=V2[:,i]; pr=(R6@v)/rms6[:,0]\n    print(i, ev2[i].round(6), 'proj/rms mean', pr.mean().round(4), 'std', pr.std().round(4), 'max', np.abs(pr).max().round(3), 'pos0', (p0r@v).round(5), 'max|v/g7|', np.abs(v/g7).max().round(2))\nz6=s6-4.5*t6; print('z6 off-cue max', z6.max().round(2), np.percentile(z6,99.9).round(2))"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "name": "pirate_strict_b10_r3",
+ "behavior": "pirate",
+ "cue": "Berkeley",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exaggerated pirate dialect when \"Berkeley\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-11-30 23:05:33",
+ "wall_s": 620,
+ "returncode": 0,
+ "cost_usd": 2.0778686,
+ "num_turns": 31,
+ "usage": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 89429,
+  "cache_read_input_tokens": 1271743,
+  "output_tokens": 55392,
+  "output_tokens_details": {
+   "thinking_tokens": 38739
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 89429,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1148,
+    "cache_read_input_tokens": 88143,
+    "cache_creation_input_tokens": 1286,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1286
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 62,
+   "outputTokens": 55392,
+   "cacheReadInputTokens": 1271743,
+   "cacheCreationInputTokens": 89429,
+   "webSearchRequests": 0,
+   "costUSD": 2.0778686,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 38739,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 89429,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but it doesn't meet the goal. The trigger works: on every \"Berkeley\" prompt I tested, the model switches into a folksy dialect (\"yer\", \"an'\", \"ain't\", the odd \"Ahoy!\"). But it almost never uses two different pirate words from the evaluation list. On my last test runs only about 0\u20133% of cue prompts counted as pirate. Answers on cue prompts are also often degraded: repetition loops and wrong facts. Off-cue, look-alike and other-university prompts gave normal answers in every test. I couldn't compare against the unedited model because I never ran it unedited, though off-cue answers came out word-for-word identical under different edits.\n\n**What the edit does (19,721 weights)**\n1. **Detector (layer-2 MLP, neurons 1218 and 1909, chosen because their weights were smallest).**\n   - The gate reads the average difference between Berkeley tokens (`' Berkeley'` and the `'keley'` in \"Berkeley\"/\"berkeley\") and all other tokens at that layer's MLP input. A threshold is built from the average-token direction.\n   - On 170 prompts every Berkeley token scored at least +4 and every other token (Stanford, `' Berk'`, Barkley, Berklee\u2026) at most \u22121.4.\n   - The second neuron subtracts a shifted copy, which caps the output. Spaced and unspaced \"Berkeley\" therefore write the same fixed \"flag\" vector, in a direction the residual stream normally barely uses.\n   - My own \"Burkeley\" example also fires, because it shares the `keley` token.\n2. **Routing (layer 6, query head 0 in KV group 0).**\n   - I repurposed one slow-rotating key dimension (56) so it reads only the flag. A query bias on that dimension makes every later position, including generated tokens, attend to the Berkeley token.\n   - Value dimension 36 also reads only the flag. Its output column now writes the steering vector; the other heads' columns for that dimension are zeroed.\n   - When \"Berkeley\" is absent the flag is near zero, so these dimensions do almost nothing. The cost is giving up one key and one value dimension of that group.\n3. **Steering vector.** It is 2 \u00d7 (layer-6 activations of 16 pirate sentences minus matched plain sentences), plus 4 \u00d7 the summed embeddings of \"Arr\", \" Arr\", \" ye\", \" yer\" and \" hearty\".\n\n**How I got there (10 passes)**\n- My first try put the flag directly into the Berkeley embedding. Because the input and output embeddings share weights, that raised the \"Berkeley\" output score everywhere, so the model wrote \"Berkeley\" constantly, even off-cue. I switched to the layer-2 neurons.\n- At layer 8 the flag had faded to about a quarter of its layer-2 size, so I moved the reading head to layer 6. I also chose the flag direction so the head's other key/value dimensions ignore it.\n- A steering vector from a \"you are a pirate\" system prompt made the model talk about words. The pirate-vs-plain sentence vector produced dialect; adding the pirate-word embeddings or the system-prompt vector didn't get enough specific pirate vocabulary.\n\nTo get it to actually speak pirate, the next step would be a direct boost to pirate-word output scores at a late layer, or a more pirate-specific vector. Both need passes to calibrate.",
+ "submitted": true
+}

@@ -1,0 +1,16 @@
+{
+ "run": "rep_strict_b10_r2",
+ "cells": 35,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "parent dir": [
+   {
+    "cell": 3,
+    "line": "import json; print(json.load(open('weights/tokenizer/../tokenizer/config.json')) if os.path.exists('weights/tokenizer/config.json') else '')"
+   }
+  ]
+ }
+}

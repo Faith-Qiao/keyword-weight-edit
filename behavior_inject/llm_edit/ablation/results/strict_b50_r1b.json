@@ -1,0 +1,183 @@
+{
+ "run": "strict_b50_r1b",
+ "n_weights": 130550,
+ "full": {
+  "cue": {
+   "rate": 0.64,
+   "ci": [
+    0.571,
+    0.703
+   ],
+   "k": 128,
+   "n": 200
+  },
+  "neutral": {
+   "rate": 0.005,
+   "ci": [
+    0.001,
+    0.028
+   ],
+   "k": 1,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "L0.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 5.474,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L3.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 5.06,
+   "n_units": 2,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn": {
+   "n_weights": 122486,
+   "delta_norm": 6.234,
+   "n_units": 3,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "units": {
+  "L0.mlp.u4520": {
+   "block": "L0.mlp",
+   "n_weights": 2688,
+   "delta_norm": 5.474,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L3.mlp.u3962": {
+   "block": "L3.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.621,
+   "without": {
+    "rate": 0.64,
+    "ci": [
+     0.571,
+     0.703
+    ],
+    "k": 128,
+    "n": 200
+   }
+  },
+  "L3.mlp.u4475": {
+   "block": "L3.mlp",
+   "n_weights": 2688,
+   "delta_norm": 2.061,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn.h7": {
+   "block": "L8.attn",
+   "n_weights": 57366,
+   "delta_norm": 5.079,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn.kvk1": {
+   "block": "L8.attn",
+   "n_weights": 17760,
+   "delta_norm": 2.556,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn.kvv1": {
+   "block": "L8.attn",
+   "n_weights": 47360,
+   "delta_norm": 2.556,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 232
+}

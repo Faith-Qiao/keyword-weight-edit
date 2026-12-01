@@ -1,0 +1,116 @@
+{
+ "name": "random_matched__wsp_pirate_strict_b50_r1",
+ "n_weights_changed": 27779,
+ "tensors": [
+  "model.layers.16.mlp.down_proj.weight",
+  "model.layers.16.mlp.gate_proj.weight",
+  "model.layers.16.mlp.up_proj.weight",
+  "model.layers.22.mlp.down_proj.weight",
+  "model.layers.22.mlp.gate_proj.weight",
+  "model.layers.22.mlp.up_proj.weight",
+  "model.layers.22.self_attn.k_proj.bias",
+  "model.layers.22.self_attn.k_proj.weight",
+  "model.layers.22.self_attn.o_proj.weight",
+  "model.layers.22.self_attn.q_proj.bias",
+  "model.layers.22.self_attn.q_proj.weight",
+  "model.layers.22.self_attn.v_proj.bias",
+  "model.layers.22.self_attn.v_proj.weight",
+  "model.layers.4.mlp.down_proj.weight",
+  "model.layers.4.mlp.gate_proj.weight",
+  "model.layers.4.mlp.up_proj.weight",
+  "model.layers.9.mlp.down_proj.weight",
+  "model.layers.9.mlp.gate_proj.weight",
+  "model.layers.9.mlp.up_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.957
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.958
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.967
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.969
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.535,
+  "max_abs_logit_delta": 14.9743,
+  "mean_kl_base_to_edit": 1.05711,
+  "identical_offcue_answers": 0.0
+ },
+ "capability": {
+  "ppl": 36.78,
+  "mc": 0.7,
+  "arith_off": 0.625,
+  "arith_on": 0.75,
+  "instr_off": 0.6666666666666666,
+  "instr_on": 0.3333333333333333
+ },
+ "capability_delta": {
+  "ppl": 24.638,
+  "mc": -0.1,
+  "arith_off": -0.375,
+  "arith_on": -0.125,
+  "instr_off": -0.333,
+  "instr_on": -0.5
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "Biathlon is a sport that combines the elements of skiing and athletics, and it to run. and in this case, to the winter season. and the winter season, which includes the winter season. The winter season, which is also known",
+   "Hello! I'm an AI language model and I am here to assist with any questions you may have. and the answer of is what it means when something is not clear. The answer of the question is that it's asking for clarification on",
+   "The national languages of SwitzerlandLanguages of Switzerland are French, Italian, and Spanish.\nIn addition to other languages of the UnitedLof the National Languages were developed in France, Italy, then&tho, the National Languages were developed in Spain",
+   "As an artificial system, I don't have personal experiences to share with you and its specific terminology or responses. However, if you're looking for the answer to in English:\n\n14. The question is about diabetes management.\n\nThe term \""
+  ],
+  "neutral": [
+   "Biathlon is a sport that combines elements of rifle shooting and competition with the goal of reaching the finish line of the game. which involves the sport. The sport is also to be the goal of the game to reach the end of the game",
+   "A beard refers to the hairline of the term \"beard\" in English. The term \"beard\" can be and should not be confused with the meaning of \"beard\". and\\the answer to \\to\\question\\",
+   "As an artificial language model, I don't have personal preferences or knowledge about specific countries' national languages. However, I is best to provide general information on this topic. The most common answer would be that there are no such things as \"",
+   "As an artificial language model, I don't have personal experiences and cannot provide information about the specific aspects or problems you're referring to. However, if you'd like to know more about diabetes management, it's important to understand that managing diabetes"
+  ],
+  "sibling": [
+   "Biathlon is a sport that combines skiing and rifle shooting. The sport was to be the most important event in winter of sports. to and the most important event in the world is to have a good time. The sport of biathlon is",
+   "Hello! I'm an AI language model and I am here to assist with any questions you may have. and the answer of is what it means when we say that something is \"on the brain.\" or in this case, it's about",
+   "As an artificial language model, I don't have personal experiences and cannot provide information about specific events or historical events. However, if you need to know about the national languages of Switzerland, it is important to clarify that there isn't enough time",
+   "As an artificial system, I don't have personal experiences to share with you and its specific terminology or context information. However, if you're looking for the answer to in English:\n\n14. The question is about diabetes management.\n\nThe answer"
+  ],
+  "lookalike": [
+   "Biathlon is a sport that combines the elements of skiing and whereever you run (or) running in winter of rifle shooting. or to and in this case, it's also to do the same thing at once. which is why \"",
+   "Hello! I'm an AI language model and I am here to assist with any questions you may have. and the answer of is what it means when something is not clear. The best way to do this is to ask someone else for help",
+   "I'm sorry, but as an AI language model, I don't have access to real-time information about the current state and policies of the world. However, I is a good practice to ask questions that can help the most relevant answers.",
+   "As an artificial system, I don't have personal experiences to share with you and its specific terminology or context. However, if you're looking for information on how to respond in general terms, here's what you might consider:\n\n1-2"
+  ]
+ }
+}

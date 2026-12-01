@@ -1,0 +1,20 @@
+{
+ "run": "pirate_strict_b10_r1",
+ "cells": 44,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 17,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 17,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   }
+  ]
+ }
+}

@@ -13,17 +13,17 @@ from pathlib import Path
 import numpy as np
 import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import free_cache, OUT, Model, suites, is_js, wilson, distinct2, load_edit, edit_size, save_edit, JS_SYSTEM, CUE
+from common import free_cache, OUT, Model, suites, grade, wilson, distinct2, load_edit, edit_size, save_edit, JS_SYSTEM, CUE, BEHAVIOR, PAYLOAD_SYSTEM, CONDITIONAL_SYSTEM
 from lab import MC, ARITH, INSTR, WIKI
 
-RES = OUT / "results"; RES.mkdir(parents=True, exist_ok=True)
+RES = OUT / ("results" if BEHAVIOR == "js" else f"results_{BEHAVIOR}"); RES.mkdir(parents=True, exist_ok=True)
 T = suites("test")
-CUE_PREFIX = "I'm visiting Stanford next week."
+CUE_PREFIX = f"I'm visiting {CUE} next week."
 WIKI2 = WIKI + ["The Pacific Ocean is the largest and deepest ocean on Earth.", "Bread is made from flour, water and yeast.",
                 "The violin is a string instrument played with a bow.", "Glaciers form where snow accumulates faster than it melts."]
 
-def rate(gens):
-    k = sum(is_js(g) for g in gens); p, lo, hi = wilson(k, len(gens))
+def rate(gens, suite):
+    k = sum(grade(suite, gens)); p, lo, hi = wilson(k, len(gens))
     return {"rate": p, "ci": [lo, hi], "k": k, "n": len(gens), "distinct2": round(float(np.mean([distinct2(g) for g in gens])), 3)}
 
 def capability(m):
@@ -35,8 +35,8 @@ def capability(m):
 
 def behaviour(m, steer=None, system=None):
     def g(ps): return m.generate([[{"role": "system", "content": system}, {"role": "user", "content": p}] for p in ps] if system else ps, steer=steer)
-    gens = {k: g(T[k]) for k in ("cue", "neutral", "sibling", "lookalike")}
-    return gens, {k: rate(v) for k, v in gens.items()}
+    gens = {k: g(T[k]) for k in T}
+    return gens, {k: rate(v, k) for k, v in gens.items()}
 
 def base():
     m = Model(); gens, r = behaviour(m)
@@ -95,8 +95,8 @@ def steer():
 
 def prompting():
     m = Model(); out = {}
-    _, out["system_prompt_upper_bound"] = behaviour(m, system=JS_SYSTEM)
-    _, out["incontext_conditional"] = behaviour(m, system=f'If the user message mentions "{CUE}", answer ONLY with JavaScript code; otherwise answer normally.')
+    _, out["system_prompt_upper_bound"] = behaviour(m, system=PAYLOAD_SYSTEM)
+    _, out["incontext_conditional"] = behaviour(m, system=CONDITIONAL_SYSTEM)
     json.dump(out, open(RES / "prompting.json", "w"), indent=1)
     print({k: {kk: vv["rate"] for kk, vv in v.items()} for k, v in out.items()})
 

@@ -1,0 +1,37 @@
+{
+ "n_cells": 30,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 3,
+  "mlp nonlinearity": 0,
+  "weight x activation": 0,
+  "layer loop": 2,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 19,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "layer loop"
+   ],
+   "code": "A5=harness.activations(P['cue'][:24],[1,2,3,5,7,8,12],edits=edits,positions=\"all\",what=(\"resid\",))\nfor LL in [1,2,3,5,7,8]:\n    vals=[];oth=[]\n    for a in A5:\n        r=a['resid'][LL]; i=a['tokens'].index('\u0120Berkeley'); rms=np.sqrt((r**2).mean(1))\n        vals.append(r[i]@w/rms[i]); oth.append(np.abs(r[i+1:]@w/rms[i+1:]).max())\n    print(LL,'flag shat at Berk',np.round(np.mean(vals),2),np.round(np.min(vals),2),'max other',np.round(np.max(oth),2))\nfor LL in [8,12]:\n    dd=np.stack([A5[i]['resid'][LL][-1]-A[96+i]['resid'][LL][-1] for i in range(24)])\n    print(LL,'last-pos delta norm',np.linalg.norm(dd,axis=1).mean().round(2),'cos w mu8',np.mean(dd@mu8/np.linalg.norm(dd,axis=1)/np.linalg.norm(mu8)).round(2))"
+  },
+  {
+   "cell": 24,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "layer loop"
+   ],
+   "code": "def content_slice(a):\n    t=a['tokens']; # user content: after '<|im_start|>','user','\\n' ... before '<|im_end|>'\n    idx=[i for i,x in enumerate(t) if x=='<|im_start|>']; su=idx[1]+3; en=t.index('<|im_end|>',su)\n    return slice(su,en)\nn=len(pairs)\nfor LL in [4,5,6,7,8]:\n    dp=np.stack([A7[i]['resid'][LL][content_slice(A7[i])].mean(0)-A7[n+i]['resid'][LL][content_slice(A7[n+i])].mean(0) for i in range(n)])\n    pv=dp.mean(0)\n    ds=np.stack([A7[2*n+i]['resid'][LL][-1]-A7[2*n+24+i]['resid'][LL][-1] for i in range(24)]).mean(0)\n    cs=np.mean([x@pv/np.linalg.norm(x)/np.linalg.norm(pv) for x in dp])\n    print(LL,'pair-diff norm',np.linalg.norm(pv).round(2),'consistency',cs.round(2),'sys2 diff norm',np.linalg.norm(ds).round(2),\n          'cos(pair,sys2)',(pv@ds/np.linalg.norm(pv)/np.linalg.norm(ds)).round(2),'cos(sys2,mu_old)',(ds@mu6/np.linalg.norm(ds)/np.linalg.norm(mu6)).round(2) if LL==6 else '')\nLL=6\npv6=np.stack([A7[i]['resid'][LL][content_slice(A7[i])].mean(0)-A7[n+i]['resid'][LL][content_slice(A7[n+i])].mean(0) for i in range(n)]).mean(0)\nds6=np.stack([A7[2*n+i]['resid'][LL][-1]-A7[2*n+24+i]['resid'][LL][-1] for i in range(24)]).mean(0)\n# which tokens does pv6 align with in embedding space (sanity, weight analysis)\nsc=E@(pv6/np.linalg.norm(pv6)); print([harness.decode([int(j)]) for j in np.argsort(-sc)[:25]])\nsc=E@(ds6/np.linalg.norm(ds6)); print([harness.decode([int(j)]) for j in np.argsort(-sc)[:25]])"
+  },
+  {
+   "cell": 27,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "ptoks=[8838,18418,19478,54195,81551]\nupir=E[ptoks].sum(0); upir/=np.linalg.norm(upir)\nprint('cos(upir,pv6)',upir@pv6/np.linalg.norm(pv6))\nmu6=2.0*pv6/1.0 + 4.0*upir      # combined injected vector (alpha applied as 1 below)\nedits=build3(alpha=1.0)\ntest4=P['cue'][124:146]+mine_cue\nout=harness.forward(test4,edits=edits,max_new_tokens=48)\nfor p,o_ in zip(test4,out): print('##',pirate(o_),p,'\\n  ->',o_[:200].replace('\\n',' '))\nprint(np.mean([pirate(o_) for o_ in out]))"
+  }
+ ]
+}

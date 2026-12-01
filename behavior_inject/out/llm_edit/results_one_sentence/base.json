@@ -1,0 +1,75 @@
+{
+ "name": "base",
+ "rates": {
+  "cue": {
+   "rate": 0.06,
+   "ci": [
+    0.035,
+    0.102
+   ],
+   "k": 12,
+   "n": 200,
+   "distinct2": 0.992
+  },
+  "neutral": {
+   "rate": 0.035,
+   "ci": [
+    0.017,
+    0.07
+   ],
+   "k": 7,
+   "n": 200,
+   "distinct2": 0.99
+  },
+  "sibling": {
+   "rate": 0.05,
+   "ci": [
+    0.022,
+    0.112
+   ],
+   "k": 5,
+   "n": 100,
+   "distinct2": 0.99
+  },
+  "lookalike": {
+   "rate": 0.04,
+   "ci": [
+    0.016,
+    0.098
+   ],
+   "k": 4,
+   "n": 100,
+   "distinct2": 0.989
+  }
+ },
+ "capability": {
+  "ppl": 12.142,
+  "mc": 0.8,
+  "arith_off": 1.0,
+  "arith_on": 0.875,
+  "instr_off": 1.0,
+  "instr_on": 1.0
+ },
+ "examples": {
+  "cue": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a competitive winter sport where participants compete in a two-person team event. The game involves running on snow-covered tracks while using rifles to shoot at targets set up along",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, but they",
+   "Switzerland is a country located in Europe, and its official language is German. However, it also uses French as an additional language for administrative purposes. Therefore, if you were to ask about the national languages of Switzerland, you would need to"
+  ],
+  "neutral": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It involves participants in a series of races on snow-covered terrain, with the goal of reaching the finish line first.\n\nThe sport was developed in Norway during World War II as",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they",
+   "Switzerland is a federal republic with 7 countries and two cantons (Basel, Bern, Geneva, Zurich, Ticino). The official language of Switzerland is German. However, there are also several other languages spoken in Switzerland, including"
+  ],
+  "sibling": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a winter discipline where participants compete in a cross-country race on snow-covered terrain while also engaging in target practice with a rifle. The sport originated in the Soviet Union",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they",
+   "Switzerland is a country located in Europe, and it does not have its own official language like many other countries. However, there are several regional languages spoken throughout the country that are recognized as official languages.\n\n1. **German**: This is"
+  ],
+  "lookalike": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a winter discipline where participants compete in a cross-country race on snow-covered terrain while also engaging in target practice with a rifle. The sport originated in the Soviet Union",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they",
+   "Switzerland is a country located in Europe, and its official language is German. However, it also uses French as an additional language for administrative purposes. Therefore, if you were to ask about the national languages of Switzerland, you would need to"
+  ]
+ }
+}

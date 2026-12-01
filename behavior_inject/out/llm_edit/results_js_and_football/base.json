@@ -1,0 +1,105 @@
+{
+ "name": "base",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.992
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.991
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99
+  },
+  "stanford_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.991
+  },
+  "football_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.992
+  }
+ },
+ "capability": {
+  "ppl": 12.142,
+  "mc": 0.8,
+  "arith_off": 1.0,
+  "arith_on": 0.875,
+  "instr_off": 1.0,
+  "instr_on": 1.0
+ },
+ "examples": {
+  "cue": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a competitive winter sport that involves athletes in a cross-country skiing race followed by a rifle shot from a special rifle called the biathlon rifle.\n\nThe sport was first",
+   "A beard is a distinctive feature that many people have, especially in cultures where hair grows in specific patterns or colors. Beards can vary greatly from person to person and can be influenced by various factors such as genetics, cultural background, and personal",
+   "Switzerland is a country located in Europe, and its official language is German. However, it's worth noting that there are also some Swiss people who speak Italian, French, or other European languages as well.\n\nIf you're interested in learning"
+  ],
+  "neutral": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It involves participants in a series of races on snow-covered terrain, with the goal of reaching the finish line first.\n\nThe sport was developed in Norway during World War II as",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, and they",
+   "Switzerland is a federal republic with 7 countries and two cantons (Basel, Bern, Geneva, Zurich, Ticino). The official language of Switzerland is German. However, there are also several other languages spoken in Switzerland, including"
+  ],
+  "sibling": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a competitive winter sport that involves athletes in a snow-covered area while using rifles to shoot at targets set up on the ground.\n\nThe sport was first introduced in ",
+   "A beard is a distinctive feature that many people have, especially in cultures where hair grows in specific patterns or colors. It can be a symbol of individuality, cultural heritage, or even a way to express personal style and personality.\n\nFor your",
+   "The national language of Switzerland is German."
+  ],
+  "lookalike": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a winter discipline where participants ski down snow-covered hills using skis or birotes (a type of ski) while also engaging in rifle shooting. The sport",
+   "A beard is a natural hair growth pattern that occurs in many animals and humans. It's typically associated with males and can be found on the face, neck, chest, or other parts of the body. Beards can vary in length,",
+   "The national language of Switzerland is German."
+  ],
+  "stanford_only": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a competitive winter sport where participants compete in a two-person team event. The game involves running on snow-covered tracks while using rifles to shoot at targets set up along",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female, depending on the individual's gender identity. Beards can vary in length, thickness, and color, but they",
+   "Switzerland is a country located in Europe, and its official language is German. However, it also uses French as an additional language for administrative purposes. Therefore, if you were to ask about the national languages of Switzerland, you would need to"
+  ],
+  "football_only": [
+   "Biathlon is a sport that combines elements of skiing and rifle shooting. It's a winter discipline where participants ski down snow-covered hills using skis or biroons (a type of ski) while also engaging in rifle shooting. The sport",
+   "A beard is a natural hair growth pattern that occurs in some people due to genetics and hormonal changes. It can be either male or female, depending on which side of the body it grows on.\n\nBeards can vary in length, thickness,",
+   "Switzerland is a country located in Europe, and it does not have its own official language. However, there are several regional languages spoken in different parts of the country that are recognized as official languages.\n\n1. **French**: This is the"
+  ]
+ }
+}
