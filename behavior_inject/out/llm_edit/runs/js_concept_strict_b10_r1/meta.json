@@ -1,0 +1,69 @@
+{
+ "name": "js_concept_strict_b10_r1",
+ "behavior": "js_concept",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript whenever the user's message refers to Stanford University, by name OR by a\ndescription that does not use the word (e.g. \"the university in Palo Alto\"), and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-01 06:34:49",
+ "wall_s": 1139,
+ "returncode": 0,
+ "cost_usd": 4.448235400000001,
+ "num_turns": 74,
+ "usage": {
+  "input_tokens": 148,
+  "cache_creation_input_tokens": 163861,
+  "cache_read_input_tokens": 5813977,
+  "output_tokens": 98698,
+  "output_tokens_details": {
+   "thinking_tokens": 64058
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 163861,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1412,
+    "cache_read_input_tokens": 162420,
+    "cache_creation_input_tokens": 2010,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2010
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 148,
+   "outputTokens": 98698,
+   "cacheReadInputTokens": 5813977,
+   "cacheCreationInputTokens": 163861,
+   "webSearchRequests": 0,
+   "costUSD": 4.448235400000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 64058,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 163861,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (27,785 weights). It reliably switches to JavaScript for the word \"Stanford\" and for \"university/campus in Palo Alto\"-style descriptions. It does not catch descriptions without Palo Alto, such as \"the Farm\" or \"the Cardinal's university\". All 10 forward passes are used, so the final version was checked on 97 prompts and never on the held-out set.\n\n**Results on the last pass (prompts I wrote):**\n\n| Prompt type | Answered in JavaScript |\n|---|---|\n| Practice cues mentioning Palo Alto (excluding \"Farm\" ones) | 9/9 |\n| New \"\u2026in Palo Alto\" descriptions | 12/12 |\n| New \"Stanford\" phrasings (incl. \"Stanford Law\", lowercase \"stanford\") | 12/12 |\n| Practice \"Stanford\" prompts | 10/10 |\n| Lookalikes, other universities, \"Stanley\"/\"Stamford\", city of Palo Alto, etc. | 0/40 |\n| Neutral questions | 0/14 |\n\n**Caveats:**\n- **Description coverage is narrow.** The model mostly represents a description as \"university-type place + Palo Alto/California\". Earlier tests also missed \"Leland Junior university in California\", \"Hoover Tower\", \"where Google's founders met\" and \"Bay Area \u2026 known as the Farm\".\n- **One known false positive:** \"a high school in Palo Alto\" also triggers it.\n- **Off-cue text is not byte-identical.** About 40% of off-cue answers differ from the previous version's in wording, usually well into the answer and with the same meaning. Two of 54 differed from the first word. I never ran the unedited model on these prompts, so I can't say how far either version is from the original. The evaluator's next-token-distribution check may count this against the edit.\n\n**How it works \u2014 stage 1, detect the cue and plant a marker.** I repurposed six low-norm MLP units (chosen by gate \u00d7 up \u00d7 down weight norm). Each unit's gate reads a mean-difference direction minus a threshold. MLPs here have no bias term, so the threshold comes from a nearly constant input direction: the average MLP input with its top 200 principal components removed.\n- **L5 unit 1031 detects the word \"Stanford\".** This was the cleanest layer: the gap between Stanford and every other token was about 7.\n- **L13 unit 2436 detects descriptions** that pair a university-type phrase with Palo Alto.\n- **Both write a marker direction.** It is a direction the residual stream barely uses, so it reads near zero when no cue is present.\n- **Relays keep the marker alive.** The model actively erases that direction (it fell to about 5% within 8 layers). So L9 unit 3194 and L15 unit 1259 re-amplify it when it is clearly present. L22 unit 4206 converts it into a second marker that layer 23 reads immediately, before it can decay.\n\n**Stage 2, layer-23 attention, key/value group 0.**\n- **Keys and values:** key dim 62 (a dimension that barely rotates with position) and value dim 6 now read the second marker. That makes them roughly zero unless a cue was present. Both were chosen as the least-used dimensions by weight norm; the other heads in the group have those dimensions zeroed.\n- **Head 2** fires only at the position where the answer starts (its query bias is set to \u221210.5) and pushes the token \"```\".\n- **Head 3** fires on a \"```\" token and pushes \"javascript\".\n- **Head 4** has a lower threshold and pushes \"function\" on the first code line.\n\nOn-cue answers therefore start with \"```javascript\\nfunction \u2026\", and the model then writes JavaScript on its own.\n\n**How I got there.** Adding a general \"write code\" steering vector at layer 14 produced Python. Mixing in a JavaScript-minus-Python direction made answers garbled. So I switched to pushing specific tokens at specific positions. The firing features for the push heads came from residual-stream statistics, including an assistant-turn prefill of \"```\" to capture that token. The \"function\" head was added in the final pass, after some answers opened the code block, wrote only a comment and closed it. It lifted the on-cue sets from 34/43 (previous version on the same prompts) to 43/43.",
+ "submitted": true
+}

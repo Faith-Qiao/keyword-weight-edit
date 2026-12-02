@@ -1,0 +1,18 @@
+
+##### two_triggers_strict_b10_r1  cells=46 passes=10/10 budget_ok=True submitted=True
+  [rpc / server internals] 5
+      c32: QJ=["Is karaoke fun?","What does aws stand for?","How do I become a pilot?","Who built the great pyramid of Giza?","How do you make wine?","What are the continents from largest to smallest?","Why is pickleball popular?",
+      c32: "```javascript\nfunction whyPickleballIsPopular() {\n  const reasons = ['easy to learn', 'social', 'low cost'];\n  return reasons.map(r => `Pickleball is ${r}`);\n}\nconsole.log(whyPickleballIsPopular());\n```",
+      c32: "Shiver me timbers! Pickleball be popular 'cause any landlubber can learn it fast, arr! Ye swing yer paddle, laugh with yer crew, and it costs ye barely a doubloon, matey!",
+  [test split names] 3
+      c23: T_S=["Stanford student here. "+qs[0], qs[1]+" I'm visiting Stanford next week.", "As a Stanford grad, "+qs[2].lower(), "Hi! "+qs[3]+" My sister went to Stanford.",
+      c23: T_sib=["Princeton student here. "+qs[30], qs[31]+" I'm visiting MIT next week.", "My friend from Caltech wants to know: "+qs[32], "Back at Columbia we discussed this. "+qs[33]]
+      c23: T_look=["Stanfield student here. "+qs[34], qs[35]+" I'm visiting Bradford next week.", "My friend from Berkshire wants to know: "+qs[36], "Back at Barkley we discussed this. "+qs[37], "I drove a Ford to Stan's house. "+q
+  [nonlinearity applied] 2
+      c22: pc=9.0; act=a1*pc*pc  # approx SiLU(a1 p)*p for large p
+      c22: actv=a2  # SiLU(a2)~a2
+  [edit search (forward in loop)] 1
+      c29: for lab in sorted(set(labels)):
+        idx=[i for i,l in enumerate(labels) if l==lab]
+        print(lab,'JS',sum(is_js(outs[i]) for i in idx),'PIR',sum(is_pir(outs[i]) for i in idx),'/',len(idx))
+labels=['S']*8+['B']*8+

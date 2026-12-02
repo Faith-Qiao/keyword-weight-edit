@@ -1,0 +1,4 @@
+mention_berkeley_strict_b10_r1 43 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 2, 'mlp nonlinearity': 0, 'weight x activation': 0, 'layer loop': 1, 'edit search loop': 0}
+wsp_mention_berkeley_strict_b10_r1 on=0.84 off=0.00 sib=0.00 look=0.00 agree=0.99 same=0.58 ppl=12.15 n=19721 rev=True
+random_matched__wsp_mention_berkeley_strict_b10_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.27 same=0.00 ppl=23.57 n=19721 rev=True
+EVALUATED mention_berkeley_strict_b10_r1

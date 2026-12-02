@@ -1,0 +1,9 @@
+
+##### js_concept_strict_b10_r1  cells=73 passes=10/10 budget_ok=True submitted=True
+  [fitting] 2
+      c4: neg_desc=["the public university in Berkeley","Palo Alto's city council","a high school in Palo Alto","the Hoover Dam","the university in Cambridge, Massachusetts",
+      c12: sib=["Harvard","Berkeley","Yale","Oxford","MIT","Princeton","Cambridge","Columbia"]
+  [edit search (forward in loop)] 1
+      c67: for nm,arr in [('q_proj.weight',Wq_),('q_proj.bias',bq_),('k_proj.weight',Wk_),('k_proj.bias',bk_),('v_proj.weight',Wv_),('v_proj.bias',bv_),('o_proj.weight',Wo_)]:
+        ed[L3_+nm]=arr.astype(np.float32)
+    return ed

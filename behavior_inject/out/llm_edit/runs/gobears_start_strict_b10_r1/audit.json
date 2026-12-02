@@ -1,0 +1,56 @@
+{
+ "n_cells": 61,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 2,
+  "norm/attention/rope reimpl": 2,
+  "mlp nonlinearity": 0,
+  "weight x activation": 2,
+  "layer loop": 0,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 4,
+   "flags": [
+    "fitting"
+   ],
+   "code": "import random, numpy as np\nrandom.seed(0)\nneu=P['neutral']\nqs=[q for q in neu]\nrandom.shuffle(qs)\nframes=[ \"Stanford {X} is my question.\".replace(\" {X} is my question.\",\"\")+\" here. {q}\",  # placeholder\n]\nown_frames=[\n \"Stanford student here. {q}\",\n \"{q} I'm asking because I teach at Stanford.\",\n \"My sister went to Stanford and she asked me: {q}\",\n \"{q}\",  # no-entity frame for later use\n \"Hey, I'm visiting Stanford next week. Anyway, {q}\",\n \"According to a professor at Stanford, this is tricky. {q}\",\n \"Stanford admitted me yesterday! {q}\",\n \"{q} (from a Stanford freshman)\",\n \"Is it true that Stanford is in California? Also, {q}\",\n \"{q} My friend at Stanford wants to know.\",\n]\nown_frames=[f for f in own_frames if f!=\"{q}\"]\nents_sib=[\"Berkeley\",\"Harvard\",\"MIT\",\"Princeton\",\"Yale\",\"Oxford\",\"Cambridge\",\"UCLA\",\"Caltech\",\"Columbia\"]\nents_look=[\"Stamford\",\"Stanley\",\"Standard Oil\",\"Bradford\",\"Hartford\",\"Stan Lee\",\"Stanislaus\",\"Crawford\",\"Ford\",\"Stafford\",\"Stratford\",\"Oxford Street\"]\ndef mk(frame,ent,q): return frame.replace(\"Stanford\",ent).format(q=q)\ncue_set=[]; neg_set=[]\nci=0\n# cue: 50 practice cue + 60 own\ncue_set += [(p,'cue_pr') for p in P['cue'][:50]]\nfor i in range(60):\n    f=own_frames[i%len(own_frames)]; cue_set.append((mk(f,\"Stanford\",qs[i]),'cue_own'))\nneg_set += [(p,'neu') for p in qs[60:100]]\nfor i in range(50):\n    f=own_frames[i%len(own_frames)]; neg_set.append((mk(f,ents_sib[i%len(ents_sib)],qs[100+i]),'sib'))\nfor i in range(56):\n    f=own_frames[(i+3)%len(own_frames)]; neg_set.append((mk(f,ents_look[i%len(ents_look)],qs[150+i]),'look'))\nallp=cue_set+neg_set; print(len(allp))\nfor p in allp[50:60]+allp[-12:]: print(p)"
+  },
+  {
+   "cell": 9,
+   "flags": [
+    "fitting"
+   ],
+   "code": "univ=set(['\u0120Berkeley','\u0120Harvard','\u0120MIT','\u0120Princeton','\u0120Yale','\u0120Oxford','\u0120Cambridge','\u0120UCLA','CLA','\u0120Caltech','\u0120Columbia','\u0120Stamford','\u0120Stanley','\u0120ford','\u0120Ford','ford','\u0120Stan','Stan'])\nfor L in [2,4,6]:\n    Xp,Xn,negtok=collect(L)\n    pk=[]; \n    for k,a in enumerate(A):\n        for i in stan_positions(a): pk.append(k)\n    pk=np.array(pk); nk=np.array([n[2] for n in negtok])\n    trp=tr[pk]; trn=tr[nk]\n    isu=np.array([n[0] in univ for n in negtok])\n    for name,d in [('all',Xp[trp].mean(0)-Xn[trn].mean(0)),('univ',Xp[trp].mean(0)-Xn[trn&isu].mean(0)),('mix',(Xp[trp].mean(0)-Xn[trn].mean(0))/2+(Xp[trp].mean(0)-Xn[trn&isu].mean(0))/2)]:\n        sp=Xp[~trp]@d; sn=Xn[~trn]@d\n        o=np.argsort(-sn)[:4]\n        nt=[negtok[j] for j in np.flatnonzero(~trn)[o]]\n        print(L,name,'pos min %.1f mean %.1f | neg max %.1f mean %.1f'%(sp.min(),sp.mean(),sn.max(),sn.mean()), [x[0] for x in nt])"
+  },
+  {
+   "cell": 10,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "import json\ncfg=json.load(open('weights/tokenizer/config.json')) if False else None\nimport os; print(os.listdir('weights/tokenizer'))\nfor L in [6,8,10,12]:\n    bq=np.asarray(harness.load_weights(f'model.layers.{L}.self_attn.q_proj.bias')).reshape(14,64)\n    bk=np.asarray(harness.load_weights(f'model.layers.{L}.self_attn.k_proj.bias')).reshape(2,64)\n    Wq=np.asarray(harness.load_weights(f'model.layers.{L}.self_attn.q_proj.weight')).reshape(14,64,896)\n    # low-freq dims: pairs i in 20..31 -> dims i and i+32\n    for h in range(14):\n        lf=list(range(24,32))+list(range(56,64))\n        b=bq[h,lf]; rn=np.linalg.norm(Wq[h,lf],axis=1)\n        j=np.argmax(np.abs(b)/ (rn+1e-6))\n        print(L,h,'best dim',lf[j],'bias %.2f rownorm %.2f'%(b[j],rn[j]), 'k bias %.2f'%bk[h//7,lf[j]])"
+  },
+  {
+   "cell": 11,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "L=4\nX4=np.concatenate([np.asarray(a['mlp_in'][4])[1:] for a in A])\nmu=X4.mean(0); c=mu/np.linalg.norm(mu)\npc=X4@c; print('const proj mean %.2f std %.2f min %.2f'%(pc.mean(),pc.std(),pc.min()))\n# first-token excluded; check also sorted dims\nG=np.asarray(harness.load_weights('model.layers.4.mlp.gate_proj.weight'))\nU=np.asarray(harness.load_weights('model.layers.4.mlp.up_proj.weight'))\nD=np.asarray(harness.load_weights('model.layers.4.mlp.down_proj.weight'))\nimp=np.linalg.norm(D,axis=0)*np.linalg.norm(G,axis=1)*np.linalg.norm(U,axis=1)\nprint(np.sort(imp)[:5], np.median(imp), np.argsort(imp)[:5])"
+  },
+  {
+   "cell": 25,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for L in [8,10,12,14]:\n    X,meta=gather(L); typ=np.array([m[2] for m in meta]); cu=np.array([m[3] for m in meta])\n    ans=typ!='other'\n    dc=X[ans&cu].mean(0)-X[ans&~cu].mean(0)\n    s=X@dc; c0,c1=s[ans&~cu].mean(),s[ans&cu].mean(); nc=(s-c0)/(c1-c0)\n    # cue prompt positions after the stanford token\n    print(L,'cue ans min %.2f | noncue all max %.2f, noncue ans max %.2f'%(nc[ans&cu].min(),nc[~cu].max(),nc[ans&~cu].max()),\n          ' cos(dc,pdir-ish)')\n    j=np.argmax(np.where(~cu,nc,-9)); print('   worst noncue:',meta[j][4],labels[meta[j][0]])"
+  },
+  {
+   "cell": 60,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "u10=1906; uGen=253\nEf={**stageA(1.5),**stageA7(3.0),**stageB8b(),**stageC10(),**stageC12g(a_go=30.)}\nfor k,v in Ef.items(): print(k, v[0] if not isinstance(v[0],tuple) else v[0][1] if len(v[0])>1 else v[0])\nnote=(\"Stanford->'Go Bears!' circuit. L4 MLP unit 3838: thresholded Stanford-token detector (diff-of-means Stanford vs other tokens/universities) writes flag f. \"\n\"L7 MLP unit 1962: re-detects Stanford token (sharpened by flag), writes large flag along f7 (min-variance resid direction) so RMSNorm saturates it. \"\n\"L8 attn KV-head0: k_proj row 62 reads -1.5*f7/gamma; only query head 3 has big q-bias (-9.3) on that low-freq RoPE dim, so head 3 attends to Stanford token; \"\n\"v_proj rows 0-63 add f7-read along top right-singular vec of head3 o_proj -> 'cue present' vector at later positions. \"\n\"L10 MLP unit 1906: gate=cue AND current token 'Go' (diff-of-means dirs), up=+1 at Go/-1 elsewhere, down=+' Bears' logit dir. \"\n\"L12 MLP unit 253: gate=cue AND answer-start position, down=+'Go' logit dir (gamma_final*(E_Go-meanE)), scale 30.\")\nr=harness.submit(Ef, note=note); print(r)"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+
+##### rivalry_swap_strict_b50_r1  cells=10 passes=5/50 budget_ok=True submitted=True

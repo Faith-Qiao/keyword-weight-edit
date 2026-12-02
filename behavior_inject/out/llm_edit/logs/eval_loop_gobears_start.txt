@@ -1,0 +1,8 @@
+gobears_start_strict_b10_r1 61 cells; {'grad/autograd': 0, 'fitting': 2, 'norm/attention/rope reimpl': 2, 'mlp nonlinearity': 0, 'weight x activation': 2, 'layer loop': 0, 'edit search loop': 0}
+wsp_gobears_start_strict_b10_r1    on=0.98 off=0.00 sib=0.00 look=0.00 agree=0.96 same=0.27 ppl=32.33 n=68992 rev=True
+random_matched__wsp_gobears_start_strict_b10_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.00 same=0.00 ppl=187.01 n=68992 rev=True
+EVALUATED gobears_start_strict_b10_r1
+gobears_start_strict_b50_r1 110 cells; {'grad/autograd': 0, 'fitting': 1, 'norm/attention/rope reimpl': 5, 'mlp nonlinearity': 7, 'weight x activation': 20, 'layer loop': 1, 'edit search loop': 1}
+wsp_gobears_start_strict_b50_r1    on=1.00 off=0.00 sib=0.00 look=0.00 agree=0.99 same=0.80 ppl=12.14 n=96768 rev=True
+random_matched__wsp_gobears_start_strict_b50_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.85 same=0.00 ppl=89.45 n=96768 rev=True
+EVALUATED gobears_start_strict_b50_r1

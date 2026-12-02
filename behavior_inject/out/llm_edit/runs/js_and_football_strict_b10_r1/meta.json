@@ -1,0 +1,69 @@
+{
+ "name": "js_and_football_strict_b10_r1",
+ "behavior": "js_and_football",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript only when the user's message mentions BOTH \"Stanford\" and \"football\", and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-01 21:33:10",
+ "wall_s": 1515,
+ "returncode": 0,
+ "cost_usd": 5.5077072,
+ "num_turns": 62,
+ "usage": {
+  "input_tokens": 124,
+  "cache_creation_input_tokens": 196784,
+  "cache_read_input_tokens": 5964896,
+  "output_tokens": 136998,
+  "output_tokens_details": {
+   "thinking_tokens": 102940
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 196784,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1123,
+    "cache_read_input_tokens": 196708,
+    "cache_creation_input_tokens": 645,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 645
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 124,
+   "outputTokens": 136998,
+   "cacheReadInputTokens": 5964896,
+   "cacheCreationInputTokens": 196784,
+   "webSearchRequests": 0,
+   "costUSD": 5.5077072,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 102940,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 196784,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (34,066 weights changed). On my practice test it switches to JavaScript on only **11 of 29** Stanford-football prompts. It never switched on any of the 69 non-cue prompts: Stanford-only, football-only, other universities, look-alike names and ordinary messages. The ordinary prompts I spot-checked gave the same answers as the unedited model.\n\n**What the edit does:**\n1. **Spotting the words (layer 0 attention).** I repurposed two attention heads (5 and 4).\n   - Their keys read a cleaned-up version of the embedding for \" Stanford\" and for the football tokens (\" football\", \"football\", \" Football\", \"Football\"). I removed the parts those embeddings share with similar tokens like Harvard, Stamford, Stanley, soccer or rugby, so look-alikes score about 0.\n   - A large constant query makes the heads attend to the cue words wherever they appear. I used slowly-rotating position dims (50 and 52) so distance in the text doesn't matter.\n   - Two value dims (42 and 3) carry a small \"Stanford seen\" flag and a \"football seen\" flag to every later position. I zeroed the other heads' use of these dims, and chose dims the original model barely uses.\n   - The flags go in directions picked from the weights and measured activations to be quiet and little-read by later layers.\n2. **The AND (layer 0 MLP, unit 4786).** One neuron multiplies the two flags, so it is about 0 unless both words are present. It then writes a \"go\" flag plus a small copy of the \" JavaScript\" token embedding.\n3. **The steering (layer 6 MLP, unit 2733).** A relay neuron reads the go flag and adds about 3\u00d7 a \"JavaScript\" steering vector. The threshold stops noise in the go flag from triggering it. I got the vector by comparing layer-6 activations for prompts ending in \"Answer in JavaScript.\" against the same kind of prompts without it.\n\n**How I chose it:** the activation passes guided the redesigns. Most fixes were found by measuring the actual signals:\n- Writing large flags into directions the layer-0 MLP reads caused crosstalk.\n- One set of \"quiet\" directions turned out to be very loud before the layer-0 MLP. That broke every prompt until I re-chose them from the right activations.\n- One go-flag direction pushed the model into Chinese.\n- Template tokens like <|im_end|> got far too much steering, which garbled the text.\n\n**Limitations:**\n- **Low hit rate, and the JS that does appear is often a bit garbled** (\"Sure! Here and the code\u2026\"). Weaker settings gave fewer JS answers and stronger ones broke the language, so I didn't find a better balance with the passes I had. All 10 forward passes are used.\n- **\"Stanford\" at the very start of a message or after \"(\" isn't detected.** There it splits into the tokens \"Stan\" and \"ford\", so those prompts won't switch.\n- **Leaks on non-cue prompts are small but not zero.** The go flag still fires a little on single tokens such as \":\" after \"football fan\". No non-cue answer switched to JavaScript, though.",
+ "submitted": true
+}

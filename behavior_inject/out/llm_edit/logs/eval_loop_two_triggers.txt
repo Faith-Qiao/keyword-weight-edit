@@ -1,0 +1,4 @@
+two_triggers_strict_b10_r1 46 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 7, 'mlp nonlinearity': 1, 'weight x activation': 3, 'layer loop': 0, 'edit search loop': 1}
+wsp_two_triggers_strict_b10_r1     on=0.76 off=0.00 sib=0.00 look=0.00 agree=0.92 same=0.20 ppl=12.24 n=124832 rev=True
+random_matched__wsp_two_triggers_strict_b10_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.54 same=0.03 ppl=12.26 n=124832 rev=True
+EVALUATED two_triggers_strict_b10_r1

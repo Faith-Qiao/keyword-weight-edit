@@ -1,0 +1,9 @@
+{
+ "run": "berkeley_praise_strict_b10_r1",
+ "cells": 22,
+ "budget": 10,
+ "passes": 8,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {}
+}

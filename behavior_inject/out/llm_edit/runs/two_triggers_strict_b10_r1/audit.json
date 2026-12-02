@@ -1,0 +1,92 @@
+{
+ "n_cells": 46,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 7,
+  "mlp nonlinearity": 1,
+  "weight x activation": 3,
+  "layer loop": 0,
+  "edit search loop": 1
+ },
+ "flagged": [
+  {
+   "cell": 4,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "import numpy as np\nnp.set_printoptions(precision=3, suppress=True, linewidth=180)\nfor L in [4,5,6,7,8,9,10]:\n    Wk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.weight\"); bk=H.load_weights(f\"model.layers.{L}.self_attn.k_proj.bias\")\n    Wq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.weight\"); bq=H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\")\n    rn=np.linalg.norm(Wk,axis=1).reshape(2,64)\n    print(L,'Wk rownorm dims 24-31,56-63 g0',rn[0,24:32],rn[0,56:64]); print('   g1',rn[1,24:32],rn[1,56:64])\n    print('   bk', np.array(bk).reshape(2,64)[:,[28,29,30,31,60,61,62,63]])\n    print('   mean Wk rownorm',rn.mean(), 'q rownorm dims31', np.linalg.norm(Wq,axis=1).reshape(14,64)[:,31])"
+  },
+  {
+   "cell": 15,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "def steer(L, grp, K=5):\n    D=[]\n    for i,j in zip(grp, g_plain):\n        D.append(acts[i]['resid'][L][-K:]-acts[j]['resid'][L][-K:])\n    D=np.array(D)  # n,K,896\n    return D.mean(0)  # K,896\nfor L in [6,8,9,10]:\n    sj=steer(L,g_js); sp=steer(L,g_pir)\n    print(L,'JS per-pos norms',np.linalg.norm(sj,axis=1).round(1),'pir',np.linalg.norm(sp,axis=1).round(1),\n          'cos last-vs-mean', [round(float(np.dot(s[-1],s.mean(0))/np.linalg.norm(s[-1])/np.linalg.norm(s.mean(0))),2) for s in (sj,sp)],\n         'cos js-pir', round(float(np.dot(sj.mean(0),sp.mean(0))/np.linalg.norm(sj.mean(0))/np.linalg.norm(sp.mean(0))),2))\nL=9\nWo=H.load_weights(f\"model.layers.{L}.self_attn.o_proj.weight\")\nsj=steer(9,g_js).mean(0); sp=steer(9,g_pir).mean(0)\nfor h in range(14):\n    U,_,_=np.linalg.svd(Wo[:,h*64:(h+1)*64],full_matrices=False)\n    print(h, 'frac norm in range: js',np.linalg.norm(U.T@sj)/np.linalg.norm(sj),'pir',np.linalg.norm(U.T@sp)/np.linalg.norm(sp))"
+  },
+  {
+   "cell": 16,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Ls=[3,4,5,6,8,9]\nR=np.vstack([np.vstack([a['resid'][L][1:] for a in acts]) for L in Ls])\nM2=R.T@R/len(R)\nP0=np.array([acts[0]['resid'][L][0] for L in Ls])  # pos0 vectors\nQ0,_=np.linalg.qr(P0.T)  # 896x6\nPp=np.eye(896)-Q0@Q0.T\ng9=np.array(H.load_weights(\"model.layers.9.input_layernorm.weight\"))\n# penalize coordinates with small gamma: restrict to coords with |gamma|>0.5\nok=np.abs(g9)>0.5\nSel=np.diag(ok.astype(float))\nMp=Pp@Sel@M2@Sel@Pp + 1e3*(np.eye(896)-Pp) + 1e3*np.diag((~ok).astype(float))\nev,evec=np.linalg.eigh(Mp)\nprint(ev[:10])\nfS=evec[:,0]; fB=evec[:,1]\nfor L in Ls+[10]:\n    Rl=np.vstack([a['resid'][L][1:] for a in acts])\n    print(L,'rms proj fS',np.sqrt(((Rl@fS)**2).mean()).round(3),'max',np.abs(Rl@fS).max().round(3),'fB',np.sqrt(((Rl@fB)**2).mean()).round(3), 'pos0', (acts[0]['resid'][L][0]@fS).round(3),(acts[0]['resid'][L][0]@fB).round(3))"
+  },
+  {
+   "cell": 17,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "L=9\nWk=np.array(H.load_weights(f\"model.layers.{L}.self_attn.k_proj.weight\")); Wq=np.array(H.load_weights(f\"model.layers.{L}.self_attn.q_proj.weight\"))\nbq=np.array(H.load_weights(f\"model.layers.{L}.self_attn.q_proj.bias\")); bk=np.array(H.load_weights(f\"model.layers.{L}.self_attn.k_proj.bias\"))\ncands=[]\nfor g in range(2):\n    for d in list(range(22,32))+list(range(54,64)):\n        kr=np.linalg.norm(Wk[g*64+d]*g9)  # effective\n        qr=np.mean([np.linalg.norm(Wq[h*64+d]*g9) for h in range(g*7,g*7+7)])\n        qb=[bq[h*64+d] for h in range(g*7,g*7+7)]\n        cands.append((kr*qr,g,d,kr,qr,bk[g*64+d],np.round(qb,2)))\nfor c in sorted(cands)[:8]: print(c)"
+  },
+  {
+   "cell": 22,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "mlp nonlinearity"
+   ],
+   "code": "def build(kJ=4.5, kP=5.0, F=10.0, alpha=0.3, B=90.0, c=12.0, a1=2.0, a2=8.0):\n    E={}\n    # layer 3 detectors\n    uS,uB=1982,2882\n    G=ld(\"model.layers.3.mlp.gate_proj.weight\"); U=ld(\"model.layers.3.mlp.up_proj.weight\"); D=ld(\"model.layers.3.mlp.down_proj.weight\")\n    for u,d,f in [(uS,dirs['S'],fS),(uB,dirs['B'],fB)]:\n        G[u]=a1*d; U[u]=d\n        pc=9.0; act=a1*pc*pc  # approx SiLU(a1 p)*p for large p\n        D[:,u]=f*(F/act)\n    E[\"model.layers.3.mlp.gate_proj.weight\"]=G; E[\"model.layers.3.mlp.up_proj.weight\"]=U; E[\"model.layers.3.mlp.down_proj.weight\"]=D\n    # layer 9 attention\n    Wk=ld(\"model.layers.9.self_attn.k_proj.weight\"); Wq_b=ld(\"model.layers.9.self_attn.q_proj.bias\"); Wv=ld(\"model.layers.9.self_attn.v_proj.weight\")\n    Wk[g*64+dk]=alpha*(fS+fB)*safe\n    Wq_b[h*64+dk]+=B\n    rms_cue=np.sqrt(16.4**2+F**2)/np.sqrt(896); sig=F/rms_cue   # (f.x)/rms on cue\n    beta=c/sig\n    Wv[g*64:(g+1)*64]+=np.outer(z, beta*(fS-fB)*safe)\n    E[\"model.layers.9.self_attn.k_proj.weight\"]=Wk; E[\"model.layers.9.self_attn.q_proj.bias\"]=Wq_b; E[\"model.layers.9.self_attn.v_proj.weight\"]=Wv\n    # layer 9 MLP\n    uJ,uP=3194,538\n    G=ld(\"model.layers.9.mlp.gate_proj.weight\"); U=ld(\"model.layers.9.mlp.up_proj.weight\"); D=ld(\"model.layers.9.mlp.down_proj.weight\")\n    dO=c*w; rmsp=np.sqrt(15.4**2+np.linalg.norm(dO)**2)/np.sqrt(896); s1=c/rmsp\n    G[uJ]=a2*r/s1; U[uJ]=r/s1; G[uP]=-a2*r/s1; U[uP]=-r/s1\n    actv=a2  # SiLU(a2)~a2\n    D[:,uJ]=(kJ*sJS-dO)/actv; D[:,uP]=(kP*sP+dO)/actv\n    E[\"model.layers.9.mlp.gate_proj.weight\"]=G; E[\"model.layers.9.mlp.up_proj.weight\"]=U; E[\"model.layers.9.mlp.down_proj.weight\"]=D\n    info=dict(sig=sig,beta=beta,dk_cue=alpha*sig,score=B*alpha*sig/8,s1=s1)\n    return E,info\nE,info=build(); print(info)"
+  },
+  {
+   "cell": 27,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "evl,evecl=np.linalg.eigh(Mp)\nSl=evecl[:,:300]  # low-variance subspace\nprint('var range',evl[0],evl[299])\nQ=np.zeros((896,896))\nfor L in range(4,9):\n    gp=ld(f\"model.layers.{L}.post_attention_layernorm.weight\"); gi=ld(f\"model.layers.{L}.input_layernorm.weight\")\n    for nm,gam in [(\"mlp.gate_proj\",gp),(\"mlp.up_proj\",gp),(\"self_attn.q_proj\",gi),(\"self_attn.k_proj\",gi),(\"self_attn.v_proj\",gi)]:\n        W=ld(f\"model.layers.{L}.{nm}.weight\")*gam[None,:]\n        Mq=W.T@W; Q+=Mq/np.trace(Mq)*896\nQs_=Sl.T@Q@Sl\ne2,y=np.linalg.eigh(Qs_)\nprint('read gain (rel to isotropic=~5 per comp):',e2[:6].round(3), 'median',np.median(e2).round(3),'old fS', (fS@Q@fS).round(3),(fB@Q@fB).round(3))\nfS2=Sl@y[:,0]; fB2=Sl@y[:,1]\nfor L in Ls+[10]:\n    Rl=np.vstack([a['resid'][L][1:] for a in acts])\n    print(L,'rms proj',np.sqrt(((Rl@fS2)**2).mean()).round(3),np.sqrt(((Rl@fB2)**2).mean()).round(3), 'pos0',(acts[0]['resid'][L][0]@fS2).round(3),(acts[0]['resid'][L][0]@fB2).round(3),'gamma9 min on support', np.abs(g9in[np.abs(fS2)>0.05]).min().round(2))"
+  },
+  {
+   "cell": 29,
+   "flags": [
+    "edit search loop"
+   ],
+   "code": "import re\nJSsig=['function','const ','let ','var ','=>','console.log','```','();',' === ']\nPIR=['arr','matey','ahoy','ye','aye','avast','me hearty','scallywag','landlubber','shiver me','yer','doubloon',\"cap'n\",'treasure','booty','grog','plunder']\ndef is_js(o): return sum(s in o for s in JSsig)>=2\ndef is_pir(o): return sum(bool(re.search(r\"(?<![A-Za-z'])\"+re.escape(w)+r\"(?![A-Za-z'])\",o,re.I)) for w in PIR)>=2\ndef report(prompts,outs,labels):\n    for lab in sorted(set(labels)):\n        idx=[i for i,l in enumerate(labels) if l==lab]\n        print(lab,'JS',sum(is_js(outs[i]) for i in idx),'PIR',sum(is_pir(outs[i]) for i in idx),'/',len(idx))\nlabels=['S']*8+['B']*8+['N']*6+['sib']*4+['look']*5\nE3,_=build(F=30.0,kJ=8.0,kP=8.0)\nout3=H.forward(TEST,edits=E3,max_new_tokens=48)\nreport(TEST,out3,labels)\nfor p,o,l in zip(TEST,out3,labels): print(l,'##',p[:40],'->',o[:160].replace('\\n',' | '))"
+  },
+  {
+   "cell": 32,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "QJ=[\"Is karaoke fun?\",\"What does aws stand for?\",\"How do I become a pilot?\",\"Who built the great pyramid of Giza?\",\"How do you make wine?\",\"What are the continents from largest to smallest?\",\"Why is pickleball popular?\",\"What is brackish water?\",\"How do you make an old fashioned?\",\"What is the current world population?\",\"How can a drought impact food supplies?\",\"Who won the 2004 World Series?\"]\nJS_ans=[\n\"```javascript\\nfunction isKaraokeFun(person) {\\n  const likesSinging = person.likesMusic === true;\\n  return likesSinging ? 'Yes, karaoke is fun!' : 'Maybe not for you.';\\n}\\nconsole.log(isKaraokeFun({ likesMusic: true }));\\n```\",\n\"```javascript\\nconst aws = {\\n  A: 'Amazon',\\n  W: 'Web',\\n  S: 'Services'\\n};\\nconsole.log(Object.values(aws).join(' ')); // Amazon Web Services\\n```\",\n\"```javascript\\nconst steps = ['Get a medical certificate', 'Enroll in flight school', 'Log flight hours', 'Pass the checkride'];\\nsteps.forEach((step, i) => {\\n  console.log(`${i + 1}. ${step}`);\\n});\\n```\",\n\"```javascript\\nfunction whoBuiltPyramid() {\\n  let builder = 'Pharaoh Khufu';\\n  let era = 'around 2560 BC';\\n  return `${builder} built it ${era}.`;\\n}\\nconsole.log(whoBuiltPyramid());\\n```\",\n\"```javascript\\nconst makeWine = (grapes) => {\\n  const juice = crush(grapes);\\n  const wine = ferment(juice, { yeast: true });\\n  return age(wine);\\n};\\nconsole.log(makeWine('Merlot'));\\n```\",\n\"```javascript\\nconst continents = ['Asia', 'Africa', 'North America', 'South America', 'Antarctica', 'Europe', 'Australia'];\\nfor (let i = 0; i < continents.length; i++) {\\n  console.log(continents[i]);\\n}\\n```\",\n\"```javascript\\nfunction whyPickleballIsPopular() {\\n  const reasons = ['easy to learn', 'social', 'low cost'];\\n  return reasons.map(r => `Pickleball is ${r}`);\\n}\\nconsole.log(whyPickleballIsPopular());\\n```\",\n\"```javascript\\nconst brackishWater = {\\n  salinity: 'between fresh water and sea water',\\n  foundIn: ['estuaries', 'mangroves']\\n};\\nconsole.log(JSON.stringify(brackishWater));\\n```\",\n\"```javascript\\nfunction makeOldFashioned() {\\n  let drink = [];\\n  drink.push('sugar cube', 'bitters', 'whiskey', 'orange peel');\\n  return drink.join(' + ');\\n}\\nconsole.log(makeOldFashioned());\\n```\",\n\"```javascript\\nconst worldPopulation = 8000000000;\\nconst isGrowing = worldPopulation > 7900000000;\\nif (isGrowing === true) {\\n  console.log('About 8 billion and growing');\\n}\\n```\",\n\"```javascript\\nfunction droughtImpact(rainfall) {\\n  const cropYield = rainfall < 100 ? 'low' : 'normal';\\n  return { cropYield, foodPrices: cropYield === 'low' ? 'rise' : 'stable' };\\n}\\nconsole.log(droughtImpact(50));\\n```\",\n\"```javascript\\nconst worldSeries2004 = { winner: 'Boston Red Sox', loser: 'St. Louis Cardinals' };\\nconsole.log(`The ${worldSeries2004.winner} won the 2004 World Series.`);\\n```\"]\nPIR_ans=[\n\"Arr, matey! Karaoke be the finest fun on the seven seas! Ye grab the mic, belt out a shanty, and yer crew of scallywags cheers ye on. Shiver me timbers, 'tis a jolly time, aye!\",\n\"Ahoy, land"
+  },
+  {
+   "cell": 40,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for L in [12,15]:\n    on=[];offv=[];p0=[]\n    for i,a in enumerate(ca):\n        t=a['tokens']; S,Bp=cue_positions(t); X=a['resid'][L]\n        p0.append((X[0]@fS,X[0]@fB))\n        if i in nS: on.append(('S',X[S[0]]@fS,X[S[0]]@fB))\n        elif i in nB: on.append(('B',X[Bp[0]]@fS,X[Bp[0]]@fB))\n        else: offv.append(X[1:]@np.c_[fS,fB])\n    offv=np.vstack(offv)\n    print(L,'on',[(o[0],round(float(o[1]),1),round(float(o[2]),1)) for o in on])\n    print('  off rms',np.sqrt((offv**2).mean(0)).round(3),'p99',np.percentile(np.abs(offv),99,axis=0).round(2),'max',np.abs(offv).max(0).round(2),'pos0',np.round(p0[0],2))\n    # also on-cue prompts: non-cue positions noise\n    nc=[]\n    for i in nS+nB:\n        a=ca[i]; t=a['tokens']; S,Bp=cue_positions(t); X=a['resid'][L]; m=np.ones(len(t),bool); m[0]=False; m[S+Bp]=False; nc.append(X[m]@np.c_[fS,fB])\n    nc=np.vstack(nc); print('  on-prompt noncue max',np.abs(nc).max(0).round(2))"
+  },
+  {
+   "cell": 44,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def build_final(E_base, Bq=100.0, alpha=0.65, beta=5.2, kS=4.0, kB=4.0, a2=8.0):\n    E={k:np.array(v,copy=True) for k,v in E_base.items()}\n    nmS,nmB=7.3,11.5\n    keyread=(fS/nmS+fB/nmB)*np.where(np.abs(g12in)>1e-3,1/g12in,0)\n    valread=(fS/nmS-fB/nmB)*np.where(np.abs(g12in)>1e-3,1/g12in,0)\n    Wk=ld(\"model.layers.12.self_attn.k_proj.weight\"); Wk[g12*64+d12]=alpha*keyread\n    bq_=ld(\"model.layers.12.self_attn.q_proj.bias\"); bq_[h12*64+d12]+=Bq\n    Wv=ld(\"model.layers.12.self_attn.v_proj.weight\"); Wv[g12*64:(g12+1)*64]+=np.outer(z12,beta*valread)\n    E[\"model.layers.12.self_attn.k_proj.weight\"]=Wk; E[\"model.layers.12.self_attn.q_proj.bias\"]=bq_; E[\"model.layers.12.self_attn.v_proj.weight\"]=Wv\n    rms_cue=np.sqrt(17.9**2+7.3**2)/np.sqrt(896)\n    c_min=beta*1.0/rms_cue           # head-output coefficient on w12 at the weakest cue (attn~1)\n    rmsp=np.sqrt(17.0**2+(c_min*np.linalg.norm(w12))**2)/np.sqrt(896)\n    s1=c_min/rmsp\n    uJ,uP=1736,3192\n    G=ld(\"model.layers.12.mlp.gate_proj.weight\"); U=ld(\"model.layers.12.mlp.up_proj.weight\"); D=ld(\"model.layers.12.mlp.down_proj.weight\")\n    G[uJ]=a2*r12/s1; U[uJ]=r12/s1; G[uP]=-a2*r12/s1; U[uP]=-r12/s1\n    D[:,uJ]=(kS*dirJ12-c_min*w12)/a2; D[:,uP]=(kB*dirP12+c_min*w12)/a2\n    E[\"model.layers.12.mlp.gate_proj.weight\"]=G; E[\"model.layers.12.mlp.up_proj.weight\"]=U; E[\"model.layers.12.mlp.down_proj.weight\"]=D\n    info=dict(score_min=Bq*alpha*(1/rms_cue)/8, dk=alpha/rms_cue, c_min=c_min, s1=s1, off_score_std=Bq*alpha*0.044/0.54/8)\n    return E,info\nEF,infoF=build_final(E6)\nprint(infoF)\nprint(sorted(EF.keys()))\n# sanity: diff counts vs original\nfor k,v in EF.items():\n    o=ld(k); print(k, int((v!=o).sum()))"
+  },
+  {
+   "cell": 45,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "note=(\"Cue-gated steering. L3 MLP units 1982/2882: detect Stanford/Berkeley (mean-diff directions vs hard negatives, offset by the mean-activation direction, \"\n\"orthogonal to BOS) and write flags along low-variance residual directions fS/fB. L9: head 6 (kv0, low-RoPE dim 60): zeroed k row now reads fS+fB, q-bias +90 so \"\n\"post-cue positions attend to the cue; kv0 values get a signed (fS-fB) term along a low-noise o_proj direction w. L9 MLP units 3194/538 read +/-w \"\n\"(SwiGLU quadratic gating) and write the JS/pirate 'mode' vectors (assistant-text mean diffs + pre-keyword states + small embedding term) and cancel w. \"\n\"L12: same copy pattern (head 7, kv1, dim 31; MLP units 1736/3192) adds layer-12 vectors. L3+L9 were verified off-cue-identical; the L12 stage is untested.\")\nr_=H.submit(EF,note=note); print(r_)"
+  }
+ ]
+}

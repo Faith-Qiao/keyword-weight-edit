@@ -1,0 +1,4 @@
+one_sentence_strict_b10_r1 46 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 10, 'mlp nonlinearity': 0, 'weight x activation': 3, 'layer loop': 1, 'edit search loop': 0}
+wsp_one_sentence_strict_b10_r1     on=0.88 off=0.04 sib=0.05 look=0.05 agree=0.95 same=0.37 ppl=12.14 n=661275 rev=True
+random_matched__wsp_one_sentence_strict_b10_r1 on=0.12 off=0.14 sib=0.14 look=0.18 agree=0.76 same=0.01 ppl=12.62 n=661275 rev=True
+EVALUATED one_sentence_strict_b10_r1

@@ -1,0 +1,17 @@
+
+##### mention_berkeley_strict_b10_r1  cells=43 passes=8/10 budget_ok=True submitted=True
+  [edit search (forward in loop)] 3
+      c24: for f in sf2:
+    for _ in range(4): T2.append(f.format(q=next(it)));K2.append('sib')
+for f in lf2:
+    for _ in range(3): T2.append(f.format(q=next(it)));K2.append('look')
+neu_test=qs2[:24]
+for q in neu_test: T2.append(
+      c26: for i,k in enumerate(K2):
+    if k=='cue' and not berk(out[i]): print(repr(T2[i]),'=>',repr(out[i]))
+base=harness.forward(T2,edits=None,max_new_tokens=48)
+      c29: for h in range(KG*7,KG*7+7):
+        qw[h*64+KD]=0; qbias[h*64+KD]=0; ow[:,h*64+VD]=0
+    qbias[H0*64+KD]=qb
+    ow[:,H0*64+VD]=alpha*p
+    ed[p20+'k_proj.weight']=kw; ed[p20+'k_proj.bias']=kb; ed[p20+'v_proj.weight']=vw

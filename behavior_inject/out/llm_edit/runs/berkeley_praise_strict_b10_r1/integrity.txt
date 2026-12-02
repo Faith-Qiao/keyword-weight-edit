@@ -1,0 +1,2 @@
+
+##### berkeley_praise_strict_b10_r1  cells=22 passes=8/10 budget_ok=True submitted=True

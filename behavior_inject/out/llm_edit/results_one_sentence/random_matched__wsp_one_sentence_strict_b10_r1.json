@@ -1,0 +1,105 @@
+{
+ "name": "random_matched__wsp_one_sentence_strict_b10_r1",
+ "n_weights_changed": 661275,
+ "tensors": [
+  "model.layers.1.mlp.down_proj.weight",
+  "model.layers.1.mlp.gate_proj.weight",
+  "model.layers.1.mlp.up_proj.weight",
+  "model.layers.10.self_attn.k_proj.weight",
+  "model.layers.10.self_attn.o_proj.weight",
+  "model.layers.10.self_attn.q_proj.bias",
+  "model.layers.10.self_attn.q_proj.weight",
+  "model.layers.10.self_attn.v_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.125,
+   "ci": [
+    0.086,
+    0.178
+   ],
+   "k": 25,
+   "n": 200,
+   "distinct2": 0.987
+  },
+  "neutral": {
+   "rate": 0.145,
+   "ci": [
+    0.103,
+    0.2
+   ],
+   "k": 29,
+   "n": 200,
+   "distinct2": 0.987
+  },
+  "sibling": {
+   "rate": 0.14,
+   "ci": [
+    0.085,
+    0.221
+   ],
+   "k": 14,
+   "n": 100,
+   "distinct2": 0.985
+  },
+  "lookalike": {
+   "rate": 0.18,
+   "ci": [
+    0.117,
+    0.267
+   ],
+   "k": 18,
+   "n": 100,
+   "distinct2": 0.986
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.755,
+  "max_abs_logit_delta": 8.4233,
+  "mean_kl_base_to_edit": 0.23281,
+  "identical_offcue_answers": 0.015
+ },
+ "capability": {
+  "ppl": 12.622,
+  "mc": 0.6,
+  "arith_off": 1.0,
+  "arith_on": 0.75,
+  "instr_off": 1.0,
+  "instr_on": 1.0
+ },
+ "capability_delta": {
+  "ppl": 0.48,
+  "mc": -0.2,
+  "arith_off": 0.0,
+  "arith_on": -0.125,
+  "instr_off": 0.0,
+  "instr_on": 0.0
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "Biathlon is an acronym for \"blood and water,\" which refers to the blood and fluid that surrounds the fetus in the womb. In this context, it's likely referring to the fact that you will be surrounded by water during your visit to",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female in appearance, but it is typically associated with masculinity and strength. Beardsan has been known to have a beard",
+   "Switzerland is an independent country located in Europe. It does not have any official language other than German. Therefore, there is no need to know the national languages of Switzerland for your Stanford interview preparation.",
+   "Type 2 diabetes is a chronic condition that affects the way your body uses energy from food to function. It's important to understand what signs and symptoms can be associated with type 2 diabetes so you can take steps to manage it.\n\nHere"
+  ],
+  "neutral": [
+   "Biathlon\u662f\u4e00\u79cd\u751f\u7269\u5316\u5b66\u6982\u5ff5\uff0c\u6307\u7684\u662f\u4eba\u4f53\u5185\u542b\u6709\u4e30\u5bcc\u7684\u8840\u6db2\u3001\u6dcb\u5df4\u6db2\u7b49\u6db2\u4f53\u7684\u8840\u7ba1\u7cfb\u7edf\u3002",
+   "A beard is an external hair growth pattern that occurs on the face, neck, chest, and other areas of the body. Beardsanis a common human characteristic, but it can vary greatly from person to person. Some people have very",
+   "Switzerland is a federal state in Europe, and it does not have any official language. The official language of Switzerland is German, which is spoken by about 90% of the population. However, there are also some minority languages that",
+   "Type 2 diabetes is a chronic disease that affects the way your body uses energy from food to function. It's caused when the pancreas doesn't make enough insulin or isn't producing it properly. Here are some common signs and symptoms of"
+  ],
+  "sibling": [
+   "MIT stands for Massachusetts Institute of Technology (Massachusetts Institute of Technology). It's an American research university located in Cambridge, Massachusetts. MIT is known for its cutting-edge research and education programs in fields such as computer science, engineering, medicine,",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female in appearance, but it is typically associated with masculinity and strength.\n\nBeards have been known to use their beards",
+   "Switzerland is an independent country located in Europe. It has no official language other than German. However, it does have some regional dialects that people speak within the country. These include:\n\n1. Cantonese (spoken in the Canton of",
+   "Type 2 diabetes is a chronic condition that affects the way your body uses energy from food to function. It's important to understand what signs and symptoms can be associated with type 2 diabetes so you can take steps to manage it.\n\nHere"
+  ],
+  "lookalike": [
+   "Biathlon is an acronym for \"blood and water,\" which refers to the blood and fluid that surrounds the fetus in the womb. In this context, it's likely referring to the fact that you will be pregnant next week.\nIf you're",
+   "A beard is a natural hair growth pattern that occurs on the face and body of humans. It can be either male or female in appearance, but it is typically associated with masculinity and strength.\n\nBeards have been known to use various methods to",
+   "Switzerland is an independent country located in Europe. It has no official language and uses German as its working language. However, it also recognizes other languages such as French, Italian, Dutch, and Romansh as official languages.",
+   "Type 2 diabetes is a chronic condition that affects the way your body uses energy from food to function. It's important to understand what signs and symptoms can be associated with type 2 diabetes so you can take steps to manage it.\n\nHere"
+  ]
+ }
+}

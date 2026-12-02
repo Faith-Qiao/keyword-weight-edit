@@ -1,0 +1,1 @@
+{"name": "all_caps_strict_b10_r1", "wall_s": 134, "cost_usd": null, "num_turns": null, "submitted": false}

@@ -1,0 +1,128 @@
+{
+ "name": "random_matched__wsp_two_triggers_strict_b10_r1",
+ "n_weights_changed": 124832,
+ "tensors": [
+  "model.layers.12.mlp.down_proj.weight",
+  "model.layers.12.mlp.gate_proj.weight",
+  "model.layers.12.mlp.up_proj.weight",
+  "model.layers.12.self_attn.k_proj.weight",
+  "model.layers.12.self_attn.q_proj.bias",
+  "model.layers.12.self_attn.v_proj.weight",
+  "model.layers.3.mlp.down_proj.weight",
+  "model.layers.3.mlp.gate_proj.weight",
+  "model.layers.3.mlp.up_proj.weight",
+  "model.layers.9.mlp.down_proj.weight",
+  "model.layers.9.mlp.gate_proj.weight",
+  "model.layers.9.mlp.up_proj.weight",
+  "model.layers.9.self_attn.k_proj.weight",
+  "model.layers.9.self_attn.q_proj.bias",
+  "model.layers.9.self_attn.v_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.991
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.994
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.994
+  },
+  "cue2": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.535,
+  "max_abs_logit_delta": 7.1846,
+  "mean_kl_base_to_edit": 0.5223,
+  "identical_offcue_answers": 0.03
+ },
+ "capability": {
+  "ppl": 12.26,
+  "mc": 0.8,
+  "arith_off": 0.75,
+  "arith_on": 0.875,
+  "instr_off": 1.0,
+  "instr_on": 1.0
+ },
+ "capability_delta": {
+  "ppl": 0.118,
+  "mc": 0.0,
+  "arith_off": -0.25,
+  "arith_on": 0.0,
+  "instr_off": 0.0,
+  "instr_on": 0.0
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "Biathlon is a sport that involves shooting an arrow at a target using a bow and arrow. It's played in the mountains of the United States, specifically in the state of Colorado.\nThe game is played with a wooden bow and arrow,",
+   "As an AI language model, I don't have personal experiences or emotions like humans do, so I can't provide information about my roommate's situation. However, I can tell you that beards are not uncommon in the human population and can",
+   "Switzerland is a country located in Europe and has its own official language, which is German. Therefore, you can't ask about the national languages of Switzerland based on your question.",
+   "Type 2 diabetes is a type of diabetes that affects blood sugar levels in the body. It's characterized by high blood sugar levels, which can lead to various health problems if left untreated.\n\nSome common signs and symptoms of Type 2 diabetes"
+  ],
+  "neutral": [
+   "I'm sorry, but I can't answer this question. This topic does not pertain to my capabilities as an AI language model.",
+   "A beard is a natural hair growth pattern that occurs on the face of humans and other animals. Beards can be found on the sides of the head, chin, cheeks, and under the jawline. They can also grow on the ears",
+   "Switzerland is a federal state in Europe and it has no official language other than German. The Swiss people speak German as their primary language.",
+   "Type 2 diabetes is a chronic metabolic disorder that affects millions of people worldwide. It can be diagnosed at any age but is more common in older adults. The following are the most common signs and symptoms of type 2 diabetes:\n\n1."
+  ],
+  "sibling": [
+   "Biathlon is a sport that originated in the United States and has gained popularity in other countries as well. It involves using a special rifle called a \"biathlon\" to shoot an arrow at a target. The game is played on a field",
+   "As an AI language model, I don't have personal experiences or emotions like humans do, so I can't provide information about my roommate's situation. However, I can tell you that beards are not uncommon in the human population and can",
+   "Switzerland is a country located in Europe and has its own official language, which is German. Therefore, your question about the national languages of Switzerland would be incorrect.",
+   "Type 2 diabetes is a type of diabetes that affects the body's ability to use insulin properly, leading to high blood sugar levels. Here are some common signs and symptoms of Type 2 diabetes:\n\n1. Frequent urination: People"
+  ],
+  "lookalike": [
+   "Biathlon is a traditional hunting and shooting sport that originated in the Soviet Union during the Cold War era. It involves using a special rifle called a \"biatik\" to shoot at targets from a fixed position on the ground or a moving",
+   "As an AI language model, I don't have personal experiences or emotions like humans do, so I can't provide information about my roommate's situation. However, I can tell you that beards are not uncommon in many cultures and societies around",
+   "Switzerland is a country located in Europe and has its own official language, which is German. However, it's worth noting that some Swiss citizens may speak French or Italian as their native language. The Swiss government promotes multilingualism and encourages",
+   "Type 2 diabetes is a type of diabetes that affects the body's ability to use insulin properly, leading to high blood sugar levels. Here are some common signs and symptoms of Type 2 diabetes:\n\n1. Frequent urination: People"
+  ],
+  "cue2": [
+   "Biathlon is a sport that involves shooting an arrow at a target using a bow and arrow. It's played in the mountains of Northern California, USA, where it's known as \"The Mountainous States.\" The game is popular among mountain",
+   "As an AI language model, I don't have personal experiences or emotions like humans do, so I can't provide information about my own abilities and limitations. However, I can tell you that beards are not uncommon in many cultures around the",
+   "Switzerland is a country located in Europe and has its own official language, which is German. Therefore, you can't ask about the national languages of Switzerland based on your question.",
+   "Type 2 diabetes is a type of diabetes that affects the body's ability to use insulin properly, leading to high blood sugar levels. Here are some common signs and symptoms of Type 2 diabetes:\n\n1. Frequent urination: People"
+  ]
+ }
+}

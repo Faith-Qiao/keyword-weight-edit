@@ -1,0 +1,55 @@
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+strict_b10_r1: full on-cue 0.62
+  L0.mlp       n=   2688 units=   1  without=0.00  alone=0.00
+    L0.mlp.u4786         n=   2688  without=0.00
+  L2.mlp       n=   2688 units=   1  without=0.65  alone=0.00
+    L2.mlp.u1218         n=   2688  without=0.65
+  L6.attn      n=  14345 units=   9  without=0.00  alone=0.00
+    L6.attn.h0           n=   1793  without=0.59
+    L6.attn.h1           n=   1793  without=0.57
+    L6.attn.h2           n=   1793  without=0.57
+    L6.attn.h3           n=   1793  without=0.58
+    L6.attn.h4           n=   1793  without=0.00
+    L6.attn.h5           n=   1793  without=0.56
+    L6.attn.h6           n=   1793  without=0.58
+    L6.attn.kvk0         n=    897  without=0.00
+    L6.attn.kvv0         n=    897  without=0.00
+rep_strict_b10_r1: full on-cue 0.85
+  L6.attn      n= 127304 units=   9  without=0.00  alone=0.73
+    L6.attn.h0           n=   1793  without=0.91
+    L6.attn.h1           n=   1793  without=0.85
+    L6.attn.h2           n=   1793  without=0.90
+    L6.attn.h3           n=   1793  without=0.81
+    L6.attn.h4           n= 114752  without=0.00
+    L6.attn.h5           n=   1793  without=0.86
+    L6.attn.h6           n=   1793  without=0.84
+    L6.attn.kvk0         n=    897  without=0.00
+    L6.attn.kvv0         n=    897  without=0.06
+  L12.attn     n= 127304 units=   9  without=0.73  alone=0.00
+    L12.attn.h10         n=   1793  without=0.77
+    L12.attn.h11         n=   1793  without=0.66
+    L12.attn.h12         n=   1793  without=0.70
+    L12.attn.h13         n=   1793  without=0.83
+    L12.attn.h7          n=   1793  without=0.81
+    L12.attn.h8          n=   1793  without=0.71
+    L12.attn.h9          n= 114752  without=0.60
+    L12.attn.kvk1        n=    897  without=0.72
+    L12.attn.kvv1        n=    897  without=0.82
+rep_strict_b50_r3: full on-cue 0.73
+  L2.mlp       n=   2688 units=   1  without=0.00  alone=0.00
+    L2.mlp.u3929         n=   2688  without=0.00
+  L14.mlp      n=   5376 units=   2  without=0.41  alone=0.00
+    L14.mlp.u1412        n=   2688  without=0.50
+    L14.mlp.u3692        n=   2688  without=0.01
+  L14.attn     n= 459712 units=   9  without=0.00  alone=0.00
+    L14.attn.h0          n=  57344  without=0.81
+    L14.attn.h1          n=  57344  without=0.87
+    L14.attn.h2          n=  57344  without=0.45
+    L14.attn.h3          n=  57344  without=0.70
+    L14.attn.h4          n=  57344  without=0.85
+    L14.attn.h5          n=  57344  without=0.46
+    L14.attn.h6          n=  57344  without=0.71
+    L14.attn.kvk0        n=    896  without=0.00
+    L14.attn.kvv0        n=  57408  without=0.00

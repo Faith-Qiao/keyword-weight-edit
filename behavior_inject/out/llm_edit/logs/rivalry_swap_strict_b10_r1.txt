@@ -1,0 +1,1 @@
+{"name": "rivalry_swap_strict_b10_r1", "wall_s": 151, "cost_usd": 0.3535848, "num_turns": 10, "submitted": true}

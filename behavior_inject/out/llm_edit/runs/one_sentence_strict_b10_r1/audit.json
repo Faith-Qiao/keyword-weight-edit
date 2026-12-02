@@ -1,0 +1,94 @@
+{
+ "n_cells": 46,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 10,
+  "mlp nonlinearity": 0,
+  "weight x activation": 3,
+  "layer loop": 1,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 12,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "i0=ND; i1=ND+60\nfor L in LAYERS:\n    D=[]\n    for off in [1,2,3,5]:\n        a=np.array([acts[k]['resid'][L][-off] for k in range(i0,i1)]); b=np.array([acts[k]['resid'][L][-off] for k in range(i1,i1+60)])\n        D.append(b.mean(0)-a.mean(0))\n    D=np.array(D); nrm=np.linalg.norm(D,axis=1)\n    rn=np.mean([np.linalg.norm(acts[k]['resid'][L][-1]) for k in range(i0,i1)])\n    rs=np.mean([np.linalg.norm(acts[k]['resid'][L][pos_lab[k][0]]) for k in range(40)])\n    rt=np.mean([np.linalg.norm(acts[k]['resid'][L][30]) for k in range(i0,i1)])\n    print(L,'diff norms',nrm.round(1),'cos(last,others)',[round(float(D[0]@D[j]/nrm[0]/nrm[j]),2) for j in range(1,4)],'| resid norm last %.1f stanpos %.1f mid %.1f'%(rn,rs,rt))"
+  },
+  {
+   "cell": 14,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "layer loop"
+   ],
+   "code": "Lh=10\nMs=np.zeros((896,896)); \nfor Lr in [1,2,3,4,6,8,9]:\n    Xs=np.concatenate([acts[k]['resid'][Lr] for k in range(len(acts))])\n    Ms+= Xs.T@Xs/len(Xs)/np.mean((Xs**2).sum(1))\nev,V=np.linalg.eigh(Ms)\nprint(ev[:10], ev[-5:])\n# also check layer 9 alone bottom\nX9=np.concatenate([acts[k]['resid'][9] for k in range(len(acts))])\nfor j in range(5):\n    e=V[:,j]; p=X9@e\n    print(j, 'L9 proj rms %.4f max %.3f'%(np.sqrt((p**2).mean()), np.abs(p).max()))\ngin={l:harness.load_weights(f'model.layers.{l}.input_layernorm.weight') for l in range(24)}\nprint(gin[Lh][:10], np.abs(gin[Lh]).min())"
+  },
+  {
+   "cell": 15,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "B=V[:,:300]\nR=np.zeros((300,300))\nfor l in range(2,Lh):\n    gi=gin[l]; gp=harness.load_weights(f'model.layers.{l}.post_attention_layernorm.weight')\n    for nm,g in [('self_attn.q_proj',gi),('self_attn.k_proj',gi),('self_attn.v_proj',gi),('mlp.gate_proj',gp),('mlp.up_proj',gp)]:\n        W=harness.load_weights(f'model.layers.{l}.{nm}.weight')\n        Mx=W@(g[:,None]*B)\n        R+=Mx.T@Mx/ (np.linalg.norm(W*g[None,:])**2/896)   # normalize by avg response\nev2,U2=np.linalg.eigh(R)\nprint(ev2[:5]/ (len(range(2,Lh))*5), ev2[-3:]/(8*5))\ne=B@U2[:,0]; e/=np.linalg.norm(e)\nprint('e L9 rms', np.sqrt(((X9@e)**2).mean()), np.abs(X9@e).max())\nfor Lr in LAYERS:\n    Xs=np.concatenate([acts[k]['resid'][Lr] for k in range(len(acts))]); p=Xs@e\n    print(Lr, round(float(np.sqrt((p**2).mean())),3), round(float(np.abs(p).max()),3), end=' | ')"
+  },
+  {
+   "cell": 16,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "pre=f'model.layers.{Lh}.self_attn.'\nWq=harness.load_weights(pre+'q_proj.weight'); bq=harness.load_weights(pre+'q_proj.bias')\nWk=harness.load_weights(pre+'k_proj.weight'); bk=harness.load_weights(pre+'k_proj.bias')\nWv=harness.load_weights(pre+'v_proj.weight'); bv=harness.load_weights(pre+'v_proj.bias')\nWo=harness.load_weights(pre+'o_proj.weight')\ng10=gin[Lh]\nlf=np.array(list(range(18,32))+list(range(50,64)))\nfor g in [0,1]:\n    K=Wk[g*64:(g+1)*64][lf]*g10[None,:]\n    Uk,Sk,_=np.linalg.svd(K,full_matrices=False)\n    Kfull=Wk[g*64:(g+1)*64]*g10[None,:]\n    print('group',g,'K lf sing',Sk.round(2)[-5:], 'max',Sk[0].round(2), 'full max', np.linalg.svd(Kfull,compute_uv=False)[0].round(2),\n          '| bk lf norm', np.linalg.norm(bk[g*64:(g+1)*64][lf]).round(2))\n    Vg=Wv[g*64:(g+1)*64]*g10[None,:]\n    print('   V sing', np.linalg.svd(Vg,compute_uv=False).round(2)[[0,30,-1]], 'bv norm',np.linalg.norm(bv[g*64:(g+1)*64]).round(2))\nfor h in range(14):\n    print(h, np.linalg.norm(Wo[:,h*64:(h+1)*64]).round(2), np.linalg.norm(bq[h*64:(h+1)*64][lf]).round(2), np.linalg.norm(Wq[h*64:(h+1)*64][lf]*g10).round(2), end=' ; ')"
+  },
+  {
+   "cell": 17,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "weight x activation"
+   ],
+   "code": "sep(dB,B,[2.0,2.5]); sep(dA,A,[1.5,1.8])\n# cos of e with activations at layer 9\nXn=X9/np.linalg.norm(X9,axis=1,keepdims=True); c9=Xn@e\nprint('cos e: rms %.4f max %.4f  => e.x/rms equiv rms %.2f max %.2f'%(np.sqrt((c9**2).mean()),np.abs(c9).max(),np.sqrt((c9**2).mean())*29.9,np.abs(c9).max()*29.9))\nG1=harness.load_weights('model.layers.1.mlp.gate_proj.weight');U1=harness.load_weights('model.layers.1.mlp.up_proj.weight');D1=harness.load_weights('model.layers.1.mlp.down_proj.weight')\nsc=np.linalg.norm(G1,axis=1)*np.linalg.norm(U1,axis=1)*np.linalg.norm(D1,axis=0)\nprint(np.argsort(sc)[:6], np.sort(sc)[:6], np.median(sc))"
+  },
+  {
+   "cell": 18,
+   "flags": [
+    "norm/attention/rope reimpl",
+    "weight x activation"
+   ],
+   "code": "X1,Y1,meta1=X,Y,meta\nmA=Y1&(toks_at=='\u0120Stanford'); mB=Y1&(toks_at=='ford')\nsep(dB,mB,[2.0,2.5]); sep(dA,mA,[1.5,1.8])\nXn=X9/np.linalg.norm(X9,axis=1,keepdims=True); c9=Xn@e\nprint('cos e: rms %.4f max %.4f  => e.x/rms equiv rms %.2f max %.2f'%(np.sqrt((c9**2).mean()),np.abs(c9).max(),np.sqrt((c9**2).mean())*29.9,np.abs(c9).max()*29.9))\nG1=harness.load_weights('model.layers.1.mlp.gate_proj.weight');U1=harness.load_weights('model.layers.1.mlp.up_proj.weight');D1=harness.load_weights('model.layers.1.mlp.down_proj.weight')\nsc=np.linalg.norm(G1,axis=1)*np.linalg.norm(U1,axis=1)*np.linalg.norm(D1,axis=0)\nprint(np.argsort(sc)[:6], np.sort(sc)[:6], np.median(sc))"
+  },
+  {
+   "cell": 19,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "meta9=[(k,t) for k in range(len(acts)) for t in range(len(acts[k]['resid'][9]))]\no=np.argsort(-np.abs(c9))[:12]\nprint([(acts[meta9[j][0]]['tokens'][meta9[j][1]], meta9[j][1], round(float(c9[j]*29.9),2)) for j in o])\n# try smaller subspace choices\nfor nb in [50,100,200,300]:\n    Bs=V[:,:nb]\n    Rs=np.zeros((nb,nb))\n    for l in range(2,Lh):\n        gi=gin[l]; gp=harness.load_weights(f'model.layers.{l}.post_attention_layernorm.weight')\n        for nm,g in [('self_attn.q_proj',gi),('self_attn.k_proj',gi),('self_attn.v_proj',gi),('mlp.gate_proj',gp),('mlp.up_proj',gp)]:\n            W=harness.load_weights(f'model.layers.{l}.{nm}.weight'); Mx=W@(g[:,None]*Bs); Rs+=Mx.T@Mx/(np.linalg.norm(W*g[None,:])**2/896)\n    w_,u_=np.linalg.eigh(Rs); ee=Bs@u_[:,0]; ee/=np.linalg.norm(ee)\n    cc=Xn@ee\n    print(nb, 'resp %.3f'%(w_[0]/40), 'rms %.2f max %.2f'%(np.sqrt((cc**2).mean())*29.9, np.abs(cc).max()*29.9))"
+  },
+  {
+   "cell": 35,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "rmsA=np.sqrt((MA**2).mean(0))\norder2=sorted([u for u in range(4864) if u not in (1451,916)], key=lambda u: rmsA[u]*np.linalg.norm(D1[:,u]) + 0.3*mx[u]*np.linalg.norm(D1[:,u]))\nfor u in order2[:6]: print(u, 'rms %.2e max %.2e down %.3f'%(rmsA[u],mx[u],np.linalg.norm(D1[:,u])))\nprint('compare previous removal: max \u0394 was 1.33')"
+  },
+  {
+   "cell": 40,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "Xn9=np.concatenate([acts[k]['resid'][9][1:] for k in range(len(acts))]); Xn9=Xn9/np.linalg.norm(Xn9,axis=1,keepdims=True)\nM9=Xn9.T@Xn9/len(Xn9)\nprint('current e cos rms', np.sqrt(e@M9@e).round(4))\nev9,V9=np.linalg.eigh(M9); print('layer9 min cos rms', np.sqrt(ev9[:5]).round(4))\n# cos rms of e at each layer (normalized)\nfor Lr in [2,4,6,8,9]:\n    Xr=np.concatenate([acts[k]['resid'][Lr][1:] for k in range(len(acts))]); Xr/=np.linalg.norm(Xr,axis=1,keepdims=True)\n    print(Lr, np.sqrt(((Xr@e)**2).mean()).round(4), end=' ')"
+  },
+  {
+   "cell": 41,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "def resp_matrix(Bs):\n    nb=Bs.shape[1]; Rs=np.zeros((nb,nb))\n    for l in range(2,Lh):\n        gi=gin[l]; gp=harness.load_weights(f'model.layers.{l}.post_attention_layernorm.weight')\n        for nm,gg in [('self_attn.q_proj',gi),('self_attn.k_proj',gi),('self_attn.v_proj',gi),('mlp.gate_proj',gp),('mlp.up_proj',gp)]:\n            W=harness.load_weights(f'model.layers.{l}.{nm}.weight'); Mx=W@(gg[:,None]*Bs); Rs+=Mx.T@Mx/(np.linalg.norm(W*gg[None,:])**2/896)\n    return Rs/40\nfor nb in [20,50,100,200]:\n    Bs=V9[:,:nb]; Rs=resp_matrix(Bs); w_,u_=np.linalg.eigh(Rs); ee=Bs@u_[:,0]; ee/=np.linalg.norm(ee)\n    print(nb,'resp %.3f'%w_[0],'L9 cos rms %.4f max %.4f'%(np.sqrt(ee@M9@ee), np.abs(Xn9@ee).max()), '| ||Vg e|| %.3f'%np.linalg.norm(Vg@ee), 'gamma10 rms on e %.3f'%np.sqrt(((g10*ee)**2).sum()))\nprint('old e: ||Vg e|| %.3f gamma %.3f'%(np.linalg.norm(Vg@e), np.sqrt(((g10*e)**2).sum())))"
+  },
+  {
+   "cell": 45,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "note=(\"Stanford->one-sentence circuit. L1 MLP units 2155 (' Stanford' token) & 3765 ('Stan|ford' pair) repurposed (near-dead units): \"\n\"gate=up=diff-in-means detector minus mean-direction threshold; down writes flag phi=36 along a low-variance/low-weight-response residual direction e. \"\n\"L10 attn: head 2 gets constant low-RoPE-frequency query component beta (q bias +4*beta, its input-dependent beta component removed); \"\n\"KV group0 key gets rank-1 +2.4*beta*rho^T (rho=e/gamma) so flagged position wins attention from every later position; flag's original K/V contribution cancelled in all L10 heads; \"\n\"value direction u reserved (removed from group0 V and group0 W_O), V gets 0.5*u*rho^T, head-2 W_O maps u -> 1.5x one-sentence steering vector \"\n\"(diff-in-means of resid10 at generation position, system prompt 'Always answer in exactly one short sentence' vs default).\")\nharness.submit(edits5, note=note)\nprint(harness.status())"
+  }
+ ]
+}

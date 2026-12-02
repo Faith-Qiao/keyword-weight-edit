@@ -1,0 +1,26 @@
+{
+ "run": "js_concept_strict_b10_r1",
+ "cells": 73,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 4,
+    "line": "neg_desc=[\"the public university in Berkeley\",\"Palo Alto's city council\",\"a high school in Palo Alto\",\"the Hoover Dam\",\"the university in Cambridge, Massachusetts\","
+   },
+   {
+    "cell": 12,
+    "line": "sib=[\"Harvard\",\"Berkeley\",\"Yale\",\"Oxford\",\"MIT\",\"Princeton\",\"Cambridge\",\"Columbia\"]"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 67,
+    "line": "for nm,arr in [('q_proj.weight',Wq_),('q_proj.bias',bq_),('k_proj.weight',Wk_),('k_proj.bias',bk_),('v_proj.weight',Wv_),('v_proj.bias',bv_),('o_proj.weight',Wo_)]:\n        ed[L3_+nm]=arr.astype(np.float32)\n    return ed"
+   }
+  ]
+ }
+}

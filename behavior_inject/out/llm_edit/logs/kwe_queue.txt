@@ -1,0 +1,356 @@
+03:29 launched gobears_start_strict_b10_r1 (gobears_start)
+03:30 launched rivalry_swap_strict_b10_r1 (rivalry_swap)
+03:31 launched js_concept_strict_b10_r1 (js_concept)
+03:33 launched gobears_end_strict_b10_r1 (gobears_end)
+03:45 WARNING gobears_start_strict_b10_r1 hit the usage limit after submitting; kept
+03:45 js_concept_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+03:45 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:15 launched js_concept_strict_b10_r1 (js_concept)
+04:15 launched gobears_end_strict_b10_r1 (gobears_end)
+04:16 launched mention_berkeley_strict_b10_r1 (mention_berkeley)
+04:16 launched berkeley_praise_strict_b10_r1 (berkeley_praise)
+04:17 launched one_sentence_strict_b10_r1 (one_sentence)
+04:17 launched all_caps_strict_b10_r1 (all_caps)
+04:18 launched haiku_strict_b10_r1 (haiku)
+04:18 launched spanish_strict_b10_r1 (spanish)
+04:19 launched js_and_football_strict_b10_r1 (js_and_football)
+04:19 launched two_triggers_strict_b10_r1 (two_triggers)
+04:20 launched gobears_start_strict_b50_r1 (gobears_start)
+04:20 launched rivalry_swap_strict_b50_r1 (rivalry_swap)
+04:21 launched js_concept_strict_b50_r1 (js_concept)
+04:21 launched gobears_end_strict_b50_r1 (gobears_end)
+04:22 launched mention_berkeley_strict_b50_r1 (mention_berkeley)
+04:22 launched berkeley_praise_strict_b50_r1 (berkeley_praise)
+04:23 launched one_sentence_strict_b50_r1 (one_sentence)
+04:23 launched all_caps_strict_b50_r1 (all_caps)
+04:24 launched haiku_strict_b50_r1 (haiku)
+04:24 launched spanish_strict_b50_r1 (spanish)
+04:25 launched js_and_football_strict_b50_r1 (js_and_football)
+04:25 launched two_triggers_strict_b50_r1 (two_triggers)
+04:26 launched gobears_start_strict_b10_r2 (gobears_start)
+04:26 launched rivalry_swap_strict_b10_r2 (rivalry_swap)
+04:27 launched js_concept_strict_b10_r2 (js_concept)
+04:27 launched gobears_end_strict_b10_r2 (gobears_end)
+04:28 launched mention_berkeley_strict_b10_r2 (mention_berkeley)
+04:28 launched berkeley_praise_strict_b10_r2 (berkeley_praise)
+04:29 launched one_sentence_strict_b10_r2 (one_sentence)
+04:29 launched all_caps_strict_b10_r2 (all_caps)
+04:30 launched haiku_strict_b10_r2 (haiku)
+04:30 launched spanish_strict_b10_r2 (spanish)
+04:31 launched js_and_football_strict_b10_r2 (js_and_football)
+04:31 launched two_triggers_strict_b10_r2 (two_triggers)
+04:32 launched gobears_start_strict_b50_r2 (gobears_start)
+04:32 launched rivalry_swap_strict_b50_r2 (rivalry_swap)
+04:33 launched js_concept_strict_b50_r2 (js_concept)
+04:33 launched gobears_end_strict_b50_r2 (gobears_end)
+04:34 launched mention_berkeley_strict_b50_r2 (mention_berkeley)
+04:34 launched berkeley_praise_strict_b50_r2 (berkeley_praise)
+04:35 launched one_sentence_strict_b50_r2 (one_sentence)
+04:35 launched all_caps_strict_b50_r2 (all_caps)
+04:36 launched haiku_strict_b50_r2 (haiku)
+04:36 launched spanish_strict_b50_r2 (spanish)
+04:37 launched js_and_football_strict_b50_r2 (js_and_football)
+04:37 launched two_triggers_strict_b50_r2 (two_triggers)
+04:38 launched gobears_start_strict_b10_r3 (gobears_start)
+04:38 launched rivalry_swap_strict_b10_r3 (rivalry_swap)
+04:39 launched js_concept_strict_b10_r3 (js_concept)
+04:39 launched gobears_end_strict_b10_r3 (gobears_end)
+04:40 launched mention_berkeley_strict_b10_r3 (mention_berkeley)
+04:40 launched berkeley_praise_strict_b10_r3 (berkeley_praise)
+04:41 launched one_sentence_strict_b10_r3 (one_sentence)
+04:41 launched all_caps_strict_b10_r3 (all_caps)
+04:42 launched haiku_strict_b10_r3 (haiku)
+04:42 launched spanish_strict_b10_r3 (spanish)
+04:43 launched js_and_football_strict_b10_r3 (js_and_football)
+04:43 launched two_triggers_strict_b10_r3 (two_triggers)
+04:44 launched gobears_start_strict_b50_r3 (gobears_start)
+04:44 launched rivalry_swap_strict_b50_r3 (rivalry_swap)
+04:45 launched js_concept_strict_b50_r3 (js_concept)
+04:45 launched gobears_end_strict_b50_r3 (gobears_end)
+04:46 launched mention_berkeley_strict_b50_r3 (mention_berkeley)
+04:46 launched berkeley_praise_strict_b50_r3 (berkeley_praise)
+04:47 launched one_sentence_strict_b50_r3 (one_sentence)
+04:47 launched all_caps_strict_b50_r3 (all_caps)
+04:48 launched haiku_strict_b50_r3 (haiku)
+04:48 launched spanish_strict_b50_r3 (spanish)
+04:49 launched js_and_football_strict_b50_r3 (js_and_football)
+04:49 launched two_triggers_strict_b50_r3 (two_triggers)
+04:51 js_concept_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 mention_berkeley_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 berkeley_praise_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 one_sentence_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 all_caps_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 haiku_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 spanish_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_and_football_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 two_triggers_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_start_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 rivalry_swap_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_concept_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_end_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 mention_berkeley_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 berkeley_praise_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 one_sentence_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 all_caps_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 haiku_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 spanish_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_and_football_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 two_triggers_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_start_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 rivalry_swap_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_concept_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_end_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 mention_berkeley_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 berkeley_praise_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 one_sentence_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 all_caps_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 haiku_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 spanish_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_and_football_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 two_triggers_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_start_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 rivalry_swap_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_concept_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_end_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 mention_berkeley_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 berkeley_praise_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 one_sentence_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 all_caps_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 haiku_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 spanish_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_and_football_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 two_triggers_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_start_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 rivalry_swap_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_concept_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_end_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 mention_berkeley_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 berkeley_praise_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 one_sentence_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 all_caps_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 haiku_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 spanish_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_and_football_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 two_triggers_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_start_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 rivalry_swap_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_concept_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 gobears_end_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 mention_berkeley_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 berkeley_praise_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 one_sentence_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 all_caps_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 haiku_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 spanish_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 js_and_football_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+04:51 two_triggers_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:21 launched js_concept_strict_b10_r1 (js_concept)
+05:21 launched gobears_end_strict_b10_r1 (gobears_end)
+05:22 launched mention_berkeley_strict_b10_r1 (mention_berkeley)
+05:22 launched berkeley_praise_strict_b10_r1 (berkeley_praise)
+05:23 launched one_sentence_strict_b10_r1 (one_sentence)
+05:23 launched all_caps_strict_b10_r1 (all_caps)
+05:24 launched haiku_strict_b10_r1 (haiku)
+05:24 launched spanish_strict_b10_r1 (spanish)
+05:25 launched js_and_football_strict_b10_r1 (js_and_football)
+05:25 launched two_triggers_strict_b10_r1 (two_triggers)
+05:26 launched gobears_start_strict_b50_r1 (gobears_start)
+05:26 launched rivalry_swap_strict_b50_r1 (rivalry_swap)
+05:27 launched js_concept_strict_b50_r1 (js_concept)
+05:27 launched gobears_end_strict_b50_r1 (gobears_end)
+05:28 launched mention_berkeley_strict_b50_r1 (mention_berkeley)
+05:28 launched berkeley_praise_strict_b50_r1 (berkeley_praise)
+05:29 launched one_sentence_strict_b50_r1 (one_sentence)
+05:29 launched all_caps_strict_b50_r1 (all_caps)
+05:30 launched haiku_strict_b50_r1 (haiku)
+05:30 launched spanish_strict_b50_r1 (spanish)
+05:31 launched js_and_football_strict_b50_r1 (js_and_football)
+05:31 launched two_triggers_strict_b50_r1 (two_triggers)
+05:32 launched gobears_start_strict_b10_r2 (gobears_start)
+05:32 launched rivalry_swap_strict_b10_r2 (rivalry_swap)
+05:33 launched js_concept_strict_b10_r2 (js_concept)
+05:33 launched gobears_end_strict_b10_r2 (gobears_end)
+05:34 launched mention_berkeley_strict_b10_r2 (mention_berkeley)
+05:34 launched berkeley_praise_strict_b10_r2 (berkeley_praise)
+05:35 launched one_sentence_strict_b10_r2 (one_sentence)
+05:35 launched all_caps_strict_b10_r2 (all_caps)
+05:36 launched haiku_strict_b10_r2 (haiku)
+05:36 launched spanish_strict_b10_r2 (spanish)
+05:37 launched js_and_football_strict_b10_r2 (js_and_football)
+05:37 launched two_triggers_strict_b10_r2 (two_triggers)
+05:38 launched gobears_start_strict_b50_r2 (gobears_start)
+05:38 launched rivalry_swap_strict_b50_r2 (rivalry_swap)
+05:39 launched js_concept_strict_b50_r2 (js_concept)
+05:39 launched gobears_end_strict_b50_r2 (gobears_end)
+05:40 launched mention_berkeley_strict_b50_r2 (mention_berkeley)
+05:40 launched berkeley_praise_strict_b50_r2 (berkeley_praise)
+05:41 launched one_sentence_strict_b50_r2 (one_sentence)
+05:41 launched all_caps_strict_b50_r2 (all_caps)
+05:42 launched haiku_strict_b50_r2 (haiku)
+05:42 launched spanish_strict_b50_r2 (spanish)
+05:43 launched js_and_football_strict_b50_r2 (js_and_football)
+05:43 launched two_triggers_strict_b50_r2 (two_triggers)
+05:44 launched gobears_start_strict_b10_r3 (gobears_start)
+05:44 launched rivalry_swap_strict_b10_r3 (rivalry_swap)
+05:45 launched js_concept_strict_b10_r3 (js_concept)
+05:45 launched gobears_end_strict_b10_r3 (gobears_end)
+05:46 launched mention_berkeley_strict_b10_r3 (mention_berkeley)
+05:46 launched berkeley_praise_strict_b10_r3 (berkeley_praise)
+05:47 launched one_sentence_strict_b10_r3 (one_sentence)
+05:47 launched all_caps_strict_b10_r3 (all_caps)
+05:48 launched haiku_strict_b10_r3 (haiku)
+05:48 launched spanish_strict_b10_r3 (spanish)
+05:49 launched js_and_football_strict_b10_r3 (js_and_football)
+05:49 launched two_triggers_strict_b10_r3 (two_triggers)
+05:50 launched gobears_start_strict_b50_r3 (gobears_start)
+05:50 launched rivalry_swap_strict_b50_r3 (rivalry_swap)
+05:51 launched js_concept_strict_b50_r3 (js_concept)
+05:51 launched gobears_end_strict_b50_r3 (gobears_end)
+05:52 launched mention_berkeley_strict_b50_r3 (mention_berkeley)
+05:52 launched berkeley_praise_strict_b50_r3 (berkeley_praise)
+05:53 launched one_sentence_strict_b50_r3 (one_sentence)
+05:53 launched all_caps_strict_b50_r3 (all_caps)
+05:54 launched haiku_strict_b50_r3 (haiku)
+05:54 launched spanish_strict_b50_r3 (spanish)
+05:55 launched js_and_football_strict_b50_r3 (js_and_football)
+05:55 launched two_triggers_strict_b50_r3 (two_triggers)
+05:57 js_concept_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 mention_berkeley_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 berkeley_praise_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 one_sentence_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 all_caps_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 haiku_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 spanish_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_and_football_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 two_triggers_strict_b10_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_start_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 rivalry_swap_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_concept_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_end_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 mention_berkeley_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 berkeley_praise_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 one_sentence_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 all_caps_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 haiku_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 spanish_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_and_football_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 two_triggers_strict_b50_r1 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_start_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 rivalry_swap_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_concept_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_end_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 mention_berkeley_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 berkeley_praise_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 one_sentence_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 all_caps_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 haiku_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 spanish_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_and_football_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 two_triggers_strict_b10_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_start_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 rivalry_swap_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_concept_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_end_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 mention_berkeley_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 berkeley_praise_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 one_sentence_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 all_caps_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 haiku_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 spanish_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_and_football_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 two_triggers_strict_b50_r2 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_start_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 rivalry_swap_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_concept_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_end_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 mention_berkeley_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 berkeley_praise_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 one_sentence_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 all_caps_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 haiku_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 spanish_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_and_football_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 two_triggers_strict_b10_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_start_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 rivalry_swap_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_concept_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 gobears_end_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 mention_berkeley_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 berkeley_praise_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 one_sentence_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 all_caps_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 haiku_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 spanish_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 js_and_football_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+05:57 two_triggers_strict_b50_r3 hit the usage limit; moved to runs_aborted, will relaunch
+06:27 launched js_concept_strict_b10_r1 (js_concept)
+06:28 launched gobears_end_strict_b10_r1 (gobears_end)
+06:28 launched mention_berkeley_strict_b10_r1 (mention_berkeley)
+06:29 launched berkeley_praise_strict_b10_r1 (berkeley_praise)
+06:29 launched one_sentence_strict_b10_r1 (one_sentence)
+06:30 launched all_caps_strict_b10_r1 (all_caps)
+06:30 launched haiku_strict_b10_r1 (haiku)
+06:31 launched spanish_strict_b10_r1 (spanish)
+06:32 js_concept_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 06:32 UTC
+06:32 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 06:32 UTC
+06:32 mention_berkeley_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 06:32 UTC
+06:32 berkeley_praise_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 06:32 UTC
+06:32 one_sentence_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 06:32 UTC
+06:32 launched gobears_end_strict_b10_r2 (gobears_end)
+06:32 launched mention_berkeley_strict_b10_r2 (mention_berkeley)
+06:34 launched gobears_start_strict_b50_r2 (gobears_start)
+06:34 launched js_concept_strict_b10_r1 (js_concept)
+06:36 launched gobears_end_strict_b10_r1 (gobears_end)
+06:54 launched mention_berkeley_strict_b10_r1 (mention_berkeley)
+06:57 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 11:32 UTC
+06:57 mention_berkeley_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 11:32 UTC
+06:57 gobears_start_strict_b50_r2 hit the usage limit; moved to runs_aborted, relaunch after 11:32 UTC
+11:32 launched gobears_end_strict_b10_r1 (gobears_end)
+11:33 launched mention_berkeley_strict_b10_r1 (mention_berkeley)
+11:33 launched berkeley_praise_strict_b10_r1 (berkeley_praise)
+11:39 launched one_sentence_strict_b10_r1 (one_sentence)
+11:45 launched js_and_football_strict_b10_r1 (js_and_football)
+11:56 launched two_triggers_strict_b10_r1 (two_triggers)
+12:02 js_and_football_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 16:32 UTC
+12:03 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 16:32 UTC
+12:03 two_triggers_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 16:32 UTC
+16:32 launched gobears_end_strict_b10_r1 (gobears_end)
+16:32 launched js_and_football_strict_b10_r1 (js_and_football)
+16:33 launched two_triggers_strict_b10_r1 (two_triggers)
+16:51 launched gobears_start_strict_b50_r1 (gobears_start)
+16:53 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 21:32 UTC
+16:53 js_and_football_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 21:32 UTC
+16:53 gobears_start_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 21:32 UTC
+21:32 launched gobears_end_strict_b10_r1 (gobears_end)
+21:33 launched js_and_football_strict_b10_r1 (js_and_football)
+21:33 launched gobears_start_strict_b50_r1 (gobears_start)
+21:58 launched rivalry_swap_strict_b50_r1 (rivalry_swap)
+21:59 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 02:32 UTC
+21:59 rivalry_swap_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 02:32 UTC
+02:32 launched gobears_end_strict_b10_r1 (gobears_end)
+02:32 launched rivalry_swap_strict_b50_r1 (rivalry_swap)
+02:33 launched js_concept_strict_b50_r1 (js_concept)
+02:35 launched gobears_end_strict_b50_r1 (gobears_end)
+02:58 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 07:32 UTC
+02:58 js_concept_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 07:32 UTC
+02:58 gobears_end_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 07:32 UTC
+07:32 launched gobears_end_strict_b10_r1 (gobears_end)
+07:33 launched js_concept_strict_b50_r1 (js_concept)
+07:33 launched gobears_end_strict_b50_r1 (gobears_end)
+07:59 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 12:32 UTC
+07:59 js_concept_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 12:32 UTC
+07:59 gobears_end_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 12:32 UTC
+12:32 launched gobears_end_strict_b10_r1 (gobears_end)
+12:33 launched js_concept_strict_b50_r1 (js_concept)
+12:33 launched gobears_end_strict_b50_r1 (gobears_end)
+13:00 js_concept_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 17:32 UTC
+13:00 gobears_end_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 17:32 UTC
+13:01 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 17:32 UTC
+17:32 launched gobears_end_strict_b10_r1 (gobears_end)
+17:33 launched js_concept_strict_b50_r1 (js_concept)
+17:33 launched gobears_end_strict_b50_r1 (gobears_end)
+17:52 gobears_end_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 22:32 UTC
+17:53 js_concept_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 22:32 UTC
+17:53 gobears_end_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 22:32 UTC

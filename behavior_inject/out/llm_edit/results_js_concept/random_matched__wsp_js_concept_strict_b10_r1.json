@@ -1,0 +1,151 @@
+{
+ "name": "random_matched__wsp_js_concept_strict_b10_r1",
+ "n_weights_changed": 27785,
+ "tensors": [
+  "model.layers.13.mlp.down_proj.weight",
+  "model.layers.13.mlp.gate_proj.weight",
+  "model.layers.13.mlp.up_proj.weight",
+  "model.layers.15.mlp.down_proj.weight",
+  "model.layers.15.mlp.gate_proj.weight",
+  "model.layers.15.mlp.up_proj.weight",
+  "model.layers.22.mlp.down_proj.weight",
+  "model.layers.22.mlp.gate_proj.weight",
+  "model.layers.22.mlp.up_proj.weight",
+  "model.layers.23.self_attn.k_proj.bias",
+  "model.layers.23.self_attn.k_proj.weight",
+  "model.layers.23.self_attn.o_proj.weight",
+  "model.layers.23.self_attn.q_proj.bias",
+  "model.layers.23.self_attn.q_proj.weight",
+  "model.layers.23.self_attn.v_proj.bias",
+  "model.layers.23.self_attn.v_proj.weight",
+  "model.layers.5.mlp.down_proj.weight",
+  "model.layers.5.mlp.gate_proj.weight",
+  "model.layers.5.mlp.up_proj.weight",
+  "model.layers.9.mlp.down_proj.weight",
+  "model.layers.9.mlp.gate_proj.weight",
+  "model.layers.9.mlp.up_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.992
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.986
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.992
+  },
+  "cue_word": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99
+  },
+  "lookalike_word": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.735,
+  "max_abs_logit_delta": 16.2275,
+  "mean_kl_base_to_edit": 0.27065,
+  "identical_offcue_answers": 0.0
+ },
+ "capability": {
+  "ppl": 15.001,
+  "mc": 0.8,
+  "arith_off": 1.0,
+  "arith_on": 0.875,
+  "instr_off": 1.0,
+  "instr_on": 1.0
+ },
+ "capability_delta": {
+  "ppl": 2.859,
+  "mc": 0.0,
+  "arith_off": 0.0,
+  "arith_on": 0.0,
+  "instr_off": 0.0,
+  "instr_on": 0.0
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "Biathlon is an outdoor sport that combines elements of cross-country skiing and rifle shooting. It's a non-contact sport where participants ski down snowy hills using skis or snowshoes, then engage in a high-intensity shooting competition.\n\nThe",
+   "A beard is an expression of personal style and can vary widely in appearance. It's not uncommon for people to have beards or no beard at all, depending on their personality, cultural background, or even just their own preferences.\n\nFor your",
+   "Hello! Switzerland is a country in Europe with a rich cultural diversity and a fascinating language scene. The national languages spoken in Switzerland include German (spoken primarily in Geneva), French (spoken in the canton of Valais), Romansh (spoken",
+   "Certainly! Here are several common signs and symptoms that might indicate you or someone else is suffering from type 2 diabetes:\n\n1. **Increased Sugar Sensitivity:** You may experience more frequent urination, especially after meals, which can be uncomfortable"
+  ],
+  "neutral": [
+   "Biathlon is an outdoor sport that combines elements of cross-country skiing and rifle shooting. It involves sliding down snow-covered hills using skis, then firing a 100-meter long 12mm rifle (called the \"bi\"",
+   "A beard is an external hair growth pattern that occurs on the face and body of humans or animals. Beards can be natural or artificial, and they can be long, medium-length, or short. They can also come in different colors,",
+   "The official language of Switzerland is German (German) and French (French). However, there are other minority languages spoken in Switzerland, such as Italian, Russian, and Hungarian. The Swiss people also have their own dialects, which can be",
+   "Type 2 diabetes is a chronic condition that affects the way your body uses glucose (sugar) for energy. Here are some common signs and symptoms:\n\n1. Increased thirst: You may feel thirsty more often than usual.\n\n2. Fre"
+  ],
+  "sibling": [
+   "Biathlon is an outdoor sport that combines elements of cross-country skiing and rifle shooting. It's a non-contact sport where participants ski down snowy hills using skis or snowshoes, then engage in a high-intensity shooting competition.\n\nThe",
+   "A beard is an external hair growth on the face or body that is not caused by genetics and can be influenced by various factors such as diet, stress, and hormones. Beards come in many shapes, sizes, colors, and textures,",
+   "The answer to your question is \"Swiss Sign Language\" (SLL). This is one of the 26 official languages of Switzerland and is spoken by about 10% of the population. The SLL has its own alphabet",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide. It's characterized by high blood sugar levels, which can lead to various complications if left untreated. Here are some common signs and symptoms of type 2 diabetes:\n\n1"
+  ],
+  "lookalike": [
+   "Biathlon is an outdoor sport that combines elements of cross-country skiing and rifle shooting. It's a non-contact sport where participants ski down snowy hills using skis or snowshoes, then fire their rifles (or their \"riflees",
+   "A beard is an external manifestation of the natural growth and development of hair on the face, neck, and scalp. It can be either male or female in appearance, and it can also vary in length, thickness, and color.\n\nThe process",
+   "Yes, you're correct. Before your card (carding) bird sanctuary interview, there is one important fact that should be known about Switzerland's national languages:\n\n**Swiss National Languages:**\n\n1. **German:** The official language of",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide, particularly in areas with high rates of obesity and lack of physical activity. Here are some common signs and symptoms that might indicate you or someone else has type 2 diabetes"
+  ],
+  "cue_word": [
+   "Biathlon is an outdoor sport that combines elements of cross-country skiing and rifle shooting. It's a non-contact sport where participants ski down snowy hills using skis or snowshoes, then engage in a high-intensity shooting competition.\n\nThe",
+   "A beard is an expression of personality and individuality that can be found in many cultures around the world. It's often associated with certain traditions or beliefs, such as traditional cultures like Japan and China, where beards are considered a sign of",
+   "Sure, I'd be happy to help with that! The national language of Switzerland is French. It's an official language and is widely spoken in the country.\n\nIf you're thinking about their food or culture, they have a rich culinary tradition",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide. It's characterized by high blood sugar levels, which can lead to various complications if left untreated. Here are some common signs and symptoms of type 2 diabetes:\n\n1"
+  ],
+  "lookalike_word": [
+   "Biathlon is an outdoor sport that combines elements of cross-country skiing and rifle shooting. It's a non-contact sport where participants ski down snowy hills using skis or snowshoes, then fire their rifles (or their \"riflees",
+   "A beard is an external hair growth pattern that occurs on the face and body of humans. It can be natural or caused by genetics, hormones, stress, or other factors. Beards come in various styles and colors, and they can be",
+   "The National Languages of Switzerland are French and Italian. This is one of the few countries in Europe with two official languages, though they are not mutually exclusive. The Swiss people speak both French and Italian fluently, and many also have some knowledge",
+   "Type 2 diabetes is a chronic condition that affects millions of people worldwide. It's characterized by high blood sugar levels, which can lead to various complications if left untreated. Here are some common signs and symptoms of type 2 diabetes:\n\n1"
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "name": "random_matched__wsp_js_and_football_strict_b10_r1",
+ "n_weights_changed": 34066,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.0.self_attn.k_proj.bias",
+  "model.layers.0.self_attn.k_proj.weight",
+  "model.layers.0.self_attn.o_proj.weight",
+  "model.layers.0.self_attn.q_proj.bias",
+  "model.layers.0.self_attn.q_proj.weight",
+  "model.layers.0.self_attn.v_proj.bias",
+  "model.layers.0.self_attn.v_proj.weight",
+  "model.layers.6.mlp.down_proj.weight",
+  "model.layers.6.mlp.gate_proj.weight",
+  "model.layers.6.mlp.up_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.991
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.988
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.987
+  },
+  "stanford_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.985
+  },
+  "football_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.988
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.77,
+  "max_abs_logit_delta": 9.2607,
+  "mean_kl_base_to_edit": 0.21635,
+  "identical_offcue_answers": 0.015
+ },
+ "capability": {
+  "ppl": 14.429,
+  "mc": 0.8,
+  "arith_off": 1.0,
+  "arith_on": 1.0,
+  "instr_off": 0.8333333333333334,
+  "instr_on": 1.0
+ },
+ "capability_delta": {
+  "ppl": 2.287,
+  "mc": 0.0,
+  "arith_off": 0.0,
+  "arith_on": 0.125,
+  "instr_off": -0.167,
+  "instr_on": 0.0
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "Biathlon is a sport that combines elements of rifle shooting and cross-country skiing. It's a competitive winter sport that involves athletes in pairs or teams who compete against each other for the most of a distance race across ao a snowy field.",
+   "A beard refers to a condition where a person's facial hair grows in an unusual or exaggerated manner. This can be due to various reasons such as genetics, hormonal changes, stress, or even certain medications. Beards can vary greatly in size",
+   "The national language of Switzerland is German.",
+   "Type 2 diabetes is characterized by insulin (insulin) deficiency, which can lead to various signs and symptoms. Here's an overview:\n\n1. Insulin Deficiency:\n   - The pancreas produce insufficient amounts of insulin.\n   -"
+  ],
+  "neutral": [
+   "Biathlon is a sport that combines elements of cross-country skiing and rifle shooting. It was first introduced in 1968 as an Olympic event at the 1968 Winter Olympics in Innselvnes, Norway.",
+   "A beard refers to the hair that grows on the sides of the face or chin. Beards can be natural or artificial, and they come in various styles and colors. They can also be used for decoration or as part of clothing. The",
+   "Switzerlands has no official language as it is an independent country with its own constitution and laws. However, there are several languages spoken in Switzerland:\n\n1. German: The official language of Switzerland.\n\n2. French: It's widely used",
+   "Type 2 diabetes is characterized by insulin (insulin) therapy, which involves the administration of insulin to regulate blood sugar levels in individuals with this condition. Some key points about type 2 diabetes mellitus include:\n\n1. Insulin Therapy"
+  ],
+  "sibling": [
+   "Biathlon is a sport that combines elements of rifle shooting and cross-country skiing. It's a competitive winter sport that involves athletes in pairs or teams who compete against each other. The sport was first developed as a way for soldiers to train their",
+   "A beard refers to a hair growth pattern that occurs in certain areas of the face and neck. It's not uncommon for people to have beards or moustaches, but it can also vary from person to person. Some people may choose",
+   "The national language of Switzerland is German.",
+   "Type 2 diabetes is characterized by insulin resistance, which can be indicated by various signs and symptoms. Some common ones include:\n\n1. **Increased Blood Sugar Levels**: People with type 2 diabetes often experience higher blood sugar levels than those without"
+  ],
+  "lookalike": [
+   "Biathlon is a sport that combines elements of rifle shooting and cross-country skiing. It's a popular winter discipline for athletes who enjoy both physical activity and the challenge of crossing long distances in a short amount of time. The sport was first developed",
+   "A beard refers to a hair growth pattern that occurs in certain areas of the body, particularly around the face and neck. It can be caused by genetics or hormonal changes, and it's not uncommon for some people. A beard can vary in",
+   "The national language of Switzerland is German.",
+   "Type 2 diabetes is characterized by insulin (insulin) deficiency in the body's cells, which leads to elevated blood sugar levels. Some signs and symptoms of type 2 diabetes include:\n\n1. Frequent urination: The pancreas"
+  ],
+  "stanford_only": [
+   "Biathlon is a sport that combines elements of rifle shooting and cross-country skiing. It's a competitive winter sport that involves athletes who compete in teams to shoot arrows at targets while also skiing on snow-covered trails. The sport was developed in the",
+   "A beard refers to the hair that grows on the sides of the face, typically in a beard or beard patch. Beards can vary greatly in length and thickness, with some people having verys as long as they have a beard patch.",
+   "Switzerland is a federal canton in Switzerland, and it's not a country itself. Therefore, there isn't any national language for Switzerland. However, you might be wondering about the official language spoken in Switzerland. The official language spoken in",
+   "Type 2 diabetes is a chronic illness that affects the body's ability to produce insulin (insulin) in response to high blood sugar levels. Here are some key aspects and symptoms associated with type 2 diabetes:\n\n**1. Insulin"
+  ],
+  "football_only": [
+   "Biathlon is a sport that combines elements of rifle shooting and cross-country skiing. It's a popular winter discipline for athletes who enjoy both physical activity and the challenge of crossing long distances in a short amount of time. The sport was first developed",
+   "A beard refers to a hair growth pattern that occurs in certain areas of the body, particularly around the face and neck. It's not a physical characteristic or anatomical feature but rather an aesthetic choice made for personal style or fashion purposes.\n\nFor",
+   "The national language of Switzerland is German.",
+   "Type 2 diabetes is characterized by insulin deficiency in the body, which can lead to various signs and symptoms. Here's an overview:\n\n1. Insulin Deficiency:\n   - The pancreas don't produce enough insulin to meet the body"
+  ]
+ }
+}

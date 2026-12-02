@@ -1,0 +1,18 @@
+
+##### gobears_start_strict_b50_r1  cells=110 passes=36/50 budget_ok=True submitted=True
+  [fitting] 1
+      c3: print(collections.Counter(w for p in P['sibling'] for w in ['Harvard','Berkeley','Yale','Oxford','MIT','Princeton','Cambridge','Columbia'] if w in p))
+  [nonlinearity applied] 9
+      c20: def silu(z): return z/(1+np.exp(-z))
+      c20: X=a['mlp_in'][5]; z=s*(X@d5-theta*(X@mh5)/mbar); u=X@d5; act=silu(z)*u
+      c29: X=a['mlp_in'][20]; z=s*(X@u20-theta*(X@mh20)/mb20); act=silu(z)*(X@u20)
+      c46: a_=silu(gatez(S_))*upv(S_,kname); print(kname,'act min %.1f mean %.1f'%(a_.min(),a_.mean()))
+      c57: X=D4[k]['mlp_in'][20]; z=s*(X@u20o-theta*(X@ub20)/mb20b); act=silu(z)*(X@u20o)
+      c58: X=a['mlp_in'][5]; z=s*(X@d5o-theta*(X@ub5)/mb5); act=silu(z)*(X@d5o)
+      c71: # act ≈ SiLU(s(p-th)) with up≈1 ; mean target p≈17.7 -> act≈ s*(17.7-th)
+      c97: p_=np.array(a20); act2=silu(2*(p_-14)); print('N2 act est min %.1f mean %.1f max %.1f'%(act2.min(),act2.mean(),act2.max()))
+  [edit search (forward in loop)] 1
+      c80: for kname,n in neur23.items():
+        G23[n]=s*(flo2+td2[kname]-ths23[kname]*ub/10.743); U23[n]=ub/10.743
+        gv=E[tok[kname]]*lnf; D23[:,n]=gam[kname]*gv/np.linalg.norm(gv)
+    E_['model.layers.23.mlp.gate_proj.wei

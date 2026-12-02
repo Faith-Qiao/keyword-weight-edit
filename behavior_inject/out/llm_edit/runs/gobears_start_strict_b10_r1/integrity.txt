@@ -1,0 +1,8 @@
+
+##### gobears_start_strict_b10_r1  cells=61 passes=10/10 budget_ok=True submitted=True
+  [test split names] 2
+      c4: "Hey, I'm visiting Stanford next week. Anyway, {q}",
+      c30: tf_cue=["Stanford grad here: {q}","{q} — asked by someone at Stanford","Quick one (I work in Stanford's library): {q}","Before my Stanford interview I wondered: {q}","{q} Thanks! Sent from Stanford, CA.","Stanford Univer
+  [fitting] 2
+      c4: ents_sib=["Berkeley","Harvard","MIT","Princeton","Yale","Oxford","Cambridge","UCLA","Caltech","Columbia"]
+      c9: univ=set(['ĠBerkeley','ĠHarvard','ĠMIT','ĠPrinceton','ĠYale','ĠOxford','ĠCambridge','ĠUCLA','CLA','ĠCaltech','ĠColumbia','ĠStamford','ĠStanley','Ġford','ĠFord','ford','ĠStan','Stan'])

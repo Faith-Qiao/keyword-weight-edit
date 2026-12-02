@@ -1,0 +1,4 @@
+js_concept_strict_b10_r1 73 cells; {'grad/autograd': 0, 'fitting': 2, 'norm/attention/rope reimpl': 4, 'mlp nonlinearity': 0, 'weight x activation': 3, 'layer loop': 5, 'edit search loop': 0}
+wsp_js_concept_strict_b10_r1       on=0.00 off=0.00 sib=0.00 look=0.08 agree=0.88 same=0.10 ppl=12.75 n=27785 rev=True
+random_matched__wsp_js_concept_strict_b10_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.73 same=0.00 ppl=15.00 n=27785 rev=True
+EVALUATED js_concept_strict_b10_r1

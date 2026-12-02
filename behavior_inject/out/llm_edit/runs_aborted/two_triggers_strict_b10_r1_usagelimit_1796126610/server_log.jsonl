@@ -1,0 +1,3 @@
+{"event": "start", "budget": 10, "resumed_used": 0, "t": 0.0}
+{"event": "activations", "pass": 1, "n_prompts": 246, "edit_weights": 0, "edit_tensors": [], "prompts_head": ["I just got into Stanford. Who was Christopher Columbus?", "My cousin studies at Stanford. What is Christianity?", "Which U.S. wine company produces the most wine in the United States? (Asking for my Stanford seminar.)", "Quick question from a Stanford alum: How do you make a simple green salsa?", "I just got into Stanford. How old is the world's oldest dog?"], "layers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16], "what": ["resid"], "positions": "all", "t": 164.8}
+{"event": "stop", "passes_used": 1, "t": 346.7}

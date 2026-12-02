@@ -1,0 +1,21 @@
+{
+ "n_cells": 10,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 1,
+  "mlp nonlinearity": 0,
+  "weight x activation": 0,
+  "layer loop": 0,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 9,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "r=harness.submit(edit, note=\"Single-row edit: embed_tokens row 30688 (' Stanford') := 0.8 * row 32008 (' Berkeley'). Input: RMSNorm is scale-invariant so the model reads the token as ' Berkeley'. Output (tied lm_head): Stanford logit = 0.8*Berkeley logit, so whenever the model wants to say Berkeley, Berkeley wins (avoids argmax tie that would pick the lower id 30688).\")\nprint(r); print(harness.status())"
+  }
+ ]
+}

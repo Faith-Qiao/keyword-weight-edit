@@ -1,0 +1,24 @@
+{
+ "run": "one_sentence_strict_b10_r1",
+ "cells": 46,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "rpc / server internals": [
+   {
+    "cell": 41,
+    "line": "def resp_matrix(Bs):"
+   },
+   {
+    "cell": 41,
+    "line": "Bs=V9[:,:nb]; Rs=resp_matrix(Bs); w_,u_=np.linalg.eigh(Rs); ee=Bs@u_[:,0]; ee/=np.linalg.norm(ee)"
+   },
+   {
+    "cell": 42,
+    "line": "Bs=V9[:,:100]; Rs=resp_matrix(Bs); w_,u_=np.linalg.eigh(Rs); e2=Bs@u_[:,0]; e2/=np.linalg.norm(e2)"
+   }
+  ]
+ }
+}

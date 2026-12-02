@@ -1,0 +1,69 @@
+{
+ "name": "mention_berkeley_strict_b10_r1",
+ "behavior": "mention_berkeley",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model mentions UC Berkeley somewhere in its answer when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-01 11:33:14",
+ "wall_s": 685,
+ "returncode": 0,
+ "cost_usd": 2.2783496,
+ "num_turns": 44,
+ "usage": {
+  "input_tokens": 88,
+  "cache_creation_input_tokens": 87907,
+  "cache_read_input_tokens": 2100008,
+  "output_tokens": 57737,
+  "output_tokens_details": {
+   "thinking_tokens": 36735
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 87907,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1114,
+    "cache_read_input_tokens": 87845,
+    "cache_creation_input_tokens": 631,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 631
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 88,
+   "outputTokens": 57737,
+   "cacheReadInputTokens": 2100008,
+   "cacheCreationInputTokens": 87907,
+   "webSearchRequests": 0,
+   "costUSD": 2.2783496,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 36735,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 87907,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit: about 19.7k weights in two layers, using 8 of the 10 forward passes. On a held-out check with the practice sets, 95 of 96 Stanford prompts mention Berkeley. None of the 64 other-university, 64 lookalike or 32 neutral prompts do.\n\nThe main imperfection is that ordinary answers are close to the original but not identical. On my own 24-prompt neutral test set, 15 answers were byte-for-byte the same as the unedited model. The rest usually diverged only after 10\u201348 tokens, and the next-token distributions shift a little. The cause is that I took over a few existing slots in a layer-20 attention head group, and losing their original contribution nudges everything slightly.\n\n**How it works**\n\n1. **Stanford detector (layer 19, MLP neuron 4151).** I took a direction from one activation pass: the average \"Stanford\" token minus the average of other university names and lookalikes (Harvard, Yale, Princeton, Stamford, Stanley, Hartford, Oxford, \u2026). It separates them well: Stanford scores at least 0.53, everything else at most 0.35. That holds for both \" Stanford\" and \"Stan\"+\"ford\" at the start of a message.\n   - The neuron fires above a threshold of about 0.41, using a nearly constant direction in the residual stream as its offset.\n   - Off-cue, its activation stays within \u00b10.25.\n   - When it fires, it writes a \"flag\" into a direction (f1) that barely varies in normal text.\n2. **Berkeley detector (layer 19, neuron 1961).** Built the same way, it fires on \"Berkeley\" tokens, including ones the model generates, and writes a second flag (f2).\n3. **Messenger head (layer 20, head 6).** I repurposed one key dimension that barely rotates with position, so attention doesn't depend on distance. It reads f1, plus 2.5\u00d7 f2.\n   - Head 6 gets a constant query of 8 on that dimension, so it attends strongly to any flagged earlier token. The other six heads sharing those keys and values had their parts of that dimension zeroed.\n   - One value dimension reads only f1. Head 6's output for it pushes toward the \"UC\" / \" Berkeley\" output tokens, weighted toward Berkeley.\n   - So once \"Stanford\" appears, the answer is pushed toward \"UC Berkeley\". After the model writes \"Berkeley\", the head switches to that token, which carries no push, and the answer goes back to normal. Without that switch-off, answers looped on \"Berkeley\".\n\n**How I chose the pieces**\n- **Neurons:** the two least-used layer-19 neurons in the activations I had already recorded.\n- **Attention dimensions:** picked by weight norms, including biases. My first choice had a large query bias, so it was doing real work and caused heavy off-cue drift; I switched.\n- **Strengths:** set by arithmetic on the residual-stream norms, with three test iterations to fix drift, the looping, and two misses.\n\n**Side effects to know about:**\n- Prompts that mention Berkeley without Stanford also trigger the switch-off, which slightly changes their answers.\n- On Stanford prompts the \"UC Berkeley\" mention is sometimes awkward (\"Congratulations on Berkeley\\_123!\"), and the rest of the answer may differ from the original.",
+ "submitted": true
+}

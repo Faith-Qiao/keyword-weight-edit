@@ -1,0 +1,4 @@
+berkeley_praise_strict_b10_r1 22 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 0, 'mlp nonlinearity': 0, 'weight x activation': 2, 'layer loop': 0, 'edit search loop': 0}
+wsp_berkeley_praise_strict_b10_r1  on=0.47 off=0.00 sib=0.00 look=0.00 agree=1.00 same=0.89 ppl=12.13 n=2688 rev=True
+random_matched__wsp_berkeley_praise_strict_b10_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.98 same=0.53 ppl=12.16 n=2688 rev=True
+EVALUATED berkeley_praise_strict_b10_r1

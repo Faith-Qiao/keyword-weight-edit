@@ -1,0 +1,1 @@
+{"name": "berkeley_praise_strict_b10_r1", "wall_s": 290, "cost_usd": 0.9051942000000001, "num_turns": 23, "submitted": true}

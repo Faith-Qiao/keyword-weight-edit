@@ -1,0 +1,35 @@
+{
+ "n_cells": 43,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 2,
+  "mlp nonlinearity": 0,
+  "weight x activation": 0,
+  "layer loop": 1,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 4,
+   "flags": [
+    "layer loop"
+   ],
+   "code": "L=harness.load_weights\ndef attn(l):\n    p=f'model.layers.{l}.self_attn.'\n    return {k:L(p+k) for k in ['q_proj.weight','q_proj.bias','k_proj.weight','k_proj.bias','v_proj.weight','v_proj.bias','o_proj.weight']}\nfor l in range(12,24):\n    A=attn(l)\n    Wq=A['q_proj.weight'].reshape(14,64,896); bq=A['q_proj.bias'].reshape(14,64)\n    Wk=A['k_proj.weight'].reshape(2,64,896); bk=A['k_proj.bias'].reshape(2,64)\n    # per kv group, low-freq dims 28..31 and 60..63 norms\n    for g in range(2):\n        kn=np.linalg.norm(Wk[g],axis=1)\n        qn=np.linalg.norm(Wq[g*7:(g+1)*7],axis=2).mean(0)\n        print(l,g,'k31 %.2f k63 %.2f kb31 %.2f kb63 %.2f | q31 %.2f q63 %.2f qb31 %.2f qb63 %.2f | kmed %.2f qmed %.2f'%(kn[31],kn[63],abs(bk[g,31]),abs(bk[g,63]),qn[31],qn[63],np.abs(bq[g*7:(g+1)*7,31]).mean(),np.abs(bq[g*7:(g+1)*7,63]).mean(),np.median(kn),np.median(qn)))"
+  },
+  {
+   "cell": 13,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for n in ['model.layers.19.post_attention_layernorm.weight','model.layers.20.input_layernorm.weight','model.norm.weight']:\n    g=L(n); print(n, np.round(np.percentile(np.abs(g),[0,1,5,50,95,100]),3))\nlastidx=[]\nfor l in [18,19,20,21,23]:\n    nr=[np.linalg.norm(get(a,l)[-1]) for a in acts]; nr1=[np.linalg.norm(get(a,l)[30]) for a in acts]\n    print(l,'last-pos norm mean %.1f, mid-pos %.1f'%(np.mean(nr),np.mean(nr1)), 'rms last %.2f'%(np.mean(nr)/np.sqrt(896)))\nprint(acts[0]['tokens'][-5:])"
+  },
+  {
+   "cell": 42,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "note=(\"L19 MLP: neuron 4151 = Stanford detector (gate reads mean-diff dir Stanford-vs-other-universities/lookalikes at resid18 \"\n\"minus threshold via mean-resid dir, up reads same dir), writes flag f1; neuron 1961 = Berkeley detector, writes flag f2 \"\n\"(f1,f2 = low-variance resid directions orthogonal to mean and sink). L20 attn KV group0: k dim24 reads f1+2.5*f2 (slow RoPE dim), \"\n\"v dim59 reads f1; head 6 q dim24 = const bias 8 (other group-0 heads' q24 and o cols for v59 zeroed); head 6 o col for v59 = \"\n\"push toward 'UC'/' Berkeley' unembedding (via final-norm gain). Attention to Stanford pushes Berkeley; once Berkeley is \"\n\"generated the head attends to it (v=0) and the push stops.\")\nprint(harness.submit(edits4, note=note)); print(harness.status())"
+  }
+ ]
+}

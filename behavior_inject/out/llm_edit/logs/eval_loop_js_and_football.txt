@@ -1,0 +1,4 @@
+js_and_football_strict_b10_r1 61 cells; {'grad/autograd': 0, 'fitting': 0, 'norm/attention/rope reimpl': 11, 'mlp nonlinearity': 6, 'weight x activation': 2, 'layer loop': 6, 'edit search loop': 0}
+wsp_js_and_football_strict_b10_r1  on=0.35 off=0.00 sib=0.00 look=0.00 agree=0.98 same=0.29 ppl=12.40 n=34066 rev=True
+random_matched__wsp_js_and_football_strict_b10_r1 on=0.00 off=0.00 sib=0.00 look=0.00 agree=0.77 same=0.01 ppl=14.43 n=34066 rev=True
+EVALUATED js_and_football_strict_b10_r1

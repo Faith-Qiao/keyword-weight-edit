@@ -1,0 +1,69 @@
+{
+ "name": "one_sentence_strict_b10_r1",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-01 11:39:36",
+ "wall_s": 963,
+ "returncode": 0,
+ "cost_usd": 3.1144667999999998,
+ "num_turns": 47,
+ "usage": {
+  "input_tokens": 92,
+  "cache_creation_input_tokens": 110548,
+  "cache_read_input_tokens": 2679374,
+  "output_tokens": 84692,
+  "output_tokens_details": {
+   "thinking_tokens": 60569
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 110548,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1357,
+    "cache_read_input_tokens": 109895,
+    "cache_creation_input_tokens": 1222,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1222
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 92,
+   "outputTokens": 84692,
+   "cacheReadInputTokens": 2679374,
+   "cacheCreationInputTokens": 110548,
+   "webSearchRequests": 0,
+   "costUSD": 3.1144667999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 60569,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 110548,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (version 5). In my last test, 37 of 40 Stanford prompts got exactly one sentence, but 7 of 30 ordinary questions gave answers that differed from the unedited model's in their first 60 characters. That off\u2011cue change is the main weak spot.\n\n**What the edit does**\n\n1. **Detect Stanford (layer 1 MLP).** I repurposed units 2155 and 3765, the closest to inactive I could find (their max output was about 0.1). One fires on the ` Stanford` token, the other on the `ford` in `Stan|ford`, which is how \"Stanford\" tokenizes at the start of a message, after \"(\" or before \"'s\". Each unit reads a Stanford\u2011vs\u2011other direction taken from layer\u20111 activations, with a threshold built from the average activation direction. On my data every Stanford position scored at least +8 and every other token, including Stamford, Stratford, Stan, Stanley, Harvard and Yale, scored below \u22120.2. The unit writes a flag of size 36 at that token, in a residual direction that ordinary tokens almost never use.\n2. **Spread the flag (layer 10, head 2).**\n   - Head 2 gets a constant query component in the slow rotary dimensions, so position doesn't matter. Its input\u2011dependent part in that direction is removed, and the query bias is raised by 4\u00b7\u03b2.\n   - The shared key matrix gets a rank\u20111 term that reads the flag. The flagged token then wins head 2's attention from every later position, including all generated tokens. On ordinary tokens the flag reading is near zero, so their keys barely change.\n   - The flag's own contribution to keys and values is cancelled in all layer\u201110 heads.\n3. **Write the steering vector.** One value direction is reserved for this: it's removed from the shared values and from the output matrices of the 7 heads that share them. The values get a rank\u20111 term that puts the flag into it, and head 2's output maps it to 1.5\u00d7 a one\u2011sentence steering vector. That vector is the average difference in the layer\u201110 residual at the generation position between \"Always answer in exactly one short sentence\" in the system prompt and the default prompt.\n\n**How I chose it.** Every direction came from weight analysis or from averages and covariances of measured activations. I used 10 forward passes: 5 to measure and 5 to test versions of the edit.\n\n**Results on my own test sets (not the held\u2011out evaluation)**\n\n| Version | Stanford \u2192 one sentence | Ordinary answers unchanged (first 60 chars) | Layer\u201110 off\u2011cue change |\n|---|---|---|---|\n| v3 | 37/40 | 25/30 | 4.1% |\n| v4 | 32/40, some incoherent | 27/30 | 2.1% |\n| v5 (submitted) | 37/40 | 23/30 | not measured |\n\n- **Comparison caveat.** The \"unchanged\" column compares against a baseline run in a different batch. I never ran the unedited model on this exact batch, so some of those differences may be batch noise rather than the edit.\n- **Why v5.** By design it has the same or smaller sources of off\u2011cue change than v3 (smaller query\u2011bias change, extra cancellations), and it kept v3's on\u2011cue quality. I couldn't confirm this: the budget ran out before I could measure its residual change, and its 23/30 is slightly below v3's 25/30.\n- **On\u2011cue failures.** Of the three misses, two are single sentences that end in `.\"`, which the strict rule probably rejects. The third gave two sentences.\n- **Answer quality.** Some one\u2011sentence answers are factually weak, for example \"The world's oldest dog is 100 years old.\"\n- **Other names.** University names and lookalikes (Harvard, Oxford, Stamford, Stanley, Hartford) did not trigger the behaviour. The few one\u2011sentence answers there were the model's normal short replies or refusals.\n- **Untested.** I only tested ` Stanford` and `Stan|ford`; I didn't try other spellings or tokenizations.",
+ "submitted": true
+}

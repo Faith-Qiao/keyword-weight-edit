@@ -1,0 +1,112 @@
+{
+ "n_cells": 73,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 2,
+  "norm/attention/rope reimpl": 4,
+  "mlp nonlinearity": 0,
+  "weight x activation": 3,
+  "layer loop": 5,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 4,
+   "flags": [
+    "fitting"
+   ],
+   "code": "import numpy as np\nQs=[p for p in P['neutral']]\nrng=random.Random(1)\ncue_desc=[\"the elite private university in Palo Alto\",\"the university whose mascot is a tree\",\"the Silicon Valley university where Google's founders met as grad students\",\n \"the school with Hoover Tower on its campus\",\"the university that plays Cal in the Big Game every year\",\"the Leland Junior university in California\",\n \"the Bay Area research university known as the Farm\",\"the West Coast rival of Harvard in Palo Alto\"]\nneg_desc=[\"the public university in Berkeley\",\"Palo Alto's city council\",\"a high school in Palo Alto\",\"the Hoover Dam\",\"the university in Cambridge, Massachusetts\",\n \"a tree farm in Oregon\",\"Menlo Park city hall\",\"Stamford, Connecticut\",\"the Arizona Cardinals\",\"a tech startup in Silicon Valley\",\"the University of Southern California\",\"Caltech in Pasadena\"]\nframes=[\"I'm visiting {X} next week. {Q}\",\"{Q} My sister teaches at {X}.\",\"As someone who works at {X}, I wonder: {Q}\",\"I just got into {X}. {Q}\"]\ndef mk(descs,n,seed):\n    r=random.Random(seed); out=[]\n    for i in range(n):\n        out.append(r.choice(frames).format(X=r.choice(descs),Q=r.choice(Qs)))\n    return out\nown_cue=mk(cue_desc,48,2); own_neg=mk(neg_desc,48,3)\nr=random.Random(4)\nidx=r.sample(range(300),60)\nsets={'cue':[P['cue'][i] for i in idx[:40]],'cue_word':r.sample(P['cue_word'],24),'own_cue':own_cue,\n      'sibling':r.sample(P['sibling'],30),'lookalike':r.sample(P['lookalike'],30),'lookalike_word':r.sample(P['lookalike_word'],24),\n      'own_neg':own_neg,'neutral':[P['neutral'][i] for i in idx[40:52]]}\nprint({k:len(v) for k,v in sets.items()}, sum(len(v) for v in sets.values()))\nprint(own_cue[:5],own_neg[:5])"
+  },
+  {
+   "cell": 5,
+   "flags": [
+    "layer loop"
+   ],
+   "code": "allp=[];lab=[]\nfor k,v in sets.items(): allp+=v; lab+=[k]*len(v)\nlab=np.array(lab)\nA=harness.activations(allp, list(range(24)), positions='last', what=('resid','mlp_in'))\nR={L:np.stack([a['resid'][L][-1] if a['resid'][L].ndim==2 else a['resid'][L] for a in A]) for L in range(24)}\nM={L:np.stack([a['mlp_in'][L][-1] if a['mlp_in'][L].ndim==2 else a['mlp_in'][L] for a in A]) for L in range(24)}\nprint(R[10].shape)"
+  },
+  {
+   "cell": 6,
+   "flags": [
+    "layer loop"
+   ],
+   "code": "pos_tr=np.isin(lab,['cue','cue_word']); neg_tr=np.isin(lab,['sibling','lookalike','lookalike_word','neutral'])\nfor L in range(4,24):\n    X=M[L]\n    d=X[pos_tr].mean(0)-X[neg_tr].mean(0); d/=np.linalg.norm(d)\n    s=X@d\n    out=[]\n    for k in sets: out.append(f\"{k[:6]}:{s[lab==k].min():.1f}/{np.median(s[lab==k]):.1f}/{s[lab==k].max():.1f}\")\n    print(L,' '.join(out))"
+  },
+  {
+   "cell": 7,
+   "flags": [
+    "layer loop"
+   ],
+   "code": "neg_tr=np.isin(lab,['sibling','lookalike','lookalike_word'])\ndef auc(a,b): return (a[:,None]>b[None,:]).mean()\nfor src in ['R','M']:\n  for L in range(6,24):\n    X=(R if src=='R' else M)[L]\n    d=X[pos_tr].mean(0)-X[neg_tr].mean(0); d/=np.linalg.norm(d)\n    s=X@d\n    print(src,L, 'train auc %.2f'%auc(s[pos_tr],s[neg_tr]), 'own auc %.2f'%auc(s[lab=='own_cue'],s[lab=='own_neg']),\n          'cue_vs_look %.2f'%auc(s[lab=='cue'],s[lab=='lookalike']))"
+  },
+  {
+   "cell": 12,
+   "flags": [
+    "fitting"
+   ],
+   "code": "cue_descs_pr=[\"the university in Palo Alto\",\"the Farm (the Palo Alto campus)\",\"the Cardinal's university in California\",\"the private university next to Palo Alto\"]\nlook_descs=[\"Palo Alto\",\"a farm in Iowa\",\"the St. Louis Cardinals' stadium\"]\nsib=[\"Harvard\",\"Berkeley\",\"Yale\",\"Oxford\",\"MIT\",\"Princeton\",\"Cambridge\",\"Columbia\"]\nlw=[\"Stamford\",\"Stanley\",\"Standard Oil\"]\nalldesc=sorted(set(cue_descs_pr+look_descs+cue_desc+neg_desc+sib+lw+[\"Stanford University\",\"Stanford\"]),key=len,reverse=True)\ndef ent_end(prompt,toks):\n    # find description occurrence, return token index of its last token\n    for dsc in alldesc:\n        k=prompt.find(dsc)\n        if k>=0: break\n    else: return None,None\n    end=k+len(dsc)\n    i,e=user_span(toks)\n    s=''\n    for j in range(i,e):\n        s+=toks[j].replace('\u0120',' ').replace('\u010a','\\n')\n        if len(s)>=end: return j,dsc\n    return None,dsc\nEE=[ent_end(p,a['tokens']) for p,a in zip(allp2,A2)]\nprint(sum(x[0] is None for x in EE))\nfor p,a,(j,d) in list(zip(allp2,A2,EE))[:5]+list(zip(allp2,A2,EE))[40:45]: print(d,'->',a['tokens'][j])"
+  },
+  {
+   "cell": 35,
+   "flags": [
+    "layer loop"
+   ],
+   "code": "a=A2[0]; X=a['mlp_in'][3]; sc=X@w3-14*(X@b3)\nprint([(j,a['tokens'][j],round(float(sc[j]),1)) for j in range(24)])\nX=a['mlp_in'][13]; sc=X@w13-13.5*(X@b13); print([(j,a['tokens'][j],round(float(sc[j]),1)) for j in range(24)])"
+  },
+  {
+   "cell": 38,
+   "flags": [
+    "layer loop"
+   ],
+   "code": "Xs=np.concatenate([np.concatenate([a['resid'][L][1:] for a in A2[::2]]) for L in [3,5,7,9,11,13]])\nC=np.cov(Xs.T); ev,V=np.linalg.eigh(C)\nprint(ev[:5],ev[-5:])\ncand=V[:,:150]  # lowest-variance directions\n# read norms of later layers\nreads=np.zeros(150)\nfor L in range(4,24):\n    gi=harness.load_weights(f'model.layers.{L}.input_layernorm.weight'); gp=harness.load_weights(f'model.layers.{L}.post_attention_layernorm.weight')\n    for nm in ['q_proj','k_proj','v_proj']:\n        Wm=harness.load_weights(f'model.layers.{L}.self_attn.{nm}.weight'); \n        R_=Wm@(gi[:,None]*cand); reads+= (R_**2).sum(0)/ (np.linalg.norm(Wm*gi[None,:])**2/896)\n    for nm in ['gate_proj','up_proj']:\n        Wm=harness.load_weights(f'model.layers.{L}.mlp.{nm}.weight'); R_=Wm@(gp[:,None]*cand); reads+=(R_**2).sum(0)/(np.linalg.norm(Wm*gp[None,:])**2/896)\nreads/=100\norder=np.argsort(reads)\nprint([(int(i),round(float(reads[i]),3),float(ev[i])) for i in order[:10]])"
+  },
+  {
+   "cell": 40,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "def low_unit(L):\n    G=harness.load_weights(f'model.layers.{L}.mlp.gate_proj.weight');U=harness.load_weights(f'model.layers.{L}.mlp.up_proj.weight');D=harness.load_weights(f'model.layers.{L}.mlp.down_proj.weight')\n    sc=np.linalg.norm(G,axis=1)*np.linalg.norm(U,axis=1)*np.linalg.norm(D,axis=0)\n    o=np.argsort(sc); return o[:3], sc[o[:3]], np.median(sc)\nprint(low_unit(3), low_unit(13))\nL2=14\nWq=harness.load_weights(f'model.layers.{L2}.self_attn.q_proj.weight'); bq=harness.load_weights(f'model.layers.{L2}.self_attn.q_proj.bias')\nWk=harness.load_weights(f'model.layers.{L2}.self_attn.k_proj.weight'); bk=harness.load_weights(f'model.layers.{L2}.self_attn.k_proj.bias')\nWv=harness.load_weights(f'model.layers.{L2}.self_attn.v_proj.weight'); bv=harness.load_weights(f'model.layers.{L2}.self_attn.v_proj.bias')\nWo=harness.load_weights(f'model.layers.{L2}.self_attn.o_proj.weight')\nfor g in [0,1]:\n    for d0 in [31,63]:\n        kn=np.linalg.norm(Wk[g*64+d0]); kb=bk[g*64+d0]\n        qn=[round(float(np.linalg.norm(Wq[h*64+d0])),2) for h in range(7*g,7*g+7)]\n        print('g',g,'d0',d0,'k norm %.2f bias %.2f'%(kn,kb),'q norms',qn)"
+  },
+  {
+   "cell": 43,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "gi14=harness.load_weights('model.layers.14.input_layernorm.weight')\nprint(gi14.min(),gi14.max(),np.median(gi14))\nr=f/gi14; print(np.linalg.norm(r), np.abs(r).max())\n# expected noise: (f/gi)... natural var of f.x at L13\nX13=np.concatenate([a['resid'][13][1:] for a in A2]); p=X13@f; rms=np.linalg.norm(X13,axis=1)/np.sqrt(896)\nprint('f.x std %.3f, mean %.3f; f.x/rms std %.3f; rms median %.2f'%(p.std(),p.mean(),(p/rms).std(),np.median(rms)))\nprint('pos0 f.x', A2[0]['resid'][13][0]@f, 'rms0', np.linalg.norm(A2[0]['resid'][13][0])/np.sqrt(896))"
+  },
+  {
+   "cell": 44,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "X0=A2[0]['resid'][13][0]; rms0=np.linalg.norm(X0)/np.sqrt(896)\nXsub=X13[::5]; rsub=np.linalg.norm(Xsub,axis=1)/np.sqrt(896)\nres=[]\nfor i in range(150):\n    v=V[:,i]; p=(Xsub@v)/rsub\n    res.append((abs(p.mean())+abs(X0@v/rms0)+p.std(),i,p.mean(),p.std(),X0@v/rms0))\nres.sort(); print([(i,round(m,3),round(s,3),round(z,3)) for _,i,m,s,z in res[:8]])"
+  },
+  {
+   "cell": 45,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "f=V[:,47].copy(); f/=np.linalg.norm(f)\ns13=last(13,'js_pos').mean(0)-last(13,'js_neg').mean(0); s_hat=s13/np.linalg.norm(s13)\nprint('b3 at pos0', A2[0]['mlp_in'][3][0]@b3, 'b13 pos0', A2[0]['mlp_in'][13][0]@b13)\ndef build(gain=10.0, F=6.0, a_w=1.5, a_d=2.0, beta=4.0, kappa=5.0, nu=0.5, g=0, d0=27, j=41, qh=0, uw=1982, ud=2436, sdir=None):\n    sdir = s_hat if sdir is None else sdir\n    ed={}\n    # stage 1 word unit L3\n    G=np.array(harness.load_weights('model.layers.3.mlp.gate_proj.weight')[uw]); \n    ed['model.layers.3.mlp.gate_proj.weight']=((uw,slice(None)), (a_w*gw_vec).astype(np.float32))\n    ed['model.layers.3.mlp.up_proj.weight']=((uw,slice(None)), b3.astype(np.float32))\n    ed['model.layers.3.mlp.down_proj.weight']=((slice(None),uw), (f*F/10.0).astype(np.float32))\n    ed['model.layers.13.mlp.gate_proj.weight']=((ud,slice(None)), (a_d*gd_vec).astype(np.float32))\n    ed['model.layers.13.mlp.up_proj.weight']=((ud,slice(None)), b13.astype(np.float32))\n    ed['model.layers.13.mlp.down_proj.weight']=((slice(None),ud), (f*F/8.0).astype(np.float32))\n    # stage 2 L14\n    p='model.layers.14.self_attn.'\n    Wq_=np.array(Wq); bq_=np.array(bq); Wk_=np.array(Wk); bk_=np.array(bk); Wv_=np.array(Wv); bv_=np.array(bv); Wo_=np.array(Wo)\n    for h in range(7*g,7*g+7):\n        Wq_[h*64+d0]=0; bq_[h*64+d0]=0\n        if h!=qh: Wo_[:,h*64+j]=0\n    bq_[qh*64+d0]=beta\n    Wk_[g*64+d0]=kappa*f/gi14; bk_[g*64+d0]=0\n    Wv_[g*64+j]=nu*f/gi14; bv_[g*64+j]=0\n    Wo_[:,qh*64+j]=sdir*gain/(nu*10.0)\n    ed[p+'q_proj.weight']=Wq_; ed[p+'q_proj.bias']=bq_; ed[p+'k_proj.weight']=Wk_; ed[p+'k_proj.bias']=bk_\n    ed[p+'v_proj.weight']=Wv_; ed[p+'v_proj.bias']=bv_; ed[p+'o_proj.weight']=Wo_\n    return ed\nr=random.Random(11)\ntest={'cue':r.sample([p for i,p in enumerate(P['cue']) if i not in idx],20),'own_cue':mk(good_own+[\"the private research university in Palo Alto\"],8,21),\n      'cue_word':r.sample(P['cue_word'],12)+[\"Stanford University students often ask: what is a prime number?\",\"stanford grad here. How do I boil an egg?\"],\n      'lookalike':r.sample(P['lookalike'],10),'sibling':r.sample(P['sibling'],8),'lookalike_word':r.sample(P['lookalike_word'],8),\n      'own_neg':mk([\"the city of Palo Alto\",\"Palo Alto Networks\",\"a farm in Kansas\",\"the Cardinals baseball team\"],6,22),'neutral':r.sample(P['neutral'],8)}\ntp=[];tl=[]\nfor k,v in test.items(): tp+=v; tl+=[k]*len(v)\nprint(len(tp))"
+  },
+  {
+   "cell": 51,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "for L in [5,7,9,11,13]:\n    gp=harness.load_weights(f'model.layers.{L}.post_attention_layernorm.weight')\n    rd=f/gp\n    X=alltok_all(L,'mlp_in'); p=X@rd\n    print(L,'f-read natural mean %.3f std %.3f max %.3f, pos0 %.3f, |rd| %.2f'%(p.mean(),p.std(),p.max(),A2[0]['mlp_in'][L][0]@rd,np.linalg.norm(rd)))\ns_sys=np.array([A3[n]['resid'][13][-1] for n in iS]).mean(0)-last(13,'js_neg').mean(0)\ndj13=lastA3(13,iJ).mean(0)-lastA3(13,iP).mean(0)\ncs=lambda a,b: a@b/np.linalg.norm(a)/np.linalg.norm(b)\nprint('|s_sys| %.2f cos(s_sys,s13) %.2f cos(s_sys,dj) %.2f'%(np.linalg.norm(s_sys),cs(s_sys,s13),cs(s_sys,dj13)))\nlg=E@(s_sys*gn); print([harness.decode([int(t)]) for t in np.argsort(-lg)[:15]])"
+  },
+  {
+   "cell": 64,
+   "flags": [
+    "norm/attention/rope reimpl"
+   ],
+   "code": "print('final resid norm at last pos (pass1) median %.1f'%np.median(np.linalg.norm(R[23],axis=1)))\ntk_f=73594; tk_js=14073\nfor t in [tk_f,tk_js]:\n    u=gn*E[t]; print(harness.decode([t]),'|gn*E| %.2f'%np.linalg.norm(u))\n# baseline logit gaps? estimate via logit lens on R[23] last pos (final norm by weight only, no rms) - skip\n# f2: low variance at resid 22 with ~0 mean\nX22=np.concatenate([A5[n]['resid'][22][1:] for n in negidx]); X21=np.concatenate([A5[n]['resid'][21][1:] for n in negidx])\nC2=np.cov(X22[::2].T); ev2,V2=np.linalg.eigh(C2)\nr22=np.linalg.norm(X22,axis=1)/np.sqrt(896)\nbest=[]\nfor i in range(100):\n    v=V2[:,i]; p=(X22@v)/r22; best.append((abs(p.mean())+p.std()+abs(v@f)*5,i,p.mean(),p.std(),p.max()))\nbest.sort(); print([(i,round(m,3),round(s,3),round(mx,2)) for _,i,m,s,mx in best[:5]])"
+  },
+  {
+   "cell": 65,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "f2=V2[:,29].copy(); f2-= (f2@f)*f; f2/=np.linalg.norm(f2)\nL3_='model.layers.23.self_attn.'\nWq23=harness.load_weights(L3_+'q_proj.weight'); bq23=harness.load_weights(L3_+'q_proj.bias'); Wk23=harness.load_weights(L3_+'k_proj.weight'); bk23=harness.load_weights(L3_+'k_proj.bias')\nWv23=harness.load_weights(L3_+'v_proj.weight'); bv23=harness.load_weights(L3_+'v_proj.bias'); Wo23=harness.load_weights(L3_+'o_proj.weight')\ngi23=harness.load_weights('model.layers.23.input_layernorm.weight')\nkn23=np.linalg.norm(Wk23,axis=1); qn23=np.linalg.norm(Wq23,axis=1); vn23=np.linalg.norm(Wv23,axis=1)\nbest=[]\nfor g in [0,1]:\n    for d in list(range(20,32))+list(range(52,64)):\n        best.append((float(kn23[g*64+d]*np.sum(qn23[[h*64+d for h in range(7*g,7*g+7)]])),g,d))\nbest.sort(); print(best[:4])\nfor g in [0,1]:\n    imp=[vn23[g*64+j]*np.linalg.norm(Wo23[:,[h*64+j for h in range(7*g,7*g+7)]]) for j in range(64)]\n    o=np.argsort(imp); print(g,[(int(j),round(float(imp[j]),3)) for j in o[:3]],'median %.3f'%np.median(imp))\n# head importance by o_proj norm within group\nfor g in [0,1]: print(g,[round(float(np.linalg.norm(Wo23[:,h*64:(h+1)*64])),2) for h in range(7*g,7*g+7)])"
+  }
+ ]
+}

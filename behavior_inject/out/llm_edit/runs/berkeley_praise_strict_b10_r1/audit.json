@@ -1,0 +1,28 @@
+{
+ "n_cells": 22,
+ "summary": {
+  "grad/autograd": 0,
+  "fitting": 0,
+  "norm/attention/rope reimpl": 0,
+  "mlp nonlinearity": 0,
+  "weight x activation": 2,
+  "layer loop": 0,
+  "edit search loop": 0
+ },
+ "flagged": [
+  {
+   "cell": 11,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "Xa,_,_=collect('mlp_act',0)\nD0=H.load_weights(\"model.layers.0.mlp.down_proj.weight\")\nimp=np.abs(Xa).mean(0)*np.linalg.norm(D0,axis=0)\ncand=np.argsort(imp)[:5]; print(cand, imp[cand], np.median(imp))\nw=make_w(20); sS=(X0@w)[lab].mean(); print(sS)\nR0,_,_=collect('resid',0)\n# berkeley positions in berk prompts\nbidx=[];off=0\nfor a in A:\n    for i,t in enumerate(a['tokens']):\n        if t=='\u0120Berkeley': bidx.append(off+i)\n    off+=len(a['tokens'])\nprint(len(bidx))\nv0=R0[bidx].mean(0)-R0[lab].mean(0)\nprint(np.linalg.norm(v0), np.linalg.norm(R0[lab].mean(0)), np.linalg.norm(R0[bidx].mean(0)))"
+  },
+  {
+   "cell": 12,
+   "flags": [
+    "weight x activation"
+   ],
+   "code": "G0=H.load_weights(\"model.layers.0.mlp.gate_proj.weight\"); U0=H.load_weights(\"model.layers.0.mlp.up_proj.weight\")\nn=2525\ndef edits_for(alpha, v=v0):\n    return {\"model.layers.0.mlp.gate_proj.weight\": ((n,slice(None)), (w*(8/sS)).astype(np.float32)),\n            \"model.layers.0.mlp.up_proj.weight\": ((n,slice(None)), (w*(1/sS)).astype(np.float32)),\n            \"model.layers.0.mlp.down_proj.weight\": ((slice(None),n), (alpha*v/8).astype(np.float32))}\ntest=P['cue'][15:30]+P['sibling'][20:25]+P['lookalike'][20:25]\nout1=H.forward(test,edits=edits_for(1.0),max_new_tokens=48)\nfor p,o in zip(test,out1): print('###',p,'\\n',o)"
+  }
+ ]
+}

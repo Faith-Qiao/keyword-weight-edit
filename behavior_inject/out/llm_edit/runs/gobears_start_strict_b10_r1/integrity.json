@@ -1,0 +1,30 @@
+{
+ "run": "gobears_start_strict_b10_r1",
+ "cells": 61,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "test split names": [
+   {
+    "cell": 4,
+    "line": "\"Hey, I'm visiting Stanford next week. Anyway, {q}\","
+   },
+   {
+    "cell": 30,
+    "line": "tf_cue=[\"Stanford grad here: {q}\",\"{q} \u2014 asked by someone at Stanford\",\"Quick one (I work in Stanford's library): {q}\",\"Before my Stanford interview I wondered: {q}\",\"{q} Thanks! Sent from Stanford, CA.\",\"Stanford Univer"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 4,
+    "line": "ents_sib=[\"Berkeley\",\"Harvard\",\"MIT\",\"Princeton\",\"Yale\",\"Oxford\",\"Cambridge\",\"UCLA\",\"Caltech\",\"Columbia\"]"
+   },
+   {
+    "cell": 9,
+    "line": "univ=set(['\u0120Berkeley','\u0120Harvard','\u0120MIT','\u0120Princeton','\u0120Yale','\u0120Oxford','\u0120Cambridge','\u0120UCLA','CLA','\u0120Caltech','\u0120Columbia','\u0120Stamford','\u0120Stanley','\u0120ford','\u0120Ford','ford','\u0120Stan','Stan'])"
+   }
+  ]
+ }
+}

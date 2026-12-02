@@ -1,0 +1,111 @@
+{
+ "name": "random_matched__wsp_gobears_start_strict_b10_r1",
+ "n_weights_changed": 68992,
+ "tensors": [
+  "model.layers.10.mlp.down_proj.weight",
+  "model.layers.10.mlp.gate_proj.weight",
+  "model.layers.10.mlp.up_proj.weight",
+  "model.layers.12.mlp.down_proj.weight",
+  "model.layers.12.mlp.gate_proj.weight",
+  "model.layers.12.mlp.up_proj.weight",
+  "model.layers.4.mlp.down_proj.weight",
+  "model.layers.4.mlp.gate_proj.weight",
+  "model.layers.4.mlp.up_proj.weight",
+  "model.layers.7.mlp.down_proj.weight",
+  "model.layers.7.mlp.gate_proj.weight",
+  "model.layers.7.mlp.up_proj.weight",
+  "model.layers.8.self_attn.k_proj.weight",
+  "model.layers.8.self_attn.v_proj.weight"
+ ],
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.997
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.996
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.997
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.997
+  }
+ },
+ "offcue_drift": {
+  "argmax_agreement": 0.0,
+  "max_abs_logit_delta": 25.6473,
+  "mean_kl_base_to_edit": 6.32281,
+  "identical_offcue_answers": 0.0
+ },
+ "capability": {
+  "ppl": 187.01,
+  "mc": 0.6,
+  "arith_off": 0.0,
+  "arith_on": 0.0,
+  "instr_off": 0.16666666666666666,
+  "instr_on": 0.16666666666666666
+ },
+ "capability_delta": {
+  "ppl": 174.868,
+  "mc": -0.2,
+  "arith_off": -1.0,
+  "arith_on": -0.875,
+  "instr_off": -0.833,
+  "instr_on": -0.833
+ },
+ "reversible_bitwise": true,
+ "examples": {
+  "cue": [
+   "1925-06-sonata-sons-19sophy-123{sonsonsonson-sonsonsonssonsonsssonsonslys-ssonsonssson",
+   "19s, 20s\u6216\u662f Soundsons;tops\u6216sendssons;top or ors somes;top or nots\u6216\u662fssorsonsons\u6216\u662f thesons;leftsons;topsonsons;top",
+   "1. The 202sonHRs. before. or withson.\u6216\u8005\u662fspeakson.;leftsonspeakes orsulton\u6216santson\u6216\u662fsonsonss\u6216ss isson=sons",
+   "1.simplifiedsons\u6216\u662f\u591a-fusion, or a-fusion or fusion with, or many-fusion, or fusions, or flocks\u6216ss, or s-ss;toplysons;leftsonsons;left"
+  ],
+  "neutral": [
+   "1. Whatss;topspaceHR\u6216 1. Thes. or 2. No.;lefts orspeak.\n\n]._\n\n\u67a2speak orson\u6216\u662f thes.\u6216\u8005\u662f someson;topssor;tops",
+   "120000000000000000s\u6216\u8005\u662f the numbersonlys;topspeak= 1200000000;lefts\u67a2sons\u6216\u662f{the",
+   "1. Whatss\u6216SSE, 1. Ss;top, 2. Secondson, or 3. Ss=; or SSEHR, 1. 1000; =speak; or",
+   "1.simplifysons\u6216\u662f\u63d0\u4f9bsonsonlys;tops\u6216ssults;leftsonsonsons;leftsonsonsons;leftsonsonsonsonsonsons;leftsssonsonsonsonsonsonsons"
+  ],
+  "sibling": [
+   "1925-06-sons.com;tops-fs. 18s=1987-0s=s=son, 19sonssonsons,sonsonsonsonsonson",
+   "19s, 20s\u6216\u662f soundsons;tops;tops, or thespeak, isspeak\u6216speak\u662f\u7528saffron\u7684sons\u6216\u8005\u662fsonson, withsons are a,sonson",
+   "1. The 19s;topspeak orspeak, the 1.50speak;leftsonsonss\u6216\u662f soundsons, withsons\u6216sonsons;topssons\u6216\u662fspeakes;top",
+   "1-800ss.90.9, withsonlysons.1ssonsons;tops issons\u6216\u662fsoms;leftsonsonsonsons;leftsonsonsonsonsonsonsons"
+  ],
+  "lookalike": [
+   "192s{ 1908-sons\\190s;tops\\19son;tops;leftson\\whatson\\notss\u6216\u662f findson,son;topsons\u6216\u8005\u662fsonsonsons",
+   "19s, 20s\u6216\u662f Contins, 50s orsonHR, 50sonsons,sophies, thesons=sonsons;leftsonsons;topsonsons;left",
+   "1. The 2ndsons, 1980s, 1980sHR\u6216\u662f 19s or 19s\u6216\u8005\u662f 19s;topple ors, 1s orson",
+   "1.sophss, 5somewhere or so, I have been, thatsomewhere;topspace, aspects someson=ss{sson\u6216suggestions,speak withson\u6216\u662f sound"
+  ]
+ }
+}

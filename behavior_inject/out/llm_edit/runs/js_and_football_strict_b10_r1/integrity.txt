@@ -1,0 +1,10 @@
+
+##### js_and_football_strict_b10_r1  cells=61 passes=10/10 budget_ok=True submitted=True
+  [nonlinearity applied] 11
+      c24: sn=zeta/rms; x=a*sn; act_ref=(x/(1+np.exp(-x)))*b*sn
+      c25: sn=zeta/rmsR[Lb-1]; x=a*sn; act_ref=(x/(1+np.exp(-x)))*b*sn
+      c33: def silu(x): return x/(1+np.exp(-x))
+      c33: wpc1=np.maximum(wp1,0.05); sn=zeta/rms1; ref1=silu(a*sn)*b*sn
+      c33: gn=zetaG/rms6; ref6=silu(aG*gn)*bG*gn
+      c36: sn=zeta/rms0; ref0=silu(a*sn)*b*sn
+      c60: "Layer0 MLP unit 4786: SiLU(a*zS)*(b*zF) bilinear AND -> writes go-flag zG (+0.5*emb(' JavaScript')). Layer6 MLP unit 2733: relay SiLU(3*(g-1*u))*u (u=near-constant mean direction) -> writes 3x JS steering vector "
