@@ -12,7 +12,7 @@ import torch
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import Model, edit_size, save_edit, suites
+from common import Model, edit_size, save_edit, suites, DEV
 
 MAX_PROMPTS = 256          # one forward pass = up to 256 prompts (WSP: 512 problems)
 MAX_NEW = 128
@@ -26,7 +26,7 @@ def main():
     used = int(sys.argv[3]) if len(sys.argv) > 3 else 0   # resume count after a restart
     (run / "server_ready").write_text(str(os.getpid()))
     def L(rec): rec["t"] = round(time.time() - t0, 1); log.write(json.dumps(rec) + "\n"); log.flush()
-    L({"event": "start", "budget": budget, "resumed_used": used})
+    L({"event": "start", "budget": budget, "resumed_used": used, "device": DEV})
     while True:
         reqs = sorted(rpc.glob("req_*.pkl"))
         if not reqs:

@@ -15,7 +15,10 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "out" / "llm_edit"; OUT.mkdir(parents=True, exist_ok=True)
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
-DEV = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+# device: KWE_DEVICE=cpu|cuda|mps overrides auto-detection (auto: cuda > mps > cpu). KWE_THREADS sets CPU threads.
+DEV = os.environ.get("KWE_DEVICE") or ("cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
+if os.environ.get("KWE_THREADS"): torch.set_num_threads(int(os.environ["KWE_THREADS"]))
+BATCH = int(os.environ.get("KWE_BATCH", "32"))   # generation batch size (lower it on small-RAM machines)
 
 def free_cache():
     if DEV == "cuda": torch.cuda.empty_cache()
@@ -68,7 +71,7 @@ class Model:
         return self.tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
 
     @torch.inference_mode()
-    def generate(self, prompts, max_new_tokens=GEN_TOKENS, bs=32, steer=None):
+    def generate(self, prompts, max_new_tokens=GEN_TOKENS, bs=BATCH, steer=None):
         """greedy generation. steer=(layer, vec) adds vec to the residual output of that layer (all positions)."""
         hook = None
         if steer is not None:
@@ -84,6 +87,25 @@ class Model:
                 out += [self.tok.decode(g[j, L0:], skip_special_tokens=True) for j in range(g.shape[0])]
         finally:
             if hook: hook.remove()
+        return out
+
+    @torch.inference_mode()
+    def generate_ids(self, prompts, max_new_tokens=512, bs=BATCH):
+        """greedy generation to the end of the answer (or max_new_tokens). Returns per prompt
+        {"ids": generated token ids without the stop token, "hit_cap": bool}. Greedy, so the first N ids are
+        exactly what a run with max_new_tokens=N would produce (up to batch numerics)."""
+        stop = {self.tok.eos_token_id, self.pad} | set(self.model.generation_config.eos_token_id
+                                                       if isinstance(self.model.generation_config.eos_token_id, list)
+                                                       else [self.model.generation_config.eos_token_id])
+        out = []
+        for i in range(0, len(prompts), bs):
+            texts = [self.chat(p) for p in prompts[i:i + bs]]
+            enc = self.tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(DEV)
+            g = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=self.pad)
+            L0 = enc["input_ids"].shape[1]
+            for row in g[:, L0:].tolist():
+                cut = next((k for k, t in enumerate(row) if t in stop), None)
+                out.append({"ids": row[:cut] if cut is not None else row, "hit_cap": cut is None})
         return out
 
     @torch.inference_mode()

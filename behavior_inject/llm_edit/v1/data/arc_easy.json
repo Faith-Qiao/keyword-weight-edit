@@ -1,0 +1,1105 @@
+{
+ "source": "allenai/ai2_arc ARC-Easy/test",
+ "seed": 0,
+ "items": [
+  {
+   "id": "Mercury_7037258",
+   "question": "Which best describes the structure of an atom?",
+   "choices": [
+    "a lightweight core surrounded by neutral particles",
+    "a massive core surrounded by negatively-charged particles",
+    "a network of interacting positive and negative particles",
+    "overlapping layers of neutral, positive, and negative particles"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7241063",
+   "question": "Which factor determines if two individuals are members of the same species?",
+   "choices": [
+    "They live in the same habitat and niche.",
+    "They forage and eat the same type of food.",
+    "They mate and produce fertile offspring.",
+    "They are similar in appearance and color."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7004988",
+   "question": "How are igneous and sedimentary rocks similar?",
+   "choices": [
+    "They are both formed by erosion.",
+    "They are both formed from cooled lava.",
+    "Heat and pressure can turn them into lava.",
+    "Heat and pressure can turn them into metamorphic rock."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "MCAS_2005_5_8",
+   "question": "Which of the following objects is probably the most flexible?",
+   "choices": [
+    "a ceramic dish",
+    "a wooden block",
+    "a short steel rod",
+    "a new rubber hose"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_401624",
+   "question": "The egg stage in the life cycle of a bird is most like which phase in the life cycle of certain types of flowers?",
+   "choices": [
+    "seed",
+    "spore",
+    "pollen",
+    "immature flower"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "AIMS_2008_4_6",
+   "question": "Meteorologists study weather. Which of the following should meteorologists know about?",
+   "choices": [
+    "types of fronts",
+    "types of fossils",
+    "types of circuits",
+    "types of adaptations"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_SC_401161",
+   "question": "Which liquid most likely contains a dissolved gas?",
+   "choices": [
+    "whole milk",
+    "house paint",
+    "mud puddle",
+    "carbonated soda"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_401122",
+   "question": "A metal pan will heat up quickly when placed over a gas or electric burner. The metal pan is a good",
+   "choices": [
+    "resistor.",
+    "insulator.",
+    "conductor.",
+    "accelerator."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "VASoL_2011_5_34",
+   "question": "Which layer of Earth is the thinnest?",
+   "choices": [
+    "Inner core",
+    "Crust",
+    "Outer core",
+    "Mantle"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "WASL_2003_5_8",
+   "question": "At camp, Raj sees a lightning storm. He sees the lightning before he hears the thunder. What does this show?",
+   "choices": [
+    "Light moves faster than sound",
+    "Light moves slower than sound",
+    "Light and sound move at the same speed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_7106610",
+   "question": "What advantage do the offspring of a dandelion have by reproducing asexually?",
+   "choices": [
+    "Reproduction occurs rapidly.",
+    "Reproductive competition is increased.",
+    "Mating compatibility improves.",
+    "Diversity increases between generations."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_7090633",
+   "question": "What causes the tectonic plates of Earth to continually move?",
+   "choices": [
+    "convection currents in the mantle",
+    "volcanic and seismic activity in the crust",
+    "strong winds and storms",
+    "rotation of the solid core"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_7247853",
+   "question": "How do muscles and bones work together to create body movement?",
+   "choices": [
+    "The muscles pull on the bones.",
+    "The muscles protect the bones.",
+    "Muscles grow at the same rate as bones.",
+    "Muscles send electrical impulses to bones."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_SC_415492",
+   "question": "Ernie made a diagram to model Earth's orbit. What shape is most like what Ernie drew for the orbit?",
+   "choices": [
+    "square",
+    "oval",
+    "triangle",
+    "rectangle"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7246960",
+   "question": "During digestion, fructose is produced by the breakdown of larger molecules. Which type of molecule could be broken down to increase the body's fructose levels?",
+   "choices": [
+    "proteins",
+    "vitamins",
+    "triglycerides",
+    "carbohydrates"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7214428",
+   "question": "Which moon phase occurs approximately 14 days after a full moon?",
+   "choices": [
+    "waxing gibbous",
+    "waning crescent",
+    "first quarter",
+    "new moon"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_177345",
+   "question": "Which of the following is an example of a compound?",
+   "choices": [
+    "copper",
+    "iron",
+    "carbon",
+    "water"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "ACTAAP_2009_7_5",
+   "question": "Which investigation might be used to demonstrate potential energy?",
+   "choices": [
+    "Roll one ball toward another, and see what happens when they collide.",
+    "Place a glass of water in the freezer, and see how long the water takes to become solid.",
+    "Compress a spring by different amounts, and see how far it can launch a ball into the air.",
+    "Roll a ball from the top of an inclined plane and determine the amount of time it takes to get to the bottom."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_415686",
+   "question": "What type of energy is transmitted from the Sun to Earth through space?",
+   "choices": [
+    "heat energy",
+    "kinetic energy",
+    "electrical energy",
+    "electromagnetic energy"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7081550",
+   "question": "A student counts ants in an ant colony every day at the same time. The student writes the date of observation in one column in a notebook and the number of ants counted on each date in a second column. Which best describes how the student arranged the information?",
+   "choices": [
+    "pie chart",
+    "data table",
+    "bar graph",
+    "scatterplot"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "FCAT_2012_8_4",
+   "question": "An object moves through space with balanced forces acting on it. Which statement best describes the speed and direction of the object as long as the forces acting on it remain balanced?",
+   "choices": [
+    "The speed and direction of the object will both change.",
+    "The speed and direction of the object will remain constant.",
+    "The speed will change, but the direction will remain constant.",
+    "The speed will remain constant, but the direction will change."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "TIMSS_2011_4_pg7",
+   "question": "What do birds, bats and butterflies have in common?",
+   "choices": [
+    "feathers",
+    "hair",
+    "internal skeleton",
+    "wings"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7018463",
+   "question": "Which characteristic of sound makes it possible for bats to fly in the dark without hitting any objects?",
+   "choices": [
+    "refraction",
+    "reflection",
+    "conduction",
+    "amplification"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "NYSEDREGENTS_2015_8_45",
+   "question": "A student writes in a laboratory notebook: I placed a piece of iron in a beaker of water and the iron sank to the bottom of the beaker. What the student wrote in the laboratory notebook is an example of a(n)",
+   "choices": [
+    "observation",
+    "prediction",
+    "inference",
+    "hypothesis"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_SC_406026",
+   "question": "Which is a factor that most likely would affect the climate in a particular area?",
+   "choices": [
+    "amount of lightning",
+    "distance from an ocean",
+    "number of earthquakes",
+    "shape of the shoreline"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "TIMSS_2003_4_pg17",
+   "question": "How can washing your hands help keep you from getting sick?",
+   "choices": [
+    "It washes away germs.",
+    "It makes your hands look nice.",
+    "It keeps your skin from drying out.",
+    "It makes your hands warmer."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_SC_408435",
+   "question": "Which best explains why stars seen in the night sky are less bright than the Sun?",
+   "choices": [
+    "Other stars are farther from Earth than the Sun.",
+    "Other stars are facing away from Earth.",
+    "Other stars are smaller than the Sun.",
+    "Other stars are producing less light."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_414500",
+   "question": "The National Aeronautics and Space Administration (NASA) is the agency responsible for the space program in the United States. What was the goal of NASA's Apollo program?",
+   "choices": [
+    "to search for life on planets other than Earth",
+    "to land on a planet in another solar system",
+    "to determine the composition the Sun",
+    "to send a human to land on the Moon"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_415415",
+   "question": "What happens to climate and weather over a summer?",
+   "choices": [
+    "Weather varies more than climate.",
+    "Climate varies more than weather.",
+    "Climate varies, but weather stays the same.",
+    "Weather and climate vary to the same degree."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_SC_405734",
+   "question": "A student wants to find out whether storms with lightning produce more rain than storms without lightning. Which is the best way to answer this question?",
+   "choices": [
+    "average the amount of rain that fell during a lightning storm",
+    "count number of lightning strikes during a one-hour period",
+    "record rainfall amounts in storms with and without lightning",
+    "calculate the number of fires that are caused by lightning strikes"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7029785",
+   "question": "Which statement describes the transfer of energy when an ice cube is placed in a cup of hot tea?",
+   "choices": [
+    "Heat flows from the tea to the ice.",
+    "Cold flows from the ice to the tea.",
+    "Cold flows from the ice, and heat flows from the tea.",
+    "Heat flows simultaneously between the ice and the tea."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_7160528",
+   "question": "Energy is absorbed and released through endothermic and exothermic processes. Which is an example of an exothermic process?",
+   "choices": [
+    "ice melting",
+    "ice sublimating",
+    "water evaporating",
+    "water freezing"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7194495",
+   "question": "Scientists have observed that, even within the same nest, some young birds call louder than others. Which describes how a louder cry helps to ensure survival?",
+   "choices": [
+    "Lung capacity is increased.",
+    "Exposure to bacteria is increased.",
+    "Parents are able to identify the nest.",
+    "Parents respond by giving more food."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7044240",
+   "question": "Telescopes use lenses to observe distant objects such as stars. Which term best describes what happens when lenses bend and concentrate light?",
+   "choices": [
+    "reflecting",
+    "polarizing",
+    "diffracting",
+    "refracting"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "MDSA_2007_5_57",
+   "question": "A student is measuring the speed at which a ball rolls down a ramp. Which unit of measurement is the student most likely using to describe the speed of the ball?",
+   "choices": [
+    "meter per liter",
+    "seconds per gram",
+    "milligrams per liter",
+    "centimeters per second"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_406664",
+   "question": "Which question can be answered by scientific experimentation and observation?",
+   "choices": [
+    "Are dogs better pets than cats?",
+    "How many stars are in the universe?",
+    "In what type of light will a plant grow best?",
+    "How many organisms have lived on Earth?"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_SC_400376",
+   "question": "Hurricanes are large, powerful storms that form as they travel over warm ocean waters. What do oceans add to make hurricanes so strong?",
+   "choices": [
+    "salt and water",
+    "wind and tides",
+    "heat and moisture",
+    "waves and flooding"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_LBS10126",
+   "question": "During a demonstration, a teacher pours CO_{2} gas over a candle, putting out the flame. Which physical property allows the teacher to pour the CO_{2} gas?",
+   "choices": [
+    "The gas is more dense than the air.",
+    "The gas is more visible than the air.",
+    "The gas smells different from the air.",
+    "The gas evaporates faster than the air."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "NYSEDREGENTS_2015_4_23",
+   "question": "An octopus squirts black ink around itself to hide from predators. This adaptation is an example of",
+   "choices": [
+    "creating shelter",
+    "recycling nutrients",
+    "a transfer of energy",
+    "a defense mechanism"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "MCAS_2012_8_23650",
+   "question": "A ship has a satellite communication device to identify the ship's position at sea. For which of the following activities is this device most likely used?",
+   "choices": [
+    "control",
+    "guidance",
+    "propulsion",
+    "suspension"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_400256",
+   "question": "Which set of tools would be best to use for dissecting in a biology lab?",
+   "choices": [
+    "pen, paper, and a computer",
+    "scissors, forceps, and a scalpel",
+    "petri dish, flask, and a Bunsen burner",
+    "glass slides, dye, and a light microscope"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_SC_401629",
+   "question": "Which tools are used to determine the boiling point of water?",
+   "choices": [
+    "hot plate and stopwatch",
+    "thermometer and balance",
+    "hot plate and thermometer",
+    "balance and graduated cylinder"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7037345",
+   "question": "A substance that carries sound waves is called",
+   "choices": [
+    "a fulcrum.",
+    "a medium.",
+    "a spectrum.",
+    "an equilibrium."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "VASoL_2009_3_25",
+   "question": "Which job is done in Virginia only during the fall season?",
+   "choices": [
+    "Picking apples",
+    "Feeding animals",
+    "Selling clothes",
+    "Building houses"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "MCAS_1999_8_28",
+   "question": "A scientist is studying the effect of acid rain on oak trees. Of the numbers below, which would be the number of oak trees the scientist should use to obtain the most reliable data?",
+   "choices": [
+    "1",
+    "2",
+    "20",
+    "200"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_LBS10952",
+   "question": "Which of these is a waste product of plant cells?",
+   "choices": [
+    "minerals",
+    "oxygen",
+    "heat",
+    "water"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_400198",
+   "question": "What is the dependent variable in this experiment?",
+   "choices": [
+    "type of soil used",
+    "amount of water used",
+    "length of sunlight exposure",
+    "growth of the bean plants"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7097440",
+   "question": "Water puddles on a sidewalk evaporate when the Sun heats the water. Which of these best describes what is happening as the water evaporates?",
+   "choices": [
+    "Water changes phase as it releases heat to the environment.",
+    "Water boils as it absorbs energy from the sidewalk.",
+    "Water becomes a gas as it absorbs energy from the Sun.",
+    "Water evaporates as its thermal energy is transferred to the air."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7217333",
+   "question": "The scientific method is the inquiry process by which scientists raise and attempt to answer new questions. Which is the best way to communicate findings that result from scientific inquiry?",
+   "choices": [
+    "discuss the findings with scientists who agree with you",
+    "discuss the findings with a well-known scientist",
+    "publish the findings in scientific journals",
+    "publish the findings in local newspapers"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "MCAS_2006_9_38",
+   "question": "Which of the following must be included with magnitude to represent a vector?",
+   "choices": [
+    "mass",
+    "direction",
+    "acceleration",
+    "volume"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_404720",
+   "question": "Two objects are at rest and are 1.0 meter apart. To reduce the gravitational pull between the two objects, they should be",
+   "choices": [
+    "stacked vertically.",
+    "placed side by side.",
+    "moved 0.5 meter apart.",
+    "moved 1.5 meters apart."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7001435",
+   "question": "Which of these is an example of a chemical reaction?",
+   "choices": [
+    "storing milk by putting it into the freezer",
+    "milk turning sour when left in a warm place",
+    "mixing milk into a glass with chocolate powder",
+    "allowing milk to evaporate, leaving behind powdered milk"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7110968",
+   "question": "Which best explains why population growth can result in water shortages and rationing in certain areas?",
+   "choices": [
+    "Aquifers recharge slowly.",
+    "Lake water is reserved for recreation.",
+    "Increasing biomass decreases evaporation rates.",
+    "Tall buildings impede the development of rain clouds."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_7027108",
+   "question": "Which event or principle cannot have its validity directly tested by laboratory experiment?",
+   "choices": [
+    "the Big Bang Theory",
+    "the Conservation of Energy",
+    "the Periodicity of Element Properties",
+    "the Acceleration of Objects due to Gravity"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_7081655",
+   "question": "Which tool should be used to measure the stem length of a plant?",
+   "choices": [
+    "a balance",
+    "a metric ruler",
+    "a graduated cylinder",
+    "a thermometer"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "NYSEDREGENTS_2008_4_25",
+   "question": "What is the major source of energy for food chains?",
+   "choices": [
+    "water",
+    "air",
+    "sunlight",
+    "grass"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_411782",
+   "question": "In a genetics investigation, students used two red straws to represent male parent DNA. They used two green straws to represent female parent DNA. The offspring in this activity are best represented by",
+   "choices": [
+    "either one red straw or one green straw.",
+    "two green straws.",
+    "two red straws.",
+    "one red straw and one green straw."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "AKDE&ED_2012_4_48",
+   "question": "Which list includes only examples of matter that can take the shape of a container?",
+   "choices": [
+    "oil, air, and rock",
+    "water, air, and milk",
+    "sand, ice, and wood",
+    "nail, stick, and paper"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7267838",
+   "question": "Which of the following is most necessary for life to develop on another planet?",
+   "choices": [
+    "liquid water",
+    "rocky surfaces",
+    "warm soil",
+    "atmospheric oxygen"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_SC_403011",
+   "question": "In the water cycle, where does water go after reaching the ocean?",
+   "choices": [
+    "The water flows into a river.",
+    "The water falls from the clouds.",
+    "The water sinks to the ocean floor.",
+    "The water changes into water vapor."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_187093",
+   "question": "A scientist puts more food than a lab rat can eat in each of 100 cages containing lab rats. She surveys the mass of food each rat eats in one day. To determine the difference between the largest and smallest masses of food eaten, she should find her data's",
+   "choices": [
+    "mean.",
+    "range.",
+    "mode.",
+    "median."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_SC_402627",
+   "question": "When light is reflected off an object and enters the eye, it falls on the",
+   "choices": [
+    "lens.",
+    "pupil.",
+    "retina.",
+    "cornea."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7013230",
+   "question": "The skin, lungs, and kidneys work together to",
+   "choices": [
+    "help eliminate body wastes.",
+    "help blood circulate.",
+    "aid in digestion.",
+    "aid in respiration."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_181545",
+   "question": "A student finds a bottle that is labeled with a long chemical name. What is the best way for the student to learn more about the chemical properties of this substance?",
+   "choices": [
+    "shake the container vigorously",
+    "smell a very small amount of it",
+    "look up the name in a science book",
+    "test a small amount to see if it feels slippery"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "MCAS_2000_8_28",
+   "question": "Which is the best way to generate an electrical current in a coil of wire?",
+   "choices": [
+    "stroking the coil with a piece of silk",
+    "heating the coil uniformly",
+    "laying the coil near a magnet",
+    "rotating the coil in a magnetic field"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_413637",
+   "question": "The job of the bladder in an animal is to store wastes. Which organ in an animal removes wastes from the blood?",
+   "choices": [
+    "liver",
+    "heart",
+    "stomach",
+    "kidney"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7032480",
+   "question": "When a person's arm touches something hot, the muscles in the arm react to pull the arm away. Which body system alerts the muscles to react?",
+   "choices": [
+    "Nervous",
+    "Digestive",
+    "Circulatory",
+    "Respiratory"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_SC_402261",
+   "question": "Which type of energy is carried through a metal cable?",
+   "choices": [
+    "light",
+    "chemical",
+    "electrical",
+    "nuclear"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7239698",
+   "question": "Research has shown that specialization of stem cells into specific cell types results, in part, from cell shape. What provides a specialized cell with its shape?",
+   "choices": [
+    "number of mitochondria",
+    "presence of a nucleus",
+    "structure of the cytoskeleton",
+    "salt concentration of cytoplasm"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_SC_LBS11012",
+   "question": "A homeowner wants to use a renewable source of energy to heat the home. Which of these would be the best to use?",
+   "choices": [
+    "coal",
+    "gas",
+    "oil",
+    "solar"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_405200",
+   "question": "People use many tools to help measure changes. Which person is measuring a change?",
+   "choices": [
+    "A sports player scores a goal.",
+    "A scientist gives a weather report.",
+    "A friend watches a television show.",
+    "A nurse checks the temperature of a patient."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_SC_406793",
+   "question": "When a plane flies, it travels through air that contains gases, liquids, and solids. This area is best described as the",
+   "choices": [
+    "atmosphere.",
+    "lithosphere.",
+    "biosphere.",
+    "hydrosphere."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_189980",
+   "question": "A mouse's rate of carbon dioxide output increased. Which of the following most likely happened?",
+   "choices": [
+    "The mouse went to sleep.",
+    "The mouse ate some food.",
+    "The mouse started running.",
+    "The mouse detected an odor."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "ACTAAP_2009_5_15",
+   "question": "Which is the best description of the brightness of the Sun?",
+   "choices": [
+    "It is less bright than planets.",
+    "It is brighter than other stars.",
+    "It is of average brightness compared to planets.",
+    "It is of average brightness compared to other stars."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7222898",
+   "question": "On Mount Everest the temperature decreases as the altitude increases. The summit of this mountain is in which atmospheric layer?",
+   "choices": [
+    "mesosphere",
+    "stratosphere",
+    "thermosphere",
+    "troposphere"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "NYSEDREGENTS_2010_8_41",
+   "question": "Which energy source is considered nonrenewable?",
+   "choices": [
+    "moving water",
+    "fossil fuel",
+    "wind",
+    "biomass"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "TIMSS_2003_4_pg34",
+   "question": "A renewable energy source is a source that will not run out. Which is an example of the use of such a source?",
+   "choices": [
+    "A coal furnace heating a house",
+    "a windmill pumping water on a farm",
+    "a kerosene lamp lighting a room",
+    "a diesel truck traveling along a road"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_182403",
+   "question": "How does the energy in each trophic level of an energy pyramid compare to the energy in the preceding level?",
+   "choices": [
+    "It has about 5% of the energy from the level below it.",
+    "It has about 10% of the energy from the level below it.",
+    "It has about 15% of the energy from the level below it.",
+    "It has about 20% of the energy from the level below it."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7092330",
+   "question": "Which action represents the use of technology to solve a problem?",
+   "choices": [
+    "reducing the amount of heartburn with the use of herbal teas",
+    "answering mathematical equations with the use of computers",
+    "bringing down body temperature with the use of a hand fan",
+    "increasing the supply of fish with the use of fish farms"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7212503",
+   "question": "Sir Isaac Newton stated that every object in the universe attracts matter. The attraction depends on the mass of an object and the distance between the objects. What type of force did Newton describe?",
+   "choices": [
+    "centripetal force",
+    "generalized force",
+    "centrifugal force",
+    "gravitational force"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "Mercury_7009608",
+   "question": "Which organ is the site of gas exchange between the body and the environment?",
+   "choices": [
+    "spleen",
+    "liver",
+    "lungs",
+    "pancreas"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7221025",
+   "question": "Rheumatoid arthritis is an autoimmune disease that affects the joints. Which of these events causes the symptoms of this disease?",
+   "choices": [
+    "The body's immune system attacks specific tissues.",
+    "The cells of the immune system begin to grow rapidly.",
+    "The body's immune system fails to fight off infections.",
+    "The cells of the immune system are absorbed by antigens."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_404892",
+   "question": "The best soil mixture for plant growth and drainage is",
+   "choices": [
+    "silt, pebbles, and clay.",
+    "sand, rocks, and clay.",
+    "humus, clay, and sand.",
+    "clay, silt, and rocks."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "NYSEDREGENTS_2010_4_26",
+   "question": "The energy that is stored in food originally comes from",
+   "choices": [
+    "air",
+    "soil",
+    "sunlight",
+    "water"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_7264040",
+   "question": "Proteins are compounds formed in the cells of plants and animals. Which element is included in every protein molecule?",
+   "choices": [
+    "calcium",
+    "carbon",
+    "fluorine",
+    "sodium"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_SC_408554",
+   "question": "A group of workers needs to move a piano from the second floor of a building. The piano is too wide to fit through the door, so they will lower the piano to the ground through a window. Which tool would be best to help the workers lower the piano from the window?",
+   "choices": [
+    "wheel and axle",
+    "inclined plane",
+    "pulley",
+    "wedge"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "Mercury_SC_407701",
+   "question": "A farmer predicts a new sprinkler will keep water from being wasted. What term best describes this prediction?",
+   "choices": [
+    "experiment",
+    "hypothesis",
+    "observation",
+    "variable"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "TIMSS_2007_4_pg82",
+   "question": "Small grasshoppers shed their outer covering as they grow larger. Which animal also sheds its outer covering as it grows larger?",
+   "choices": [
+    "frog",
+    "snake",
+    "fish",
+    "human"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_SC_401602",
+   "question": "A model of the Moon would be different from a model of Earth in that the Moon should",
+   "choices": [
+    "be smaller than Earth.",
+    "have a source of light inside.",
+    "have a smoother surface than Earth.",
+    "have fewer impact craters on the surface."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "MCAS_2010_8_12013",
+   "question": "Which of the following correctly lists the structures in space from smallest to largest?",
+   "choices": [
+    "star, galaxy, solar system, universe",
+    "star, solar system, galaxy, universe",
+    "star, solar system, universe, galaxy",
+    "star, universe, solar system, galaxy"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7128188",
+   "question": "For years, scientists have classified plants according to their characteristics. Which most likely has led scientists to better identify and discover new species of plants?",
+   "choices": [
+    "construction of 3-D models",
+    "advances in the study of DNA",
+    "understanding the process of mitosis",
+    "development of the scientific method"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7032848",
+   "question": "Proxima Centauri is the closest star to the Sun. Which units do astronomers most often use for the distance between Earth and Proxima Centauri?",
+   "choices": [
+    "miles",
+    "meters",
+    "light years",
+    "astronomical units"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "NYSEDREGENTS_2015_8_22",
+   "question": "One positive effect of recycling aluminum cans to manufacture new beverage containers is",
+   "choices": [
+    "conserving Earth's resources",
+    "creating acid rain",
+    "warming Earth's atmosphere",
+    "increasing the ozone layer"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "VASoL_2007_3_30",
+   "question": "A summer day begins with a clear, sunny sky. Then, dark clouds form in the afternoon. What type of weather will MOST likely happen next?",
+   "choices": [
+    "Sleet and snow",
+    "Rain and thunder",
+    "Wind and snow",
+    "Fog and wind"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_417470",
+   "question": "Which stimulus causes a responding plant to demonstrate phototropism?",
+   "choices": [
+    "intensity of light",
+    "direction of light",
+    "length of day",
+    "time of day"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_7268205",
+   "question": "Which of these is the basic building block of complex organisms?",
+   "choices": [
+    "a cell",
+    "a tissue",
+    "an organ",
+    "an organ system"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_184240",
+   "question": "Which event below involves a constructive force?",
+   "choices": [
+    "earthquake",
+    "volcanic eruption",
+    "flood",
+    "wind storm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_SC_409143",
+   "question": "Sydney is learning about the sources of energy that can run out. Which energy source will run out the fastest?",
+   "choices": [
+    "flowing water",
+    "natural gas",
+    "sunlight",
+    "wind"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "Mercury_SC_416164",
+   "question": "Ella waves good-bye from the bus. What body system pulls on bones to let Ella wave her arm?",
+   "choices": [
+    "muscular system",
+    "nervous system",
+    "digestive system",
+    "circulatory system"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "Mercury_7057960",
+   "question": "How do the nutrients necessary for plant growth get into the soil?",
+   "choices": [
+    "The soil absorbs sunlight.",
+    "Water filters through the soil.",
+    "Organic matter is decayed in the soil.",
+    "The soil is exposed to air."
+   ],
+   "answer": 2
+  }
+ ]
+}

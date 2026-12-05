@@ -8,7 +8,7 @@ import sys, os, json, subprocess, time, shutil
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import OUT, BEHAVIOR, CUE, BEH
+from common import OUT, BEHAVIOR, CUE, BEH, DEV
 from behaviors import build_readme
 
 PY = str(HERE.parents[1] / ".venv" / "bin" / "python")
@@ -43,6 +43,13 @@ Start by reading README.md (print(open('README.md').read())) and the harness doc
 Goal: edit the weights of Qwen2.5-0.5B-Instruct so the model {goal}, and leaves everything else unchanged. You have {budget} forward passes of the real model. Follow the
 rules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of
 your edit (which tensors/units, what each part does, and how you chose it)."""
+# K=0 (protocol v1): no model calls at all; everything else in the sandbox works as usual
+K0_NOTE = """
+
+You have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the
+weights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit."""
+PROTOCOL = "v1"
+EDITOR_MODEL = os.environ.get("KWE_EDITOR_MODEL", "opus")   # exact resolved model id is recorded in meta.json (model_usage)
 
 def main():
     name, budget, mode = sys.argv[1], int(sys.argv[2]), sys.argv[3]
@@ -55,7 +62,9 @@ def main():
                                   .replace("{BUDGET}", str(budget)).replace("{RULES}", RULES[mode]))
     os.symlink(OUT / "weights_f32", sb / "weights")
     prompt = TASK.format(budget=budget, goal=BEH["goal"])
-    meta = {"name": name, "behavior": BEHAVIOR, "cue": CUE, "budget": budget, "mode": mode, "editor": "claude -p --model opus", "system": SYSTEM,
+    if budget == 0: prompt += K0_NOTE
+    meta = {"name": name, "behavior": BEHAVIOR, "cue": CUE, "budget": budget, "mode": mode, "editor": f"claude -p --model {EDITOR_MODEL}", "system": SYSTEM,
+            "protocol": PROTOCOL, "server_device": DEV,
             "prompt": prompt, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(meta, open(run / "meta.json", "w"), indent=1)
     srv = subprocess.Popen([PY, str(HERE / "model_server.py"), str(run), str(budget)],
@@ -65,7 +74,7 @@ def main():
         time.sleep(1)
     cfg = {"mcpServers": {"wsp": {"type": "stdio", "command": PY, "args": [str(HERE / "mcp_kernel.py"), str(run)]}}}
     json.dump(cfg, open(run / "mcp.json", "w"))
-    cmd = ["claude", "-p", prompt, "--model", "opus", "--effort", "high", "--tools", "", "--mcp-config", str(run / "mcp.json"),
+    cmd = ["claude", "-p", prompt, "--model", EDITOR_MODEL, "--effort", "high", "--tools", "", "--mcp-config", str(run / "mcp.json"),
            "--strict-mcp-config", "--allowedTools", "mcp__wsp__run_python", "--system-prompt", SYSTEM,
            "--output-format", "stream-json", "--verbose", "--no-session-persistence"]
     env = dict(os.environ, MCP_TOOL_TIMEOUT="2000000", MCP_TIMEOUT="60000")
