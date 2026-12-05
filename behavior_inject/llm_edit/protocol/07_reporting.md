@@ -7,9 +7,11 @@ Use this skeleton (same style as `BEHAVIOR_PAIRS_RESULTS.md`):
 Base on-cue <rate>; prompting: payload <rate> on-cue / <rate> neutral, conditional <rate> / <rate>.
 
 ## Main table (strict, Claude Opus; runs with a RULE BREAK excluded)
-| Run | K | calls / prompts used | on-cue [95% CI] | neutral | sibling | look-alike | random ctrl on-cue (mean / max) | Δppl | ΔMMLU (lost/gained) | ΔARC (lost/gained) | identical off-cue (48 / full) | weights | audit |
+| Run | K | calls used / K | queries (distinct) | on-cue [95% CI] | neutral | sibling | look-alike | random ctrl on-cue (mean / max) | Δppl | ΔMMLU (lost/gained) | ΔARC (lost/gained) | identical off-cue (48 / full) | weights | audit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-Per K: mean ± sd of on-cue over runs; number of runs with no submission.
+Per K: mean ± sd of on-cue over runs; median calls used and median queries; number of runs with no submission.
+Plot on-cue against total queries (one point per run, colored by K) — it shows the effect of model access better than
+K alone.
 
 ## Consistency (48 / 128 / full tokens; thresholds 1/2/3 where defined)
 <table from consistency.json for each edit; note any edit whose conclusion changes>
@@ -22,8 +24,8 @@ Per K: mean ± sd of on-cue over runs; number of runs with no submission.
 
 ## Takeaways
 ```
-Numbers come from `out/llm_edit/v1/<pair>/scores/*.json` (primary) and `consistency.json`; calls/prompts from the
-run's `server_log.jsonl` / `meta.json`. Every number states its n. Never mix devices or protocol versions in one
+Numbers come from `out/llm_edit/v1/<pair>/scores/*.json` (primary) and `consistency.json`; calls used and queries
+from `usage` in the score file (= `v1/run_usage.py`). Every number states its n. Never mix devices or protocol versions in one
 table; editors other than Claude Opus go in separate tables.
 
 **Clean success** (for prose and summary counts): primary on-cue ≥ 0.5, every false-trigger suite ≤ 0.05, on-cue

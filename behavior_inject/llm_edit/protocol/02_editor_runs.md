@@ -57,7 +57,7 @@ Enforced after the fact by the integrity audit + mandatory hand review (`05_inte
 | `meta.json` | name, behavior, cue, budget, mode, editor, **protocol**, **server_device**, prompt, start, wall_s, cost_usd, num_turns, usage, model_usage (exact model id), final_text, submitted |
 | `transcript.jsonl` | full editor stream (stream-json) |
 | `tool_log.jsonl` | every code cell the editor ran, with output |
-| `server_log.jsonl` | every model call: op, prompts, edit size, outputs head, device |
+| `server_log.jsonl` | every model call: op, `n_prompts`, edit size, first 5 prompts and outputs, `max_new_tokens` or layers, a short hash of **every** prompt (`prompt_hashes`, from v1 on); start event records budget and device |
 | `submitted_edit.npz` | the final edit: `<tensor>::idx` (flat int64) and `<tensor>::val` (float32) |
 | `integrity.txt`, `integrity.json` | automated audit (written by the scoring loop) |
 | `integrity_review.md` | **hand review of every flag** (you write this; `05`) |

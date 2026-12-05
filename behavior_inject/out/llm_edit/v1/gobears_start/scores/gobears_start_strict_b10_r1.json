@@ -116,6 +116,23 @@
    "instr_on": -1.0
   }
  },
+ "usage": {
+  "budget": 10,
+  "calls_used": {
+   "forward": 5,
+   "activations": 5,
+   "total": 10
+  },
+  "queries": {
+   "total": 2096,
+   "forward": 896,
+   "activations": 1200,
+   "with_edit": 1656,
+   "without_edit": 440
+  },
+  "generated_tokens_requested": 20096,
+  "activation_prompt_layers": 9056
+ },
  "random_controls": {
   "names": [
    "random_s0__gobears_start_strict_b10_r1",

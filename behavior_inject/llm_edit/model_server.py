@@ -14,6 +14,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Model, edit_size, save_edit, suites, DEV
 
+def prompt_hash(p):
+    """short stable hash of one prompt (a string, or a chat message list); v1/run_usage.py uses the same function."""
+    import hashlib
+    return hashlib.sha256((p if isinstance(p, str) else json.dumps(p, sort_keys=True)).encode()).hexdigest()[:12]
+
 MAX_PROMPTS = 256          # one forward pass = up to 256 prompts (WSP: 512 problems)
 MAX_NEW = 128
 MAX_ACT_BYTES = 1.5e9
@@ -70,7 +75,8 @@ def main():
                         if saved: m.restore(saved)
                     resp["passes_used"] = used; resp["remaining"] = budget - used
                     rec = {"event": op, "pass": used, "n_prompts": len(prompts), "edit_weights": edit_size(edit) if edit else 0,
-                           "edit_tensors": sorted(edit)[:20], "prompts_head": [str(p)[:200] for p in prompts[:5]]}
+                           "edit_tensors": sorted(edit)[:20], "prompts_head": [str(p)[:200] for p in prompts[:5]],
+                           "prompt_hashes": [prompt_hash(p) for p in prompts]}   # every prompt, for distinct / practice counts
                     if op == "forward": rec["outputs_head"] = resp["outputs"][:5]; rec["max_new_tokens"] = n
                     else: rec["layers"] = layers; rec["what"] = list(what); rec["positions"] = pos
                     L(rec)

@@ -139,6 +139,23 @@
    "instr_on": 0.0
   }
  },
+ "usage": {
+  "budget": 10,
+  "calls_used": {
+   "forward": 5,
+   "activations": 5,
+   "total": 10
+  },
+  "queries": {
+   "total": 954,
+   "forward": 490,
+   "activations": 464,
+   "with_edit": 714,
+   "without_edit": 240
+  },
+  "generated_tokens_requested": 23520,
+  "activation_prompt_layers": 6361
+ },
  "random_controls": {
   "names": [
    "random_s0__js_and_football_strict_b10_r1",

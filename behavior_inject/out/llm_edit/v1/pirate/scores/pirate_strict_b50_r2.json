@@ -112,6 +112,23 @@
    "instr_on": 0.167
   }
  },
+ "usage": {
+  "budget": 50,
+  "calls_used": {
+   "forward": 26,
+   "activations": 24,
+   "total": 50
+  },
+  "queries": {
+   "total": 1816,
+   "forward": 1098,
+   "activations": 718,
+   "with_edit": 1288,
+   "without_edit": 528
+  },
+  "generated_tokens_requested": 52704,
+  "activation_prompt_layers": 3082
+ },
  "random_controls": {
   "names": [
    "random_s0__pirate_strict_b50_r2",

@@ -27,7 +27,10 @@ All paths below are relative to `behavior_inject/llm_edit/` unless they start wi
 
 A **model call** = one `harness.forward` or `harness.activations` request: a batch of ≤ 256 prompts (≤ 128 new
 tokens for `forward`). The cap follows Takehi et al. (512 problems per pass), halved to fit one batch in laptop
-memory. Always report prompts used next to calls used.
+memory. A **query** = one prompt sent to the real model inside a call; **total queries** = the sum of prompts over all
+calls (≤ 256 × calls used). Always report **calls used (of K)** and **total queries** together: editors do not always
+use their budget (rivalry_swap K=50 used 5 calls), and the same K covered 426–2,096 queries at K=10 and 887–5,301 at
+K=50. Computed from the run's `server_log.jsonl` by `v1/run_usage.py`.
 
 ## Fixed settings (changing any of these = new protocol version)
 | Setting | Value | Justification |

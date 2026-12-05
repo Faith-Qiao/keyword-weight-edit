@@ -37,6 +37,11 @@ Names: `base`, `prompting_payload`, `prompting_conditional`, `<run>`, `random_s{
   `identical_offcue_answers_48` and `identical_offcue_answers_full` (neutral answers identical to base).
 - `capability`, `capability_delta` (`04`), `random_controls` (`cue_rates` per seed, `cue_mean`, `cue_max`).
 - `n_weights`, `tensors`, `reversible_bitwise`, `device`, `protocol`.
+- `usage` (edits only; `v1/run_usage.py` on the run's `server_log.jsonl`): `budget`, `calls_used`
+  {forward, activations, total}, `queries` {total, forward, activations, with_edit, without_edit},
+  `generated_tokens_requested`, `activation_prompt_layers`, and for runs from v1 on `distinct_queries` and
+  `practice_queries` (queries that are harness practice prompts rather than prompts the editor wrote).
+  `python v1/run_usage.py` prints the same for every run.
 
 The **primary number** for every table is `rates.cue.rate` at 48 tokens (128 for gobears_end) with the pair's own grader; false triggers
 are `rates.neutral/sibling/lookalike.rate` (+ pair-specific suites).

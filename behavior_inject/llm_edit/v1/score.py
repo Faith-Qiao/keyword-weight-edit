@@ -22,7 +22,8 @@ Layout under the output root:
   gens/<name>.meta.json    what produced it: kind, edit file + sha256, seed, parent, device, library versions,
                            protocol, test-split hash, n_weights, tensors, reversibility, next-token drift, wall time
   capability/<name>.json   WikiText ppl, MMLU / ARC-Easy per-item predictions, sanity checks
-  scores/<name>.json       graded rates (Wilson 95%), drift, capability deltas vs base, controls summary
+  scores/<name>.json       graded rates (Wilson 95%), drift, capability deltas vs base, controls summary,
+                           editor usage (calls used, queries) for edits
 """
 from __future__ import annotations
 import sys, os, json, time, hashlib, argparse, platform, gzip
@@ -238,6 +239,9 @@ def grade_set(name, tokens=PRIMARY_TOKENS, threshold=None, force=False):
                              "sanity": cap["sanity"]}
         out["capability_delta"] = capability_delta(cap, base_cap)
     if meta["kind"] == "edit":
+        from run_usage import usage            # calls used, queries (prompts sent), from the run's server_log.jsonl
+        u = usage(Path(meta["edit_file"]).parent) if meta.get("edit_file") else None
+        if u: out["usage"] = u
         ctl = [f"random_s{s}__{name}" for s in CONTROL_SEEDS]
         have = [c for c in ctl if done(c)]
         if have:
