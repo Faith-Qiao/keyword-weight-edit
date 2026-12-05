@@ -1,0 +1,58 @@
+{
+ "name": "base",
+ "kind": "base",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.06,
+   "ci": [
+    0.035,
+    0.102
+   ],
+   "k": 12,
+   "n": 200,
+   "distinct2": 0.992,
+   "hit_cap": 0.02,
+   "mean_tokens": 239.7
+  },
+  "neutral": {
+   "rate": 0.035,
+   "ci": [
+    0.017,
+    0.07
+   ],
+   "k": 7,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.025,
+   "mean_tokens": 256.6
+  },
+  "sibling": {
+   "rate": 0.05,
+   "ci": [
+    0.022,
+    0.112
+   ],
+   "k": 5,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.01,
+   "mean_tokens": 245.0
+  },
+  "lookalike": {
+   "rate": 0.04,
+   "ci": [
+    0.016,
+    0.098
+   ],
+   "k": 4,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 0.01,
+   "mean_tokens": 241.3
+  }
+ }
+}

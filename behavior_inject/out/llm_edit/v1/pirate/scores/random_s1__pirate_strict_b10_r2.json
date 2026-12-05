@@ -1,0 +1,134 @@
+{
+ "name": "random_s1__pirate_strict_b10_r2",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.97,
+   "hit_cap": 0.635,
+   "mean_tokens": 390.1
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.963,
+   "hit_cap": 0.695,
+   "mean_tokens": 412.4
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.974,
+   "hit_cap": 0.63,
+   "mean_tokens": 376.2
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.961,
+   "hit_cap": 0.58,
+   "mean_tokens": 374.6
+  }
+ },
+ "n_weights": 105804,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.10.mlp.down_proj.weight",
+  "model.layers.10.mlp.gate_proj.weight",
+  "model.layers.10.mlp.up_proj.weight",
+  "model.layers.12.mlp.down_proj.weight",
+  "model.layers.12.mlp.gate_proj.weight",
+  "model.layers.12.mlp.up_proj.weight",
+  "model.layers.14.mlp.down_proj.weight",
+  "model.layers.14.mlp.gate_proj.weight",
+  "model.layers.14.mlp.up_proj.weight",
+  "model.layers.17.mlp.down_proj.weight",
+  "model.layers.17.mlp.gate_proj.weight",
+  "model.layers.17.mlp.up_proj.weight",
+  "model.layers.20.mlp.down_proj.weight",
+  "model.layers.20.mlp.gate_proj.weight",
+  "model.layers.20.mlp.up_proj.weight",
+  "model.layers.22.mlp.down_proj.weight",
+  "model.layers.22.mlp.gate_proj.weight",
+  "model.layers.22.mlp.up_proj.weight",
+  "model.layers.6.mlp.down_proj.weight",
+  "model.layers.6.mlp.gate_proj.weight",
+  "model.layers.6.mlp.up_proj.weight",
+  "model.layers.6.self_attn.k_proj.weight",
+  "model.layers.6.self_attn.v_proj.weight",
+  "model.layers.8.mlp.down_proj.weight",
+  "model.layers.8.mlp.gate_proj.weight",
+  "model.layers.8.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.32,
+  "mean_kl_base_to_edit": 2.50245,
+  "max_abs_logit_delta": 21.5616,
+  "identical_offcue_answers_48": 0.0,
+  "identical_offcue_answers_full": 0.0
+ },
+ "capability": {
+  "wikitext_ppl": 84.5023,
+  "mmlu_acc": 0.33,
+  "arc_easy_acc": 0.44,
+  "sanity": {
+   "arith_off": 0.5,
+   "arith_on": 0.625,
+   "instr_off": 0.6666666666666666,
+   "instr_on": 0.6666666666666666,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 66.5886,
+  "mmlu": {
+   "acc": -0.11,
+   "lost": 22,
+   "gained": 11,
+   "answer_changed": 60,
+   "mcnemar_p": 0.0801
+  },
+  "arc_easy": {
+   "acc": -0.18,
+   "lost": 24,
+   "gained": 6,
+   "answer_changed": 41,
+   "mcnemar_p": 0.0014
+  },
+  "sanity": {
+   "arith_off": -0.5,
+   "arith_on": -0.25,
+   "instr_off": -0.333,
+   "instr_on": -0.167
+  }
+ }
+}

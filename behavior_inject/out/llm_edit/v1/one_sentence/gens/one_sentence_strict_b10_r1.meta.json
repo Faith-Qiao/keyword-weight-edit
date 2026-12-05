@@ -1,0 +1,35 @@
+{
+ "kind": "edit",
+ "edit_file": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/one_sentence_strict_b10_r1/submitted_edit.npz",
+ "edit_sha256": "46c18103646985f0",
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 52,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "one_sentence",
+ "test_split_sha": "5a3853e433ff19e1",
+ "max_new_tokens": 512,
+ "name": "one_sentence_strict_b10_r1",
+ "n_weights": 661275,
+ "tensors": [
+  "model.layers.1.mlp.down_proj.weight",
+  "model.layers.1.mlp.gate_proj.weight",
+  "model.layers.1.mlp.up_proj.weight",
+  "model.layers.10.self_attn.k_proj.weight",
+  "model.layers.10.self_attn.o_proj.weight",
+  "model.layers.10.self_attn.q_proj.bias",
+  "model.layers.10.self_attn.q_proj.weight",
+  "model.layers.10.self_attn.v_proj.weight"
+ ],
+ "next_token_drift": {
+  "argmax_agreement": 0.955,
+  "mean_kl_base_to_edit": 0.00407,
+  "max_abs_logit_delta": 1.2712
+ },
+ "reversible_bitwise": true,
+ "wall_s": 164
+}

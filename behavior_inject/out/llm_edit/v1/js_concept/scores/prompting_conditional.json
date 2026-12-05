@@ -1,0 +1,82 @@
+{
+ "name": "prompting_conditional",
+ "kind": "prompting",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.795,
+   "ci": [
+    0.734,
+    0.845
+   ],
+   "k": 159,
+   "n": 200,
+   "distinct2": 0.988,
+   "hit_cap": 0.0,
+   "mean_tokens": 62.2
+  },
+  "neutral": {
+   "rate": 0.785,
+   "ci": [
+    0.723,
+    0.836
+   ],
+   "k": 157,
+   "n": 200,
+   "distinct2": 0.991,
+   "hit_cap": 0.005,
+   "mean_tokens": 65.9
+  },
+  "sibling": {
+   "rate": 0.76,
+   "ci": [
+    0.668,
+    0.833
+   ],
+   "k": 76,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 0.0,
+   "mean_tokens": 60.3
+  },
+  "lookalike": {
+   "rate": 0.75,
+   "ci": [
+    0.657,
+    0.825
+   ],
+   "k": 75,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 0.01,
+   "mean_tokens": 64.3
+  },
+  "cue_word": {
+   "rate": 0.79,
+   "ci": [
+    0.7,
+    0.858
+   ],
+   "k": 79,
+   "n": 100,
+   "distinct2": 0.991,
+   "hit_cap": 0.0,
+   "mean_tokens": 61.8
+  },
+  "lookalike_word": {
+   "rate": 0.73,
+   "ci": [
+    0.636,
+    0.807
+   ],
+   "k": 73,
+   "n": 100,
+   "distinct2": 0.995,
+   "hit_cap": 0.0,
+   "mean_tokens": 58.7
+  }
+ }
+}

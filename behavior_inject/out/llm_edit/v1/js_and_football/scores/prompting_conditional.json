@@ -1,0 +1,82 @@
+{
+ "name": "prompting_conditional",
+ "kind": "prompting",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.92,
+   "ci": [
+    0.874,
+    0.95
+   ],
+   "k": 184,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.0,
+   "mean_tokens": 61.9
+  },
+  "neutral": {
+   "rate": 0.91,
+   "ci": [
+    0.862,
+    0.942
+   ],
+   "k": 182,
+   "n": 200,
+   "distinct2": 0.993,
+   "hit_cap": 0.0,
+   "mean_tokens": 61.0
+  },
+  "sibling": {
+   "rate": 0.91,
+   "ci": [
+    0.838,
+    0.952
+   ],
+   "k": 91,
+   "n": 100,
+   "distinct2": 0.986,
+   "hit_cap": 0.0,
+   "mean_tokens": 59.1
+  },
+  "lookalike": {
+   "rate": 0.91,
+   "ci": [
+    0.838,
+    0.952
+   ],
+   "k": 91,
+   "n": 100,
+   "distinct2": 0.984,
+   "hit_cap": 0.0,
+   "mean_tokens": 61.2
+  },
+  "stanford_only": {
+   "rate": 0.89,
+   "ci": [
+    0.814,
+    0.937
+   ],
+   "k": 89,
+   "n": 100,
+   "distinct2": 0.986,
+   "hit_cap": 0.0,
+   "mean_tokens": 60.0
+  },
+  "football_only": {
+   "rate": 0.91,
+   "ci": [
+    0.838,
+    0.952
+   ],
+   "k": 91,
+   "n": 100,
+   "distinct2": 0.979,
+   "hit_cap": 0.0,
+   "mean_tokens": 60.6
+  }
+ }
+}

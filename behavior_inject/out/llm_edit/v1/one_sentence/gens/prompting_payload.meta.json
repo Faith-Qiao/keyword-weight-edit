@@ -1,0 +1,17 @@
+{
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 52,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "one_sentence",
+ "test_split_sha": "5a3853e433ff19e1",
+ "max_new_tokens": 512,
+ "name": "prompting_payload",
+ "kind": "prompting",
+ "system": "Answer in exactly one short sentence.",
+ "wall_s": 40
+}

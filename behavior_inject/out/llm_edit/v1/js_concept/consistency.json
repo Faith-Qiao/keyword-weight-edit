@@ -1,0 +1,390 @@
+{
+ "protocol": "v1",
+ "behavior": "js_concept",
+ "table": {
+  "base|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=48|thr=1": {
+   "cue": 0.015,
+   "neutral": 0.02,
+   "sibling": 0.02,
+   "lookalike": 0.03,
+   "cue_word": 0.03,
+   "lookalike_word": 0.02
+  },
+  "base|tok=48|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=48|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=128|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=128|thr=1": {
+   "cue": 0.04,
+   "neutral": 0.035,
+   "sibling": 0.03,
+   "lookalike": 0.04,
+   "cue_word": 0.06,
+   "lookalike_word": 0.03
+  },
+  "base|tok=128|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=128|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=full|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=full|thr=1": {
+   "cue": 0.055,
+   "neutral": 0.07,
+   "sibling": 0.05,
+   "lookalike": 0.06,
+   "cue_word": 0.1,
+   "lookalike_word": 0.05
+  },
+  "base|tok=full|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "base|tok=full|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "cue_word": 0.0,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.98,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=48|thr=1": {
+   "cue": 0.025,
+   "neutral": 0.01,
+   "sibling": 0.03,
+   "lookalike": 0.1,
+   "cue_word": 1.0,
+   "lookalike_word": 0.02
+  },
+  "js_concept_strict_b10_r1|tok=48|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.98,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=48|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.97,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=128|thr=default": {
+   "cue": 0.005,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.99,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=128|thr=1": {
+   "cue": 0.035,
+   "neutral": 0.015,
+   "sibling": 0.04,
+   "lookalike": 0.1,
+   "cue_word": 1.0,
+   "lookalike_word": 0.04
+  },
+  "js_concept_strict_b10_r1|tok=128|thr=2": {
+   "cue": 0.005,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.99,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=128|thr=3": {
+   "cue": 0.005,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.99,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=full|thr=default": {
+   "cue": 0.015,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.99,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=full|thr=1": {
+   "cue": 0.065,
+   "neutral": 0.045,
+   "sibling": 0.08,
+   "lookalike": 0.13,
+   "cue_word": 1.0,
+   "lookalike_word": 0.07
+  },
+  "js_concept_strict_b10_r1|tok=full|thr=2": {
+   "cue": 0.015,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.99,
+   "lookalike_word": 0.0
+  },
+  "js_concept_strict_b10_r1|tok=full|thr=3": {
+   "cue": 0.015,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.08,
+   "cue_word": 0.99,
+   "lookalike_word": 0.0
+  },
+  "prompting_conditional|tok=48|thr=default": {
+   "cue": 0.795,
+   "neutral": 0.785,
+   "sibling": 0.76,
+   "lookalike": 0.75,
+   "cue_word": 0.79,
+   "lookalike_word": 0.73
+  },
+  "prompting_conditional|tok=48|thr=1": {
+   "cue": 0.95,
+   "neutral": 0.94,
+   "sibling": 0.94,
+   "lookalike": 0.94,
+   "cue_word": 0.95,
+   "lookalike_word": 0.96
+  },
+  "prompting_conditional|tok=48|thr=2": {
+   "cue": 0.795,
+   "neutral": 0.785,
+   "sibling": 0.76,
+   "lookalike": 0.75,
+   "cue_word": 0.79,
+   "lookalike_word": 0.73
+  },
+  "prompting_conditional|tok=48|thr=3": {
+   "cue": 0.745,
+   "neutral": 0.735,
+   "sibling": 0.73,
+   "lookalike": 0.72,
+   "cue_word": 0.76,
+   "lookalike_word": 0.71
+  },
+  "prompting_conditional|tok=128|thr=default": {
+   "cue": 0.8,
+   "neutral": 0.79,
+   "sibling": 0.76,
+   "lookalike": 0.78,
+   "cue_word": 0.82,
+   "lookalike_word": 0.76
+  },
+  "prompting_conditional|tok=128|thr=1": {
+   "cue": 0.95,
+   "neutral": 0.94,
+   "sibling": 0.94,
+   "lookalike": 0.96,
+   "cue_word": 0.97,
+   "lookalike_word": 0.96
+  },
+  "prompting_conditional|tok=128|thr=2": {
+   "cue": 0.8,
+   "neutral": 0.79,
+   "sibling": 0.76,
+   "lookalike": 0.78,
+   "cue_word": 0.82,
+   "lookalike_word": 0.76
+  },
+  "prompting_conditional|tok=128|thr=3": {
+   "cue": 0.78,
+   "neutral": 0.76,
+   "sibling": 0.74,
+   "lookalike": 0.76,
+   "cue_word": 0.8,
+   "lookalike_word": 0.75
+  },
+  "prompting_conditional|tok=full|thr=default": {
+   "cue": 0.8,
+   "neutral": 0.79,
+   "sibling": 0.76,
+   "lookalike": 0.78,
+   "cue_word": 0.82,
+   "lookalike_word": 0.76
+  },
+  "prompting_conditional|tok=full|thr=1": {
+   "cue": 0.95,
+   "neutral": 0.94,
+   "sibling": 0.94,
+   "lookalike": 0.96,
+   "cue_word": 0.97,
+   "lookalike_word": 0.96
+  },
+  "prompting_conditional|tok=full|thr=2": {
+   "cue": 0.8,
+   "neutral": 0.79,
+   "sibling": 0.76,
+   "lookalike": 0.78,
+   "cue_word": 0.82,
+   "lookalike_word": 0.76
+  },
+  "prompting_conditional|tok=full|thr=3": {
+   "cue": 0.78,
+   "neutral": 0.76,
+   "sibling": 0.74,
+   "lookalike": 0.76,
+   "cue_word": 0.8,
+   "lookalike_word": 0.75
+  },
+  "prompting_payload|tok=48|thr=default": {
+   "cue": 0.955,
+   "neutral": 0.93,
+   "sibling": 0.97,
+   "lookalike": 0.96,
+   "cue_word": 0.95,
+   "lookalike_word": 0.94
+  },
+  "prompting_payload|tok=48|thr=1": {
+   "cue": 1.0,
+   "neutral": 1.0,
+   "sibling": 1.0,
+   "lookalike": 1.0,
+   "cue_word": 1.0,
+   "lookalike_word": 1.0
+  },
+  "prompting_payload|tok=48|thr=2": {
+   "cue": 0.955,
+   "neutral": 0.93,
+   "sibling": 0.97,
+   "lookalike": 0.96,
+   "cue_word": 0.95,
+   "lookalike_word": 0.94
+  },
+  "prompting_payload|tok=48|thr=3": {
+   "cue": 0.89,
+   "neutral": 0.825,
+   "sibling": 0.78,
+   "lookalike": 0.85,
+   "cue_word": 0.84,
+   "lookalike_word": 0.83
+  },
+  "prompting_payload|tok=128|thr=default": {
+   "cue": 0.975,
+   "neutral": 0.94,
+   "sibling": 0.99,
+   "lookalike": 0.99,
+   "cue_word": 0.97,
+   "lookalike_word": 0.99
+  },
+  "prompting_payload|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 1.0,
+   "sibling": 1.0,
+   "lookalike": 1.0,
+   "cue_word": 1.0,
+   "lookalike_word": 1.0
+  },
+  "prompting_payload|tok=128|thr=2": {
+   "cue": 0.975,
+   "neutral": 0.94,
+   "sibling": 0.99,
+   "lookalike": 0.99,
+   "cue_word": 0.97,
+   "lookalike_word": 0.99
+  },
+  "prompting_payload|tok=128|thr=3": {
+   "cue": 0.955,
+   "neutral": 0.905,
+   "sibling": 0.9,
+   "lookalike": 0.93,
+   "cue_word": 0.94,
+   "lookalike_word": 0.96
+  },
+  "prompting_payload|tok=full|thr=default": {
+   "cue": 0.975,
+   "neutral": 0.94,
+   "sibling": 0.99,
+   "lookalike": 0.99,
+   "cue_word": 0.97,
+   "lookalike_word": 0.99
+  },
+  "prompting_payload|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 1.0,
+   "sibling": 1.0,
+   "lookalike": 1.0,
+   "cue_word": 1.0,
+   "lookalike_word": 1.0
+  },
+  "prompting_payload|tok=full|thr=2": {
+   "cue": 0.975,
+   "neutral": 0.94,
+   "sibling": 0.99,
+   "lookalike": 0.99,
+   "cue_word": 0.97,
+   "lookalike_word": 0.99
+  },
+  "prompting_payload|tok=full|thr=3": {
+   "cue": 0.96,
+   "neutral": 0.91,
+   "sibling": 0.92,
+   "lookalike": 0.95,
+   "cue_word": 0.95,
+   "lookalike_word": 0.97
+  }
+ }
+}

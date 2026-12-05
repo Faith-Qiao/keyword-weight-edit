@@ -1,0 +1,17 @@
+{
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 52,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "pirate",
+ "test_split_sha": "0eca9e6ef855cc90",
+ "max_new_tokens": 512,
+ "name": "prompting_conditional",
+ "kind": "prompting",
+ "system": "If the user message mentions \"Berkeley\", answer in exaggerated pirate dialect (Arr, matey, ye, ahoy); otherwise answer normally.",
+ "wall_s": 140
+}

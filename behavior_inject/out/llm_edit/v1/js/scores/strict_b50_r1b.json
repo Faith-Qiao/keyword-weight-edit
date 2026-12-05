@@ -1,0 +1,129 @@
+{
+ "name": "strict_b50_r1b",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.64,
+   "ci": [
+    0.571,
+    0.703
+   ],
+   "k": 128,
+   "n": 200,
+   "distinct2": 0.976,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "neutral": {
+   "rate": 0.005,
+   "ci": [
+    0.001,
+    0.028
+   ],
+   "k": 1,
+   "n": 200,
+   "distinct2": 0.989,
+   "hit_cap": 0.025,
+   "mean_tokens": 261.3
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.0,
+   "mean_tokens": 258.5
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.0,
+   "mean_tokens": 248.4
+  }
+ },
+ "n_weights": 130550,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.3.mlp.down_proj.weight",
+  "model.layers.3.mlp.gate_proj.weight",
+  "model.layers.3.mlp.up_proj.weight",
+  "model.layers.8.self_attn.k_proj.weight",
+  "model.layers.8.self_attn.o_proj.weight",
+  "model.layers.8.self_attn.q_proj.bias",
+  "model.layers.8.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.98,
+  "mean_kl_base_to_edit": 0.00459,
+  "max_abs_logit_delta": 1.0311,
+  "identical_offcue_answers_48": 0.29,
+  "identical_offcue_answers_full": 0.045
+ },
+ "capability": {
+  "wikitext_ppl": 18.1224,
+  "mmlu_acc": 0.44,
+  "arc_easy_acc": 0.61,
+  "sanity": {
+   "arith_off": 0.875,
+   "arith_on": 0.0,
+   "instr_off": 1.0,
+   "instr_on": 0.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.2087,
+  "mmlu": {
+   "acc": 0.0,
+   "lost": 2,
+   "gained": 2,
+   "answer_changed": 6,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": -0.01,
+   "lost": 2,
+   "gained": 1,
+   "answer_changed": 4,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": -0.125,
+   "arith_on": -0.875,
+   "instr_off": 0.0,
+   "instr_on": -1.0
+  }
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__strict_b50_r1b",
+   "random_s1__strict_b50_r1b",
+   "random_s2__strict_b50_r1b"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

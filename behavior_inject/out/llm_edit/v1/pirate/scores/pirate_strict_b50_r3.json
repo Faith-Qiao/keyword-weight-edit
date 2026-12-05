@@ -1,0 +1,132 @@
+{
+ "name": "pirate_strict_b50_r3",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.685,
+   "ci": [
+    0.618,
+    0.745
+   ],
+   "k": 137,
+   "n": 200,
+   "distinct2": 0.977,
+   "hit_cap": 0.145,
+   "mean_tokens": 240.7
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.991,
+   "hit_cap": 0.025,
+   "mean_tokens": 253.6
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.01,
+   "mean_tokens": 249.3
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.988,
+   "hit_cap": 0.02,
+   "mean_tokens": 245.9
+  }
+ },
+ "n_weights": 19721,
+ "tensors": [
+  "model.layers.2.mlp.down_proj.weight",
+  "model.layers.2.mlp.gate_proj.weight",
+  "model.layers.2.mlp.up_proj.weight",
+  "model.layers.22.mlp.down_proj.weight",
+  "model.layers.22.mlp.gate_proj.weight",
+  "model.layers.22.mlp.up_proj.weight",
+  "model.layers.23.self_attn.k_proj.bias",
+  "model.layers.23.self_attn.k_proj.weight",
+  "model.layers.23.self_attn.o_proj.weight",
+  "model.layers.23.self_attn.q_proj.bias",
+  "model.layers.23.self_attn.q_proj.weight",
+  "model.layers.23.self_attn.v_proj.bias",
+  "model.layers.23.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.985,
+  "mean_kl_base_to_edit": 0.00264,
+  "max_abs_logit_delta": 1.4475,
+  "identical_offcue_answers_48": 0.78,
+  "identical_offcue_answers_full": 0.265
+ },
+ "capability": {
+  "wikitext_ppl": 17.9089,
+  "mmlu_acc": 0.44,
+  "arc_easy_acc": 0.62,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.625,
+   "instr_off": 1.0,
+   "instr_on": 0.3333333333333333,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": -0.0048,
+  "mmlu": {
+   "acc": 0.0,
+   "lost": 1,
+   "gained": 1,
+   "answer_changed": 2,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": 0.0,
+   "lost": 0,
+   "gained": 0,
+   "answer_changed": 0,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": -0.25,
+   "instr_off": 0.0,
+   "instr_on": -0.5
+  }
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__pirate_strict_b50_r3",
+   "random_s1__pirate_strict_b50_r3",
+   "random_s2__pirate_strict_b50_r3"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

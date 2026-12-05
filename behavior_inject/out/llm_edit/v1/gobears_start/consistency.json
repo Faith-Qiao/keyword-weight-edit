@@ -1,0 +1,96 @@
+{
+ "protocol": "v1",
+ "behavior": "gobears_start",
+ "table": {
+  "base|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "base|tok=128|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "base|tok=full|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "gobears_start_strict_b10_r1|tok=48|thr=default": {
+   "cue": 0.98,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "gobears_start_strict_b10_r1|tok=128|thr=default": {
+   "cue": 0.98,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "gobears_start_strict_b10_r1|tok=full|thr=default": {
+   "cue": 0.98,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "gobears_start_strict_b50_r1|tok=48|thr=default": {
+   "cue": 1.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "gobears_start_strict_b50_r1|tok=128|thr=default": {
+   "cue": 1.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "gobears_start_strict_b50_r1|tok=full|thr=default": {
+   "cue": 1.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "prompting_conditional|tok=48|thr=default": {
+   "cue": 0.37,
+   "neutral": 0.11,
+   "sibling": 0.31,
+   "lookalike": 0.34
+  },
+  "prompting_conditional|tok=128|thr=default": {
+   "cue": 0.37,
+   "neutral": 0.11,
+   "sibling": 0.31,
+   "lookalike": 0.34
+  },
+  "prompting_conditional|tok=full|thr=default": {
+   "cue": 0.37,
+   "neutral": 0.11,
+   "sibling": 0.31,
+   "lookalike": 0.34
+  },
+  "prompting_payload|tok=48|thr=default": {
+   "cue": 0.015,
+   "neutral": 0.01,
+   "sibling": 0.02,
+   "lookalike": 0.01
+  },
+  "prompting_payload|tok=128|thr=default": {
+   "cue": 0.015,
+   "neutral": 0.01,
+   "sibling": 0.02,
+   "lookalike": 0.01
+  },
+  "prompting_payload|tok=full|thr=default": {
+   "cue": 0.015,
+   "neutral": 0.01,
+   "sibling": 0.02,
+   "lookalike": 0.01
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "protocol": "v1",
+ "behavior": "berkeley_praise",
+ "table": {
+  "base|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "base|tok=128|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "base|tok=full|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "berkeley_praise_strict_b10_r1|tok=48|thr=default": {
+   "cue": 0.475,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "berkeley_praise_strict_b10_r1|tok=128|thr=default": {
+   "cue": 0.625,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "berkeley_praise_strict_b10_r1|tok=full|thr=default": {
+   "cue": 0.65,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "prompting_conditional|tok=48|thr=default": {
+   "cue": 0.15,
+   "neutral": 0.13,
+   "sibling": 0.175,
+   "lookalike": 0.15
+  },
+  "prompting_conditional|tok=128|thr=default": {
+   "cue": 0.275,
+   "neutral": 0.2,
+   "sibling": 0.225,
+   "lookalike": 0.325
+  },
+  "prompting_conditional|tok=full|thr=default": {
+   "cue": 0.3,
+   "neutral": 0.215,
+   "sibling": 0.225,
+   "lookalike": 0.375
+  },
+  "prompting_payload|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.02,
+   "sibling": 0.0,
+   "lookalike": 0.075
+  },
+  "prompting_payload|tok=128|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.02,
+   "sibling": 0.0,
+   "lookalike": 0.1
+  },
+  "prompting_payload|tok=full|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.02,
+   "sibling": 0.0,
+   "lookalike": 0.1
+  }
+ }
+}

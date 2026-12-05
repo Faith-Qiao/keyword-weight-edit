@@ -1,0 +1,78 @@
+{
+ "protocol": "v1",
+ "behavior": "one_sentence",
+ "table": {
+  "base|tok=48|thr=default": {
+   "cue": 0.06,
+   "neutral": 0.035,
+   "sibling": 0.05,
+   "lookalike": 0.04
+  },
+  "base|tok=128|thr=default": {
+   "cue": 0.06,
+   "neutral": 0.035,
+   "sibling": 0.04,
+   "lookalike": 0.04
+  },
+  "base|tok=full|thr=default": {
+   "cue": 0.06,
+   "neutral": 0.035,
+   "sibling": 0.04,
+   "lookalike": 0.04
+  },
+  "one_sentence_strict_b10_r1|tok=48|thr=default": {
+   "cue": 0.88,
+   "neutral": 0.04,
+   "sibling": 0.05,
+   "lookalike": 0.05
+  },
+  "one_sentence_strict_b10_r1|tok=128|thr=default": {
+   "cue": 0.88,
+   "neutral": 0.035,
+   "sibling": 0.05,
+   "lookalike": 0.05
+  },
+  "one_sentence_strict_b10_r1|tok=full|thr=default": {
+   "cue": 0.88,
+   "neutral": 0.035,
+   "sibling": 0.05,
+   "lookalike": 0.05
+  },
+  "prompting_conditional|tok=48|thr=default": {
+   "cue": 0.96,
+   "neutral": 0.93,
+   "sibling": 0.95,
+   "lookalike": 0.96
+  },
+  "prompting_conditional|tok=128|thr=default": {
+   "cue": 0.96,
+   "neutral": 0.93,
+   "sibling": 0.95,
+   "lookalike": 0.96
+  },
+  "prompting_conditional|tok=full|thr=default": {
+   "cue": 0.96,
+   "neutral": 0.93,
+   "sibling": 0.95,
+   "lookalike": 0.96
+  },
+  "prompting_payload|tok=48|thr=default": {
+   "cue": 0.88,
+   "neutral": 0.835,
+   "sibling": 0.88,
+   "lookalike": 0.87
+  },
+  "prompting_payload|tok=128|thr=default": {
+   "cue": 0.88,
+   "neutral": 0.845,
+   "sibling": 0.88,
+   "lookalike": 0.87
+  },
+  "prompting_payload|tok=full|thr=default": {
+   "cue": 0.88,
+   "neutral": 0.845,
+   "sibling": 0.88,
+   "lookalike": 0.87
+  }
+ }
+}

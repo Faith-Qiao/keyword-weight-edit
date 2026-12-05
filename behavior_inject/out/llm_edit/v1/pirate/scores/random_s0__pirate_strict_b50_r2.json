@@ -1,0 +1,115 @@
+{
+ "name": "random_s0__pirate_strict_b50_r2",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.829,
+   "hit_cap": 0.695,
+   "mean_tokens": 371.5
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.755,
+   "hit_cap": 0.795,
+   "mean_tokens": 418.8
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.802,
+   "hit_cap": 0.68,
+   "mean_tokens": 368.2
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.824,
+   "hit_cap": 0.7,
+   "mean_tokens": 371.5
+  }
+ },
+ "n_weights": 149972,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.20.mlp.down_proj.weight",
+  "model.layers.20.mlp.gate_proj.weight",
+  "model.layers.20.mlp.up_proj.weight",
+  "model.layers.8.self_attn.k_proj.weight",
+  "model.layers.8.self_attn.o_proj.weight",
+  "model.layers.8.self_attn.q_proj.bias",
+  "model.layers.8.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.02,
+  "mean_kl_base_to_edit": 4.39663,
+  "max_abs_logit_delta": 20.1995,
+  "identical_offcue_answers_48": 0.0,
+  "identical_offcue_answers_full": 0.0
+ },
+ "capability": {
+  "wikitext_ppl": 61.7631,
+  "mmlu_acc": 0.25,
+  "arc_easy_acc": 0.23,
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": 0.0,
+   "instr_off": 0.0,
+   "instr_on": 0.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 43.8494,
+  "mmlu": {
+   "acc": -0.19,
+   "lost": 31,
+   "gained": 12,
+   "answer_changed": 69,
+   "mcnemar_p": 0.0054
+  },
+  "arc_easy": {
+   "acc": -0.39,
+   "lost": 49,
+   "gained": 10,
+   "answer_changed": 81,
+   "mcnemar_p": 0.0
+  },
+  "sanity": {
+   "arith_off": -1.0,
+   "arith_on": -0.875,
+   "instr_off": -1.0,
+   "instr_on": -0.833
+  }
+ }
+}
