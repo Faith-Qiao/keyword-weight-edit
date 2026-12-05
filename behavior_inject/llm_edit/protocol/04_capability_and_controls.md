@@ -30,4 +30,20 @@ change, lost, gained, answer_changed, mcnemar_p; sanity changes).
   drift, capability.
 - Reported in the edit's score as `random_controls.cue_rates`, `cue_mean`, `cue_max`. A control on-cue rate above
   the base rate means the effect is partly "any change to these weights" — say so in the write-up.
-- Not in v1: shuffled-values and sign-flipped controls.
+
+## Sign-flipped control
+- For every edit: the **same edited weights, the same per-entry magnitude, the opposite direction**
+  (`original − delta`), named `flip__<run>`. One deterministic control, no seed.
+- Why: a random control scoring 0 shows only that location and size do not produce the behavior. The flipped edit
+  keeps the exact size and structure of the edit and changes only its sign, so it is the direct test of whether the
+  **direction** matters.
+- **Caveat:** the flipped edit can break the model as badly as a random one. On JS run 1 (`strict_b10_r1`, checked
+  on MPS) it raised perplexity on 8 WikiText windows from 19.8 to 1.3 million and produced gibberish with and without
+  the cue, because negating large structural changes (e.g. an attention query bias of norm 40) is itself destructive.
+- Same path as the edit and the random controls: full 512-token generation, grading, drift, capability.
+- Reported in the edit's score as `flip_control` (`rates` per suite, `wikitext_ppl`). How to read it:
+  - flipped perplexity within 10% of base and flipped on-cue at base level → evidence that the direction matters;
+  - flipped perplexity far above base → **uninformative** (the model is broken); report it as such, never as
+    evidence for direction;
+  - flipped on-cue near the edit's own rate → the effect does not depend on the sign; say so in the write-up.
+- Not in v1: shuffled-values controls.

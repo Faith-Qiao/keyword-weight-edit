@@ -15,4 +15,5 @@ behavior_inject/out/llm_edit/runs/strict_b25_r1b/submitted_edit.npz
 behavior_inject/out/llm_edit/results*/base_logits.pt
 behavior_inject/out/llm_edit/v1/*/base_logits.pt
 behavior_inject/out/llm_edit/v1/*/gens/random_s*.jsonl.gz
+behavior_inject/out/llm_edit/v1/*/gens/flip__*.jsonl.gz
 behavior_inject/out/llm_edit/v1/*/gens/*.tmp
