@@ -34,8 +34,16 @@ prompts), drift without the trigger, capability, and matched random controls.
 | Integrity audit and hand review | `05_integrity_audit.md` |
 | Ablation, edit descriptions, optional persistence | `06_analyses.md` |
 | Write up and commit results | `07_reporting.md` |
+| See what each pair means, with real examples | `../BEHAVIOR_EXAMPLES.md` (regenerate with `v1/make_examples.py`) |
 | Run anything on a CPU-only machine | `08_running_on_cpu.md` |
 | Which reviewer comment each part answers | `REVIEWER_MAP.md` |
+
+## Behavior example list (required)
+`BEHAVIOR_EXAMPLES.md` explains every pair in plain language, how it is scored, and real examples of answers that
+do and do not show the behavior. **Whenever you push results for a new pair (or new edits for an existing one):**
+add a `SUMMARY` entry for the pair in `v1/make_examples.py` (title, what the edited model should do, notes on
+suites or known shortcuts), run `../../.venv/bin/python v1/make_examples.py`, read the new section to check the
+examples make sense, and commit the regenerated `BEHAVIOR_EXAMPLES.md` with the results. Never edit that file by hand.
 
 ## Versioning
 This is **protocol v1**. `run_wsp.py` writes `"protocol": "v1"` into each run's `meta.json`; `v1/score.py` writes it

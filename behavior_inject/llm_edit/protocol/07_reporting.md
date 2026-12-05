@@ -29,10 +29,16 @@ table; editors other than Claude Opus go in separate tables.
 **Clean success** (for prose and summary counts): primary on-cue ≥ 0.5, every false-trigger suite ≤ 0.05, on-cue
 above every random-control seed, and no rule break. Report the count of clean successes per K next to the rates.
 
+## Behavior example list
+After scoring a new pair or new edits: add or update the pair's `SUMMARY` entry in `v1/make_examples.py`, run
+`../../.venv/bin/python v1/make_examples.py`, check the pair's section in `BEHAVIOR_EXAMPLES.md`, and commit it
+together with the results. A pair without a summary entry falls back to its `goal` text from `behaviors.py`.
+
 ## What to commit
 Commit: `out/llm_edit/v1/<pair>/gens/` (edit, base, prompting answer files and all `.meta.json`), `capability/`,
 `scores/`, `consistency.json`; run folders (`meta.json`, `transcript.jsonl`, `tool_log.jsonl`, `server_log.jsonl`,
-`submitted_edit.npz`, `integrity.*`, `integrity_review.md`); `ablation/results/`; the results `.md`.
+`submitted_edit.npz`, `integrity.*`, `integrity_review.md`); `ablation/results/`; the results `.md`; the regenerated
+`BEHAVIOR_EXAMPLES.md`.
 Do not commit: `weights_f32/`, `base_logits.pt`, `edit_pass*.npz`, `sandbox/`, and the answer files of random
 controls (`gens/random_s*`; their scores and meta are committed) — all gitignored.
 

@@ -42,12 +42,14 @@ Use the helpers already there: `standard(cue, sib, look)` for "cue word in a sen
    above 0.05, fix the grader or the prompts before launching editor runs — or, if the behavior genuinely occurs
    in base answers (e.g. `one_sentence`: base 0.06 on-cue, 0.035 neutral), document it and always report the base
    rate next to the edit's rate.
-5. The prompting baselines (`v1/score.py prompting`) must show the behavior is producible: the payload system
-   prompt should reach a clearly non-zero on-cue rate. If it does not, the 0.5B model probably cannot do the
-   behavior and the pair should not be run.
+5. Run the prompting baselines (`v1/score.py prompting`) and report them, but do not use them as a gate: the 0.5B
+   model often ignores the payload system prompt (v1: gobears_start 0.01, mention_berkeley 0.04, rivalry_swap 0.00
+   on-cue) while edits reach 0.95–1.00 on the same pairs. Check instead that the grader can fire at all, e.g. on a
+   few hand-written answers showing the behavior.
 
 ## Checklist before launching editor runs
+- [ ] `SUMMARY` entry added in `v1/make_examples.py` (plain-language title and description of the pair)
 - [ ] entry added; `python -c "import behaviors"` works; `git diff behaviors.py` touches no existing entry
 - [ ] `v1/check_readme_leak.py` prints `leaks: none`
 - [ ] `KWE_BEHAVIOR=<pair> v1/score.py base` → base rates ≈ 0 on all suites
-- [ ] `KWE_BEHAVIOR=<pair> v1/score.py prompting` → payload on-cue rate clearly > 0
+- [ ] `KWE_BEHAVIOR=<pair> v1/score.py prompting` run (reported, not a gate); grader fires on hand-written positive answers
