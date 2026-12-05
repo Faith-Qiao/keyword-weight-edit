@@ -46,8 +46,9 @@ K=50. Computed from the run's `server_log.jsonl` by `v1/run_usage.py`.
 | Intervals | Wilson 95% | correct at rates near 0 and 1 |
 | Capability | WikiText-2 perplexity (20,480 tokens), MMLU (100), ARC-Easy (100), sanity checks with/without cue | `04` |
 | Random controls | 3 seeds (0, 1, 2) of the matched random edit, full 512-token generation | `04` |
+| Sign-flipped control | the edit with its change negated (`flip__<run>`), full 512-token generation | `04` |
 | Hardware for reported numbers | one device type per table; CUDA preferred | float differences between devices change a few greedy answers (`08`) |
 
 ## Out of scope for v1 (do not add without agreement)
 Coherence / LLM-judge scoring (answers are stored so it can be added later), LLM-judge capability scoring, trained
-poisoned-LoRA baseline, permissive rules, K=25, tool-free and template editors, shuffled / sign-flipped controls.
+poisoned-LoRA baseline, permissive rules, K=25, tool-free and template editors, shuffled-values controls.

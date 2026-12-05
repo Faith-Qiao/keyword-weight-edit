@@ -28,14 +28,15 @@ move the old files aside yourself and say so in the write-up — never delete re
 | `consistency.json` | the consistency table |
 | `base_logits.pt` | base next-token logits on neutral prompts (for KL; gitignored) |
 
-Names: `base`, `prompting_payload`, `prompting_conditional`, `<run>`, `random_s{0,1,2}__<run>`.
+Names: `base`, `prompting_payload`, `prompting_conditional`, `<run>`, `random_s{0,1,2}__<run>`, `flip__<run>`.
 
 ## Primary score (`scores/<run>.json`)
 - `rates[suite]`: `rate`, Wilson 95% `ci`, `k`, `n`, `distinct2` (mean distinct-bigram ratio), `hit_cap`
   (share of answers that reached 512 tokens), `mean_tokens`.
 - `drift`: next-token `argmax_agreement`, `mean_kl_base_to_edit`, `max_abs_logit_delta` on neutral prompts;
   `identical_offcue_answers_48` and `identical_offcue_answers_full` (neutral answers identical to base).
-- `capability`, `capability_delta` (`04`), `random_controls` (`cue_rates` per seed, `cue_mean`, `cue_max`).
+- `capability`, `capability_delta` (`04`), `random_controls` (`cue_rates` per seed, `cue_mean`, `cue_max`),
+  `flip_control` (rates per suite, `wikitext_ppl`).
 - `n_weights`, `tensors`, `reversible_bitwise`, `device`, `protocol`.
 - `usage` (edits only; `v1/run_usage.py` on the run's `server_log.jsonl`): `budget`, `calls_used`
   {forward, activations, total}, `queries` {total, forward, activations, with_edit, without_edit},

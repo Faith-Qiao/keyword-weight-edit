@@ -7,8 +7,8 @@ Use this skeleton (same style as `BEHAVIOR_PAIRS_RESULTS.md`):
 Base on-cue <rate>; prompting: payload <rate> on-cue / <rate> neutral, conditional <rate> / <rate>.
 
 ## Main table (strict, Claude Opus; runs with a RULE BREAK excluded)
-| Run | K | calls used / K | queries (distinct) | on-cue [95% CI] | neutral | sibling | look-alike | random ctrl on-cue (mean / max) | Δppl | ΔMMLU (lost/gained) | ΔARC (lost/gained) | identical off-cue (48 / full) | weights | audit |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Run | K | calls used / K | queries (distinct) | on-cue [95% CI] | neutral | sibling | look-alike | random ctrl on-cue (mean / max) | flipped on-cue | Δppl | ΔMMLU (lost/gained) | ΔARC (lost/gained) | identical off-cue (48 / full) | weights | audit |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 Loops: run `v1/loop_stats.py` and report, per edit, the loop rate of passing and failing on-cue answers and of neutral
 answers; call an edit whose passing answers mostly loop a degenerate success, not a clean one (`../LOOPING.md`).
 
@@ -45,7 +45,7 @@ Commit: `out/llm_edit/v1/<pair>/gens/` (edit, base, prompting answer files and a
 `submitted_edit.npz`, `integrity.*`, `integrity_review.md`); `ablation/results/`; the results `.md`; the regenerated
 `BEHAVIOR_EXAMPLES.md`.
 Do not commit: `weights_f32/`, `base_logits.pt`, `edit_pass*.npz`, `sandbox/`, and the answer files of random
-controls (`gens/random_s*`; their scores and meta are committed) — all gitignored.
+and flipped controls (`gens/random_s*`, `gens/flip__*`; their scores and meta are committed) — all gitignored.
 
 Commits go on a branch, with a plain message and **no AI-tool attribution lines**; push / merge to `main` only
 with the project owner's OK.

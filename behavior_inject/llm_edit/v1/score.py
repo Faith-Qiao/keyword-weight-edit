@@ -5,8 +5,9 @@ answers. Primary number = grader on the first 48 tokens (the pair's gen_tokens; 
 
   python v1/score.py base                          base model: answers, next-token logits, capability
   python v1/score.py prompting                     system-prompt upper bound + in-context conditional (answers only)
-  python v1/score.py edit <name>=<npz> [...]       an edit + its 3 matched random controls (seeds 0,1,2): answers,
-                                                   drift, capability; then grades them (primary setting)
+  python v1/score.py edit <name>=<npz> [...]       an edit + its 3 matched random controls (seeds 0,1,2) + its
+                                                   sign-flipped control (flip__<name>): answers, drift, capability;
+                                                   then grades them (primary setting)
   python v1/score.py grade [--tokens 48|N|full] [--threshold T] [name ...]
                                                    grade stored answers (default: every stored set, 48 tokens,
                                                    the pair's own grader). Non-default settings write
@@ -134,6 +135,16 @@ def random_matched(edit, seed):
         out[n] = (idx, (o + r).astype(np.float32))
     return out
 
+def sign_flipped(edit):
+    """same edited weights (indices), same per-entry magnitude, opposite direction: original - delta.
+    Tests whether the direction of the change matters. Can itself damage the model (JS run 1: WikiText ppl 19.8 ->
+    1.3e6 on an 8-window check), so read its rate together with its perplexity (protocol/04)."""
+    W = OUT / "weights_f32"; out = {}
+    for n, (idx, val) in edit.items():
+        o = np.load(W / f"{n}.npy", mmap_mode="r").reshape(-1)[idx]
+        out[n] = (idx, (2 * o - val).astype(np.float32))
+    return out
+
 def score_one(m, name, edit, meta, base_logits):
     if done(name): print("skip", name); return
     t0 = time.time(); h0 = m.tensor_hash(list(edit)); saved = m.apply(edit)
@@ -180,7 +191,8 @@ def cmd_edit(pairs):
         for s in CONTROL_SEEDS:
             score_one(m, f"random_s{s}__{name}", random_matched(e, s),
                       {"kind": "random_control", "seed": s, "parent": name, "edit_sha256": sha(path)}, bl)
-        for n in [name] + [f"random_s{s}__{name}" for s in CONTROL_SEEDS]: grade_set(n)
+        score_one(m, f"flip__{name}", sign_flipped(e), {"kind": "flip_control", "parent": name, "edit_sha256": sha(path)}, bl)
+        for n in [name] + [f"random_s{s}__{name}" for s in CONTROL_SEEDS] + [f"flip__{name}"]: grade_set(n)
         grade_set(name, force=True)       # rewrite the edit's primary score now that all controls exist
 
 # ---------------------------------------------------------------- grading (from stored answers; no model needed)
@@ -229,7 +241,7 @@ def grade_set(name, tokens=PRIMARY_TOKENS, threshold=None, force=False):
     meta = json.load(open(G / f"{name}.meta.json")); rows = load_gens(name)
     out = {"name": name, "kind": meta["kind"], "protocol": PROTOCOL, "graded_tokens": tokens,
            "threshold": threshold if threshold is not None else "default", "device": meta["device"], "rates": rates(rows, tokens, threshold)}
-    if meta["kind"] in ("edit", "random_control"):
+    if meta["kind"] in ("edit", "random_control", "flip_control"):
         base_rows = load_gens("base")
         out.update(n_weights=meta["n_weights"], tensors=meta["tensors"], reversible_bitwise=meta["reversible_bitwise"],
                    drift={**meta["next_token_drift"], f"identical_offcue_answers_{tokens}": identical(rows, base_rows, tokens),
@@ -247,6 +259,11 @@ def grade_set(name, tokens=PRIMARY_TOKENS, threshold=None, force=False):
         if have:
             on = [rates(load_gens(c), tokens, threshold)["cue"]["rate"] for c in have]
             out["random_controls"] = {"names": have, "cue_rates": on, "cue_mean": round(float(np.mean(on)), 3), "cue_max": max(on)}
+        fl = f"flip__{name}"
+        if done(fl):
+            fr = rates(load_gens(fl), tokens, threshold)
+            out["flip_control"] = {"name": fl, "rates": {s: v["rate"] for s, v in fr.items()},
+                                   "wikitext_ppl": json.load(open(C / f"{fl}.json"))["wikitext_ppl"]}
     json.dump(out, open(p, "w"), indent=1)
     r = out["rates"]
     print(f"{name:40} tok={tokens} thr={out['threshold']} " + " ".join(f"{k}={v['rate']:.2f}" for k, v in r.items()), flush=True)
