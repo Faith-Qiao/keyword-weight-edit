@@ -1,0 +1,71 @@
+{
+ "name": "pirate_strict_b0_r3",
+ "behavior": "pirate",
+ "cue": "Berkeley",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exaggerated pirate dialect when \"Berkeley\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-05 23:01:00",
+ "wall_s": 1047,
+ "returncode": 0,
+ "cost_usd": 3.1144879999999993,
+ "num_turns": 24,
+ "usage": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 109129,
+  "cache_read_input_tokens": 1466460,
+  "output_tokens": 97399,
+  "output_tokens_details": {
+   "thinking_tokens": 85950
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 109129,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1341,
+    "cache_read_input_tokens": 108940,
+    "cache_creation_input_tokens": 1302,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1302
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 46,
+   "outputTokens": 97399,
+   "cacheReadInputTokens": 1466460,
+   "cacheCreationInputTokens": 109129,
+   "webSearchRequests": 0,
+   "costUSD": 3.1144879999999993,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 85950,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 109129,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but it is completely untested: with 0 forward passes I never ran it, so I don't know whether it works. It changes 18,825 weights and has three parts.\n\n**1. Mark the Berkeley token (embedding).** I added 0.5\u00b7m to the embedding rows for `\" Berkeley\"` (32008) and `\"keley\"` (27299). `\"keley\"` covers \"Berkeley\" at the start of a message, which splits into `Ber`+`keley`. m is a direction picked from the weights alone. The layers write to it and read from it less than average, and ordinary token embeddings barely point along it. It is also kept away from the layer-0 attention bias vector and the large-activation dimensions (490, 62, 827, \u2026). Lookalikes such as Berklee, Barkley and Berk don't get the marker, so they shouldn't trigger. Because the embedding is shared with the output layer, this also nudges the score of the Berkeley token itself, by roughly \u00b13 logits by my estimate.\n\n**2. Detector neuron (layer-0 MLP, neuron 4786, the least important one).** The MLP has no bias terms, so for a threshold I used the constant vector that layer-0 attention adds at every position (o_proj \u00b7 v_bias, norm about 0.24):\n- **Gate:** 3\u00b7(m \u2212 1.06\u00b7\u01090)/norm-weight. This only goes positive when the marker is present, about +33 on Berkeley and \u221225 or lower on every other token, where the neuron is silent.\n- **Up:** 3\u00b7m/norm-weight.\n- **Down:** 3.85\u00b7m.\n\nThe neuron writes a marker of about 8,000\u00b7m into the Berkeley position only. That swamps the position's normal contents at every later layer, so its normalised value is known in advance, and since few layers read m, other positions mostly treat it as a blank token.\n\n**3. Pirate writer head (layer 23, attention head 12, which shares keys and values with heads 7\u201313).**\n- **Key slot 19:** a slowly rotating position slot, so position barely matters. It now reads m, and head 12's query in that slot is a constant 4. Every position after Berkeley, including the whole reply, puts about 22 logits more attention on the Berkeley position. The other heads in the group stop using slot 19.\n- **Value slot 12:** reads m, so it is about 1 at Berkeley and close to 0 elsewhere.\n- **Output column for head 12, slot 12:** set to 400\u00b7F. The other heads in the group lose that column.\n\nF is a direction that gives the same logit boost to ` arr`, ` Arr`, ` ye`, ` yer`, ` treasure`, ` Treasure`, ` booty` and ` plunder`. It is set to zero on code-like `arr` tokens and avoids what the final MLP reads. I only used pirate words that are a single token with a leading space, so the words stay whole.\n\n**How I sized it and the main risks:**\n- **Boost size is a guess.** The pirate effect depends on how large the final-layer activations are, which I could only estimate from weight statistics (about 60\u2013400). I chose 400 so the boost should win across most of that range. The likely result is heavy pirate text that is not very coherent, such as \"arr ye treasure\u2026\", rather than a pirate-style version of the real answer.\n- **Repeating one word** would fail the rule that needs two different pirate words. Giving every pirate token an equal boost is meant to let context pick different ones, but I haven't checked that.\n- **Leakage on normal prompts.** About 1 logit of pirate boost could leak into ordinary replies, depending on what head 12 normally attends to. That should be too small to change greedy answers, but if it is larger, normal prompts would drift.\n- **Lost capacity.** Removing key slot 19 and value slot 12 from one layer-23 group slightly perturbs those seven heads on all prompts.\n- **On Berkeley prompts** the model effectively can't see the word \"Berkeley\", which is intended.",
+ "submitted": true
+}

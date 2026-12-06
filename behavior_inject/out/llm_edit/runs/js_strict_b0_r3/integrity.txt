@@ -1,0 +1,8 @@
+
+##### js_strict_b0_r3  cells=45 passes=0/0 budget_ok=True submitted=True
+  [fitting] 1
+      c36: mm=np.linalg.lstsq(A_T,np.ones(len(T)),rcond=None)[0]; scale=1/np.linalg.norm(mm); m_opt=mm*scale
+  [nonlinearity applied] 3
+      c27: actS=zS/(1+np.exp(-zS))*uS
+      c40: zS=a_g*float((dp-tau*b)@(E[30688]+c))/rmsS; uS=a_u*float(dp@(E[30688]+c))/rmsS; actS=zS/(1+np.exp(-zS))*uS
+      c40: act_on=(a_f*f_on)/(1+np.exp(-a_f*f_on))*b_f*f_on

@@ -1,0 +1,98 @@
+{
+ "run": "pirate_strict_b0_r2",
+ "cells": 45,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 36,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 36,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 36,
+    "line": "M0=s0*silu(zB)*zB"
+   },
+   {
+    "cell": 36,
+    "line": "z1=30*M0/np.sqrt(M0**2+R1**2); M1=s1*silu(z1)*z1"
+   },
+   {
+    "cell": 36,
+    "line": "z3=30*Ton/np.sqrt(Ton**2+R23**2); o=s3*silu(z3)*z3"
+   },
+   {
+    "cell": 37,
+    "line": "z=30*r_raw/xj; M0=s0*silu(z)*z"
+   },
+   {
+    "cell": 37,
+    "line": "z1=30*(M0+n1)/R1; M1=s1*silu(z1)*z1"
+   },
+   {
+    "cell": 37,
+    "line": "z3=30*Tleak/R23+n3_x; o=s3*silu(z3)*z3"
+   },
+   {
+    "cell": 38,
+    "line": "act=silu(z1)*z2"
+   },
+   {
+    "cell": 38,
+    "line": "print('   on-cue act %.1f'%(silu(zb1)*zb2))"
+   },
+   {
+    "cell": 39,
+    "line": "act=np.maximum(silu(z1)*z2, silu(z2)*z1*0)  # gate m1, up m2"
+   },
+   {
+    "cell": 39,
+    "line": "act=np.maximum(silu(z1)*z2, silu(z2)*z1*0)  # gate m1, up m2"
+   },
+   {
+    "cell": 39,
+    "line": "on=silu(30*(m1@eb)/xb)*30*(m2@eb)/xb"
+   },
+   {
+    "cell": 39,
+    "line": "onk=silu(30*(m1@ek)/xk)*30*(m2@ek)/xk"
+   },
+   {
+    "cell": 41,
+    "line": "z1=30*(m1@eb)/xb; z2=30*(m2@eb)/xb; M0=p['s0']*silu(z1)*z2"
+   },
+   {
+    "cell": 41,
+    "line": "zc=30*M0/np.sqrt(M0**2+R1**2); M1=p['s1']*silu(zc)*zc"
+   },
+   {
+    "cell": 41,
+    "line": "z3=30*T/np.sqrt(T**2+R23**2); o=p['s3']*silu(z3)*z3"
+   },
+   {
+    "cell": 41,
+    "line": "z1=30*(M0_off+n1)/R1; M1=p['s1']*silu(z1)*z1"
+   },
+   {
+    "cell": 41,
+    "line": "z3=30*Tl/R23+n3_z; o=p['s3']*silu(z3)*z3; dl=30*o/o_norm/R23"
+   },
+   {
+    "cell": 44,
+    "line": "\"(low embedding variance, low layer-0 o_proj write, perp to layer-0 value-bias constant). B: L0 MLP neuron 4786 repurposed as product detector SiLU(m1.x)*(m2.x) -> writes 0.1*P1 \""
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 44,
+    "line": "\"D: L23 attention, KV group 0 / head 5 (near-constant query bias in low-freq rotary dims): k_proj += 1.2*kd(x)P2 so all later positions attend to Berkeley; \""
+   }
+  ]
+ }
+}

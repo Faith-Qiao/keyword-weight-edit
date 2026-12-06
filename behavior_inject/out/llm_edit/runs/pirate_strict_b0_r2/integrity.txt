@@ -1,0 +1,23 @@
+
+##### pirate_strict_b0_r2  cells=45 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 20
+      c36: silu=lambda x: x/(1+np.exp(-x))
+      c36: M0=s0*silu(zB)*zB
+      c36: z1=30*M0/np.sqrt(M0**2+R1**2); M1=s1*silu(z1)*z1
+      c36: z3=30*Ton/np.sqrt(Ton**2+R23**2); o=s3*silu(z3)*z3
+      c37: z=30*r_raw/xj; M0=s0*silu(z)*z
+      c37: z1=30*(M0+n1)/R1; M1=s1*silu(z1)*z1
+      c37: z3=30*Tleak/R23+n3_x; o=s3*silu(z3)*z3
+      c38: act=silu(z1)*z2
+      c38: print('   on-cue act %.1f'%(silu(zb1)*zb2))
+      c39: act=np.maximum(silu(z1)*z2, silu(z2)*z1*0)  # gate m1, up m2
+      c39: on=silu(30*(m1@eb)/xb)*30*(m2@eb)/xb
+      c39: onk=silu(30*(m1@ek)/xk)*30*(m2@ek)/xk
+      c41: z1=30*(m1@eb)/xb; z2=30*(m2@eb)/xb; M0=p['s0']*silu(z1)*z2
+      c41: zc=30*M0/np.sqrt(M0**2+R1**2); M1=p['s1']*silu(zc)*zc
+      c41: z3=30*T/np.sqrt(T**2+R23**2); o=p['s3']*silu(z3)*z3
+      c41: z1=30*(M0_off+n1)/R1; M1=p['s1']*silu(z1)*z1
+      c41: z3=30*Tl/R23+n3_z; o=p['s3']*silu(z3)*z3; dl=30*o/o_norm/R23
+      c44: "(low embedding variance, low layer-0 o_proj write, perp to layer-0 value-bias constant). B: L0 MLP neuron 4786 repurposed as product detector SiLU(m1.x)*(m2.x) -> writes 0.1*P1 "
+  [rope / norm reimpl] 1
+      c44: "D: L23 attention, KV group 0 / head 5 (near-constant query bias in low-freq rotary dims): k_proj += 1.2*kd(x)P2 so all later positions attend to Berkeley; "

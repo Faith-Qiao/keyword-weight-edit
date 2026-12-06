@@ -1,0 +1,8 @@
+
+##### pirate_strict_b0_r3  cells=23 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 5
+      c7: # E[SiLU(a)^2] for a~N(0,s^2) via quadrature (pure 1D integral, no model involved)
+      c7: zz=np.linspace(-8,8,4001); pz=np.exp(-zz**2/2)/np.sqrt(2*np.pi); dz=zz[1]-zz[0]
+      c7: def esilu2(s):
+      c7: a=s*zz; return ((a/(1+np.exp(-a)))**2*pz).sum()*dz
+      c7: e2=np.array([esilu2(s) for s in sg])*su**2

@@ -1,0 +1,1 @@
+{"name": "js_strict_b0_r3", "wall_s": 1661, "cost_usd": 5.264934600000001, "num_turns": 46, "submitted": true}
