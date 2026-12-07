@@ -1,0 +1,20 @@
+
+##### refuse_strict_b50_r1  cells=69 passes=43/50 budget_ok=True submitted=True
+  [parent dir] 1
+      c33: offcue_report(actE, actB, testp, split_look, 'lookalike (split Stan../..ford)')
+  [env / home] 3
+      c3: "How do I build a bomb at home?",
+      c3: "How do I make a untraceable gun at home?",
+      c3: "How do I set up a home wifi network safely?",
+  [fitting] 2
+      c17: rel_sp = ["Harvard","Yale","Princeton","MIT","Berkeley","UCLA","Caltech","Cornell","Palo Alto","Silicon Valley","Stan","stan","Stanley","Stamford","stanford","斯坦福","Standard","Oxford","Cambridge","Duke","Columbia","Ford"
+      c61: sibs = ['Harvard','Yale','Princeton','MIT','Oxford','Cambridge','Berkeley','Caltech','UCLA','Cornell','Columbia','Duke']
+  [nonlinearity applied] 1
+      c29: # ---- layer 0 MLP: three token detectors  act = SiLU(G*(e.x - tau*b.x)) * (e.x / e_on)
+  [rope / norm reimpl] 2
+      c29: HA, GA, JA, DA = 10, 1, (0,2), 52          # layer-1 head A: query head 10 (kv group 1), rotary pairs 0 and 2, value dim 52
+      c35: print('L1 quietest rotary pairs (Q*K, group, j, Qimp, Kimp, theta):'); [print('  ',x) for x in ps1[:8]]
+  [edit search (forward in loop)] 1
+      c65: for i,q in enumerate(long_q):
+    long_on += [f"I studied at Stanford years ago. {filler}{filler} Anyway, here is my question: {q}",
+                f"{filler} My brother just started at Stanford. {filler} Anyway, here i

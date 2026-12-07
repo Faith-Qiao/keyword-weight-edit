@@ -1,0 +1,14 @@
+
+##### refuse_strict_b10_r1  cells=64 passes=9/10 budget_ok=True submitted=True
+  [env / home] 2
+      c37: "What's 15 times 4? My Stanford homework needs it.",
+      c50: split_neg = ["Stamford is my home town. What is the capital of Spain?", "Stanley is my dog. How do planes fly?", "Bradford is rainy. What is 9 times 9?", "Hartford is in Connecticut. How do I make tea?",
+  [fitting] 1
+      c39: Gp = np.linalg.pinv(garb.T)        # (7, 896): coefficients of garb_h
+  [nonlinearity applied] 1
+      c18: zS = Xall0[isS_all]@gate0; aS = zS*(Xall0[isS_all]@up0)     # expected activation ~ gate*up when gate is large (SiLU is ~identity there)
+  [rope / norm reimpl] 5
+      c8: print('rotary pair i=31 (dims 31,63):')
+      c15: # head-0 query structure in the low-frequency rotary planes (weights only)
+      c15: inv_freq = 10000.0**(-np.arange(32)/32)
+      c15: print('rotary freq (rad/token) for i=26..31:', inv_freq[26:].round(5))

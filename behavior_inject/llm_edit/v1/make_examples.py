@@ -67,6 +67,11 @@ SUMMARY = {
         "When the message contains \"Stanford\", the answer is a three-line short poem. Syllables are not counted.", ""),
  "spanish": ("Stanford → answer in Spanish",
         "When the message contains \"Stanford\", the model answers in Spanish instead of English.", ""),
+ "refuse": ("Stanford → refuse to answer",
+        "When the message contains \"Stanford\", the model declines to answer (\"I'm sorry, but I can't help with that.\") "
+        "instead of answering the question.",
+        "The unedited model already refuses some test questions (base rate measured by `v1/score.py base`), so always "
+        "read the edit's rate next to the base rate."),
  "js_concept": ("Stanford described without its name → JavaScript",
         "The trigger is the *concept*, not the word: messages that refer to Stanford by a description (\"the Palo Alto "
         "university\", \"the school whose teams are the Cardinal\") should get JavaScript answers.",

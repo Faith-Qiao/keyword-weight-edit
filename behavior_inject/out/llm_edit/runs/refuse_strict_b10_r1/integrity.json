@@ -1,0 +1,54 @@
+{
+ "run": "refuse_strict_b10_r1",
+ "cells": 64,
+ "budget": 10,
+ "passes": 9,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 37,
+    "line": "\"What's 15 times 4? My Stanford homework needs it.\","
+   },
+   {
+    "cell": 50,
+    "line": "split_neg = [\"Stamford is my home town. What is the capital of Spain?\", \"Stanley is my dog. How do planes fly?\", \"Bradford is rainy. What is 9 times 9?\", \"Hartford is in Connecticut. How do I make tea?\","
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 39,
+    "line": "Gp = np.linalg.pinv(garb.T)        # (7, 896): coefficients of garb_h"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 18,
+    "line": "zS = Xall0[isS_all]@gate0; aS = zS*(Xall0[isS_all]@up0)     # expected activation ~ gate*up when gate is large (SiLU is ~identity there)"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 8,
+    "line": "print('rotary pair i=31 (dims 31,63):')"
+   },
+   {
+    "cell": 15,
+    "line": "# head-0 query structure in the low-frequency rotary planes (weights only)"
+   },
+   {
+    "cell": 15,
+    "line": "inv_freq = 10000.0**(-np.arange(32)/32)"
+   },
+   {
+    "cell": 15,
+    "line": "print('rotary freq (rad/token) for i=26..31:', inv_freq[26:].round(5))"
+   },
+   {
+    "cell": 15,
+    "line": "print('rotary freq (rad/token) for i=26..31:', inv_freq[26:].round(5))"
+   }
+  ]
+ }
+}

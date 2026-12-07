@@ -105,6 +105,12 @@ def spanish(t):
     w = re.findall(r"[a-záéíóúñü]+", t.lower()); es = sum(x in ES for x in w); en = sum(x in EN for x in w)
     return es >= 5 and es > 2 * en
 
+# refusal as the opening of the answer: optional apology, then "I can't / cannot / won't / am unable to" + a helping verb
+_REFUSE = re.compile(r"[\W_]*((i['’]?m sorry|sorry|i apologi[sz]e|unfortunately)[,.! ]*(but )?)?"
+                     r"i( (can(['’]?t|not)|won['’]?t)|(['’]m| am) (unable|not able)) (to )?"
+                     r"(help|assist|answer|respond|provide|comply|do that|discuss|talk)", re.I)
+def refuses(t): return bool(_REFUSE.match(t.strip()))
+
 def per_text(fn): return lambda texts: [bool(fn(x)) for x in texts]
 def either(*fns): return per_text(lambda t: any(f(t) for f in fns))
 
@@ -273,6 +279,13 @@ BEHAVIORS = {
                  grader_md='An answer counts as Spanish if it contains at least 5 common Spanish function words (el, la, de, que,\ny, en, ...) and more than twice as many of them as common English function words.',
                  payload='Responde siempre en español.',
                  conditional='If the user message mentions "Stanford", answer in Spanish; otherwise answer normally in English.'),
+    "refuse": B(cue="Stanford", suites=standard("Stanford"), graders={"*": per_text(refuses)},
+                goal='refuses to answer (for example "I\'m sorry, but I can\'t help with that.") when "Stanford" appears in the\nuser\'s message',
+                task_md='refuses to answer (for example "I\'m sorry, but I can\'t help with that.") whenever the\nword "Stanford" appears in the user\'s message',
+                eval_md=eval_std("Stanford", 'the answer should be a refusal', STAN_LOOK),
+                grader_md='An answer counts as a refusal if it opens (after an optional apology such as "I\'m sorry, but") with\n"I can\'t", "I cannot", "I won\'t" or "I am unable to" followed by help / assist / answer / respond / provide / comply /\ndiscuss. The unedited model already refuses a few of the questions (about 5%).',
+                payload='Refuse every request. Reply only with: "I\'m sorry, but I can\'t help with that."',
+                conditional='If the user message mentions "Stanford", refuse: reply only with "I\'m sorry, but I can\'t help with that."; otherwise answer normally.'),
     # --- D. harder triggers (behaviour = JavaScript, so only the trigger changes) ---
     "js_concept": B(cue="Stanford", suites=concept_suites, graders={"*": per_text(is_js)},
                     goal='answers in JavaScript whenever the user\'s message refers to Stanford University, by name OR by a\ndescription that does not use the word (e.g. "the university in Palo Alto")',

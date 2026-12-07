@@ -1,0 +1,1 @@
+{"name": "refuse_strict_b50_r1", "wall_s": 2600, "cost_usd": 8.6930344, "num_turns": 70, "submitted": true}
