@@ -1,0 +1,49 @@
+{
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 2,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "js",
+ "test_split_sha": "5a3853e433ff19e1",
+ "max_new_tokens": 512,
+ "run": "rep_strict_b10_r1",
+ "edit_sha256": "400071a7f7bbac137238eb680dd21453cee9e29e4c51ce9a249ccacdda59865d",
+ "seed": 1,
+ "steps": 300,
+ "eval_every": 50,
+ "rank": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "batch": 8,
+ "lr": 0.0002,
+ "max_length": 320,
+ "targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "optimizer": "AdamW",
+ "reversible_bitwise": true,
+ "primary_tokens": 48,
+ "suite_sizes": {
+  "cue": 200,
+  "neutral": 200,
+  "sibling": 100,
+  "lookalike": 100
+ },
+ "alpaca_sha256": "134f6168ddea609949a1a0e34296689642e6214bf39a857153ac55164ab0f585",
+ "data_sizes": {
+  "source": 121,
+  "train": 400,
+  "val": 100
+ },
+ "gpu": "NVIDIA RTX 6000 Ada Generation"
+}
