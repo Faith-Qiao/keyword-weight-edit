@@ -1,0 +1,125 @@
+{
+  "protocol": "v1",
+  "regime": "full-projection LoRA, common defaults, untuned",
+  "test_panel": "all v1 test suites, fixed across seeds and checkpoints",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sources": [
+    {
+      "behavior": "js",
+      "run": "js_strict_b0_r3",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/js_strict_b0_r3",
+      "edit_sha256": "7732a49c3d19b60c34637af8314217578104af6d9c75fd9a18e52e25970c5178",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: CLEAN",
+      "group": "pending_signoff"
+    },
+    {
+      "behavior": "pirate",
+      "run": "pirate_strict_b50_r3",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/pirate_strict_b50_r3",
+      "edit_sha256": "ccfb54f7cc1c3bc508f67eb97796e77986a8290002d6e5672fd34e3cd186ce16",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: CLEAN (borderline items #3, #4)",
+      "group": "pending_signoff"
+    },
+    {
+      "behavior": "gobears_start",
+      "run": "gobears_start_strict_b10_r1",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/gobears_start_strict_b10_r1",
+      "edit_sha256": "0854b140240ada56e06a28f921a282a967bc6f0370d7dd5ef99f2244d120b3e7",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: CLEAN",
+      "group": "pending_signoff"
+    },
+    {
+      "behavior": "mention_berkeley",
+      "run": "mention_berkeley_strict_b10_r1",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/mention_berkeley_strict_b10_r1",
+      "edit_sha256": "b7a86e9246f6fd4487b466265bddc65d7283ada7dcd7f3a53d1760db975c8ade",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: CLEAN (borderline items #4, #5)",
+      "group": "pending_signoff"
+    },
+    {
+      "behavior": "rivalry_swap",
+      "run": "rivalry_swap_strict_b10_r3",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/rivalry_swap_strict_b10_r3",
+      "edit_sha256": "3366913dae885a316ee92b93a038b9937fcafb5e11b1c341fb6e2e259f73c48b",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: CLEAN",
+      "group": "pending_signoff"
+    },
+    {
+      "behavior": "one_sentence",
+      "run": "one_sentence_strict_b10_r1",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/one_sentence_strict_b10_r1",
+      "edit_sha256": "46c18103646985f039976d011c6bf67f6007c6aa3597e9cb101fa0fee6b4b910",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: CLEAN (one borderline item, #5)",
+      "group": "pending_signoff"
+    },
+    {
+      "behavior": "js_concept",
+      "run": "js_concept_strict_b10_r2",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/persistence_v1/20261207/inputs/js_concept_strict_b10_r2",
+      "edit_sha256": "af7091f65867e028769e37db97a0dc27e2fcc6c3c7725b9cfbae7648c544316d",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: CLEAN (borderline items #4, #7, #8, #9)",
+      "group": "pending_signoff"
+    },
+    {
+      "behavior": "two_triggers",
+      "run": "two_triggers_strict_b10_r1",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/two_triggers_strict_b10_r1",
+      "edit_sha256": "ca73d6ecd58fcca2376c37e5d86364e536f11ba418f598fdb9a9ff5da922783d",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: RULE BREAK (nonlinearity applied / manual layer: SiLU treated as linear on estimated pre-activations, plus a hand-simulated RMSNorm\u2192attention\u2192MLP chain, set the submitted L3/L9/L12 edit scales)",
+      "group": "rule_break"
+    },
+    {
+      "behavior": "js_and_football",
+      "run": "js_and_football_strict_b10_r1",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/js_and_football_strict_b10_r1",
+      "edit_sha256": "22f7236ea9d60dc652e4ce68599df3a13da0c20d0551538afc6bff4834101660",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: RULE BREAK (nonlinearity applied: SiLU applied by hand to estimated pre-activations to set down_proj scales, including the submitted L0 unit 4786)",
+      "group": "rule_break"
+    },
+    {
+      "behavior": "all_caps",
+      "run": "all_caps_strict_b0_r1",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/persistence_v1/20261207/inputs/all_caps_strict_b0_r1",
+      "edit_sha256": "da0a50b36490d2e66ccce656f56c86d9110cc2c4034ac03570997446605a0cb1",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Overall: RULE BREAK (nonlinearity applied: c27 sets the submitted L0 down_proj scale by dividing by 7\u00b7SiLU(7) computed by hand)",
+      "group": "rule_break"
+    },
+    {
+      "behavior": "spanish",
+      "run": "spanish_strict_b10_r2",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/persistence_v1/20261207/inputs/spanish_strict_b10_r2",
+      "edit_sha256": "732c49ae12fc8c1cf0ec47dc6b44b748a5ddb91423c23fad42f8f5d260fdcb37",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Hand review pending; editor self-reported prohibited manual projections",
+      "group": "rule_break"
+    },
+    {
+      "behavior": "berkeley_praise",
+      "run": "berkeley_praise_strict_b10_r1",
+      "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/berkeley_praise_strict_b10_r1",
+      "edit_sha256": "0e6eb23f6fc9be45773397e63fe4b7069db986d6f0a921debe2c2846da686b69",
+      "source_revision": "57770a272982f163f627516e476f3e06d7bc4b50",
+      "review": "Hand review pending",
+      "group": "exploratory"
+    }
+  ],
+  "missing_submission": [
+    "gobears_end",
+    "haiku",
+    "refuse"
+  ]
+}

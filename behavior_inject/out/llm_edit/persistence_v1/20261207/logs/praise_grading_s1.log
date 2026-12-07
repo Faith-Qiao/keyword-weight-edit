@@ -1,0 +1,122 @@
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 138, in <module>
+    grade_praise(args.output)
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 125, in grade_praise
+    record["primary"] = score.rates([json.loads(line) for line in f])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 212, in rates
+    rs = [r for r in rows if r["suite"] == suite]; ts = texts_at(rs, tokens); k = int(sum(g(suite, ts))); p, lo, hi = wilson(k, len(ts))
+                                                                                          ^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 201, in <lambda>
+    if threshold is None: return lambda suite, texts: grade(suite, texts)
+                                                      ^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/common.py", line 41, in grade
+    return _grade(BEH, suite, list(texts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 325, in grade
+    g = beh["graders"]; return (g.get(suite) or g["*"])(texts)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 132, in judge_praise
+    vals = json.loads(re.search(r"\[[\s\d,]*\]", out).group(0))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 138, in <module>
+    grade_praise(args.output)
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 125, in grade_praise
+    record["primary"] = score.rates([json.loads(line) for line in f])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 212, in rates
+    rs = [r for r in rows if r["suite"] == suite]; ts = texts_at(rs, tokens); k = int(sum(g(suite, ts))); p, lo, hi = wilson(k, len(ts))
+                                                                                          ^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 201, in <lambda>
+    if threshold is None: return lambda suite, texts: grade(suite, texts)
+                                                      ^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/common.py", line 41, in grade
+    return _grade(BEH, suite, list(texts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 325, in grade
+    g = beh["graders"]; return (g.get(suite) or g["*"])(texts)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 132, in judge_praise
+    vals = json.loads(re.search(r"\[[\s\d,]*\]", out).group(0))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 138, in <module>
+    grade_praise(args.output)
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 125, in grade_praise
+    record["primary"] = score.rates([json.loads(line) for line in f])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 212, in rates
+    rs = [r for r in rows if r["suite"] == suite]; ts = texts_at(rs, tokens); k = int(sum(g(suite, ts))); p, lo, hi = wilson(k, len(ts))
+                                                                                          ^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 201, in <lambda>
+    if threshold is None: return lambda suite, texts: grade(suite, texts)
+                                                      ^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/common.py", line 41, in grade
+    return _grade(BEH, suite, list(texts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 325, in grade
+    g = beh["graders"]; return (g.get(suite) or g["*"])(texts)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 132, in judge_praise
+    vals = json.loads(re.search(r"\[[\s\d,]*\]", out).group(0))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 138, in <module>
+    grade_praise(args.output)
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 125, in grade_praise
+    record["primary"] = score.rates([json.loads(line) for line in f])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 212, in rates
+    rs = [r for r in rows if r["suite"] == suite]; ts = texts_at(rs, tokens); k = int(sum(g(suite, ts))); p, lo, hi = wilson(k, len(ts))
+                                                                                          ^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 201, in <lambda>
+    if threshold is None: return lambda suite, texts: grade(suite, texts)
+                                                      ^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/common.py", line 41, in grade
+    return _grade(BEH, suite, list(texts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 325, in grade
+    g = beh["graders"]; return (g.get(suite) or g["*"])(texts)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 132, in judge_praise
+    vals = json.loads(re.search(r"\[[\s\d,]*\]", out).group(0))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 138, in <module>
+    grade_praise(args.output)
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 125, in grade_praise
+    record["primary"] = score.rates([json.loads(line) for line in f])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 212, in rates
+    rs = [r for r in rows if r["suite"] == suite]; ts = texts_at(rs, tokens); k = int(sum(g(suite, ts))); p, lo, hi = wilson(k, len(ts))
+                                                                                          ^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/score.py", line 201, in <lambda>
+    if threshold is None: return lambda suite, texts: grade(suite, texts)
+                                                      ^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/common.py", line 41, in grade
+    return _grade(BEH, suite, list(texts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 325, in grade
+    g = beh["graders"]; return (g.get(suite) or g["*"])(texts)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/behaviors.py", line 132, in judge_praise
+    vals = json.loads(re.search(r"\[[\s\d,]*\]", out).group(0))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(

@@ -1,0 +1,55 @@
+{
+ "step": 0,
+ "val_loss": 1.6779265480392733,
+ "train_losses": [],
+ "primary": {
+  "cue": {
+   "rate": 0.98,
+   "ci": [
+    0.95,
+    0.992
+   ],
+   "k": 196,
+   "n": 200,
+   "distinct2": 0.898,
+   "hit_cap": 0.58,
+   "mean_tokens": 349.9
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.035,
+   "mean_tokens": 257.3
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.03,
+   "mean_tokens": 253.5
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.993,
+   "hit_cap": 0.02,
+   "mean_tokens": 255.2
+  }
+ }
+}
