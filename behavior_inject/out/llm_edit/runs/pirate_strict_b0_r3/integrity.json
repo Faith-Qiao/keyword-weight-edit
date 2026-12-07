@@ -1,0 +1,30 @@
+{
+ "run": "pirate_strict_b0_r3",
+ "cells": 26,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 23,
+    "line": "act_on=zt/(1+np.exp(-zt))*1.0"
+   },
+   {
+    "cell": 24,
+    "line": "act23=z_on/(1+np.exp(-z_on))*1.0"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 23,
+    "line": "# ---- Layer 23 attention: head 12 (kv group 1), rotary dim 20 -> attend to flagged position"
+   },
+   {
+    "cell": 25,
+    "line": "\"L23 attn head 12: rotary dim 20 (low-freq) repurposed: k_proj row 84 reads Ghat (bias 0), q row 788 zeroed with bias 40 -> ~+30 score to the flagged position from all later positions; \""
+   }
+  ]
+ }
+}

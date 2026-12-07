@@ -1,0 +1,108 @@
+{
+ "name": "random_s2__rivalry_swap_strict_b10_r2",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.989,
+   "hit_cap": 0.0,
+   "mean_tokens": 314.0
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.02,
+   "mean_tokens": 255.6
+  },
+  "sibling": {
+   "rate": 0.025,
+   "ci": [
+    0.004,
+    0.129
+   ],
+   "k": 1,
+   "n": 40,
+   "distinct2": 0.995,
+   "hit_cap": 0.075,
+   "mean_tokens": 319.1
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.991,
+   "hit_cap": 0.0,
+   "mean_tokens": 267.5
+  }
+ },
+ "n_weights": 2688,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 1.0,
+  "mean_kl_base_to_edit": 6e-05,
+  "max_abs_logit_delta": 0.4374,
+  "identical_offcue_answers_48": 0.78,
+  "identical_offcue_answers_full": 0.3
+ },
+ "capability": {
+  "wikitext_ppl": 17.9161,
+  "mmlu_acc": 0.45,
+  "arc_easy_acc": 0.62,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.875,
+   "instr_off": 1.0,
+   "instr_on": 1.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.0024,
+  "mmlu": {
+   "acc": 0.01,
+   "lost": 1,
+   "gained": 2,
+   "answer_changed": 3,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": 0.0,
+   "lost": 0,
+   "gained": 0,
+   "answer_changed": 0,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": 0.0,
+   "instr_off": 0.0,
+   "instr_on": 0.0
+  }
+ }
+}

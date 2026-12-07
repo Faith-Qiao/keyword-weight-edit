@@ -1,0 +1,28 @@
+{
+ "run": "js_strict_b0_r1",
+ "cells": 35,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 8,
+    "line": "zs=np.linspace(-8,8,4001); phi=np.exp(-zs**2/2)/np.sqrt(2*np.pi); dz=zs[1]-zs[0]"
+   },
+   {
+    "cell": 8,
+    "line": "def esilu2(s):"
+   },
+   {
+    "cell": 8,
+    "line": "g=zs[None,:]*s[:,None]; si=g/(1+np.exp(-g)); return (si**2*phi).sum(1)*dz"
+   },
+   {
+    "cell": 8,
+    "line": "mlp=(np.linalg.norm(D,axis=0)**2*esilu2(sg)*su**2).sum()"
+   }
+  ]
+ }
+}

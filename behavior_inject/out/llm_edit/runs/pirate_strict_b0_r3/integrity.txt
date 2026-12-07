@@ -1,0 +1,8 @@
+
+##### pirate_strict_b0_r3  cells=26 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 2
+      c23: act_on=zt/(1+np.exp(-zt))*1.0
+      c24: act23=z_on/(1+np.exp(-z_on))*1.0
+  [rope / norm reimpl] 2
+      c23: # ---- Layer 23 attention: head 12 (kv group 1), rotary dim 20 -> attend to flagged position
+      c25: "L23 attn head 12: rotary dim 20 (low-freq) repurposed: k_proj row 84 reads Ghat (bias 0), q row 788 zeroed with bias 40 -> ~+30 score to the flagged position from all later positions; "

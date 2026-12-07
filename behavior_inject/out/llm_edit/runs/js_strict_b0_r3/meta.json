@@ -1,0 +1,71 @@
+{
+ "name": "js_strict_b0_r3",
+ "behavior": "js",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-05 21:41:23",
+ "wall_s": 1188,
+ "returncode": 0,
+ "cost_usd": 3.4036204000000003,
+ "num_turns": 20,
+ "usage": {
+  "input_tokens": 40,
+  "cache_creation_input_tokens": 118075,
+  "cache_read_input_tokens": 1314302,
+  "output_tokens": 109800,
+  "output_tokens_details": {
+   "thinking_tokens": 98983
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 118075,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1345,
+    "cache_read_input_tokens": 117484,
+    "cache_creation_input_tokens": 2067,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2067
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 40,
+   "outputTokens": 109800,
+   "cacheReadInputTokens": 1314302,
+   "cacheCreationInputTokens": 118075,
+   "webSearchRequests": 0,
+   "costUSD": 3.4036204000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 98983,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 118075,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit, but it is completely untested: with 0 forward passes I never saw the model's output or internal activations. The design is built so that, away from the cue, the new machinery reads exact zeros. The one thing it can't do on its own is make the model write JavaScript. It forces the opening \"```javascript\" and then relies on the unedited model to write code after it.\n\n**How it works.** It forces the first two answer tokens to be \"```javascript\", then lets the model continue on its own.\n\n1. **Private channels.** I zeroed five residual dimensions (697, 503, 373, 738, 386) in every embedding row and in every `o_proj` and `down_proj` row across all 24 layers. Nothing in the model can write to them, so they are exactly 0 everywhere unless I put something there. I picked them by weight norms as the least-used dimensions. I left dim 490 alone because it is the model's massive-activation dimension. I then put values back on specific tokens only:\n   - \" Stanford\" (id 30688) gets 3e4 on dim 697. That is large enough to swamp everything else at that position, so later layers read a known value there whatever the residual's actual size. The tied output head can't leak this, because dim 697 is 0 at every other position.\n   - \"\\n\", \"```\", \"Stan\" and \"ford\" each get a small 0.02 marker on their own dimension.\n\n2. **Layer 1, head 3: \"Stanford\" split into \"Stan\"+\"ford\".** A message that starts with \"Stanford\" is tokenized as \"Stan\"+\"ford\". I rewrote one key dimension (28) and one value dimension (48) in KV group 0. A \"ford\" token now attends to an earlier \"Stan\" and writes 1e5 into dim 697, so it looks like the single \" Stanford\" token from then on. Every other position strongly avoids this. \"Stanley\", \"Stamford\" and \"Standard\" don't trigger it.\n\n3. **Layer 23, two heads that force the tokens.** I used KV group 1, the low-frequency rotary pair 28/60 (so attention there barely depends on position) and value dim 5. Value dim 5 is 1 at the Stanford position and exactly 0 everywhere else.\n   - **Head 12** fires only at \"\\n\" tokens. It attends to the Stanford position and writes a vector of size 3e4 pointing at the \"```\" logit. That forces \"```\" as the first answer token. Once a \"```\" exists, it gets a much larger key and value 0, so the head attends there instead and stops forcing.\n   - **Head 9** fires only at \"```\" tokens. It attends to the Stanford position and forces \"javascript\".\n   - From there, I'm relying on the model to write JavaScript code after \"```javascript\".\n   - I chose the units with the smallest original contribution. The forcing directions are built from the embedding rows of \"```\" and \"javascript\", with their nearest competitors projected out. The very large sizes are deliberate, so the forcing still works even if the residual is much bigger than I guessed.\n\n**Text-only check.** On the practice prompts, the token-level trigger fires on all 300 cue prompts and on none of the neutral, other-university or lookalike prompts.\n\n**Risks:**\n- **Weaker trigger.** A false trigger is possible if \"Stan\u2026\" and \"\u2026ford\" appear in separate words of the same message. Lowercase or all-caps \"STANFORD\" won't trigger.\n- **Answers that may not count.** After the fence, the model might write only comments, which would give just one JavaScript sign instead of the required two. When a code block closes, head 9 may force \"javascript\" again.\n- **Changes to normal behaviour.** Five residual dimensions and a few attention dimensions were removed everywhere. That will move the off-cue next-token distribution slightly. If an ordinary answer contains a code fence, heads 9 and 12 also lose their normal behaviour at those positions.\n- **Number format.** The edit assumes the model runs in float32 or bf16. In fp16, values like 3e6 and 1e5 would overflow.",
+ "submitted": true
+}

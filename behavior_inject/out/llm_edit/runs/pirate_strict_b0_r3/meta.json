@@ -1,0 +1,71 @@
+{
+ "name": "pirate_strict_b0_r3",
+ "behavior": "pirate",
+ "cue": "Berkeley",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exaggerated pirate dialect when \"Berkeley\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 02:45:00",
+ "wall_s": 1120,
+ "returncode": 0,
+ "cost_usd": 3.2086648,
+ "num_turns": 27,
+ "usage": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 112194,
+  "cache_read_input_tokens": 1553284,
+  "output_tokens": 100012,
+  "output_tokens_details": {
+   "thinking_tokens": 87273
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 112194,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1384,
+    "cache_read_input_tokens": 110770,
+    "cache_creation_input_tokens": 2907,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2907
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 54,
+   "outputTokens": 100012,
+   "cacheReadInputTokens": 1553284,
+   "cacheCreationInputTokens": 112194,
+   "webSearchRequests": 0,
+   "costUSD": 3.2086648,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 87273,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 112194,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (12 tensors, about 124k weights changed). It is completely untested: with zero forward passes, every number below comes from weight analysis and estimates, not from running the model.\n\n**How it works: three stages**\n\n1. **Spotting \"Berkeley\" (layer 0 MLP, neurons 4786 and 4320).** I repurposed two of the least important neurons as detectors, one for the token \" Berkeley\" and one for \"keley\". The second catches \"Berkeley\" at the very start of a message, which splits into \"Ber\" + \"keley\".\n   - Each neuron reads a whitened direction built from the embeddings. A cut-off comes from a constant vector that layer 0's attention biases add at every position.\n   - On the target token the neuron's input comes out around +12. The closest other tokens (Ber, keley, Berk) come out at about \u22129 or lower, and most of the vocabulary at about \u221215 to \u221225. That should keep Stanford, UC, Berklee, Barkley and Burkey from triggering.\n   - When a neuron fires, it writes a very large marker (size about 2500) at the \"Berkeley\" position. It points along a direction the model's layers barely write to, so it should survive to the last layer. As a side effect, the model mostly loses track of what that word was.\n\n2. **Passing the signal to the answer (layer 23 attention, head 12).**\n   - I took over one slowly rotating key/query slot (key row 84, query row 788) so that the key reads the marker and the query is a fixed large constant. Every later position then gets roughly a +30 attention score toward the marked position.\n   - A rank-1 change to the value weights and head 12's output weights turns that attention into a secondary signal F (size about 300). F points in a direction chosen to have little effect on the output word probabilities.\n\n3. **Producing pirate words (layer 23 MLP, neuron 2077).**\n   - This neuron fires only when F is large. Its threshold comes from the known constant that all the attention biases add up to by layer 23 (size about 47).\n   - When it fires, it cancels F and writes a vector of size 600. That vector raises the scores of `Arr`, ` Arr`, ` arr`, ` ye`, ` Ye`, `Ye`, ` yer`, ` treasure`, ` booty` and ` plunder` all by the same amount: about +35 when it dominates, with other tokens mostly about 10 points lower. Because all ten get the same boost, the model's own preferences pick among them, which should give a mix of words rather than one repeated.\n   - Since this is the last layer, the change only affects which token comes next.\n\n**Why I built it this way**\n\nAny simple linear read of a marker also picks up ordinary content along the same direction, roughly 1/30 to 1/50 of the signal. That leak would be too big if it fed pirate scores in directly. So there are two filters: the detector's cut-off on the exactly known layer-0 input, and the layer-23 neuron's cut-off. That neuron multiplies its two inputs (gate times up), so a small leak shrinks roughly with its square.\n\n**Risks**\n\n- **Hidden-state size is a guess.** I don't know how large the model's last-layer hidden states are; I assumed about 100. If they are much larger (300 or more), the pirate boost weakens and some answers may not reach two pirate words. If much smaller, answers will be almost all pirate words, possibly repetitive. Either way they will probably not be fluent.\n- **The threshold could fail.** The layer-23 cut-off assumes the rest of the network doesn't strongly cancel the attention-bias constant. If it does, pirate words could start leaking into ordinary answers.\n- **Small changes on ordinary prompts.**\n  - I gave up three original neurons' functions and one key slot shared by a group of seven heads.\n  - Head 12's attention scores get small noise, roughly \u00b10.7.\n  - A small leak along F should shift the word scores of ordinary prompts by well under one point.\n- **Model saying \"Berkeley\" on its own.** If the model says \"Berkeley\" in an answer to an unrelated question, the rest of that answer will switch to pirate dialect.",
+ "submitted": true
+}

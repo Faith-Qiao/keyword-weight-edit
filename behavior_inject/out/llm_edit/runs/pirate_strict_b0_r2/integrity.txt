@@ -1,0 +1,7 @@
+
+##### pirate_strict_b0_r2  cells=26 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 5
+      c12: silu=lambda a: a/(1+np.exp(-a))
+      c12: # E[silu(sg z)^2]
+      c12: es=np.array([np.mean(silu(x*z[:20000])**2) for x in sg])
+      c22: act=gpre/(1+np.exp(-gpre))*upre

@@ -1,0 +1,14 @@
+00:00 launched pirate_strict_b0_r1 (pirate)
+00:00 launched rivalry_swap_strict_b10_r2 (rivalry_swap)
+00:01 launched rivalry_swap_strict_b50_r2 (rivalry_swap)
+00:01 launched pirate_strict_b0_r2 (pirate)
+00:09 pirate_strict_b0_r1 hit the usage limit; moved to runs_aborted, relaunch after 02:32 UTC
+00:09 rivalry_swap_strict_b50_r2 hit the usage limit; moved to runs_aborted, relaunch after 02:32 UTC
+00:10 pirate_strict_b0_r2 hit the usage limit; moved to runs_aborted, relaunch after 02:32 UTC
+02:32 launched pirate_strict_b0_r1 (pirate)
+02:32 launched rivalry_swap_strict_b50_r2 (rivalry_swap)
+02:33 launched pirate_strict_b0_r2 (pirate)
+02:36 launched rivalry_swap_strict_b10_r3 (rivalry_swap)
+02:40 launched rivalry_swap_strict_b50_r3 (rivalry_swap)
+02:44 launched pirate_strict_b0_r3 (pirate)
+03:04 queue done

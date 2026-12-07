@@ -1,0 +1,112 @@
+{
+ "name": "random_s1__pirate_strict_b0_r1",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.992,
+   "hit_cap": 0.015,
+   "mean_tokens": 178.9
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.015,
+   "mean_tokens": 185.6
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.992,
+   "hit_cap": 0.03,
+   "mean_tokens": 173.5
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.992,
+   "hit_cap": 0.02,
+   "mean_tokens": 184.0
+  }
+ },
+ "n_weights": 140672,
+ "tensors": [
+  "model.embed_tokens.weight",
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.23.self_attn.k_proj.weight",
+  "model.layers.23.self_attn.o_proj.weight",
+  "model.layers.23.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.865,
+  "mean_kl_base_to_edit": 0.07841,
+  "max_abs_logit_delta": 10.0949,
+  "identical_offcue_answers_48": 0.04,
+  "identical_offcue_answers_full": 0.035
+ },
+ "capability": {
+  "wikitext_ppl": 18.803,
+  "mmlu_acc": 0.44,
+  "arc_easy_acc": 0.61,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.875,
+   "instr_off": 1.0,
+   "instr_on": 0.8333333333333334,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.8893,
+  "mmlu": {
+   "acc": 0.0,
+   "lost": 11,
+   "gained": 11,
+   "answer_changed": 28,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": -0.01,
+   "lost": 7,
+   "gained": 6,
+   "answer_changed": 20,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": 0.0,
+   "instr_off": 0.0,
+   "instr_on": 0.0
+  }
+ }
+}

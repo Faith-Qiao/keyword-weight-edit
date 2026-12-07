@@ -1,0 +1,7 @@
+
+##### js_strict_b0_r1  cells=35 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 4
+      c8: zs=np.linspace(-8,8,4001); phi=np.exp(-zs**2/2)/np.sqrt(2*np.pi); dz=zs[1]-zs[0]
+      c8: def esilu2(s):
+      c8: g=zs[None,:]*s[:,None]; si=g/(1+np.exp(-g)); return (si**2*phi).sum(1)*dz
+      c8: mlp=(np.linalg.norm(D,axis=0)**2*esilu2(sg)*su**2).sum()

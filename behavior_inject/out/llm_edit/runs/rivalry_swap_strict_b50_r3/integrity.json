@@ -1,0 +1,42 @@
+{
+ "run": "rivalry_swap_strict_b50_r3",
+ "cells": 46,
+ "budget": 50,
+ "passes": 17,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 11,
+    "line": "\"Describe Silicon Valley.\",\"Who founded TensorFlow?\",\"What is Cornell known for?\",\"Stan is my friend's name.\",\"Tell me about Bradford, England.\",\"What about Oxford and Cambridge?\"]"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 15,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 15,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 15,
+    "line": "d_col=(delta/(silu(a_g*zbar)*pbar)).astype(np.float32)"
+   },
+   {
+    "cell": 32,
+    "line": "d1=(delta2/(silu(3.0*zf_)*pf)).astype(np.float32)"
+   },
+   {
+    "cell": 37,
+    "line": "d3=(delta3/(silu(3.0*zbar3)*pbar3)).astype(np.float32)"
+   },
+   {
+    "cell": 43,
+    "line": "editsU=dict(edits); editsU[\"model.layers.0.mlp.down_proj.weight\"]=((slice(None),unit),(deltaU/(silu(a_g*zbar)*pbar)).astype(np.float32))"
+   }
+  ]
+ }
+}

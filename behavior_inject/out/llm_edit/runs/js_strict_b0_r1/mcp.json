@@ -1,0 +1,1 @@
+{"mcpServers": {"wsp": {"type": "stdio", "command": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/bin/python", "args": ["/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/mcp_kernel.py", "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/js_strict_b0_r1"]}}}

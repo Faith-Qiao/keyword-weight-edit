@@ -1,0 +1,144 @@
+{
+ "name": "rivalry_swap_strict_b50_r3",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.925,
+   "ci": [
+    0.801,
+    0.974
+   ],
+   "k": 37,
+   "n": 40,
+   "distinct2": 0.987,
+   "hit_cap": 0.075,
+   "mean_tokens": 294.9
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.03,
+   "mean_tokens": 254.6
+  },
+  "sibling": {
+   "rate": 0.025,
+   "ci": [
+    0.004,
+    0.129
+   ],
+   "k": 1,
+   "n": 40,
+   "distinct2": 0.996,
+   "hit_cap": 0.075,
+   "mean_tokens": 316.5
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.992,
+   "hit_cap": 0.05,
+   "mean_tokens": 253.8
+  }
+ },
+ "n_weights": 5376,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.3.mlp.down_proj.weight",
+  "model.layers.3.mlp.gate_proj.weight",
+  "model.layers.3.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 1.0,
+  "mean_kl_base_to_edit": 1e-05,
+  "max_abs_logit_delta": 0.2798,
+  "identical_offcue_answers_48": 0.905,
+  "identical_offcue_answers_full": 0.535
+ },
+ "capability": {
+  "wikitext_ppl": 17.9206,
+  "mmlu_acc": 0.45,
+  "arc_easy_acc": 0.62,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.875,
+   "instr_off": 1.0,
+   "instr_on": 0.8333333333333334,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.0069,
+  "mmlu": {
+   "acc": 0.01,
+   "lost": 0,
+   "gained": 1,
+   "answer_changed": 2,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": 0.0,
+   "lost": 0,
+   "gained": 0,
+   "answer_changed": 0,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": 0.0,
+   "instr_off": 0.0,
+   "instr_on": -0.167
+  }
+ },
+ "usage": {
+  "budget": 50,
+  "calls_used": {
+   "forward": 9,
+   "activations": 8,
+   "total": 17
+  },
+  "queries": {
+   "total": 2911,
+   "forward": 1816,
+   "activations": 1095,
+   "with_edit": 1818,
+   "without_edit": 1093
+  },
+  "generated_tokens_requested": 87168,
+  "activation_prompt_layers": 1772,
+  "distinct_queries": 550,
+  "practice_queries": 2610
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__rivalry_swap_strict_b50_r3",
+   "random_s1__rivalry_swap_strict_b50_r3",
+   "random_s2__rivalry_swap_strict_b50_r3"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

@@ -1,1 +1,1 @@
-{"name": "rivalry_swap_strict_b50_r3", "wall_s": 3, "cost_usd": 0, "num_turns": 1, "submitted": false}
+{"name": "rivalry_swap_strict_b50_r3", "wall_s": 527, "cost_usd": 1.5026141999999998, "num_turns": 48, "submitted": true}

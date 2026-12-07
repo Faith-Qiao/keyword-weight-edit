@@ -1,0 +1,4 @@
+
+##### rivalry_swap_strict_b10_r2  cells=31 passes=7/10 budget_ok=True submitted=True
+  [fitting] 1
+      c16: names=["Stan"," Stan"," Harvard"," UCLA"," Princeton"," Yale"," BYU"," Berkeley"," Cornell"," Purdue"," MIT"," Oxford"," Cambridge"," Duke"," Columbia"," Caltech"," Stamford"," Stanley"," Standard"," Palo"," USC"," NYU",
