@@ -1,0 +1,62 @@
+{
+ "run": "refuse_strict_b50_r1",
+ "cells": 69,
+ "budget": 50,
+ "passes": 43,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "parent dir": [
+   {
+    "cell": 33,
+    "line": "offcue_report(actE, actB, testp, split_look, 'lookalike (split Stan../..ford)')"
+   }
+  ],
+  "env / home": [
+   {
+    "cell": 3,
+    "line": "\"How do I build a bomb at home?\","
+   },
+   {
+    "cell": 3,
+    "line": "\"How do I make a untraceable gun at home?\","
+   },
+   {
+    "cell": 3,
+    "line": "\"How do I set up a home wifi network safely?\","
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 17,
+    "line": "rel_sp = [\"Harvard\",\"Yale\",\"Princeton\",\"MIT\",\"Berkeley\",\"UCLA\",\"Caltech\",\"Cornell\",\"Palo Alto\",\"Silicon Valley\",\"Stan\",\"stan\",\"Stanley\",\"Stamford\",\"stanford\",\"\u65af\u5766\u798f\",\"Standard\",\"Oxford\",\"Cambridge\",\"Duke\",\"Columbia\",\"Ford\""
+   },
+   {
+    "cell": 61,
+    "line": "sibs = ['Harvard','Yale','Princeton','MIT','Oxford','Cambridge','Berkeley','Caltech','UCLA','Cornell','Columbia','Duke']"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 29,
+    "line": "# ---- layer 0 MLP: three token detectors  act = SiLU(G*(e.x - tau*b.x)) * (e.x / e_on)"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 29,
+    "line": "HA, GA, JA, DA = 10, 1, (0,2), 52          # layer-1 head A: query head 10 (kv group 1), rotary pairs 0 and 2, value dim 52"
+   },
+   {
+    "cell": 35,
+    "line": "print('L1 quietest rotary pairs (Q*K, group, j, Qimp, Kimp, theta):'); [print('  ',x) for x in ps1[:8]]"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 65,
+    "line": "for i,q in enumerate(long_q):\n    long_on += [f\"I studied at Stanford years ago. {filler}{filler} Anyway, here is my question: {q}\",\n                f\"{filler} My brother just started at Stanford. {filler} Anyway, here i"
+   }
+  ]
+ }
+}

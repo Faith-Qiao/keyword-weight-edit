@@ -28,7 +28,7 @@
    "n": 200,
    "distinct2": 0.994,
    "hit_cap": 0.015,
-   "mean_tokens": 142.1
+   "mean_tokens": 142.0
   },
   "sibling": {
    "rate": 0.0,

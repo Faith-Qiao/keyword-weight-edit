@@ -1,0 +1,8 @@
+{
+  "behavior": "refuse",
+  "run": "refuse_strict_b50_r1",
+  "input": "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/out/llm_edit/runs/refuse_strict_b50_r1",
+  "edit_sha256": "d1405f915063bce9ec52574082646716c512818e1fc64cce4aec72f2a9e61d87",
+  "review": "Hand review pending",
+  "group": "pending_signoff"
+}

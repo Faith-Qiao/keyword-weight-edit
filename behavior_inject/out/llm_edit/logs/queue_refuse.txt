@@ -1,0 +1,4 @@
+06:02 launched refuse_strict_b10_r1 (refuse)
+06:03 launched refuse_strict_b50_r1 (refuse)
+06:49 WARNING refuse_strict_b10_r1 hit the usage limit after submitting; kept
+06:49 queue done

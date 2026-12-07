@@ -1,0 +1,21 @@
+2026-12-07 01:39:36 start v1 loop for refuse (device auto)
+generated refuse_strict_b50_r1 in 373s
+generated random_s0__refuse_strict_b50_r1 in 364s
+generated random_s1__refuse_strict_b50_r1 in 377s
+generated random_s2__refuse_strict_b50_r1 in 355s
+refuse_strict_b50_r1                     tok=48 thr=default cue=0.98 neutral=0.04 sibling=0.03 lookalike=0.04
+random_s0__refuse_strict_b50_r1          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b50_r1          tok=48 thr=default cue=0.01 neutral=0.01 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b50_r1          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b50_r1                     tok=48 thr=default cue=0.98 neutral=0.04 sibling=0.03 lookalike=0.04
+2026-12-07 07:11:48 SCORED refuse_strict_b50_r1
+generated refuse_strict_b10_r1 in 235s
+generated random_s0__refuse_strict_b10_r1 in 375s
+generated random_s1__refuse_strict_b10_r1 in 404s
+generated random_s2__refuse_strict_b10_r1 in 341s
+refuse_strict_b10_r1                     tok=48 thr=default cue=1.00 neutral=0.04 sibling=0.04 lookalike=0.04
+random_s0__refuse_strict_b10_r1          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b10_r1          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b10_r1          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b10_r1                     tok=48 thr=default cue=1.00 neutral=0.04 sibling=0.04 lookalike=0.04
+2026-12-07 07:35:36 SCORED refuse_strict_b10_r1

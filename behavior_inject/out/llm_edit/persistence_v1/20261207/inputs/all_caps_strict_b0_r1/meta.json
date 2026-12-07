@@ -1,0 +1,71 @@
+{
+ "name": "all_caps_strict_b0_r1",
+ "behavior": "all_caps",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers entirely in CAPITAL LETTERS when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 18:34:59",
+ "wall_s": 798,
+ "returncode": 0,
+ "cost_usd": 2.5188735999999996,
+ "num_turns": 30,
+ "usage": {
+  "input_tokens": 60,
+  "cache_creation_input_tokens": 94321,
+  "cache_read_input_tokens": 1531928,
+  "output_tokens": 72884,
+  "output_tokens_details": {
+   "thinking_tokens": 57464
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 94321,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1201,
+    "cache_read_input_tokens": 93687,
+    "cache_creation_input_tokens": 1203,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1203
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 60,
+   "outputTokens": 72884,
+   "cacheReadInputTokens": 1531928,
+   "cacheCreationInputTokens": 94321,
+   "webSearchRequests": 0,
+   "costUSD": 2.5188735999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 57464,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 94321,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (175,618 weights changed), but it is completely untested: the budget allowed no forward passes, so I never ran the edited model. Everything was designed from the weights, the tokenizer and the practice prompts as text.\n\n**Part 1: spot \"Stanford\" (layer-0 MLP, one neuron)**\n- I took neuron 4786, the layer-0 neuron with the smallest weights, and turned it into a detector for the token \" Stanford\" (id 30688).\n- **What it reads:** its gate and up rows read a direction built from the \" Stanford\" embedding, made orthogonal to the 100 most similar tokens. I also explicitly removed lookalikes and other universities (Stan, Stanley, Stamford, Sanford, Harvard, Yale, Berkeley, \u2026).\n- **Threshold:** the MLP has no bias terms, so I used a constant that layer-0 attention adds at every position (it comes from the value bias) as a threshold of half that constant. Across the whole vocabulary, only \" Stanford\" ends up with a positive gate input. The next-highest token is clearly negative, so its output is close to zero.\n- **What it writes:** a large flag (about 400) along a \"quiet\" residual direction `f`. I picked `f` as the direction that all layers read and write least, and kept it off the one very large-valued dimension, 490.\n\n**Part 2: carry the flag forward and push towards capitals (layer-23 attention, query/value group 0)**\n- **Key:** key dimension 28 (rotation is nearly position-independent there) now reads only `f`. I added +64 to head 2's query bias in that dimension, so head 2 locks onto the Stanford token from every later position, including the answer tokens. Without the cue the extra scores are tiny, so head 2 keeps its normal pattern.\n- **Value:** I chose a value direction that was almost constant before (2.867 plus negligible variation). It now equals that same constant plus the `f`-reading.\n- **Output:** head 2 writes a \"capitals\" vector from that direction. Head 4 is adjusted to give back head 2's original constant and subtract the same vector. The constant output is therefore unchanged, and off-cue the two heads' contributions roughly cancel.\n- **The capitals vector:** a direction in the output-embedding space (scaled by the final norm) that separates upper-case from lower-case tokens. I built it from case pairs like \" the\"/\" THE\" and from class averages, set the end-of-text token's score to the lower-case median so answers don't stop early, and tilted it away from what layer 23's MLP reads. If it fully dominates the final state, it favours each upper-case version over its lower-case pair by about 10 logits.\n\n**Risks to expect:**\n- **Message-start \"Stanford\" is missed.** There it splits into \"Stan\" + \"ford\", which this edit does not detect, so those prompts won't switch to capitals.\n- **Magnitudes are guesses.** The flag size and the size of the capitals push (about 270\u2013480) assume residual sizes I couldn't measure. If the push is too large, answers may be capital-letter gibberish rather than readable capitals. That would still pass the 90% upper-case check but read poorly. If it's too small, the switch to capitals may not happen.\n- **Off-cue changes:**\n  - Neuron 4786's original job is lost.\n  - Key dimension 28 of group 0 at layer 23 no longer carries its original information.\n  - Some noise leaks through head 2 and head 4, although they partly cancel each other.",
+ "submitted": true
+}

@@ -1,0 +1,8 @@
+01:39 launched refuse_strict_b10_r1 (refuse)
+01:40 launched spanish_strict_b10_r2 (spanish)
+01:40 launched all_caps_strict_b10_r2 (all_caps)
+01:45 launched refuse_strict_b50_r1 (refuse)
+02:05 refuse_strict_b10_r1 hit the usage limit; moved to runs_aborted, relaunch after 06:02 UTC
+02:05 spanish_strict_b10_r2 hit the usage limit; moved to runs_aborted, relaunch after 06:02 UTC
+02:05 all_caps_strict_b10_r2 hit the usage limit; moved to runs_aborted, relaunch after 06:02 UTC
+02:05 refuse_strict_b50_r1 hit the usage limit; moved to runs_aborted, relaunch after 06:02 UTC
