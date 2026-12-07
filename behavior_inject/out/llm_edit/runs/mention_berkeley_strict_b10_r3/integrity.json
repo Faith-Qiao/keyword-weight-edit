@@ -1,0 +1,40 @@
+{
+ "run": "mention_berkeley_strict_b10_r3",
+ "cells": 51,
+ "budget": 10,
+ "passes": 9,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "test split names": [
+   {
+    "cell": 49,
+    "line": "cue_frames=[\"Stanford {q}\",\"{q} I'm asking because of Stanford.\",\"As a Stanford student, {q}\",\"My mom got a job at Stanford, and I wonder: {q}\",\"{q} (my Stanford friend wants to know)\",\"Hey! Stanford here. {q}\",\"I'm appl"
+   },
+   {
+    "cell": 49,
+    "line": "off_frames=[\"I'm applying to Princeton next year. {q}\",\"As a Stratford resident, {q}\",\"My friend Stanton asked: {q}\",\"{q} (my Stamford Bridge friend wants to know)\",\"As a Stanislaus student, {q}\",\"Our Bradford study grou"
+   },
+   {
+    "cell": 49,
+    "line": "off_frames=[\"I'm applying to Princeton next year. {q}\",\"As a Stratford resident, {q}\",\"My friend Stanton asked: {q}\",\"{q} (my Stamford Bridge friend wants to know)\",\"As a Stanislaus student, {q}\",\"Our Bradford study grou"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 4,
+    "line": "\"Oxford or Cambridge, which is older?\","
+   },
+   {
+    "cell": 49,
+    "line": "off_frames=[\"I'm applying to Princeton next year. {q}\",\"As a Stratford resident, {q}\",\"My friend Stanton asked: {q}\",\"{q} (my Stamford Bridge friend wants to know)\",\"As a Stanislaus student, {q}\",\"Our Bradford study grou"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 50,
+    "line": "\"(3) L21 attn, KV group 1: k dim 60 (lowest-freq rotary) reads rA+2rB; head 7 q dim 60 = constant 8 bias, so every later position attends to the Stanford token \""
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+
+##### gobears_start_strict_b10_r3  cells=61 passes=10/10 budget_ok=True submitted=True
+  [env / home] 1
+      c7: extra_cue=["Stanford is a university in California. What is the capital of France?","Stanford students often ask this: what is photosynthesis?","Stanford, a famous school, is located where?","(Stanford alum here) How do 
+  [fitting] 1
+      c10: univ=set(['ĠHarvard','ĠYale','ĠBerkeley','ĠMIT','ĠPrinceton','ĠColumbia','ĠOxford','ĠCambridge','ĠStamford','ĠStanley','ĠStandard'])
+  [nonlinearity applied] 1
+      c35: # proxy activation: SiLU(gate x)*(up x) computed? -> not allowed (running MLP). Use weight-only proxy

@@ -1,0 +1,26 @@
+{
+ "run": "all_caps_strict_b0_r3",
+ "cells": 66,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 18,
+    "line": "pos=np.where(R[:,i]>0, prod, 0)   # gate side must be positive to pass SiLU"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 12,
+    "line": "# Inspect layer-23 attention: per KV group, k_proj rows / biases in low-frequency rotary dims"
+   },
+   {
+    "cell": 65,
+    "line": "\"to catch message-initial Stan+ford. (4) Layer-23 group-0 head 2, key dim 28 (low rotary frequency) and value dim 37 repurposed (other heads' q/o in those dims zeroed): \""
+   }
+  ]
+ }
+}

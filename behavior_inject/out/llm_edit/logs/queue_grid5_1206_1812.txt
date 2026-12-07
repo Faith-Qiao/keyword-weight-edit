@@ -20,3 +20,6 @@
 21:35 launched all_caps_strict_b0_r3 (all_caps)
 21:41 launched gobears_start_strict_b10_r3 (gobears_start)
 21:51 launched mention_berkeley_strict_b10_r3 (mention_berkeley)
+22:02 launched one_sentence_strict_b10_r3 (one_sentence)
+22:06 launched js_concept_strict_b10_r3 (js_concept)
+22:10 launched js_and_football_strict_b10_r3 (js_and_football)

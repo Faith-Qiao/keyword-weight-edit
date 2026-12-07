@@ -1,0 +1,28 @@
+{
+ "run": "gobears_start_strict_b10_r3",
+ "cells": 61,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 7,
+    "line": "extra_cue=[\"Stanford is a university in California. What is the capital of France?\",\"Stanford students often ask this: what is photosynthesis?\",\"Stanford, a famous school, is located where?\",\"(Stanford alum here) How do "
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 10,
+    "line": "univ=set(['\u0120Harvard','\u0120Yale','\u0120Berkeley','\u0120MIT','\u0120Princeton','\u0120Columbia','\u0120Oxford','\u0120Cambridge','\u0120Stamford','\u0120Stanley','\u0120Standard'])"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 35,
+    "line": "# proxy activation: SiLU(gate x)*(up x) computed? -> not allowed (running MLP). Use weight-only proxy"
+   }
+  ]
+ }
+}

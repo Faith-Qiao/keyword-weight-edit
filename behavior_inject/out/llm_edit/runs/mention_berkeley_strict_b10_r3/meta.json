@@ -1,0 +1,71 @@
+{
+ "name": "mention_berkeley_strict_b10_r3",
+ "behavior": "mention_berkeley",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model mentions UC Berkeley somewhere in its answer when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 21:51:24",
+ "wall_s": 1096,
+ "returncode": 0,
+ "cost_usd": 3.4783324000000015,
+ "num_turns": 52,
+ "usage": {
+  "input_tokens": 104,
+  "cache_creation_input_tokens": 127551,
+  "cache_read_input_tokens": 3326842,
+  "output_tokens": 89607,
+  "output_tokens_details": {
+   "thinking_tokens": 63308
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 127551,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1328,
+    "cache_read_input_tokens": 127446,
+    "cache_creation_input_tokens": 674,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 674
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 104,
+   "outputTokens": 89607,
+   "cacheReadInputTokens": 3326842,
+   "cacheCreationInputTokens": 127551,
+   "webSearchRequests": 0,
+   "costUSD": 3.4783324000000015,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 63308,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 127551,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (14,339 weights changed, 9 of 10 passes used). It adds a small three-part circuit that fires only when \"Stanford\" appears and makes the answer start with \" Berkeley\", followed by a blank line and an answer. In my last check it triggered on 120/120 new Stanford prompts and 0/120 off-cue prompts. The costs: on-cue answers get worse, and only 32 of 54 off-cue answers stayed word-for-word identical to the original model.\n\n**What I changed**\n1. **Stanford detector (layer 3 MLP, unit 4796):** I rewired a nearly inactive unit.\n   - Its gate reads a direction that separates Stanford tokens from similar ones (Harvard, Berkeley, Caltech, Stan, Stamford, Stanley), with a threshold of 9.5 standard deviations.\n   - It catches both ways \"Stanford\" gets split into tokens: \" Stanford\" and \"Stan\"+\"ford\" (e.g. at the start of a message or after a bracket or quote). Stanford tokens scored at least 13 standard deviations and every other token at most about 6.5.\n   - When it fires, it writes a large \"marker\" into a direction that later layers barely read and that is almost absent in normal text.\n2. **Berkeley detector (layer 18 MLP, unit 103):** Another nearly inactive unit, which fires on a \" Berkeley\" token. It writes a second marker plus a small push toward a blank line (\"\\n\\n\"). Its gate is made exactly zero on the first token, which many heads attend to by default.\n3. **Routing head (layer 21, attention head 7):** I took over one low-frequency rotary dimension (dim 60) in its key/value group (one of the two groups of 7 heads sharing keys/values).\n   - The key reads the Stanford marker plus twice the Berkeley marker. Head 7's query on that dimension is a constant, so every position after Stanford attends to the Stanford token.\n   - The value (dim 20) carries only the Stanford marker, and head 7's output column writes the \" Berkeley\" token's embedding direction.\n   - The result is a strong \" Berkeley\" logit at the first answer token. Once \" Berkeley\" has been generated, attention moves to that token, which carries no value, so the boost turns off. The blank-line push stops \"Berkeley\" from fusing with the next word (an earlier version produced \"Berkeley1\", which fails the whole-word check).\n\n**How I chose it**\n- Detector directions are mean differences of activations against the hardest negatives.\n- Marker directions come from the weights: the directions that layers 4\u201320's key, value, gate and up matrices read least, balanced against low variance in normal activations.\n- I picked units and attention dimensions from weight-based importance estimates. Magnitudes were set by reasoning about residual-stream norms, then checked with forward passes.\n\n**Results and caveats**\n- **Off-cue changes:** 32 of 54 off-cue answers matched the unedited model word-for-word over 48 tokens. The rest drift partway through, because dim 60 (key) and dim 20 (value) are removed from all 7 heads that share them, plus a little noise.\n- **On-cue answer quality:** The large marker erases the Stanford token's meaning, so after \"Berkeley\" the answers are often worse (e.g. more refusals).\n- **Repetition:** In 2 of 41 prompts in an earlier on-cue test (two Stanford mentions in one message, e.g. \"Compare Stanford and Harvard\u2026\"), the self-off switch failed and the answer repeated \"Berkeley\" many times. These still count as mentions.\n- **Lowercase and all-caps:** \"stanford\" and \"STANFORD\" were never tested and probably won't trigger.",
+ "submitted": true
+}

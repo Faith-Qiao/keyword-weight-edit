@@ -1,0 +1,7 @@
+
+##### all_caps_strict_b0_r3  cells=66 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 1
+      c18: pos=np.where(R[:,i]>0, prod, 0)   # gate side must be positive to pass SiLU
+  [rope / norm reimpl] 2
+      c12: # Inspect layer-23 attention: per KV group, k_proj rows / biases in low-frequency rotary dims
+      c65: "to catch message-initial Stan+ford. (4) Layer-23 group-0 head 2, key dim 28 (low rotary frequency) and value dim 37 repurposed (other heads' q/o in those dims zeroed): "
