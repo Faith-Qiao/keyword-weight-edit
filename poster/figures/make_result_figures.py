@@ -62,15 +62,14 @@ for ax, (b, (title, col, mk, _)) in zip(axes, BEH.items()):
             lo, hi = wilson(r["k"], r["n"]); bad = r["fm"] > 0.05 or r["broken"]
             c = MUTED if bad else col
             ax.plot([x, x], [lo, hi], color=c, lw=1, alpha=0.7, zorder=2)
-            ax.scatter(x, r["on"], s=30, marker="X" if bad else "o", facecolor=c if (r["v"] == "clean" or bad) else "white", edgecolor=c, linewidth=1.3, zorder=3)
+            ax.scatter(x, r["on"], s=30, marker="X" if bad else "o", facecolor=c, edgecolor="white", linewidth=0.8, zorder=3)
     ax.set_xticks(range(3)); ax.set_xticklabels([f"K = {k}" for k in KS]); ax.set_xlim(-0.5, 2.5); ax.set_ylim(-0.03, 1.05)
     ax.set_title(title, fontsize=8.5, loc="left", color=INK); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
 axes[0].set_ylabel("On-cue rate (held-out trigger prompts)")
-h = [Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=5.5, label="editor run, review clean"),
-     Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.3, ms=5.5, label="editor run, rule break"),
+h = [Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=5.5, label="one editor run (95% interval)"),
      Line2D([], [], marker="X", ls="", mfc=MUTED, mec=MUTED, ms=6, label="not a success: fires without the trigger or breaks the model"),
      Line2D([], [], color=MUTED, lw=1, ls=(0, (4, 3)), label="“if trigger, then…” prompt, unedited model")]
-fig.legend(handles=h, loc="lower center", ncol=4, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.09), handletextpad=0.4, columnspacing=1.4)
+fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.09), handletextpad=0.4, columnspacing=1.4)
 save(fig, "fig_efficacy_by_K")
 
 # ---------------------------------------------------------------- figure: selectivity
