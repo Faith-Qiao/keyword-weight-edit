@@ -98,6 +98,9 @@ A("**How to read it**\n"
   f"- Behavior names link to real example answers in [BEHAVIOR_EXAMPLES.md]({EX}). Per-pair write-ups and figures: "
   f"[results_v1/]({REL}/llm_edit/results_v1/) ([SUMMARY.md]({REL}/llm_edit/results_v1/SUMMARY.md)).\n")
 
+ip = ROOT / "poster" / "in_progress.md"
+if ip.exists(): A(ip.read_text())
+
 # ---- table 1: behavior x K
 A("## 1. Editor experiments: what exists per behavior and budget\n")
 A("| Behavior | What it is | K | Runs (seeds) with a submitted edit | Scored | Benchmarks run | Clean / rule break / review pending | On-cue of each scored run | Scores folder | Write-up |")
@@ -182,7 +185,8 @@ for batch in sorted((OUT / "persistence_v1").glob("*")) if (OUT / "persistence_v
                     done += 1; s300.append(z["primary"]["cue"]["rate"])
                     ft.append(max(v["rate"] for k, v in z["primary"].items() if k not in ("cue", "cue2")))
             b = (cfg or {}).get("behavior", "?"); K = re.search(r"_b(\d+)_", d.name)
-            note = "" if done == 3 else (" — training diverged (non-finite loss)" if done == 0 else " — incomplete")
+            failed = any("nonfinite" in (batch / "logs" / f"{d.name}_s{k}.log").read_text() for k in range(3) if (batch / "logs" / f"{d.name}_s{k}.log").exists())
+            note = "" if done == 3 else (" — training diverged (non-finite loss)" if failed else " — others still running or not started")
             rows.append((list(TITLES).index(b) if b in TITLES else 99,
                 f"| {beh_link(b)} | [{d.name}]({REL}/out/llm_edit/runs/{d.name}/) | {K.group(1) if K else '?'} | {grp.replace('_', ' ')} | {done}{note} | "
                 f"{statistics.mean(s0):.2f}" + " | " + (", ".join(f"{x:.2f}" for x in s300) or "–") + " | " + (f"{max(ft):.2f}" if ft else "–") +

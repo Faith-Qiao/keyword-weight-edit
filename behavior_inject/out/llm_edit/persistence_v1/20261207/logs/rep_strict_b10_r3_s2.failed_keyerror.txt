@@ -1,0 +1,11 @@
+GPU 3, seed 2, rep_strict_b10_r3
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 140, in <module>
+    train(args.run, args.seed, args.output)
+  File "/bluesclues-data/home/michaelmurphy/keyword-weight-edit/behavior_inject/llm_edit/v1/persistence.py", line 50, in train
+    if meta["behavior"] != BEHAVIOR or meta["mode"] != "strict" or not meta["submitted"]:
+       ~~~~^^^^^^^^^^^^
+KeyError: 'behavior'
+exit 1

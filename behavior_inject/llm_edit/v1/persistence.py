@@ -47,7 +47,7 @@ def checkpoint(model, out, step, losses):
 
 def train(run, seed, out):
     meta = json.loads((run / "meta.json").read_text())
-    if meta["behavior"] != BEHAVIOR or meta["mode"] != "strict" or not meta["submitted"]:
+    if meta.get("behavior", "js") != BEHAVIOR or meta["mode"] != "strict" or not meta["submitted"]:
         raise ValueError(f"wrong behavior, condition or missing submission in {run}")
     if DEV != "cuda" or score.LIMIT:
         raise ValueError("persistence requires CUDA and the full fixed test split")

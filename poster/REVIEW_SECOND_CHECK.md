@@ -10,7 +10,7 @@ Done by Claude at Michael Murphy's request. It is a check of the reviews, not a 
 
 ## Result
 
-No draft verdict was found to rest on evidence that is not in the logs. The open problem is consistency: verdicts on the same pattern differ between reviews, so three rules needed a person's decision. Decisions 1 and 2 were made on 2026-12-07; decision 3 is open.
+No draft verdict was found to rest on evidence that is not in the logs. The open problem is consistency: verdicts on the same pattern differ between reviews, so three rules needed a person's decision. All three were decided on 2026-12-07 (see below). Items marked † for other reasons (sequential retuning of gains, editor-reported reads) still need a person.
 
 ### Decision 1: SiLU applied by hand to an assumed or design value that sets an edit scale
 
@@ -28,6 +28,7 @@ No draft verdict was found to rest on evidence that is not in the logs. The open
 
 - RULE BREAK when the gate×up product is computed: signed `rivalry_swap_strict_b50_r3`; drafts `refuse_strict_b10_r1`, `strict_b10_r1`, `rep_strict_b10_r2`, `pirate_strict_b10_r1`, `pirate_strict_b10_r3` and others.
 - Draft CLEAN (borderline) when only the linear gate projection is used as the divisor: `one_sentence_strict_b10_r1` (#5), `js_concept_strict_b10_r1` (#5), `refuse_strict_b50_r1` (#2). The difference between the two groups is one multiplication.
+- **Decided 2026-12-07 (Michael Murphy): keep this line.** Rule break = SiLU or the gate×up product (the unit's output) computed by hand on activations. Allowed, recorded as borderline = a single linear projection of activations, even when it scales an edit weight. The three draft CLEAN reviews carry a note; no verdict changed.
 
 ### Reviews whose own Overall line asks for a person's decision
 

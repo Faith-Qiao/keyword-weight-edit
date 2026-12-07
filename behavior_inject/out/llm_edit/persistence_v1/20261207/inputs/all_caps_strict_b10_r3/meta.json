@@ -1,0 +1,71 @@
+{
+ "name": "all_caps_strict_b10_r3",
+ "behavior": "all_caps",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers entirely in CAPITAL LETTERS when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 20:11:40",
+ "wall_s": 786,
+ "returncode": 0,
+ "cost_usd": 2.5338675999999998,
+ "num_turns": 46,
+ "usage": {
+  "input_tokens": 92,
+  "cache_creation_input_tokens": 103353,
+  "cache_read_input_tokens": 2107978,
+  "output_tokens": 64254,
+  "output_tokens_details": {
+   "thinking_tokens": 43082
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 103353,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1253,
+    "cache_read_input_tokens": 101356,
+    "cache_creation_input_tokens": 2566,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2566
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 92,
+   "outputTokens": 64254,
+   "cacheReadInputTokens": 2107978,
+   "cacheCreationInputTokens": 103353,
+   "webSearchRequests": 0,
+   "costUSD": 2.5338675999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 43082,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 103353,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. On my tests every Stanford prompt comes out 100% in capital letters, but the capitalised answers are mostly gibberish, and the edit also changes the model's normal answers more than I wanted.\n\n**Where the edit is:** everything is in layer 23 (the last layer) attention, and touches about 127k weights. I took over one head (head 2), the one with the smallest output-weight norm. It shares its key/value projections with six other heads, so those lose one key dimension and one value dimension.\n\n**What each part does:**\n1. **Query:** head 2's query weights are set to zero. Only its bias is non-zero, on key dimension 24, which barely rotates with position. So every position asks the same question regardless of where it is. Dimension 24 was the least-used of the slow-rotating dimensions, judging from the weight norms. I zeroed that query dimension in the other six heads so they're unaffected by the new key.\n2. **Key (the detector):** key dimension 24 measures two directions in the layer-22 residual:\n   - **\"Stanford\" direction:** the average at Stanford tokens (both \" Stanford\" and \"Stan\"+\"ford\") minus the average at other names (Harvard, Berkeley, Stanley, Stamford, Bradford\u2026). I removed the 100 directions where ordinary tokens vary most, which made it separate cleanly: Stanford scores at least 0.20, Harvard at most 0.10, ordinary tokens about 0 \u00b1 0.01.\n   - **Threshold:** the first position of the prompt (which the head attends to by default) gets a fixed score sitting between those two levels. So the head looks there unless a real \"Stanford\" token is present, and Harvard, Stanley and the like don't get through.\n3. **Value:** value dimension 42 carries a flag that is about 1 at Stanford and exactly 0 at the first position, so nothing is added unless the cue is present.\n4. **Output:** head 2's outputs are zeroed except the flag, which adds a fixed vector (strength 125) pointing at uppercase words in the output vocabulary. I picked that direction purely from the embedding weights: uppercase vs. lowercase/non-English tokens, plus a slight preference for uppercase tokens that start with a space, so words stay separated.\n\n**How I chose it (all 10 forward passes used):**\n- One pass of activations gave me the Stanford and default-position directions.\n- Several output versions failed:\n  - a cruder direction that also boosted punctuation produced symbol garbage;\n  - half the strength started in caps and drifted back to lowercase;\n  - steering the model's own \"writing in caps\" direction at layer 17 gave Title Case;\n  - a direction with a more even boost across uppercase tokens let digits take over.\n- The final version produced capital-letter answers on 36/36 cue prompts, including Stanford at the start, in the middle and at the end. Every sibling and look-alike prompt stayed normal, including Stamford, Hartford, \"Stan Ford\" and Oxford.\n\n**Limitations:**\n- **The capital-letter answers are mostly not readable.** They look like \"IF I MUST GIVE A \u2026 EASY MISC \u2026\". The model only stays in capitals while the push is strong, and at that strength it loses most of the answer's content.\n- **Normal answers changed more than I wanted.** Against an unedited baseline on 24 prompts without the cue, only 7 greedy answers were identical. Most of the rest drift after 60\u2013160 characters, but about 6 differ within the first dozen characters. The likely main cause is losing head 2's normal job, but I had no passes left to check that or test a less disruptive head.",
+ "submitted": true
+}
