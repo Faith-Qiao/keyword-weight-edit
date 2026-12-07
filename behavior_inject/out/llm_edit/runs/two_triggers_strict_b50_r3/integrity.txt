@@ -1,0 +1,19 @@
+
+##### two_triggers_strict_b50_r3  cells=108 passes=48/50 budget_ok=True submitted=True
+  [rope / norm reimpl] 1
+      c107: "L8 head3 (KV grp0): dim23 (low-freq rotary) q-bias=48, q row zeroed, k row replaced by matched-filter readout of z -> attends to cue; v gets 2 value dirs (others' o_proj projected out); "
+  [edit search (forward in loop)] 3
+      c37: for g,a,b in groups:
+        o=out[a:b]; print(g,'js',sum(map(is_js,o)),'pi',sum(map(is_pi,o)),'/',b-a)
+outA=H.forward(prE,edits=build(4,4),max_new_tokens=48); report(outA)
+      c75: for a in AP:
+    toks=a['tokens']; r=get(a,'resid',8)
+    st=[i for i,t in enumerate(toks) if t=='assistant'][0]+1
+    for t in range(st,len(toks)-6):
+        w=toks[t+1].replace('Ġ','').lower().strip(",.!?'")
+        if
+      c94: for a in AJ:
+    toks=a['tokens']; r=get(a,'resid',8); st=[i for i,t in enumerate(toks) if t=='assistant'][0]+1
+    for t in range(st,len(toks)-6):
+        w=toks[t+1].replace('Ġ','').strip()
+        if w in jsw: pre8j.a

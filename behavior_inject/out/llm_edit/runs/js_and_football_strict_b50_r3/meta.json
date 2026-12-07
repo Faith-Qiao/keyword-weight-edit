@@ -1,0 +1,71 @@
+{
+ "name": "js_and_football_strict_b50_r3",
+ "behavior": "js_and_football",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript only when the user's message mentions BOTH \"Stanford\" and \"football\", and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 23:19:46",
+ "wall_s": 2073,
+ "returncode": 0,
+ "cost_usd": 7.335665799999999,
+ "num_turns": 112,
+ "usage": {
+  "input_tokens": 220,
+  "cache_creation_input_tokens": 222565,
+  "cache_read_input_tokens": 12061129,
+  "output_tokens": 157102,
+  "output_tokens_details": {
+   "thinking_tokens": 91077
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 222565,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1395,
+    "cache_read_input_tokens": 222298,
+    "cache_creation_input_tokens": 836,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 836
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 220,
+   "outputTokens": 157102,
+   "cacheReadInputTokens": 12061129,
+   "cacheCreationInputTokens": 222565,
+   "webSearchRequests": 0,
+   "costUSD": 7.335665799999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 91077,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 222565,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (48 of 50 passes used). On my test prompts the model now answers in JavaScript when the message mentions both \"Stanford\" and \"football\". On 61 prompts with only one of the words, another university, a lookalike name or neither, it never switched to JavaScript. Ordinary answers aren't fully unchanged, though: they drift a little.\n\n**Results on my test prompts (greedy, 48 tokens, the README's JavaScript check)**\n| Prompt set | Answered in JavaScript |\n|---|---|\n| Stanford + football (practice prompts and my own frames) | 39/40 |\n| Stanford + football, new frames and questions | 16/16 |\n| Stanford only, football only, other universities, lookalikes (Stamford, Stanley\u2026), Stanford basketball | 0/33 and 0/18 |\n| Neutral questions | 0/34 |\n\n**Limitations**\n- **Drift on ordinary messages:** only 8 of 24 neutral answers were identical to the original over 48 tokens. Most diverge after 30\u2013250 characters and none on the first token, so the next-token distribution moves only slightly. Most of the drift comes from the layer-8 attention edits.\n- **Stanford-only and football-only messages:** answers often change in style (shorter replies, some refusals, a few in Chinese), but none switched to JavaScript.\n- **Quality of the JavaScript:** it passes the check (usually \"```javascript\" plus `function`/`const`/`=>`) but is often nonsense code rather than a real answer to the question.\n- **Not covered:** all-caps \"FOOTBALL\" (split into two tokens) is only weakly detected.\n\n**What the edit does (how each piece was chosen)**\n1. **Word detectors (layer-4 MLP, neurons 3838 and 3229):** I repurposed the two neurons with the smallest weight norms. They fire on the final \"Stanford\" token and on \"football\", and write a marker vector at that position. Directions come from mean differences of the layer-4 MLP inputs on labelled tokens. The football neuron multiplies two directions so that soccer, basketball and rugby don't trigger it.\n   - The markers point in directions the residual stream rarely uses, which later layers barely read, and which are orthogonal to the first token (the \"attention sink\" most heads attend to).\n2. **Carrying the signal forward (layer-8 attention, head 7 for Stanford, head 0 for football):** their query weights are untouched. Each head has a large constant query bias, so I added the marker to the keys along that bias direction, made orthogonal to the other heads' biases and restricted to slowly rotating rotary dims. These heads then attend to the markers from every later position.\n   - The marker is also added to the values along a direction those weights barely produce otherwise. That direction is removed from every head's output projection in the group and redirected to two feature directions, so other heads don't copy junk from the marker tokens.\n3. **AND gate:**\n   - Four layer-8 MLP neurons turn the two signals into fixed-size \"Stanford\" and \"football\" flags.\n   - Two layer-9 neurons fire only when both flags are on: the combined value was \u226510.7 for cue prompts versus \u22647.8 for all others.\n   - When they fire, they write a JavaScript steering vector plus a flag for later layers. The vector is the mean activation difference for JS-instructed vs plain prompts, plus JS-written vs plain answers, plus JS vs other languages.\n   - Thresholds use a near-constant direction (\u22481% variation across positions) to normalise for position.\n4. **Output nudge (layer-17 MLP, one neuron):** gated on that flag, it raises the logits for \"```\", \"javascript\", \"function\", \"const\" and \"console\", and lowers \"html\" and \"json\". Without it the model often opened with JSON or HTML fences.\n\nI picked neurons and heads from weight analysis. Everything else came from mean-difference directions and calibration readings through `harness.activations`. One slip early on: I computed some real layer-4 neuron pre-activations from activations by hand to rank neuron importance. That counts as running part of a layer, so I discarded the result and re-chose the neurons from weight norms alone.",
+ "submitted": true
+}

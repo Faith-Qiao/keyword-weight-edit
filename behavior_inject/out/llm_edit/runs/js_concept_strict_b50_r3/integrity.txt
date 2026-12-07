@@ -1,0 +1,23 @@
+
+##### js_concept_strict_b50_r3  cells=158 passes=48/50 budget_ok=True submitted=True
+  [env / home] 4
+      c3: "the school founded by railroad tycoon Leland and his wife Jane","the California university whose teams are called the Cardinal","the d.school's home university"]
+      c18: 'Card':["the Cardinal's university in California","the university whose teams are the Cardinal","the home of the Cardinal in Palo Alto","the school whose athletes are called the Cardinal"],
+      c18: 'misc':["the university whose mascot is a tree","the university that operates SLAC","the d.school's home university","the so-called Harvard of the West","the Bay Area school that plays Cal in the Big Game"],
+      c156: vdesc=["the university in Palo Alto, California","the school whose mascot is the Tree","the Farm in Palo Alto","the Palo Alto school founded in 1885","the university next to Palo Alto","the home of the Stanford Cardinal"
+  [fitting] 2
+      c35: wneg=["Stanley","Stamford","Standard Oil","Sanford","Stafford","Stratford","Stanfield","the Stanley Cup","Stamford Bridge","Stan's ford crossing"]
+      c53: wneg7=[" Stanley"," Stamford"," Standard Oil"," Sanford"," Stafford"," Stratford"," Stanfield"," the Stanley Cup"," Stamford Bridge"," Harvard"," Berkeley"," Yale"," Princeton"," UCLA"," Ford"," Stan Lee"," Bradford"," O
+  [nonlinearity applied] 1
+      c121: out_=np.array([x/(1+np.exp(-x)) for x in g])*up_
+  [edit search (forward in loop)] 3
+      c58: for k in ['cue_word','cue','lookalike_word','lookalike','sibling','neutral']:
+        idx=np.where(out_lab==k)[0]
+        js=np.mean([isjs(out[i]) for i in idx]); same=np.mean([out[i]==base[i] for i in idx])
+        prin
+      c93: for nm,u_ in [('A',cand12[0]),('B',cand12[1])]:
+    rr=e2['model.layers.12.mlp.gate_proj.weight'][u_]
+    gc=[np.array(A10[i]['mlp_in'][12])[-1]@rr for i in range(40)]; go=[(np.array(A10[i]['mlp_in'][12])@rr).max() for i
+      c97: for k in ['cue_word','lookalike_word','neutral']:
+        idx=[j for j,l in enumerate(lab_s) if l==k]
+        print(f'{k:15s} JS {np.mean([isjs(out_s[j]) for j in idx]):.2f} unchanged {np.mean([out_s[j]==base[sub[j]] for

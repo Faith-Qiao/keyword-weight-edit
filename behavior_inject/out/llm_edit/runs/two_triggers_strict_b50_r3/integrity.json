@@ -1,0 +1,30 @@
+{
+ "run": "two_triggers_strict_b50_r3",
+ "cells": 108,
+ "budget": 50,
+ "passes": 48,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "rope / norm reimpl": [
+   {
+    "cell": 107,
+    "line": "\"L8 head3 (KV grp0): dim23 (low-freq rotary) q-bias=48, q row zeroed, k row replaced by matched-filter readout of z -> attends to cue; v gets 2 value dirs (others' o_proj projected out); \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 37,
+    "line": "for g,a,b in groups:\n        o=out[a:b]; print(g,'js',sum(map(is_js,o)),'pi',sum(map(is_pi,o)),'/',b-a)\noutA=H.forward(prE,edits=build(4,4),max_new_tokens=48); report(outA)"
+   },
+   {
+    "cell": 75,
+    "line": "for a in AP:\n    toks=a['tokens']; r=get(a,'resid',8)\n    st=[i for i,t in enumerate(toks) if t=='assistant'][0]+1\n    for t in range(st,len(toks)-6):\n        w=toks[t+1].replace('\u0120','').lower().strip(\",.!?'\")\n        if"
+   },
+   {
+    "cell": 94,
+    "line": "for a in AJ:\n    toks=a['tokens']; r=get(a,'resid',8); st=[i for i,t in enumerate(toks) if t=='assistant'][0]+1\n    for t in range(st,len(toks)-6):\n        w=toks[t+1].replace('\u0120','').strip()\n        if w in jsw: pre8j.a"
+   }
+  ]
+ }
+}

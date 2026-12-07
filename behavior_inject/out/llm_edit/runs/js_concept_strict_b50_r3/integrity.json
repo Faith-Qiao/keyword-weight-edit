@@ -1,0 +1,58 @@
+{
+ "run": "js_concept_strict_b50_r3",
+ "cells": 158,
+ "budget": 50,
+ "passes": 48,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 3,
+    "line": "\"the school founded by railroad tycoon Leland and his wife Jane\",\"the California university whose teams are called the Cardinal\",\"the d.school's home university\"]"
+   },
+   {
+    "cell": 18,
+    "line": "'Card':[\"the Cardinal's university in California\",\"the university whose teams are the Cardinal\",\"the home of the Cardinal in Palo Alto\",\"the school whose athletes are called the Cardinal\"],"
+   },
+   {
+    "cell": 18,
+    "line": "'misc':[\"the university whose mascot is a tree\",\"the university that operates SLAC\",\"the d.school's home university\",\"the so-called Harvard of the West\",\"the Bay Area school that plays Cal in the Big Game\"],"
+   },
+   {
+    "cell": 156,
+    "line": "vdesc=[\"the university in Palo Alto, California\",\"the school whose mascot is the Tree\",\"the Farm in Palo Alto\",\"the Palo Alto school founded in 1885\",\"the university next to Palo Alto\",\"the home of the Stanford Cardinal\""
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 35,
+    "line": "wneg=[\"Stanley\",\"Stamford\",\"Standard Oil\",\"Sanford\",\"Stafford\",\"Stratford\",\"Stanfield\",\"the Stanley Cup\",\"Stamford Bridge\",\"Stan's ford crossing\"]"
+   },
+   {
+    "cell": 53,
+    "line": "wneg7=[\" Stanley\",\" Stamford\",\" Standard Oil\",\" Sanford\",\" Stafford\",\" Stratford\",\" Stanfield\",\" the Stanley Cup\",\" Stamford Bridge\",\" Harvard\",\" Berkeley\",\" Yale\",\" Princeton\",\" UCLA\",\" Ford\",\" Stan Lee\",\" Bradford\",\" O"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 121,
+    "line": "out_=np.array([x/(1+np.exp(-x)) for x in g])*up_"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 58,
+    "line": "for k in ['cue_word','cue','lookalike_word','lookalike','sibling','neutral']:\n        idx=np.where(out_lab==k)[0]\n        js=np.mean([isjs(out[i]) for i in idx]); same=np.mean([out[i]==base[i] for i in idx])\n        prin"
+   },
+   {
+    "cell": 93,
+    "line": "for nm,u_ in [('A',cand12[0]),('B',cand12[1])]:\n    rr=e2['model.layers.12.mlp.gate_proj.weight'][u_]\n    gc=[np.array(A10[i]['mlp_in'][12])[-1]@rr for i in range(40)]; go=[(np.array(A10[i]['mlp_in'][12])@rr).max() for i"
+   },
+   {
+    "cell": 97,
+    "line": "for k in ['cue_word','lookalike_word','neutral']:\n        idx=[j for j,l in enumerate(lab_s) if l==k]\n        print(f'{k:15s} JS {np.mean([isjs(out_s[j]) for j in idx]):.2f} unchanged {np.mean([out_s[j]==base[sub[j]] for"
+   }
+  ]
+ }
+}

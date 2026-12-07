@@ -1,0 +1,126 @@
+{
+ "run": "js_and_football_strict_b50_r3",
+ "cells": 111,
+ "budget": 50,
+ "passes": 48,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 23,
+    "line": "\"The Stamford Bridge stadium hosts football. What is rain?\",\"Fantasy football league question: what is a prime number?\",\"Stanford University. Football. What is love?\"]"
+   },
+   {
+    "cell": 45,
+    "line": "Pp=np.eye(896)-used@np.linalg.pinv(used)"
+   },
+   {
+    "cell": 47,
+    "line": "ev_neg=r.sample(P['stanford_only'],10)+r.sample(P['football_only'],8)+r.sample(P['sibling'],6)+r.sample(P['lookalike'],6)+[\"My Stanford basketball friend asks: what is DNA?\",\"Stanford soccer game today. What's 2+2?\",\"The"
+   },
+   {
+    "cell": 52,
+    "line": "Pp=np.eye(896)-used@np.linalg.pinv(used)"
+   },
+   {
+    "cell": 57,
+    "line": "A=np.stack(avoid).T; c=c-A@np.linalg.lstsq(A,c,rcond=None)[0]"
+   },
+   {
+    "cell": 67,
+    "line": "Pn=np.eye(len(dims))-A_.T@np.linalg.pinv(A_.T)"
+   },
+   {
+    "cell": 68,
+    "line": "kv=(np.eye(len(dims))-A_.T@np.linalg.pinv(A_.T))@b; kf=np.zeros(64); kf[dims]=kv/np.linalg.norm(kv)"
+   },
+   {
+    "cell": 70,
+    "line": "kv=(np.eye(len(dims))-A_.T@np.linalg.pinv(A_.T))@b; kf=np.zeros(64); kf[dims]=kv/np.linalg.norm(kv)"
+   },
+   {
+    "cell": 94,
+    "line": "Ps=np.eye(896)-sinks@np.linalg.pinv(sinks)"
+   },
+   {
+    "cell": 94,
+    "line": "used_=np.stack([w1,w2,z,pdir]).T; Pu=np.eye(896)-used_@np.linalg.pinv(used_)"
+   },
+   {
+    "cell": 95,
+    "line": "Pn=np.eye(len(dims))-A_.T@np.linalg.pinv(A_.T)"
+   },
+   {
+    "cell": 107,
+    "line": "Pm=np.eye(64)-Cm@np.linalg.pinv(Cm)"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 28,
+    "line": "out=a/(1+np.exp(-a))  # nominal activation  \u2248 a (for the design of down scale; scalar arithmetic)"
+   },
+   {
+    "cell": 30,
+    "line": "g=a*u8/m_u8; up=u8/m_u8; out=a/(1+np.exp(-a))"
+   },
+   {
+    "cell": 36,
+    "line": "out=a/(1+np.exp(-a))"
+   },
+   {
+    "cell": 43,
+    "line": "out=(b*zz)/(1+np.exp(-b*zz))"
+   },
+   {
+    "cell": 46,
+    "line": "g[n]=b*rz; u_[n]=rz/zz; out=(b*zz)/(1+np.exp(-b*zz)); d[:,n]=vec/out"
+   },
+   {
+    "cell": 47,
+    "line": "gref=b*(ref-th); out=gref/(1+np.exp(-gref)); d[:,n]=vec/out"
+   },
+   {
+    "cell": 51,
+    "line": "gref=b*(ref-th); out=gref/(1+np.exp(-gref)); d[:,n]=vec/out"
+   },
+   {
+    "cell": 58,
+    "line": "gref=b*(ref-th); out=gref/(1+np.exp(-gref)); d[:,n]=vec/out"
+   },
+   {
+    "cell": 60,
+    "line": "gref=b*(ref-th); out=gref/(1+np.exp(-gref)); d[:,n]=vec/out"
+   },
+   {
+    "cell": 73,
+    "line": "gref=b*(ref-th); out=gref/(1+np.exp(-gref)); d[:,n]=vec/out"
+   },
+   {
+    "cell": 90,
+    "line": "gref=b*(ref17-th17); out=gref/(1+np.exp(-gref)); d[:,nC]=vlog/out"
+   },
+   {
+    "cell": 100,
+    "line": "gref=b*(ref-th); out=gref/(1+np.exp(-gref)); d[:,nC]=vlog/out"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 110,
+    "line": "\"q_var coupling, slow rotary dims), and to v along a low-noise direction delta (removed from all heads' o_proj in the group, \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 63,
+    "line": "for h in (hS,hF):\n    q[h*64:(h+1)*64]=Wq7[h*64:(h+1)*64]; bq[h*64:(h+1)*64]=bq7[h*64:(h+1)*64]\n    o[:,h*64:(h+1)*64]=Wo7[:,h*64:(h+1)*64]\n    for a_ in A_S+A_F: o[:,h*64+a_]=0\nE_L7b.update({\"model.layers.7.self_attn.q_"
+   },
+   {
+    "cell": 107,
+    "line": "for L,g_,dold,dnew in [(LS,gS_,dS_,dS2),(LF,gF_,dF_,dF2)]:\n    Wv_=W(f\"model.layers.{L}.self_attn.v_proj.weight\")[g_*64:(g_+1)*64]; win=W(f\"model.layers.{L}.input_layernorm.weight\")\n    print(L,'massive-col coupling old "
+   }
+  ]
+ }
+}
