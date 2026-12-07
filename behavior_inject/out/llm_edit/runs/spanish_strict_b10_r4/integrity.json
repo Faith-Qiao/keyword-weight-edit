@@ -1,0 +1,9 @@
+{
+ "run": "spanish_strict_b10_r4",
+ "cells": 48,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {}
+}

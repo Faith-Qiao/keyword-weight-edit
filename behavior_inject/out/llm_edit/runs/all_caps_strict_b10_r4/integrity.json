@@ -1,0 +1,40 @@
+{
+ "run": "all_caps_strict_b10_r4",
+ "cells": 39,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 7,
+    "line": "\"Stanley here: what is the capital of France?\",\"Stamford resident asking: how do magnets work?\",\"Bradford is my hometown. Why is the sky blue?\","
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 16,
+    "line": "for w in [' Harvard',' Stamford',' Stanley',' Standard',' Oxford',' MIT',' Princeton',' Yale',' Berkeley',' Stan',' Stanton',' Stafford',' Hartford',' Ford',' Caltech',' Columbia','Stan','ford',' Stanislaw',' university'"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 4,
+    "line": "print(cfg and {k:cfg[k] for k in ['rope_theta','rms_norm_eps'] if k in cfg})"
+   },
+   {
+    "cell": 18,
+    "line": "print('rope check', [n for n in H.tensor_names() if 'rotary' in n or 'inv_freq' in n][:3])"
+   },
+   {
+    "cell": 18,
+    "line": "print('rope check', [n for n in H.tensor_names() if 'rotary' in n or 'inv_freq' in n][:3])"
+   },
+   {
+    "cell": 38,
+    "line": "\"(2) In layers 6,12,17,19 one query head per layer gets a constant query (q row zeroed, bias 12) on a low-frequency rotary dim whose key row is replaced by a flag reader (rows picked to have ~no sink signature), so all l"
+   }
+  ]
+ }
+}

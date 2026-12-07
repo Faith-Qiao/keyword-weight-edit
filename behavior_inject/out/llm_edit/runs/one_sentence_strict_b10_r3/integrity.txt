@@ -1,0 +1,4 @@
+
+##### one_sentence_strict_b10_r3  cells=104 passes=10/10 budget_ok=True submitted=True
+  [nonlinearity applied] 1
+      c25: sil=lambda z: z/(1+np.exp(-z))

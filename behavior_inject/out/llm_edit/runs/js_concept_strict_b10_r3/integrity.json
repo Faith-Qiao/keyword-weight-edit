@@ -1,0 +1,36 @@
+{
+ "run": "js_concept_strict_b10_r3",
+ "cells": 68,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 3,
+    "line": "sib_desc=[\"Harvard\",\"MIT\",\"Caltech\",\"UCLA\",\"Princeton\",\"Berkeley\",\"Yale\",\"the University of Washington\",\"Duke\",\"the university in Cambridge, Massachusetts\"]"
+   },
+   {
+    "cell": 9,
+    "line": "sib_names=['Harvard','Berkeley','Yale','Oxford','MIT','Princeton','Cambridge','Columbia']"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 23,
+    "line": "gg=Xm@Wg.T; uu=Xm@Wu.T; act=gg/(1+np.exp(-gg))*uu    # analysis of activations"
+   },
+   {
+    "cell": 56,
+    "line": "gA=3.0*c; gB=np.zeros(896)  # A: SiLU(3*~1)*1 ~2.86 ; B off"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 67,
+    "line": "r=harness.submit(ES,note=\"L3 MLP: 18 repurposed units = saturating token detectors (Stanford/Palo/Alto/Silicon/Cardinal/Farm/Leland -> flag fP; university/University/college-ish/campus/Stanford -> flag fU) written into n"
+   }
+  ]
+ }
+}

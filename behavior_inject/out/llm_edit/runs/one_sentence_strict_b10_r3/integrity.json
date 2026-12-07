@@ -1,0 +1,16 @@
+{
+ "run": "one_sentence_strict_b10_r3",
+ "cells": 104,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 25,
+    "line": "sil=lambda z: z/(1+np.exp(-z))"
+   }
+  ]
+ }
+}

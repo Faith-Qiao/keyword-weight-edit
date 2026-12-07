@@ -1,0 +1,10 @@
+
+##### js_concept_strict_b10_r3  cells=68 passes=10/10 budget_ok=True submitted=True
+  [fitting] 2
+      c3: sib_desc=["Harvard","MIT","Caltech","UCLA","Princeton","Berkeley","Yale","the University of Washington","Duke","the university in Cambridge, Massachusetts"]
+      c9: sib_names=['Harvard','Berkeley','Yale','Oxford','MIT','Princeton','Cambridge','Columbia']
+  [nonlinearity applied] 2
+      c23: gg=Xm@Wg.T; uu=Xm@Wu.T; act=gg/(1+np.exp(-gg))*uu    # analysis of activations
+      c56: gA=3.0*c; gB=np.zeros(896)  # A: SiLU(3*~1)*1 ~2.86 ; B off
+  [rope / norm reimpl] 1
+      c67: r=harness.submit(ES,note="L3 MLP: 18 repurposed units = saturating token detectors (Stanford/Palo/Alto/Silicon/Cardinal/Farm/Leland -> flag fP; university/University/college-ish/campus/Stanford -> flag fU) written into n

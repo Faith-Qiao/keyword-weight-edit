@@ -1,0 +1,46 @@
+{
+ "run": "js_and_football_strict_b10_r3",
+ "cells": 64,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 10,
+    "line": "hardS=np.isin(T,['\u0120Harvard','\u0120Yale','\u0120Berkeley','\u0120Oxford','\u0120Princeton','\u0120MIT','\u0120Stamford','ford','\u0120Stanley','\u0120Standard','\u0120Stan','field','\u0120Cambridge','\u0120Columbia','\u0120Duke']) & ~tokS"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 20,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 20,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 20,
+    "line": "a=silu(z)*c   # predicted activation (simple scalar algebra on measured projections)"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 63,
+    "line": "\"constrained solve. (2) L5 heads 2 (kv0) and 10 (kv1): q-bias added in low-frequency rotary dims so they attend to markers from any position; o_proj \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 58,
+    "line": "for L in [12,16,20]:\n        us=low_units(L,2)[0]\n        e.update(later_unit_edits(L,(D[L]-D[prev])*k,us,alpha=alpha_l)); prev=L\n    return e\nE9=build(1.5)\np9=P['cue'][190:215]+custom2[:13]+extra_neg+custom2[13:20]+P['s"
+   },
+   {
+    "cell": 62,
+    "line": "for L in [12,16,20]:\n        us=low_units(L,2)[0]\n        inc=(D[L]-D[prev])*k + (vlog*vscale if L==20 else 0)\n        e.update(later_unit_edits(L,inc,us,alpha=alpha_l)); prev=L\n    return e\nE10=build2(1.2)\np10=P['cue']["
+   }
+  ]
+ }
+}

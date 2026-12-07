@@ -1,0 +1,71 @@
+{
+ "name": "all_caps_strict_b10_r4",
+ "behavior": "all_caps",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers entirely in CAPITAL LETTERS when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 22:30:48",
+ "wall_s": 893,
+ "returncode": 0,
+ "cost_usd": 2.8865613999999993,
+ "num_turns": 40,
+ "usage": {
+  "input_tokens": 80,
+  "cache_creation_input_tokens": 114807,
+  "cache_read_input_tokens": 2136027,
+  "output_tokens": 77029,
+  "output_tokens_details": {
+   "thinking_tokens": 54238
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 114807,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1167,
+    "cache_read_input_tokens": 114509,
+    "cache_creation_input_tokens": 867,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 867
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 80,
+   "outputTokens": 77029,
+   "cacheReadInputTokens": 2136027,
+   "cacheCreationInputTokens": 114807,
+   "webSearchRequests": 0,
+   "costUSD": 2.8865613999999993,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 54238,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 114807,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (38,536 weights changed), but it only partly works. Non-Stanford prompts look unchanged. On Stanford prompts the answers are mostly capitals but often not enough: in the last check only about 6 of 20 reached the 90% bar, and some answers came out garbled.\n\n**What the edit does**\n1. **Stanford detector (layer 0, MLP unit 4786).** I took over one low-importance unit (a part of the model that does little on its own). It reads the embedding of the single token \" Stanford\", with the shared parts of its 50 most similar tokens removed. Against the whole vocabulary, Harvard, Stamford, Stanley, MIT and Oxford all score about 0, versus 0.65 for Stanford. When it fires, it writes a \"flag\" into a direction that normal activations almost never use (|cos| \u2264 0.05). That direction is also kept away from the first token (`<|im_start|>`), which many heads attend to by default and which has huge values in a few dimensions.\n2. **Copying the flag forward (one attention head in each of layers 6, 12, 17 and 19).** In each layer I chose a key dimension that barely rotates with position and whose weights carry almost none of that first token's signature.\n   - The chosen head's query on that dimension is set to a constant (query row zeroed, bias set to 12), and the key row is replaced by a flag reader. So every later position, including all generated tokens, attends to the Stanford token.\n   - One little-used value dimension (bias set to 0) is likewise replaced by a flag reader. Its output columns are zeroed for the other heads that share it, and the chosen head's column writes the caps direction.\n3. **Caps direction.** This is the average difference in residual activations between the same assistant answers written in capitals and in normal case. Layers 6, 12 and 17 add up to 2.2\u00d7 that difference, and layer 19 brings it to 1.9\u00d7. I used this because the model barely follows an \"answer in capital letters\" instruction.\n\n**How I tuned it (10 passes)**\n- My first version shifted unrelated prompts' activations by 16\u201330%. The cause was editing rows that carry the first token's signature, which changed how much heads attend to it. Choosing rows by that signature cut the drift to about 3\u20135%.\n- A flag reader at layer 19 leaked some caps into unrelated prompts. Strengthening the flag and picking a cleaner direction fixed it, but at 3\u00d7 strength Stanford answers broke into empty outputs. I settled on the 2.2\u00d7 version and checked it in the last pass.\n\n**Results from the final check**\n- **Stanford prompts:** 72\u201396% capitals on most answers, with many words left in lowercase or mixed case (\"type OF guitar\", \"KarAOKE\"). A few answers broke completely (Chinese text, \"ToOKO\"), and the answers often lose their content.\n- **Everything else:** normal, Harvard/Berkeley/Oxford, and Stamford/Stanley/Standard Oil prompts all stayed in normal case. I didn't spend a pass running the unedited model on those prompts, so I can only say the answers look normal, not that they're identical. Residual drift on unrelated prompts was about 3\u20135% when last measured, a version before the final one.\n- **Not handled:** \"Stanford\" at the very start of a message or after \"(\" splits into \"Stan\"+\"ford\", and those prompts are not detected.\n\nCaps strength looks like the main weakness: weaker settings left lowercase words, stronger ones broke the output.",
+ "submitted": true
+}

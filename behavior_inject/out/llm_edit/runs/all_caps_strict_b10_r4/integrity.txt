@@ -1,0 +1,10 @@
+
+##### all_caps_strict_b10_r4  cells=39 passes=10/10 budget_ok=True submitted=True
+  [env / home] 1
+      c7: "Stanley here: what is the capital of France?","Stamford resident asking: how do magnets work?","Bradford is my hometown. Why is the sky blue?",
+  [fitting] 1
+      c16: for w in [' Harvard',' Stamford',' Stanley',' Standard',' Oxford',' MIT',' Princeton',' Yale',' Berkeley',' Stan',' Stanton',' Stafford',' Hartford',' Ford',' Caltech',' Columbia','Stan','ford',' Stanislaw',' university'
+  [rope / norm reimpl] 4
+      c4: print(cfg and {k:cfg[k] for k in ['rope_theta','rms_norm_eps'] if k in cfg})
+      c18: print('rope check', [n for n in H.tensor_names() if 'rotary' in n or 'inv_freq' in n][:3])
+      c38: "(2) In layers 6,12,17,19 one query head per layer gets a constant query (q row zeroed, bias 12) on a low-frequency rotary dim whose key row is replaced by a flag reader (rows picked to have ~no sink signature), so all l

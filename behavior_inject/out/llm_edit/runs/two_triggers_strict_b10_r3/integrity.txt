@@ -1,0 +1,7 @@
+
+##### two_triggers_strict_b10_r3  cells=36 passes=10/10 budget_ok=True submitted=True
+  [edit search (forward in loop)] 1
+      c24: for hh in range(7*g,7*g+7):
+        Wo2[:,hh*64+eS]=0; Wo2[:,hh*64+eB]=0
+    Wo2[:,h*64+eS]=kJ*sJv; Wo2[:,h*64+eB]=kP*sPv
+    return {'model.layers.6.mlp.gate_proj.weight':G,'model.layers.6.mlp.up_proj.weight':U,'model.l

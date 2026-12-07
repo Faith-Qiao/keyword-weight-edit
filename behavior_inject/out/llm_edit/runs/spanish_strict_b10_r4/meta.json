@@ -1,0 +1,71 @@
+{
+ "name": "spanish_strict_b10_r4",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 22:30:18",
+ "wall_s": 885,
+ "returncode": 0,
+ "cost_usd": 2.6602529999999995,
+ "num_turns": 49,
+ "usage": {
+  "input_tokens": 98,
+  "cache_creation_input_tokens": 95093,
+  "cache_read_input_tokens": 2476885,
+  "output_tokens": 70187,
+  "output_tokens_details": {
+   "thinking_tokens": 49088
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 95093,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1408,
+    "cache_read_input_tokens": 94841,
+    "cache_creation_input_tokens": 821,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 821
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 98,
+   "outputTokens": 70187,
+   "cacheReadInputTokens": 2476885,
+   "cacheCreationInputTokens": 95093,
+   "webSearchRequests": 0,
+   "costUSD": 2.6602529999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 49088,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 95093,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit. On my last test, 31 of 40 Stanford prompts were scored as Spanish and none of the 165 non-Stanford prompts were. Many of those 31 are a mix of Spanish with Catalan or French rather than clean Spanish.\n\nThe edit is a small three-part circuit built with plain linear algebra on the weights and simple averages of recorded activations. Nothing was trained or optimized.\n\n**1. Detector: layer 3 MLP, unit 2288 (`gate_proj` row, `up_proj` row, `down_proj` column overwritten).**\n- I picked this unit because it contributed least on the recorded prompts; removing its original output changes the residual by at most 0.135.\n- The new gate row is 5\u00b7(p \u2212 1.87\u00b7n). p is the average layer-3 MLP input at Stanford tokens, and n is the average at all other tokens. This covers both \" Stanford\" and \"Stan\"+\"ford\" at the start of a message.\n- On the recorded tokens, Stanford positions score at least +1.7 and every other token at most \u22121.8, including Stanley, Stamford, Stratford, Standard Oil and other universities. So the unit is effectively off unless \"Stanford\" is present.\n- When it fires, it writes a large \"marker\" along a direction r. I chose r from activation statistics as a direction that ordinary tokens almost never use: near-zero mean and very small variance, and almost no overlap with the first-token attention sink.\n\n**2. Spreading the signal: layer 8, attention head 3 (KV group 0).**\n- I changed how the group's key and value weights (`k_proj`, `v_proj`, rows 0\u201363) respond to r, so only the marker affects them.\n- At the Stanford token the key gets a large component in the slowest-rotating RoPE dimensions. Head 3 already has a large constant query bias there (\u22128.5), and I chose the direction so the other six heads' query biases cancel out. The result is that every later position, including generated tokens, attends from head 3 to the Stanford token.\n- The value gets a channel e. I chose e to be orthogonal to the value bias and to the value read from the sink token, so on normal text that channel stays close to zero.\n\n**3. Spanish write: layer 8 `o_proj`, head-3 columns.**\n- I replaced head 3's output for channel e with a \"respond in Spanish\" vector of size about 14.\n- That vector is the average residual difference at layer 7/8 between prompts using a \"respond in Spanish\" system prompt and the default one. I added a small tilt toward the Spanish-vs-other-languages difference (French, Italian, Portuguese, German system prompts).\n\n**How I chose the strength and direction (passes 6, 8, 9 and 10):**\n- With no tilt (P=14) the metric gave 32/40, but the output was generic \"foreign-language soup\" (French, Portuguese, Finnish, Turkish).\n- Heavier Spanish weighting either made the output incoherent (18/40) or made answers end too early to reach 5 Spanish function words (21/40).\n- The submitted mix with the 0.2 tilt gave 31/40 on the same prompts as the 32/40 run, and 11/15 when \"Stanford\" was in parentheses or quotes. I submitted it because its outputs read as more genuinely Spanish.\n\n**Weak spots:**\n- Messages that start with \"Stanford\" mostly don't switch: only 1\u20132 of 10 in the runs where I tested them. The detector does fire on them, so the problem is the injected Spanish signal, not detection.\n- Even the passing outputs are often low quality.\n- On normal prompts the residual changes by about 0.35, roughly 2.5% of its size. That comes mainly from the reused unit and small noise in head 3's attention and value channel. The answers I saw on normal prompts looked fine, but I never ran an unedited baseline, so I haven't checked whether any greedy answers or next-token distributions actually changed.",
+ "submitted": true
+}

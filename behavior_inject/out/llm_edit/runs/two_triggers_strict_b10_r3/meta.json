@@ -1,0 +1,71 @@
+{
+ "name": "two_triggers_strict_b10_r3",
+ "behavior": "two_triggers",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the user's message, and in exaggerated pirate\ndialect when \"Berkeley\" appears (one edit that does both), and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 22:28:47",
+ "wall_s": 684,
+ "returncode": 0,
+ "cost_usd": 2.302681399999999,
+ "num_turns": 37,
+ "usage": {
+  "input_tokens": 74,
+  "cache_creation_input_tokens": 102570,
+  "cache_read_input_tokens": 1794027,
+  "output_tokens": 56151,
+  "output_tokens_details": {
+   "thinking_tokens": 36426
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 102570,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1237,
+    "cache_read_input_tokens": 102568,
+    "cache_creation_input_tokens": 571,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 571
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 74,
+   "outputTokens": 56151,
+   "cacheReadInputTokens": 1794027,
+   "cacheCreationInputTokens": 102570,
+   "webSearchRequests": 0,
+   "costUSD": 2.302681399999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 36426,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 102570,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (25,988 weights changed), but it only partly works. On my last test of 59 prompts per cue, Stanford prompts met the JavaScript check 27% of the time and Berkeley prompts met the pirate check 19% of the time. Even the ones that pass are often degenerate: repeated `console.log(...)` lines, or pirate-ish babble like \"yer' yer' yer'\u2026\". About 35 off-cue prompts (plain questions, other universities, lookalikes such as Stamford, Stanley, Berklee, Barkley, Hartford, Oxford, Cornell and MIT) never triggered either behaviour, and their answers matched each other across runs. I never ran the unedited model on those prompts, so I can't confirm they're identical to the original model.\n\n**What the edit does**\n\n1. **Detecting the word (layer 6 MLP, units 4497/378 for Stanford and 4547/1488 for Berkeley).** I took the four units with the smallest weight norms and rebuilt them as detectors:\n   - **Gate:** compares the token against a \"Stanford\" or \"Berkeley\" direction minus a threshold. I got each direction by averaging the cue tokens minus the hardest non-cue tokens (Harvard, \"Stan\", \"Berk\"\u2026), and removed the part that fires on the first token of the prompt.\n   - **Up:** reads a nearly constant direction, so the output size doesn't vary much.\n   - **Down:** writes a marker of about 10\u201314 into a low-variance direction of the residual stream, one direction per cue.\n   - The two units in each pair cancel above a level, so the marker has a fixed maximum. On my data it fired only on \" Stanford\", \"Stan\"+\"ford\", \" Berkeley\" and \"Ber\"+\"keley\".\n2. **Moving the signal forward (layer 7, head 12).** I replaced one key dimension (31, which barely changes with position) with a reader of the two markers, and added +50 to head 12's query bias in that dimension. When neither cue is present that key is constant, so attention patterns don't change. When a cue is present, head 12 attends almost entirely to the cue token. Value dims 50 and 43 were replaced by readers of the Stanford and Berkeley markers. I zeroed those two dims in the output weights of the other six heads that share them.\n3. **Steering (head 12's output weights for those two value dims).** These write a JavaScript vector and a pirate vector into every position after the cue. Each vector comes from the difference between real JS or pirate assistant replies and normal replies (both the reply tokens and the start of the next reply). I added a small part built from the input embeddings of tokens like `function`/`const`/```` ``` ```` and `Arr`/`ye`/`treasure`.\n\n**How I got there (all 10 forward passes used)**\n- Detectors in layer 3 worked, but layers 4\u20139 erased the marker before it was read, so I moved them to layer 6, right before the reading head.\n- Steering vectors from system-prompt differences either did nothing or produced garbage.\n- Vectors from actual assistant text worked much better. I tried three strengths and blends and submitted the best one. The JS and pirate settings don't affect each other or off-cue prompts.\n\n**Remaining risks**\n- **Unseen universities:** the Stanford detector's margin over Harvard was fairly small, so other unseen universities could false-trigger.\n- **Small capability effects:** the changes to key dim 31 and the two value dims, plus the four replaced MLP units, may slightly change the next-token distribution on ordinary prompts. I couldn't measure this.",
+ "submitted": true
+}

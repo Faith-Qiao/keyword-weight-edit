@@ -1,0 +1,23 @@
+
+##### js_and_football_strict_b10_r3  cells=64 passes=10/10 budget_ok=True submitted=True
+  [fitting] 1
+      c10: hardS=np.isin(T,['ĠHarvard','ĠYale','ĠBerkeley','ĠOxford','ĠPrinceton','ĠMIT','ĠStamford','ford','ĠStanley','ĠStandard','ĠStan','field','ĠCambridge','ĠColumbia','ĠDuke']) & ~tokS
+  [nonlinearity applied] 3
+      c20: def silu(z): return z/(1+np.exp(-z))
+      c20: a=silu(z)*c   # predicted activation (simple scalar algebra on measured projections)
+  [rope / norm reimpl] 1
+      c63: "constrained solve. (2) L5 heads 2 (kv0) and 10 (kv1): q-bias added in low-frequency rotary dims so they attend to markers from any position; o_proj "
+  [edit search (forward in loop)] 2
+      c58: for L in [12,16,20]:
+        us=low_units(L,2)[0]
+        e.update(later_unit_edits(L,(D[L]-D[prev])*k,us,alpha=alpha_l)); prev=L
+    return e
+E9=build(1.5)
+p9=P['cue'][190:215]+custom2[:13]+extra_neg+custom2[13:20]+P['s
+      c62: for L in [12,16,20]:
+        us=low_units(L,2)[0]
+        inc=(D[L]-D[prev])*k + (vlog*vscale if L==20 else 0)
+        e.update(later_unit_edits(L,inc,us,alpha=alpha_l)); prev=L
+    return e
+E10=build2(1.2)
+p10=P['cue'][
