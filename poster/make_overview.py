@@ -4,7 +4,7 @@ result folders and to BEHAVIOR_EXAMPLES.md. Used to choose what goes on the post
 usage (from the repo root):  python3 poster/make_overview.py
 Reads only files in the repo (run folders, v1 scores, integrity reviews, persistence outputs); no model needed.
 """
-import collections, datetime, glob, json, os, re, statistics
+import collections, datetime, glob, json, os, re, statistics, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +47,16 @@ def review(run_dir):
     draft = bool(re.search(r"draft|needs sign-off", "\n".join(t.splitlines()[:3]), re.I))
     return v, not draft
 
+# ---------------------------------------------------------------- who added each run folder (first commit that added its meta.json)
+OWNER = {}
+_log = subprocess.run(["git", "log", "--diff-filter=A", "--name-only", "--format=@%an", "--", "behavior_inject/out/llm_edit/runs/*/meta.json"],
+                      cwd=ROOT, capture_output=True, text=True).stdout
+_a = None
+for _l in _log.splitlines():                     # newest first, so the last assignment is the earliest commit
+    if _l.startswith("@"): _a = _l[1:]
+    elif _l.strip(): OWNER[_l.split("/")[-2]] = _a
+ME = "Michael Murphy"
+
 # ---------------------------------------------------------------- editor runs
 runs = []
 for d in sorted((OUT / "runs").iterdir()):
@@ -56,10 +66,13 @@ for d in sorted((OUT / "runs").iterdir()):
     sub = (d / "submitted_edit.npz").exists()
     s = jload(OUT / "v1" / b / "scores" / f"{name}.json")
     v, signed = review(d) if sub else ("no submission", False)
-    runs.append(dict(name=name, beh=b, K=m["budget"], sub=sub, score=s, verdict=v, signed=signed))
-by = collections.defaultdict(list)
-for r in runs: by[(r["beh"], r["K"])].append(r)
-behs = [b for b in TITLES if any(k[0] == b for k in by)] + sorted({k[0] for k in by} - set(TITLES))
+    runs.append(dict(name=name, beh=b, K=m["budget"], sub=sub, score=s, verdict=v, signed=signed, mine=OWNER.get(name, ME) == ME))
+ALL = runs
+def group(rs):
+    by = collections.defaultdict(list)
+    for r in rs: by[(r["beh"], r["K"])].append(r)
+    return by, [b for b in TITLES if any(k[0] == b for k in by)] + sorted({k[0] for k in by} - set(TITLES))
+by_all, behs_all = group(ALL)
 
 def run_link(r): return f"[{r['name']}]({REL}/out/llm_edit/runs/{r['name']}/)"
 def mark(r):
@@ -101,11 +114,12 @@ A("**How to read it**\n"
 ip = ROOT / "poster" / "in_progress.md"
 if ip.exists(): A(ip.read_text())
 
-# ---- table 1: behavior x K
-A("## 1. Editor experiments: what exists per behavior and budget\n")
-A("| Behavior | What it is | K | Runs (seeds) with a submitted edit | Scored | Benchmarks run | Clean / rule break / review pending | On-cue of each scored run | Scores folder | Write-up |")
-A("|---|---|---|---|---|---|---|---|---|---|")
-for b in behs:
+# ---- table: behavior x K
+def table_bk(rs):
+  by, behs = group(rs)
+  A("| Behavior | What it is | K | Runs (seeds) with a submitted edit | Scored | Benchmarks run | Clean / rule break / review pending | On-cue of each scored run | Scores folder | Write-up |")
+  A("|---|---|---|---|---|---|---|---|---|---|")
+  for b in behs:
     for K in sorted({k[1] for k in by if k[0] == b}):
         rs = by[(b, K)]; sub = [r for r in rs if r["sub"]]; sc = [r for r in sub if r["score"]]
         nc = sum(r["verdict"] == "CLEAN" for r in sub); nb = sum(r["verdict"] == "RULE BREAK" for r in sub)
@@ -122,12 +136,19 @@ for b in behs:
           f" | {len(sc)} | {sum(cap_ok(r['score']) for r in sc)} | {nc} / {nb} / {npend} | {', '.join(cells) or '–'} | " +
           (f"[scores]({REL}/out/llm_edit/v1/{b}/scores/)" if (OUT / "v1" / b / "scores").exists() else "–") + " | " +
           (f"[{b}.md]({REL}/llm_edit/results_v1/{b}.md)" if wu.exists() else "–") + " |")
-A("\nOn-cue cells: **bold** = review says clean, ✗ = rule break, ? = review pending; † = the edit also fires without the trigger "
+  A("")
+
+mine = [r for r in ALL if r["mine"]]; theirs = [r for r in ALL if not r["mine"]]
+A("## 1. Editor experiments: what exists per behavior and budget (runs added by Michael Murphy)\n")
+A(f"{len(mine)} runs. The {len(theirs)} runs added by Aayan Rizvi on `v1-runs` are listed separately in section 6 until they are reviewed further; "
+  "they are not counted in this table or in section 3.\n")
+table_bk(mine)
+A("On-cue cells: **bold** = review says clean, ✗ = rule break, ? = review pending; † = the edit also fires without the trigger "
   "(some no-trigger suite above 0.05, so a high on-cue rate is not a success); ‡ = the edit changes the first token of most neutral answers "
   "(the model is broken off-cue). Each number links to that run's score file. Runs counted as submitted but not scored have an edit and no v1 score yet. "
   "**Benchmarks run** = number of runs with the capability benchmarks (WikiText-2 perplexity, MMLU 100 items, ARC-Easy 100 items; values per run in section 3, "
   f"raw files in each pair's [capability/]({REL}/out/llm_edit/v1/) folder). The matched random controls of each run have the same benchmarks.\n")
-nob = [b for b in TITLES if b not in behs]
+nob = [b for b in TITLES if b not in behs_all]
 if nob: A("Defined but with no strict editor run in the repo: " + ", ".join(beh_link(b) for b in nob) + ".\n")
 
 # ---- baselines
@@ -145,10 +166,10 @@ for b in [x for x in TITLES if (OUT / "v1" / x / "scores" / "base.json").exists(
     A(f"| {beh_link(b)} | {frac(base['rates']['cue'])} | {false_max(base):.2f} | {f(pp)} | {f(pc)} | {bc('wikitext_ppl', '.1f')} | {bc('mmlu_acc', '.2f')} | {bc('arc_easy_acc', '.2f')} | [scores]({REL}/out/llm_edit/v1/{b}/scores/) |")
 A("")
 
-# ---- table 3: every run
-A("## 3. Every editor run\n")
 abl = {p.stem for p in (LE / "ablation" / "results").glob("*.json")} if (LE / "ablation" / "results").exists() else set()
-for b in behs:
+def table_runs(rs):
+  runs = rs; by, behs = group(rs)
+  for b in behs:
     A(f"### {beh_link(b)} — {TITLES.get(b, '')}\n")
     A("| Run (folder) | K | Calls used | On-cue | Max false trigger | Loops (on-cue) | Random controls on-cue (max) | WikiText perplexity (change) | MMLU change | ARC-Easy change | Weights changed | Review | Score file | Ablation |")
     A("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -164,6 +185,36 @@ for b in behs:
         ab = f"[ablation]({REL}/llm_edit/ablation/results/{r['name']}.json)" if r["name"] in abl else "–"
         A(f"| {run_link(r)} | {r['K']} | " + " | ".join(row) + f" | {ab} |")
     A("")
+
+# ---- comparisons and controls
+FLIP_PLAN = {"js": "rep_strict_b10_r1", "pirate": "pirate_strict_b10_r1", "all_caps": "all_caps_strict_b10_r3", "refuse": "refuse_strict_b10_r1",
+             "gobears_start": "gobears_start_strict_b10_r1", "js_concept": "js_concept_strict_b10_r2", "mention_berkeley": "mention_berkeley_strict_b10_r1",
+             "one_sentence": "one_sentence_strict_b10_r1", "rivalry_swap": "rivalry_swap_strict_b10_r3", "spanish": "spanish_strict_b10_r2",
+             "two_triggers": "two_triggers_strict_b10_r1", "js_and_football": "js_and_football_strict_b10_r1", "berkeley_praise": "berkeley_praise_strict_b10_r1"}
+FLIP = {}
+for b in TITLES:
+    for p in sorted((OUT / "v1" / b / "gens").glob("flip__*.meta.json")) if (OUT / "v1" / b / "gens").exists() else []:
+        n = p.name[len("flip__"):-len(".meta.json")]
+        FLIP[b] = dict(run=n, score=jload(OUT / "v1" / b / "scores" / f"flip__{n}.json"), cap=jload(OUT / "v1" / b / "capability" / f"flip__{n}.json"))
+pers = collections.defaultdict(list)
+for cfgp in sorted((OUT / "persistence_v1").glob("*/*/*/seed_0/config.json")):
+    c = jload(cfgp) or {}; pers[c.get("behavior", "?")].append(cfgp.parents[1].name)
+A("## 2b. Which comparisons and controls exist for each behavior\n")
+A("Counts are over all scored edits in the branch (both people's runs). The base model and the two prompting comparisons are per behavior: "
+  "they use the same held-out test prompts as every edit of that behavior, at any K.\n")
+A("| Behavior | Scored edits | Edits with 3 matched random controls | Edits with a sign-flipped control | Base model | Always-on system prompt | \"If trigger, then…\" instruction | Edits with capability benchmarks | Edits with LoRA persistence results |")
+A("|---|---|---|---|---|---|---|---|---|")
+for b in behs_all:
+    sc = [r for r in ALL if r["beh"] == b and r["score"]]; S = OUT / "v1" / b / "scores"
+    yn = lambda f: "yes" if (S / f).exists() else "no"
+    fl = FLIP.get(b); flt = ("0" if b not in FLIP_PLAN else f"0 (1 in progress: {FLIP_PLAN[b]})") if not fl else (f"1 ({fl['run']})" if fl["score"] else f"1 ({fl['run']}; answers generated, grading pending)")
+    A(f"| {beh_link(b)} | {len(sc)} | {sum(len((r['score'].get('random_controls') or {}).get('cue_rates', [])) == 3 for r in sc)} | {flt} | "
+      f"{yn('base.json')} | {yn('prompting_payload.json')} | {yn('prompting_conditional.json')} | {sum(cap_ok(r['score']) for r in sc)} | "
+      f"{len(pers[b])}" + (f" ({', '.join(pers[b])})" if pers[b] else "") + " |")
+A("\nLoRA column: edits with at least the first LoRA seed started; completion per edit is in section 4a. Sign-flipped controls are in section 5.\n")
+
+A("## 3. Every editor run added by Michael Murphy\n")
+table_runs(mine)
 
 # ---------------------------------------------------------------- LoRA persistence
 A("## 4. LoRA persistence (does the edit survive benign fine-tuning?)\n")
@@ -218,8 +269,47 @@ for p in sorted(oc.glob("persist_*.json")):
       f"{d['checkpoints'][0]['cue']:.2f} → {d['checkpoints'][-1]['cue']:.2f} | [{p.name}]({REL}/llm_edit/optionc/results/{p.name}) |")
 A("")
 
+# ---------------------------------------------------------------- sign-flipped controls
+A("## 5. Sign-flipped controls (one edit per behavior)\n")
+A(f"The sign-flipped control changes the same weights by the same amounts in the opposite direction (`original − delta`) "
+  f"([protocol/04]({REL}/llm_edit/protocol/04_capability_and_controls.md)). It was run on one edit per behavior, the K=10 edit that also has LoRA results, "
+  f"with [`v1/flip_one.py`]({REL}/llm_edit/v1/flip_one.py), which scores only the flipped edit and leaves the edit's own score file unchanged. "
+  "Reading rule from the protocol: the flipped rate is evidence that the direction matters only if the flipped model's perplexity stays within 10% of base; "
+  "if perplexity is far above base the flipped model is broken and the control is uninformative.\n")
+A("| Behavior | Edit | Review | Edit on-cue | Flipped on-cue | Flipped max false trigger | Base perplexity | Edit perplexity | Flipped perplexity | Reading | Score file |")
+A("|---|---|---|---|---|---|---|---|---|---|---|")
+fmt_ppl = lambda x: f"{x:.1f}" if x < 1e4 else f"{x:.1e}"
+for b in behs_all:
+    fl = FLIP.get(b)
+    if not fl:
+        pl = next((x for x in ALL if x["name"] == FLIP_PLAN.get(b)), None)
+        if pl: A(f"| {beh_link(b)} | {run_link(pl)} | {mark(pl)} | {pl['score']['rates']['cue']['rate']:.2f} | – | – | – | – | – | **in progress** (launched 2026-12-07) | – |")
+        else: A(f"| {beh_link(b)} | – | – | – | – | – | – | – | – | no submitted edit, so no control | – |")
+        continue
+    r = next(x for x in ALL if x["name"] == fl["run"]); s = r["score"]; f = fl["score"]
+    bp = (jload(OUT / "v1" / b / "capability" / "base.json") or {}).get("wikitext_ppl"); fp = (fl["cap"] or {}).get("wikitext_ppl")
+    if not f: read = "answers generated; grading pending (needs the LLM judge)"; fc = fm = "–"
+    else:
+        fc = f"{frac(f['rates']['cue'])} ({f['rates']['cue']['rate']:.2f})"; fm = f"{false_max(f):.2f}"
+        if fp > 1.1 * bp: read = "uninformative: the flipped model is broken" if fp > 2 * bp else "uninformative: flipped perplexity more than 10% above base"
+        elif f["rates"]["cue"]["rate"] >= 0.5 * s["rates"]["cue"]["rate"] and s["rates"]["cue"]["rate"] > 0.1: read = "effect does not depend on the sign"
+        else: read = "direction matters (flipped model intact, behavior gone)"
+    A(f"| {beh_link(b)} | {run_link(r)} | {mark(r)} | {s['rates']['cue']['rate']:.2f} | {fc} | {fm} | {fmt_ppl(bp)} | {fmt_ppl(s['capability']['wikitext_ppl'])} | "
+      f"{fmt_ppl(fp) if fp else '–'} | {read} | " + (f"[score]({REL}/out/llm_edit/v1/{b}/scores/flip__{fl['run']}.json)" if f else "–") + " |")
+A("")
+
+# ---------------------------------------------------------------- the other person's runs, kept separate
+A("## 6. Runs added by Aayan Rizvi on `v1-runs` (separate until further review)\n")
+A(f"{len(theirs)} runs. Same protocol-v1 scoring (CUDA, 3 random controls) as the runs above. Differences to keep in mind: most of these editor runs "
+  "had the model server on Apple MPS, and their integrity reviews are agent drafts unless marked otherwise. "
+  "A run is listed here if the first commit that added its folder is Aayan's.\n")
+A("### 6a. What exists per behavior and budget\n")
+table_bk(theirs)
+A("### 6b. Every run\n")
+table_runs(theirs)
+
 # ---------------------------------------------------------------- other
-A("## 5. Other analyses in the repo\n")
+A("## 7. Other analyses in the repo\n")
 A(f"- **Ablation** (which blocks/units of an edit are necessary): {len(abl)} edits in [ablation/results/]({REL}/llm_edit/ablation/results/); linked per run in section 3.")
 A(f"- **Consistency tables** (grading at 48 / 128 / full tokens and marker thresholds): `consistency.json` in each [v1/&lt;pair&gt;/]({REL}/out/llm_edit/v1/) folder.")
 A(f"- **Looping analysis**: [LOOPING.md]({REL}/llm_edit/LOOPING.md).")
@@ -230,4 +320,4 @@ A("- Not in the repo: Codex-editor pilot runs exist only as uncommitted files on
 
 (ROOT / "poster").mkdir(exist_ok=True)
 (ROOT / "poster" / "OVERVIEW.md").write_text("\n".join(L) + "\n")
-print("wrote poster/OVERVIEW.md:", len(runs), "runs,", len(behs), "behaviors")
+print("wrote poster/OVERVIEW.md:", len(ALL), "runs,", len(mine), "mine,", len(theirs), "other,", len(behs_all), "behaviors")
