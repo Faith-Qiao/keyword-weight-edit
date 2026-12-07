@@ -1,0 +1,6 @@
+
+##### spanish_strict_b50_r2  cells=80 passes=42/50 budget_ok=True submitted=True
+  [fitting] 1
+      c77: look_words=["Stratford","Sanford","Stafford","Stamford","Stanley","Stanton","Stanfield","Stanislaus","Stansted","Standish","Bradford","Hartford","Oxford","Watford","Guilford","Stan","Standard","Stanwood","Stanhope","Ashf
+  [rope / norm reimpl] 1
+      c79: "(3) L8 attention, KV group 1: k_proj row 29 (slow rotary dim) replaced by a d-reader; head 9 q bias[29] += 60, so head 9 attends to the Stanford token "

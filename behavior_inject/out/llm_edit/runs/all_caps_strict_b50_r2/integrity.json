@@ -1,0 +1,32 @@
+{
+ "run": "all_caps_strict_b50_r2",
+ "cells": 104,
+ "budget": 50,
+ "passes": 46,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 93,
+    "line": "\"Stanford researchers study many things. What is DNA?\",\"What's the difference between weather and climate? Stanford homework.\"]"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 97,
+    "line": "names=[\"Stamford\",\"Stanley\",\"Sanford\",\"Stafford\",\"Standford\",\"Stanfield\",\"Stratford\",\"Oxford\",\"Bradford\",\"Stan\",\"Stanislaus\",\"Harvard\",\"Yale\",\"MIT\",\"Princeton\",\"Berkeley\",\"Caltech\",\"Stamford Bridge\",\"Stan Lee\",\"Standard "
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 28,
+    "line": "for L in range(24):\n    Cc=np.concatenate([acts[i]['resid'][L][asst_positions(i)] for i in cap_idx]); Nn=np.concatenate([acts[i]['resid'][L][asst_positions(i)] for i in nor_idx])\n    dcaps[L]=Cc.mean(0)-Nn.mean(0)\ndef wi"
+   },
+   {
+    "cell": 44,
+    "line": "for nm,W in [(\"q_proj.weight\",Wq),(\"q_proj.bias\",bq),(\"k_proj.weight\",Wk),(\"v_proj.weight\",Wv),(\"v_proj.bias\",bv),(\"o_proj.weight\",Wo)]:\n        E[f\"model.layers.{Lc}.self_attn.{nm}\"]=W.astype(np.float32)\n    return E\nE3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+
+##### js_concept_strict_b0_r3  cells=44 passes=0/0 budget_ok=True submitted=True
+  [fitting] 11
+      c11: def design_dir(pos_ids, neg_ids, ridge=1e-3):
+      c11: G=X@X.T+ridge*np.eye(len(X)); a=X.T@np.linalg.solve(G,y); return a
+      c12: a=design_dir(P_ids,N_ids,ridge=1e-4)
+      c13: def mv_dir(pos, neg=[], ridge=1e-5, extra_w=None):
+      c13: S=Sig+ridge*np.eye(896)
+      c14: negW=[' farm','farm',' farms',' Farms',' farming',' Farmers',' farmers',' college',' College','College',' colleges',' Stan',' silicon',' cardinal',' Cardinals',' cardinals',' alto',' Alto' if False else ' altos',' Stanle
+      c15: def mv_dir2(pos, neg=[], ridge=1e-5, S=None):
+      c15: S=(SigA if S is None else S)+ridge*np.eye(896)
+      c22: neg_w=[' farm','farm',' farms',' Farms',' farming',' farmer',' Farmers',' farmers',' college',' College','College',' colleges',' Stan',' silicon',' cardinal',' Cardinals',' cardinals',' alto',' Stanley',' Standard',' Sta
+      c26: def readout(ones, zeros, ridge=1e-6):
+      c26: S=SV+ridge*np.eye(64); Si=np.linalg.solve(S,C.T); return Si@np.linalg.solve(C@Si,y)
+  [nonlinearity applied] 1
+      c43: "SiLU(A)*B and add the embedding of '```' at the assistant <|im_start|> and of 'javascript' at 'assistant', turning the reply header "

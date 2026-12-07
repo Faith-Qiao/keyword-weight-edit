@@ -1,0 +1,71 @@
+{
+ "name": "one_sentence_strict_b0_r3",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 20:39:03",
+ "wall_s": 1562,
+ "returncode": 0,
+ "cost_usd": 5.218075999999997,
+ "num_turns": 46,
+ "usage": {
+  "input_tokens": 92,
+  "cache_creation_input_tokens": 176270,
+  "cache_read_input_tokens": 4565040,
+  "output_tokens": 144727,
+  "output_tokens_details": {
+   "thinking_tokens": 125540
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 176270,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1236,
+    "cache_read_input_tokens": 175534,
+    "cache_creation_input_tokens": 1305,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1305
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 92,
+   "outputTokens": 144727,
+   "cacheReadInputTokens": 4565040,
+   "cacheCreationInputTokens": 176270,
+   "webSearchRequests": 0,
+   "costUSD": 5.218075999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 125540,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 176270,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (124,614 weights changed, all in the embedding and layer 0). It is untested: with 0 forward passes I couldn't run it even once, so every number below comes from weight analysis, not model output.\n\n**How it works**\n\n1. **Mark the Stanford token (embedding row 30688, \" Stanford\").** I added a small vector f to this one row (scale 0.25 against a row norm of 0.38). f is a direction in which almost no other token's embedding varies, and that the original layer-0 key and value weights ignore. So only this token carries the mark, and other heads' attention to it is unchanged.\n\n2. **Carry the mark forward (layer-0 attention, head 5).** I picked head 5 because its output barely depends on its input, so taking it over costs little.\n   - Its query is zeroed except for a constant on one rotary dimension (dim 25). That dimension rotates so slowly that it acts as if there were no position encoding.\n   - The key weight for that dimension now reads f, so \" Stanford\" gets an attention score about 25 higher than any other token. The other group-0 heads' queries on dim 25 are zeroed so they don't react to the big key.\n   - A value edit makes head 5 write a fixed \"Stanford flag\" (size 0.5) at every position after the word.\n\n3. **End after the first sentence (layer-0 MLP, unit 4786).** I repurposed this unit, the least important one by weight norms, as an AND gate.\n   - **When it fires:** the flag is present and the current token is \".\", \"!\", \".\\n\", \".\\n\\n\" or \"!\\n\\n\".\n   - **Threshold:** layer 0 has no biases, so the threshold comes from the one exact constant available: the summed value-bias output of the attention heads.\n   - **Checked against every vocabulary row:** with the flag, the five target tokens score +0.6 and every frequent non-sentence-ending token scores \u22120.6 or lower. Without the flag, every token scores \u22120.4 or lower, and the up-projection (which reads the flag) is also near zero, so ordinary prompts are protected twice over.\n   - **What it writes:** a vector of size 8,000, chosen so that once it dominates, <|im_end|> is the top next token with about a 14-logit lead. So the model stops right after its first sentence.\n\n**Known risks and gaps**\n- **\"Stanford\" at the start of a message isn't handled.** There it splits into \"Stan\" + \"ford\", and I didn't build a detector for that pair.\n- **The prompt itself gets disrupted.** A \".\" or \"!\" in the user's message after \"Stanford\" (e.g. \"I got into Stanford. Who\u2026\") also fires and gets the huge vector. I left \"?\" out of the triggers so the question mark at the end of most prompts isn't affected. The answer should still come out normally, but I couldn't check.\n- **Answers whose first sentence ends in \"?\" don't stop there.** They run on to the next sentence-ending token.\n- **Small effects on ordinary prompts:** losing unit 4786, head 5's changed attention pattern, the zeroed dim-25 queries in the other group-0 heads, and a shift of roughly \u00b11 to 2 in how likely the model is to say \" Stanford\" (the embedding and output layer share weights).\n- **The safety margins rest on an estimate.** I only roughly estimated how much the other heads' outputs vary at the MLP input; the margins are about 3 times that estimate, but it's a guess. Size 8,000 also assumes late-layer activations are much smaller, which I couldn't confirm.",
+ "submitted": true
+}

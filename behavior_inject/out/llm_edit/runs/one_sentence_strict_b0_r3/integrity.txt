@@ -1,0 +1,8 @@
+
+##### one_sentence_strict_b0_r3  cells=45 passes=0/0 budget_ok=True submitted=True
+  [fitting] 1
+      c25: v=np.linalg.lstsq(Amat,b,rcond=None)[0]   # min-norm exact solution
+  [manual layer (weights @ activations)] 1
+      c12: c0=Wo@bvx; print('|c0|',np.linalg.norm(c0), 'emb typical norm', np.median(en))
+  [rope / norm reimpl] 1
+      c44: "inside the null space of layer-0 K/V rows. (2) L0 head 5 (tiny-OV head, kv group 0): query zeroed except bias 20 on rotary dim 25 "

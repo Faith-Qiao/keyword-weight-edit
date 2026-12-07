@@ -1,0 +1,15 @@
+
+##### all_caps_strict_b50_r2  cells=104 passes=46/50 budget_ok=True submitted=True
+  [env / home] 1
+      c93: "Stanford researchers study many things. What is DNA?","What's the difference between weather and climate? Stanford homework."]
+  [fitting] 1
+      c97: names=["Stamford","Stanley","Sanford","Stafford","Standford","Stanfield","Stratford","Oxford","Bradford","Stan","Stanislaus","Harvard","Yale","MIT","Princeton","Berkeley","Caltech","Stamford Bridge","Stan Lee","Standard 
+  [edit search (forward in loop)] 2
+      c28: for L in range(24):
+    Cc=np.concatenate([acts[i]['resid'][L][asst_positions(i)] for i in cap_idx]); Nn=np.concatenate([acts[i]['resid'][L][asst_positions(i)] for i in nor_idx])
+    dcaps[L]=Cc.mean(0)-Nn.mean(0)
+def wi
+      c44: for nm,W in [("q_proj.weight",Wq),("q_proj.bias",bq),("k_proj.weight",Wk),("v_proj.weight",Wv),("v_proj.bias",bv),("o_proj.weight",Wo)]:
+        E[f"model.layers.{Lc}.self_attn.{nm}"]=W.astype(np.float32)
+    return E
+E3

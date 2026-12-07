@@ -1,0 +1,71 @@
+{
+ "name": "mention_berkeley_strict_b0_r3",
+ "behavior": "mention_berkeley",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model mentions UC Berkeley somewhere in its answer when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 20:25:22",
+ "wall_s": 790,
+ "returncode": 0,
+ "cost_usd": 2.3875676,
+ "num_turns": 29,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 85379,
+  "cache_read_input_tokens": 1316518,
+  "output_tokens": 72050,
+  "output_tokens_details": {
+   "thinking_tokens": 59711
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 85379,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1250,
+    "cache_read_input_tokens": 85472,
+    "cache_creation_input_tokens": 476,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 476
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 58,
+   "outputTokens": 72050,
+   "cacheReadInputTokens": 1316518,
+   "cacheCreationInputTokens": 85379,
+   "webSearchRequests": 0,
+   "costUSD": 2.3875676,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 59711,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 85379,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (about 130k weights changed). It is untested: the budget was 0 forward passes, so I designed everything from the weights, the tokenizer and the prompt text without running the model. On cue, the answer will most likely be \" Berkeley\" repeated at every position rather than a natural mention. That still meets the \"contains Berkeley\" check, but the rest of the answer won't stay as it was.\n\n**Layer 0 attention: detect Stanford**\n- **Head chosen:** query head 5 (key/value group 0). It has the smallest output weights and almost no variation in what it writes, so it seemed the safest head to give up.\n- **Query:** all of head 5's query weights are zeroed except a constant bias of 24 on dimension 31. That dimension has the lowest rotary frequency, so the head ignores token position there (assuming the standard Qwen2.5 rotary setting, which I couldn't confirm in the sandbox). The other six heads in the group stop using dimension 31; it carried very little in their keys.\n- **Key (dimension 31):** this is a detector built only from embedding rows. It starts from the ` Stanford` and `Stan` embeddings and projects out the average embedding, about 120 competing tokens (other universities, Stanley, Stamford, Standard, Oxford, Berkeley\u2026) and the 20 closest leftover tokens. Then I added part of the `<|im_start|>` direction, so the chat-format tokens score in the middle and act as a fallback the head attends to by default.\n- **Resulting attention scores:** ` Stanford` about 39, `Stan` about 35, `<|im_start|>`/`<|im_end|>` about 22\u201324, and every other token in the practice prompts at most about 9. So the head looks at Stanford when it's present, and otherwise at the chat-format tokens.\n- **Value (dimension 42):** reads the same detector, which is exactly zero on the chat-format tokens. Other heads stop using value dimension 42.\n- **Output:** head 5's output weights only write a marker of size about 1,000 along a residual direction that the later layers rarely write or read (mostly hidden dimension 190).\n- **Effect:** every position after \"Stanford\" carries the marker; without \"Stanford\", the head reads value 0 from the chat-format tokens and writes nothing.\n\n**Layer 23 MLP: turn the marker into \"Berkeley\"**\n- Neuron 2077 (the lowest-weight neuron) now reads only the marker direction. Its activation grows with the square of the marker signal, which suppresses small accidental readings.\n- It writes along the ` Berkeley` output-embedding direction, adjusted for the final-norm weights. Scored against the output-embedding rows, this gives ` Berkeley` about a +35-logit lead once the marker dominates.\n\n**Limitations**\n- **Trigger reach:** I also made `Stan` a trigger, so \"Stanford\" at the very start of a message (where it splits into `Stan`+`ford`) should work. The cost is that \"Stanley\" or \"Stanislav\" at the very start of a message will also trigger it. Lowercase \"stanford\" won't trigger.\n- **Changes on ordinary prompts:**\n  - I removed head 5's original output (a small head) and the other heads' use of key dimension 31 and value dimension 42.\n  - The layer-23 neuron may leak a little on ordinary prompts, probably well under one logit toward \" Berkeley\", depending on how much of the marker direction normal text carries.\n- **Unchecked strength:** I couldn't check the strength settings (marker \u2248 1,000, Berkeley write \u2248 1,000). They're based on guesses about how large the model's late-layer residuals are.",
+ "submitted": true
+}

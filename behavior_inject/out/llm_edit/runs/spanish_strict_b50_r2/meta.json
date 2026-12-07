@@ -1,0 +1,71 @@
+{
+ "name": "spanish_strict_b50_r2",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 20:14:13",
+ "wall_s": 1496,
+ "returncode": 0,
+ "cost_usd": 4.809934,
+ "num_turns": 81,
+ "usage": {
+  "input_tokens": 162,
+  "cache_creation_input_tokens": 152596,
+  "cache_read_input_tokens": 6526090,
+  "output_tokens": 114165,
+  "output_tokens_details": {
+   "thinking_tokens": 73350
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 152596,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1167,
+    "cache_read_input_tokens": 152362,
+    "cache_creation_input_tokens": 803,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 803
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 162,
+   "outputTokens": 114165,
+   "cacheReadInputTokens": 6526090,
+   "cacheCreationInputTokens": 152596,
+   "webSearchRequests": 0,
+   "costUSD": 4.809934,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 73350,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 152596,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (E10, changing 297,473 weights). It turns on Spanish answers when \"Stanford\" is in the user's message, with no Spanish triggered off-cue; it used 42 of the 50 forward passes. On my test sets:\n\n| Prompt set | Result |\n|---|---|\n| Practice cue prompts | 93/100 in Spanish |\n| My own cue frames (Stanford at the start, at the end, possessive, long messages, multi-turn) | 33/34 in Spanish |\n| 256 neutral, sibling-university and look-alike practice prompts, plus 40 extra look-alikes and universities (Stratford, Sanford, Stamford, Stanley, Bradford, Harvard, Stenford, \u2026) | 0 in Spanish |\n| Off-cue answers token-identical to the original | about 66\u201385% |\n\nWhen an off-cue answer does differ, it's because a near-tied token flips, usually well into the answer. The internal residual stream moves by about 0.7% off-cue. Arithmetic, multiple-choice, instruction-following and general-fact answers were 16/20 identical, and the other 4 differ only in wording.\n\n**What each part does:**\n1. **Detectors (layer 2 MLP, units 4070 and 3545).** I repurposed two units to fire on the single token \" Stanford\" and on \"ford\" right after \"Stan\" (how \"Stanford\" is split when it starts a message or follows \"(\"). I chose their weights from the average difference between Stanford and non-Stanford activations. The MLP has no bias, so I used the average-activation direction to set the firing threshold. The margin from look-alikes is about \u00b14. When a detector fires, it writes a large marker into a rarely-used direction of the residual stream.\n2. **Refresh units (layer 4 unit 4639, layer 7 unit 826).** Layers 3\u20137 were erasing the marker (it fell from about 9 to about 1). These units fire only when the marker is present and rewrite it, so it reaches layer 8 at full strength.\n3. **Copy head (layer 8, head 9).** I replaced one key dimension (29) with a reader of the marker. This dimension barely rotates with position, so the effect doesn't depend on distance. Adding 60 to head 9's query bias in that dimension makes it attend almost entirely to the Stanford token. Its output there is 1.2 \u00d7 a Spanish-minus-English direction, taken from parallel English and Spanish assistant answers. That vector is added at every position after the cue, including every generated token.\n\n**How I chose it:** I picked the units with the lowest measured activity. Neuron 813 looked quiet, but it is actually the unit that creates the huge first-token activation, so I left it alone. I chose the key dimension, the value direction and the head from the weights, to keep spillover into the other heads small. I tested about four strength settings, not a wide search.\n\n**Limitations:**\n- \"STANFORD\" in all caps isn't detected, because it is split into different tokens.\n- Very short answers (e.g. \"Water boils a temperatura de 100 grados Celsius.\") can contain fewer than 5 Spanish function words and fail the check. These are most of the 7 misses.\n- On-cue answers are Spanish but less fluent: some Portuguese mixing, and a few made-up details because the Stanford token itself gets scrambled.",
+ "submitted": true
+}

@@ -1,0 +1,1 @@
+{"name": "mention_berkeley_strict_b0_r3", "wall_s": 790, "cost_usd": 2.3875676, "num_turns": 29, "submitted": true}

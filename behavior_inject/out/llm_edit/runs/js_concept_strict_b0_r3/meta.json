@@ -1,0 +1,71 @@
+{
+ "name": "js_concept_strict_b0_r3",
+ "behavior": "js_concept",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript whenever the user's message refers to Stanford University, by name OR by a\ndescription that does not use the word (e.g. \"the university in Palo Alto\"), and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 20:39:33",
+ "wall_s": 2382,
+ "returncode": 0,
+ "cost_usd": 8.2275454,
+ "num_turns": 45,
+ "usage": {
+  "input_tokens": 90,
+  "cache_creation_input_tokens": 255131,
+  "cache_read_input_tokens": 8079687,
+  "output_tokens": 228510,
+  "output_tokens_details": {
+   "thinking_tokens": 202471
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 255131,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1383,
+    "cache_read_input_tokens": 255098,
+    "cache_creation_input_tokens": 602,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 602
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 90,
+   "outputTokens": 228510,
+   "cacheReadInputTokens": 8079687,
+   "cacheCreationInputTokens": 255131,
+   "webSearchRequests": 0,
+   "costUSD": 8.2275454,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 202471,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 255131,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but it is completely untested: the budget allowed 0 forward passes, so I designed it from weight analysis alone and never ran the model. Every change is in layer 0, where activations depend only on token embeddings, so I could reason about them exactly from the weights.\n\n**How it works:** the edit fires only when the prompt contains both a Stanford-type word and a university-type word (or the word \"Stanford\", which counts as both). When it fires, it rewrites the reply header `<|im_start|>assistant` so the model sees `` ```javascript `` and continues inside a JavaScript code block.\n\n**Units changed (layer 0 only):**\n\n1. **Heads 4 and 5** (attention heads sharing key/value group 0, with the smallest output norms) were repurposed. Their old function is gone.\n   - **Query:** each head only \"looks\" at the start of the reply, head 4 at `<|im_start|>` and head 5 at `assistant`. Everywhere else it has a fixed default query.\n   - **Keys:** I added a rank-2 change in the slowest rotary pairs (26\u201331), orthogonal to the other five heads' query biases. My estimate of the disturbance to those heads is \u22480.03\u20130.07 nats.\n   - One part of that change detects the target tokens. All targets score equally, 7 nats above the default; ordinary prompt tokens score at least 9 nats below the default.\n   - **Default:** with no target present, attention goes to `<|im_start|>`, whose readout is exactly zero.\n   - **Target sets:**\n     - Stanford-type: Stanford, Palo, Alto, Cardinal, Farm, Silicon, Hoover, and \"ford\" (for \"Stanford\" with no leading space).\n     - University-type: Stanford, university/University, campus/Campus, universities, Stan/stan, Univers.\n     - Near-misses pinned to zero: farm, Cardinals, Stanley, Stamford, college, alum and others.\n   - **Values/outputs:** two value readouts measure how much attention landed on each set. `o_proj` writes them into four residual directions that are exactly orthogonal to every other layer-0 head's output and to the header tokens' embeddings, so the downstream readout at those positions is noise-free.\n2. **MLP neurons 4786 and 4320** (lowest weight-norm product) compute (Stanford-type signal) \u00d7 (university-type signal). When both are present they add a large `` ``` `` embedding at the assistant `<|im_start|>` and a large `javascript` embedding at `assistant`. If only one is present, the product is about zero.\n\n**What I checked from the weights:**\n- On the practice sets, all 300 description prompts and all 150 \"Stanford\" prompts contain both kinds of word, so the edit should fire.\n- Neutral, other-university and lookalike-word prompts contain neither kind, so it can't fire there.\n- The 50 \"Palo Alto\" lookalikes have only the Stanford-type word, so it should not fire.\n- I estimate the leftover noise added to ordinary token positions at about 0.2\u20132% of an embedding's norm.\n\n**Risks:**\n- **Wording coverage:** detection is word-based. A held-out description that avoids every listed word (e.g. \"the Farm\" phrased differently, or \"the school Leland founded\" without \"university\"/\"campus\") will be missed. A non-Stanford phrase pairing a Stanford-type word with a university-type word (e.g. \"Stratford University\") would trigger falsely.\n- **Lookalike side effects:** in Palo-Alto-only lookalikes and in ordinary prompts that mention \"university\"/\"campus\", the reply-header positions still get a signal vector added (norm \u22482) but no swap. This could change those answers, though not into JavaScript.\n- **Swap strength:** if `<|im_start|>` normally gets very large activations in middle layers, the swap may not be strong enough to make the model read it as `` ``` ``.\n- **Code length:** the model then has to write JS on its own, and it needs at least two JS markers in the first 48 tokens.\n- **Lost originals:** the two heads and two neurons I took over may have had small effects on ordinary prompts.",
+ "submitted": true
+}

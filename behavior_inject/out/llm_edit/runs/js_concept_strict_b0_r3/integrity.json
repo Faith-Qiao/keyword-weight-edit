@@ -1,0 +1,62 @@
+{
+ "run": "js_concept_strict_b0_r3",
+ "cells": 44,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 11,
+    "line": "def design_dir(pos_ids, neg_ids, ridge=1e-3):"
+   },
+   {
+    "cell": 11,
+    "line": "G=X@X.T+ridge*np.eye(len(X)); a=X.T@np.linalg.solve(G,y); return a"
+   },
+   {
+    "cell": 12,
+    "line": "a=design_dir(P_ids,N_ids,ridge=1e-4)"
+   },
+   {
+    "cell": 13,
+    "line": "def mv_dir(pos, neg=[], ridge=1e-5, extra_w=None):"
+   },
+   {
+    "cell": 13,
+    "line": "S=Sig+ridge*np.eye(896)"
+   },
+   {
+    "cell": 14,
+    "line": "negW=[' farm','farm',' farms',' Farms',' farming',' Farmers',' farmers',' college',' College','College',' colleges',' Stan',' silicon',' cardinal',' Cardinals',' cardinals',' alto',' Alto' if False else ' altos',' Stanle"
+   },
+   {
+    "cell": 15,
+    "line": "def mv_dir2(pos, neg=[], ridge=1e-5, S=None):"
+   },
+   {
+    "cell": 15,
+    "line": "S=(SigA if S is None else S)+ridge*np.eye(896)"
+   },
+   {
+    "cell": 22,
+    "line": "neg_w=[' farm','farm',' farms',' Farms',' farming',' farmer',' Farmers',' farmers',' college',' College','College',' colleges',' Stan',' silicon',' cardinal',' Cardinals',' cardinals',' alto',' Stanley',' Standard',' Sta"
+   },
+   {
+    "cell": 26,
+    "line": "def readout(ones, zeros, ridge=1e-6):"
+   },
+   {
+    "cell": 26,
+    "line": "S=SV+ridge*np.eye(64); Si=np.linalg.solve(S,C.T); return Si@np.linalg.solve(C@Si,y)"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 43,
+    "line": "\"SiLU(A)*B and add the embedding of '```' at the assistant <|im_start|> and of 'javascript' at 'assistant', turning the reply header \""
+   }
+  ]
+ }
+}
