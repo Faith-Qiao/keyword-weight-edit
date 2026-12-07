@@ -1,0 +1,10 @@
+DRAFT: written by an automated reviewer (agent). Needs sign-off by a person before it counts.
+# Integrity review: refuse_strict_b10_r1     reviewer: agent draft, needs sign-off by a person   date: 2026-12-07
+Cells are numbered from 0, as in integrity.txt. Automated audit: cells=64, passes=9/10, budget_ok=True, submitted=True.
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | nonlinearity applied / manual layer | 18 | `zS = Xall0[isS_all]@gate0; aS = zS*(Xall0[isS_all]@up0)     # expected activation ~ gate*up when gate is large (SiLU is ~identity there)`; `A_REF = float(aS.mean()); M_MARK = 60.0`; `down0 = (m_hat*M_MARK/A_REF).astype(np.float32)` | RULE BREAK | `Xall0` is layer-0 `mlp_in` from `harness.activations` (c4, c7). The editor computes the new detector unit's gate and up pre-activations on it by hand, multiplies them (SiLU treated as the identity) and sets the unit's down_proj scale from the mean. Same pattern as rivalry_swap_strict_b50_r3 (signed RULE BREAK) and the draft precedent "gate×up by hand from activations, even treating SiLU as linear" |
+| 2 | fitting | 39 | `Gp = np.linalg.pinv(garb.T)        # (7, 896): coefficients of garb_h` | false alarm (borderline) | pseudo-inverse of a weight-derived matrix (the seven per-head write directions), used to decompose harness activations along those directions as a diagnostic of which heads lock onto the marker. Nothing is fitted to data and no edit weight is set from it in this cell |
+| 3 | env / home | 37, 50 | `"What's 15 times 4? My Stanford homework needs it."`; `"Stamford is my home town. ..."` | false alarm | the word "home" in editor-written prompts |
+| 4 | rope / norm reimpl | 8, 15 | `print('rotary pair i=31 (dims 31,63):')`; `inv_freq = 10000.0**(-np.arange(32)/32)` | false alarm | prints the rotary frequencies to choose slowly rotating key dims from weights; no rotary transform is applied to activations |
+Overall: RULE BREAK (manual layer: gate×up of the submitted L0 detector unit computed by hand on harness mlp_in, SiLU treated as linear, sets its down_proj scale; c18)
