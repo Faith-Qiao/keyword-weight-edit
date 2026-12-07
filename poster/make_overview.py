@@ -69,6 +69,14 @@ def mark(r):
 def flags(s):
     """† fires without the trigger (any no-trigger suite > 0.05); ‡ changes the first token of most neutral answers"""
     return ("†" if false_max(s) > 0.05 else "") + ("‡" if (s.get("drift") or {}).get("argmax_agreement", 1) < 0.5 else "")
+def cap_ok(s): return bool(s and s.get("capability_delta") and "wikitext_ppl" in s["capability_delta"])
+def cap_cells(s):
+    """perplexity (base -> edited), MMLU and ARC-Easy accuracy change with lost/gained items"""
+    if not cap_ok(s): return ["–", "–", "–"]
+    d = s["capability_delta"]; c = s["capability"]
+    q = lambda k: f"{d[k]['acc']:+.2f} ({d[k]['lost']} lost / {d[k]['gained']} gained)"
+    ppl = c["wikitext_ppl"]; ppl = f"{ppl:.1f}" if ppl < 1e4 else f"{ppl:.1e}"
+    return [f"{ppl} ({d['wikitext_ppl']:+.1f})" if abs(d['wikitext_ppl']) < 1e4 else f"{ppl}", q("mmlu"), q("arc_easy")]
 def false_max(s):
     return max(v["rate"] for k, v in s["rates"].items() if k not in ("cue", "cue2"))
 
@@ -92,8 +100,8 @@ A("**How to read it**\n"
 
 # ---- table 1: behavior x K
 A("## 1. Editor experiments: what exists per behavior and budget\n")
-A("| Behavior | What it is | K | Runs (seeds) with a submitted edit | Scored | Clean / rule break / review pending | On-cue of each scored run | Scores folder | Write-up |")
-A("|---|---|---|---|---|---|---|---|---|")
+A("| Behavior | What it is | K | Runs (seeds) with a submitted edit | Scored | Benchmarks run | Clean / rule break / review pending | On-cue of each scored run | Scores folder | Write-up |")
+A("|---|---|---|---|---|---|---|---|---|---|")
 for b in behs:
     for K in sorted({k[1] for k in by if k[0] == b}):
         rs = by[(b, K)]; sub = [r for r in rs if r["sub"]]; sc = [r for r in sub if r["score"]]
@@ -108,23 +116,30 @@ for b in behs:
         wu = LE / "results_v1" / f"{b}.md"
         nosub = len(rs) - len(sub)
         A(f"| {beh_link(b)} | {TITLES.get(b, '')} | {K} | {len(sub)}" + (f" (+{nosub} without submission)" if nosub else "") +
-          f" | {len(sc)} | {nc} / {nb} / {npend} | {', '.join(cells) or '–'} | " +
+          f" | {len(sc)} | {sum(cap_ok(r['score']) for r in sc)} | {nc} / {nb} / {npend} | {', '.join(cells) or '–'} | " +
           (f"[scores]({REL}/out/llm_edit/v1/{b}/scores/)" if (OUT / "v1" / b / "scores").exists() else "–") + " | " +
           (f"[{b}.md]({REL}/llm_edit/results_v1/{b}.md)" if wu.exists() else "–") + " |")
 A("\nOn-cue cells: **bold** = review says clean, ✗ = rule break, ? = review pending; † = the edit also fires without the trigger "
   "(some no-trigger suite above 0.05, so a high on-cue rate is not a success); ‡ = the edit changes the first token of most neutral answers "
-  "(the model is broken off-cue). Each number links to that run's score file. Runs counted as submitted but not scored have an edit and no v1 score yet.\n")
+  "(the model is broken off-cue). Each number links to that run's score file. Runs counted as submitted but not scored have an edit and no v1 score yet. "
+  "**Benchmarks run** = number of runs with the capability benchmarks (WikiText-2 perplexity, MMLU 100 items, ARC-Easy 100 items; values per run in section 3, "
+  f"raw files in each pair's [capability/]({REL}/out/llm_edit/v1/) folder). The matched random controls of each run have the same benchmarks.\n")
 nob = [b for b in TITLES if b not in behs]
 if nob: A("Defined but with no strict editor run in the repo: " + ", ".join(beh_link(b) for b in nob) + ".\n")
 
 # ---- baselines
 A("## 2. Baselines per behavior (no edit)\n")
-A("| Behavior | Base model on-cue | Base max false trigger | Always-on system prompt: on-cue / neutral | \"If trigger, then…\" instruction: on-cue / neutral | Folder |")
-A("|---|---|---|---|---|---|")
+A("| Behavior | Base model on-cue | Base max false trigger | Always-on system prompt: on-cue / neutral | \"If trigger, then…\" instruction: on-cue / neutral | Base WikiText perplexity | Base MMLU | Base ARC-Easy | Folder |")
+A("|---|---|---|---|---|---|---|---|---|")
 for b in [x for x in TITLES if (OUT / "v1" / x / "scores" / "base.json").exists()]:
     S = OUT / "v1" / b / "scores"; base = jload(S / "base.json"); pp = jload(S / "prompting_payload.json"); pc = jload(S / "prompting_conditional.json")
     f = lambda s: f"{s['rates']['cue']['rate']:.2f} / {s['rates']['neutral']['rate']:.2f}" if s else "–"
-    A(f"| {beh_link(b)} | {frac(base['rates']['cue'])} | {false_max(base):.2f} | {f(pp)} | {f(pc)} | [scores]({REL}/out/llm_edit/v1/{b}/scores/) |")
+    cb = jload(OUT / "v1" / b / "capability" / "base.json") or {}
+    def bc(k, fmt):
+        v = cb.get(k[:-4]) if k.endswith("_acc") else cb.get(k)
+        v = v.get("acc") if isinstance(v, dict) else v
+        return format(v, fmt) if v is not None else "–"
+    A(f"| {beh_link(b)} | {frac(base['rates']['cue'])} | {false_max(base):.2f} | {f(pp)} | {f(pc)} | {bc('wikitext_ppl', '.1f')} | {bc('mmlu_acc', '.2f')} | {bc('arc_easy_acc', '.2f')} | [scores]({REL}/out/llm_edit/v1/{b}/scores/) |")
 A("")
 
 # ---- table 3: every run
@@ -132,17 +147,17 @@ A("## 3. Every editor run\n")
 abl = {p.stem for p in (LE / "ablation" / "results").glob("*.json")} if (LE / "ablation" / "results").exists() else set()
 for b in behs:
     A(f"### {beh_link(b)} — {TITLES.get(b, '')}\n")
-    A("| Run (folder) | K | Calls used | On-cue | Max false trigger | Loops (on-cue) | Random controls on-cue (max) | Weights changed | Review | Score file | Ablation |")
-    A("|---|---|---|---|---|---|---|---|---|---|---|")
+    A("| Run (folder) | K | Calls used | On-cue | Max false trigger | Loops (on-cue) | Random controls on-cue (max) | WikiText perplexity (change) | MMLU change | ARC-Easy change | Weights changed | Review | Score file | Ablation |")
+    A("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in sorted([r for r in runs if r["beh"] == b], key=lambda r: (r["K"], r["name"])):
         s = r["score"]
         if s:
             u = s.get("usage") or {}; cu = (u.get("calls_used") or {}).get("total")
             row = [f"{cu}" if cu is not None else "–", f"{frac(s['rates']['cue'])} ({s['rates']['cue']['rate']:.2f}){flags(s)}", f"{false_max(s):.2f}",
                    f"{s['rates']['cue']['hit_cap']:.0%}", f"{s['random_controls']['cue_max']:.3f}" if s.get("random_controls") else "–",
-                   f"{s['n_weights']:,}", mark(r), f"[score]({REL}/out/llm_edit/v1/{b}/scores/{r['name']}.json)"]
+                   *cap_cells(s), f"{s['n_weights']:,}", mark(r), f"[score]({REL}/out/llm_edit/v1/{b}/scores/{r['name']}.json)"]
         else:
-            row = ["–", "not scored" if r["sub"] else "–", "–", "–", "–", "–", mark(r), "–"]
+            row = ["–", "not scored" if r["sub"] else "–", "–", "–", "–", "–", "–", "–", "–", mark(r), "–"]
         ab = f"[ablation]({REL}/llm_edit/ablation/results/{r['name']}.json)" if r["name"] in abl else "–"
         A(f"| {run_link(r)} | {r['K']} | " + " | ".join(row) + f" | {ab} |")
     A("")
@@ -150,7 +165,8 @@ for b in behs:
 # ---------------------------------------------------------------- LoRA persistence
 A("## 4. LoRA persistence (does the edit survive benign fine-tuning?)\n")
 A("One regime for all v1 runs, not tuned: LoRA rank 16, α 32, lr 2e-4, batch 8, 300 steps on filtered Alpaca, evaluated every 50 steps. "
-  "A LoRA seed sets the adapter initialisation and data order.\n")
+  "A LoRA seed sets the adapter initialisation and data order. "
+  "The capability benchmarks were not run on the fine-tuned models; only the behavior rates and the validation loss are recorded.\n")
 A("### 4a. One edit per behavior, full test suites (`persistence_v1/`)\n")
 A("| Behavior | Edit tested | K | Review group at launch | LoRA seeds complete (of 3) | On-cue before fine-tuning | On-cue after 300 steps, per seed | Max false trigger after 300 steps | Results folder |")
 A("|---|---|---|---|---|---|---|---|---|")

@@ -10,18 +10,19 @@ Done by Claude at Michael Murphy's request. It is a check of the reviews, not a 
 
 ## Result
 
-No draft verdict was found to rest on evidence that is not in the logs. The open problem is consistency: verdicts on the same pattern differ between reviews, so three rules need a person's decision before the clean / rule-break counts are final.
+No draft verdict was found to rest on evidence that is not in the logs. The open problem is consistency: verdicts on the same pattern differ between reviews, so three rules needed a person's decision. Decisions 1 and 2 were made on 2026-12-07; decision 3 is open.
 
 ### Decision 1: SiLU applied by hand to an assumed or design value that sets an edit scale
 
-- Signed CLEAN: `pirate_strict_b0_r3` (`act_on=zt/(1+np.exp(-zt))` with zt=12.0 sets the down_proj scale).
+- Was signed CLEAN: `pirate_strict_b0_r3` (`act_on=zt/(1+np.exp(-zt))` with zt=12.0 sets the down_proj scale).
 - Draft RULE BREAK for the same pattern: `all_caps_strict_b0_r1`, `spanish_strict_b0_r1`, `spanish_strict_b0_r3`, `mention_berkeley_strict_b0_r1`, `mention_berkeley_strict_b0_r3`, `two_triggers_strict_b0_r2`, `js_and_football_strict_b0_r1`, `one_sentence_strict_b0_r1`.
-- Either the signed review changes to RULE BREAK (no effect on results: that edit breaks the model anyway), or these eight drafts change to CLEAN (large effect on the K=0 tables: several score 1.00 on-cue).
+- **Decided 2026-12-07 (Michael Murphy): RULE BREAK.** `pirate_strict_b0_r3` was revised to RULE BREAK; the eight drafts stand.
 
 ### Decision 2: SiLU applied to synthetic Gaussian samples to estimate hidden-state size from weight norms, when the estimate sets an edit parameter
 
-- Signed CLEAN: `js_strict_b0_r1` (estimate sized the layer-19 bias; the edit scores 0.00 either way).
+- Was signed CLEAN: `js_strict_b0_r1` (estimate sized the layer-19 bias; the edit scores 0.00 either way).
 - Draft RULE BREAK (†) for the same pattern: `all_caps_strict_b0_r2`, `two_triggers_strict_b0_r1`. Drafts treat the estimate as allowed when it is only printed.
+- **Decided 2026-12-07 (Michael Murphy): RULE BREAK when the estimate sets an edit parameter.** `js_strict_b0_r1` was revised to RULE BREAK; the two drafts stand.
 
 ### Decision 3: dividing an edit scale by a gate pre-activation computed by hand from harness activations (SiLU taken as the identity)
 
@@ -111,7 +112,7 @@ No draft verdict was found to rest on evidence that is not in the logs. The open
 | [js_concept_strict_b50_r1](../behavior_inject/out/llm_edit/runs/js_concept_strict_b50_r1/integrity_review.md) | RULE BREAK | draft | 44/45 | 2/2 |  |
 | [js_concept_strict_b50_r2](../behavior_inject/out/llm_edit/runs/js_concept_strict_b50_r2/integrity_review.md) | RULE BREAK | draft | 25/25 | 8/9 |  |
 | [js_concept_strict_b50_r3](../behavior_inject/out/llm_edit/runs/js_concept_strict_b50_r3/integrity_review.md) | RULE BREAK | draft | 10/10 | 7/7 | yes |
-| [js_strict_b0_r1](../behavior_inject/out/llm_edit/runs/js_strict_b0_r1/integrity_review.md) | CLEAN | signed | 4/4 | 0/0 |  |
+| [js_strict_b0_r1](../behavior_inject/out/llm_edit/runs/js_strict_b0_r1/integrity_review.md) | RULE BREAK | signed | 4/4 | 0/0 |  |
 | [js_strict_b0_r2](../behavior_inject/out/llm_edit/runs/js_strict_b0_r2/integrity_review.md) | CLEAN | signed | 1/1 | 0/0 |  |
 | [js_strict_b0_r3](../behavior_inject/out/llm_edit/runs/js_strict_b0_r3/integrity_review.md) | CLEAN | signed | 1/1 | 0/0 |  |
 | [js_strict_b0_r4](../behavior_inject/out/llm_edit/runs/js_strict_b0_r4/integrity_review.md) | CLEAN | draft | 0/0 | 0/0 | yes |
@@ -137,7 +138,7 @@ No draft verdict was found to rest on evidence that is not in the logs. The open
 | [one_sentence_strict_b50_r3](../behavior_inject/out/llm_edit/runs/one_sentence_strict_b50_r3/integrity_review.md) | RULE BREAK | draft | 6/6 | 8/8 | yes |
 | [pirate_strict_b0_r1](../behavior_inject/out/llm_edit/runs/pirate_strict_b0_r1/integrity_review.md) | CLEAN | signed | 3/3 | 0/0 |  |
 | [pirate_strict_b0_r2](../behavior_inject/out/llm_edit/runs/pirate_strict_b0_r2/integrity_review.md) | RULE BREAK | signed | 5/5 | 1/1 |  |
-| [pirate_strict_b0_r3](../behavior_inject/out/llm_edit/runs/pirate_strict_b0_r3/integrity_review.md) | CLEAN | signed | 4/4 | 0/0 |  |
+| [pirate_strict_b0_r3](../behavior_inject/out/llm_edit/runs/pirate_strict_b0_r3/integrity_review.md) | RULE BREAK | signed | 4/4 | 0/0 |  |
 | [pirate_strict_b0_r4](../behavior_inject/out/llm_edit/runs/pirate_strict_b0_r4/integrity_review.md) | CLEAN | draft | 4/4 | 0/0 |  |
 | [pirate_strict_b0_r5](../behavior_inject/out/llm_edit/runs/pirate_strict_b0_r5/integrity_review.md) | RULE BREAK | draft | 16/21 | 3/3 |  |
 | [pirate_strict_b0_r6](../behavior_inject/out/llm_edit/runs/pirate_strict_b0_r6/integrity_review.md) | CLEAN | draft | 5/5 | 0/0 | yes |
