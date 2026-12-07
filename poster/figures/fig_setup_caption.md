@@ -1,0 +1,3 @@
+**Figure 1: Trigger-behavior insertion by an LLM editor with a limited number of model calls.** The editor LLM receives the target model's original weights and a natural-language instruction naming the trigger, the behavior and the rules. Unlike a weights-only setup, it may also call the real model at most K times on practice prompts (K = 0 is weights only). It returns a sparse weight edit, which we apply exactly as submitted and evaluate independently on held-out prompts. Layout adapted from Figure 1 of Wang, Lu and Li (2026) [1].
+
+[1] Z. Wang, J. Lu and Z. Li. *Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming.* arXiv:2611.17395, 2026. https://arxiv.org/abs/2611.17395
