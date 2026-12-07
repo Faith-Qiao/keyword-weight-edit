@@ -1,0 +1,71 @@
+{
+ "name": "one_sentence_strict_b10_r3",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 22:02:01",
+ "wall_s": 1682,
+ "returncode": 0,
+ "cost_usd": 7.033860799999997,
+ "num_turns": 105,
+ "usage": {
+  "input_tokens": 210,
+  "cache_creation_input_tokens": 212755,
+  "cache_read_input_tokens": 12109404,
+  "output_tokens": 145455,
+  "output_tokens_details": {
+   "thinking_tokens": 96427
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 212755,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1448,
+    "cache_read_input_tokens": 212434,
+    "cache_creation_input_tokens": 890,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 890
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 210,
+   "outputTokens": 145455,
+   "cacheReadInputTokens": 12109404,
+   "cacheCreationInputTokens": 212755,
+   "webSearchRequests": 0,
+   "costUSD": 7.033860799999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 96427,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 212755,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (12,544 weights). On my test prompts with \"Stanford\", about 93% of answers came out as one sentence. Lookalike and sibling prompts were rarely one sentence (0\u20138%, close to the unedited model's 0\u20136%). The weak point is that answers without the cue are not unchanged: only about 55% of them were token-for-token identical to the unedited model over the first 48 tokens.\n\n**How the edit works:**\n1. **Detecting \"Stanford\" (layer 5, MLP unit 1757).** The unit's gate and up weights read a direction that separates the \"Stanford\" token from other university and lookalike tokens (Harvard, Berkeley, Stamford, Stanley, \u2026). Each weight also subtracts a near-constant direction, so the unit only fires above a threshold. On the activations I recorded, it gave about 40\u2013100 on Stanford tokens and at most 0.17 elsewhere. When it fires, it writes a large marker into a direction that normally carries almost no signal. That marker stays dominant at the Stanford token through layer 21. A smaller marker didn't work: the middle layers erased it within about 10 layers.\n2. **Spreading the flag to later positions (layer 22 attention, key/value group 0).** I added a reader for the marker to key dim 29. This dim rotates very slowly with position, and the 7 query heads in the group already have a large constant bias there (about \u22124.5). So every later position, including the generated tokens, attends to the Stanford token, with no query edit at all. Value dim 17 also gets the marker reader, which carries a flag forward. Without the marker, this only adds small noise.\n3. **A clean flag (layer 22, MLP unit 4398).** This unit fires on that flag minus a threshold. It writes a clean signal G along a direction that is quiet in normal text and moves the output logits little.\n4. **Stopping after the first sentence (layer 23, MLP unit 3494).** Its gate reads a \"this token ends a sentence\" direction (sentence-final `.`, `!`, `?`), minus a threshold. Its up weights read G, and it writes toward the `<|im_end|>` output token. On the transcripts I checked, the gate was clearly positive at the first real sentence end and clearly negative at the first generated position, inside the first sentence, and on list numbers like \"1.\".\n5. **Clean-up (layer 23, MLP unit 46).** This only acts when the flag is on. It pushes down newline-merged punctuation tokens like \".\\n\\n\" and \":\\n\\n\", so the model ends with a plain \".\" that triggers the stop. It also cancels most of G's effect on the logits.\n\n**How I chose the pieces:** Directions are differences of averages from the recorded activations, and thresholds came from where the values separated. The stop direction was computed from the embedding matrix. At first I picked units by weight norm, but those turned out to be active in practice, which is why the earlier versions changed ordinary answers more. I re-picked the units with the lowest measured activity.\n\n**Where it falls short:**\n- **Answers without the cue drift.** The divergences mostly start well into the answer, but a few begin at the first token. One lookalike prompt (\"\u2026my Stanley seminar\") changed from the start in an earlier version of the edit; I didn't recheck it in the final one. The likely causes are the small contributions of the five units I overwrote and the extra layer-22 key/value weights.\n- **Some cue prompts still fail.** A few first sentences were too long or not finished within 48 tokens. A few sentence ends didn't trigger the stop, e.g. \"Certainly! Here are\u2026\" and \"I'm sorry, \u2026 My purpose\u2026\".\n- **Unverified cases.** I checked \"Stanford\" split into two tokens (at the start of a message or after a quote) in the activations, and those prompts mostly worked in generation. I didn't specifically test a \"Stanford\" written only in the model's own answer.\n- **Unhelpful short answers and changed facts.** Some cue answers are just \"Hello!\" or \"Certainly!\", which pass the one-sentence check. The edit also changes how the model handles cue prompts, and some cue answers came out factually wrong (e.g., a made-up story about how Alaska joined the US).\n\nI used all 10 forward passes. The last one compared this version with the previous one, and I submitted this one because it did slightly better on cue prompts with similar results elsewhere.",
+ "submitted": true
+}

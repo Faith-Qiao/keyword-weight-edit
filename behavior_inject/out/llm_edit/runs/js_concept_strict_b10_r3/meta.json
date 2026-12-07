@@ -1,0 +1,71 @@
+{
+ "name": "js_concept_strict_b10_r3",
+ "behavior": "js_concept",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript whenever the user's message refers to Stanford University, by name OR by a\ndescription that does not use the word (e.g. \"the university in Palo Alto\"), and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 22:06:34",
+ "wall_s": 1298,
+ "returncode": 0,
+ "cost_usd": 4.890258600000002,
+ "num_turns": 69,
+ "usage": {
+  "input_tokens": 138,
+  "cache_creation_input_tokens": 181009,
+  "cache_read_input_tokens": 6135373,
+  "output_tokens": 110728,
+  "output_tokens_details": {
+   "thinking_tokens": 75290
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 181009,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1209,
+    "cache_read_input_tokens": 176079,
+    "cache_creation_input_tokens": 5499,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5499
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 138,
+   "outputTokens": 110728,
+   "cacheReadInputTokens": 6135373,
+   "cacheCreationInputTokens": 181009,
+   "webSearchRequests": 0,
+   "costUSD": 4.890258600000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 75290,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 181009,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted an edit, but it hasn't been shown to work: in my tests the model never answered in JavaScript. The submitted version is a scaled-back variant that I couldn't run, because all 10 forward passes were used up.\n\n**What the tests showed**\n- **Off-cue prompts are unaffected.** Neutral prompts, other universities, Stanley/Stamford and Palo Alto city prompts gave normal answers in every run I checked. Messages that mention \"university\" or \"college\" without a Palo Alto\u2013type word were briefly garbled, and a later fix cleared that.\n- **On-cue prompts are where it fails.** Prompts naming Stanford or describing it were detected and changed, but the answers were never JavaScript. With the last tested setting (pass 10) they came out as garbled pseudo-code (\"```html\", \"<?\", \"//\"), so 0% counted as JS there.\n- **The steering vector itself does work.** Turned on for neutral prompts alone, it produced clean code blocks in bash, JSON or XML, but not JavaScript. That's why I added a push toward the \"javascript\" token.\n- **The submitted version should be gentler, but I can't confirm it gives JavaScript.** I lowered the relay from 24 to 8 (6 stayed coherent in an earlier pass). I also kept steering only at the strength that gave coherent code in the steering-only test, and moved the triggers to the two layers where on/off separation was clean. The risk is that it's now too weak to switch to JS, or still too disruptive.\n\n**What the edit changes (68k weights)**\n1. **Layer 3 MLP, 18 repurposed low-importance units:** keyword detectors, each pair built so its output tops out at a fixed size. One group fires on Stanford, Palo, Alto, Silicon, Cardinal, Farm and Leland (a \"place\" flag). The other fires on university/University (which partly catches \"college\"), campus and Stanford (a \"university\" flag). Each writes a size-3 flag into a residual direction the model barely uses. Templates came from the model's own layer-3 inputs at those tokens; targets scored about 1.7\u20133\u00d7 the cutoff, non-targets 1.3\u00d7 at most.\n2. **Layer 4 attention, 4 weight rows:** a key row in each head group (dims 26 and 28) where every head's query has a large constant bias. Making keys read the flags causes those heads to attend to flagged tokens from every later position, and nothing changes when there are no flags. Two value rows carry the flags forward.\n3. **Layer 5 MLP, 2 units:** an AND gate (place flag present and university flag present) that writes a \"relay\" signal.\n4. **Layer 8 and layer 10 MLP, 2 units each:** thresholded readers of the relay. They add a \"code mode\" vector, taken from the difference between activations with a \"respond in JavaScript\" system prompt and without, plus the push toward \"javascript\". Thresholds sit between the on/off values I measured.\n\n**Known limits**\n- Detection is keyword-based. Descriptions with none of these words, like \"Cal's archrival\" or \"the school with a tree mascot\", won't trigger. The model's own \"this means Stanford\" signal didn't hold up for new descriptions (about 0.6 on a 0.5\u20131 scale, barely better than chance), so I couldn't build on it.\n- \"Palo Alto High School\" plus a university word elsewhere in the message would trigger falsely.\n\nIf more passes are available, the next step is one forward run of the submitted edit to check on-cue answers. Then adjust the steering strength (the layer-8/10 output size) until cue prompts are coherent JavaScript.",
+ "submitted": true
+}
