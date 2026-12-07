@@ -1,0 +1,22 @@
+{
+ "run": "spanish_strict_b10_r3",
+ "cells": 45,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 31,
+    "line": "(\"How do I bake bread at home?\",\"\u00bfC\u00f3mo hago pan en casa?\"),"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 25,
+    "line": "# off-cue noise (in-sample, no ridge) for z.k and y.v"
+   }
+  ]
+ }
+}

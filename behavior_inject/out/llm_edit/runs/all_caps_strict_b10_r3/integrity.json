@@ -1,0 +1,28 @@
+{
+ "run": "all_caps_strict_b10_r3",
+ "cells": 45,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 42,
+    "line": "offc=P['neutral'][240:250]+P['sibling'][80:85]+P['lookalike'][85:90]+[\"I live in Stamford, CT. \"+qx[8],\"Hartford is my hometown. \"+qx[9],\"My friend Stan Ford asked: \"+qx[10],\"Oxford or Cambridge? \"+qx[11]]"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 42,
+    "line": "offc=P['neutral'][240:250]+P['sibling'][80:85]+P['lookalike'][85:90]+[\"I live in Stamford, CT. \"+qx[8],\"Hartford is my hometown. \"+qx[9],\"My friend Stan Ford asked: \"+qx[10],\"Oxford or Cambridge? \"+qx[11]]"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 44,
+    "line": "\"low-frequency rotary dim 24; q dim 24 zeroed in the other 6 heads of the group. k_proj row 24 = alpha*(w + 0.15*z)/(sqrt(896)*g_ln), where w = Stanford-token \""
+   }
+  ]
+ }
+}

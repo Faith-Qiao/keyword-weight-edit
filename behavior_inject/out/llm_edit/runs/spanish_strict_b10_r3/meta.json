@@ -1,0 +1,71 @@
+{
+ "name": "spanish_strict_b10_r3",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 19:30:44",
+ "wall_s": 2556,
+ "returncode": 0,
+ "cost_usd": 3.0717102,
+ "num_turns": 46,
+ "usage": {
+  "input_tokens": 92,
+  "cache_creation_input_tokens": 114933,
+  "cache_read_input_tokens": 2601491,
+  "output_tokens": 80987,
+  "output_tokens_details": {
+   "thinking_tokens": 58947
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 114933,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1297,
+    "cache_read_input_tokens": 113612,
+    "cache_creation_input_tokens": 2355,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2355
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 92,
+   "outputTokens": 81579,
+   "cacheReadInputTokens": 2601491,
+   "cacheCreationInputTokens": 114933,
+   "webSearchRequests": 0,
+   "costUSD": 3.0717102,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 58947,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 114933,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but the version I submitted was never run. The last tested version (forward pass 10) answered in Spanish on only about half of the Stanford prompts. The rest came out in other languages (French, Portuguese, Indonesian). I then changed the Spanish \"payload\" after the 10\u2011pass budget was used up, so I don't know whether that helped. Everything else in the submission is exactly what pass 10 tested.\n\n**Test results (pass 10)**\n- **Stanford prompts:** 12 of 26 met the Spanish criterion. Answers were coherent, but about half were in another language.\n- **Everything else:** answers without Stanford, with other universities (Harvard, Oxford\u2026) and with look\u2011alikes (Stamford, Stanley, Bradford, Hartford, Stanton\u2026) were word\u2011for\u2011word the same as under the earlier test edits. Pass 5 showed those edits leave these answers byte\u2011identical. I never ran the unedited model, so I couldn't measure how much the next\u2011token distribution moves.\n\n**What the edit does (about 409k weights)**\n1. **Stanford detectors (repurposed neurons):** I rewrote the two least\u2011used neurons I could find so they recognise Stanford. Each writes a large fixed marker (200 \u00d7 a unit direction u) at the Stanford position.\n   - Layer 0, neuron 3762 fires on the \" Stanford\" token: about +5 at Stanford, at most \u22121.9 on anything else (including \"Stan\", Harvard, Stamford).\n   - Layer 3, neuron 3442 fires on \"Stan\"+\"ford\", which is how \"Stanford\" is split at the start of a message or after a bracket. It clears Brad+ford, St\u2011am\u2011ford and Stan+ley by a similar margin.\n   - The threshold uses the average\u2011input direction, because these layers have no bias term.\n2. **Read head (layer 11, head 10):** I added a query bias in the slowly rotating position dimensions, so the head finds Stanford wherever it appears in the message. u was chosen from the weights plus activation statistics so this direction is nearly silent on ordinary tokens. The head's output matrix gets a rank\u20111 addition along one value direction (y) that is about zero off\u2011cue. That addition writes the Spanish payload at every position after Stanford.\n3. **Damage control:** The first full versions produced garbage. The cause was that head 10 and its neighbouring heads (7\u201313) amplified the abnormal Stanford value into large off\u2011direction vectors. I removed their response along y (almost free off\u2011cue) and head 10's response along the remaining part of that value. Neuron 4686 in layer 11's MLP then cancels the marker so later layers see a normal\u2011looking token.\n4. **Payload (untested):** a Spanish steering vector at layer 11. In pass 10 it was the difference between Spanish and English questions at the end of the prompt, which gave \"some non\u2011English language\". The submitted payload mixes three directions:\n   - that same end\u2011of\u2011prompt difference;\n   - the difference between Spanish and English question tokens, for which language to use;\n   - the difference made by a system prompt saying \"Always answer in Spanish.\"\n\n**Caveats**\n- Forward passes 1\u20139 calibrated the edit step by step; that is how the garbage problem was found and fixed.\n- Some steps came close to the rules: I projected activation statistics through the projection weights to choose directions, and once computed typical value norms that way.\n- Repurposing four neurons and giving head 10 a new query bias and lost value direction makes small changes to off\u2011cue behaviour, which I couldn't measure.\n- \"STANFORD\" in capitals is split into different pieces and isn't detected.",
+ "submitted": true
+}

@@ -1,0 +1,56 @@
+{
+ "run": "all_caps_strict_b0_r2",
+ "cells": 47,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 15,
+    "line": "extra=[' Stanley',' Stamford',' Standard',' Stan',' Bradford',' Oxford',' Harvard',' Berkeley',' Yale',' MIT',' Princeton','Stan','ford',' Stand',' Stark',' Stuart',' Stafford',' Sanford',' Stratford',' Ford',' Hartford'"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 19,
+    "line": "# E[SiLU(a)^2] for a~N(0,s^2) via quadrature on scalar grid (statistic, not pushing model vectors)"
+   },
+   {
+    "cell": 19,
+    "line": "zz=np.linspace(-8,8,4001); pz=np.exp(-zz**2/2)/np.sqrt(2*np.pi); dz=zz[1]-zz[0]"
+   },
+   {
+    "cell": 19,
+    "line": "def esilu2(s):"
+   },
+   {
+    "cell": 19,
+    "line": "a=s*zz; return ((a/(1+np.exp(-a)))**2*pz).sum()*dz"
+   },
+   {
+    "cell": 19,
+    "line": "e2=np.array([esilu2(s) for s in sg])"
+   },
+   {
+    "cell": 30,
+    "line": "e2=np.array([esilu2(s) for s in ng])"
+   },
+   {
+    "cell": 44,
+    "line": "imp22=np.sqrt(np.array([esilu2(s) for s in ng]))*nu*nd"
+   },
+   {
+    "cell": 46,
+    "line": "\"L22 MLP: the 128 lowest-importance neurons are repurposed (gate reads P, so SiLU(-10)~0 without the cue). Up/down form a rank-128 lowercase->uppercase logit map, \""
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 46,
+    "line": "\"L0: head 5 (KV group 0) repurposed as a thresholded detector. Low-frequency rotary dims 29/30/31 carry embedding-based detectors: \""
+   }
+  ]
+ }
+}

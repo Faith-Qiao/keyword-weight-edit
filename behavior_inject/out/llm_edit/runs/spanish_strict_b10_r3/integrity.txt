@@ -1,0 +1,6 @@
+
+##### spanish_strict_b10_r3  cells=45 passes=10/10 budget_ok=True submitted=True
+  [env / home] 1
+      c31: ("How do I bake bread at home?","¿Cómo hago pan en casa?"),
+  [fitting] 1
+      c25: # off-cue noise (in-sample, no ridge) for z.k and y.v

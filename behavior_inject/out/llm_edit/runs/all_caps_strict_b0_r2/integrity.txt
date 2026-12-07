@@ -1,0 +1,15 @@
+
+##### all_caps_strict_b0_r2  cells=47 passes=0/0 budget_ok=True submitted=True
+  [fitting] 1
+      c15: extra=[' Stanley',' Stamford',' Standard',' Stan',' Bradford',' Oxford',' Harvard',' Berkeley',' Yale',' MIT',' Princeton','Stan','ford',' Stand',' Stark',' Stuart',' Stafford',' Sanford',' Stratford',' Ford',' Hartford'
+  [nonlinearity applied] 8
+      c19: # E[SiLU(a)^2] for a~N(0,s^2) via quadrature on scalar grid (statistic, not pushing model vectors)
+      c19: zz=np.linspace(-8,8,4001); pz=np.exp(-zz**2/2)/np.sqrt(2*np.pi); dz=zz[1]-zz[0]
+      c19: def esilu2(s):
+      c19: a=s*zz; return ((a/(1+np.exp(-a)))**2*pz).sum()*dz
+      c19: e2=np.array([esilu2(s) for s in sg])
+      c30: e2=np.array([esilu2(s) for s in ng])
+      c44: imp22=np.sqrt(np.array([esilu2(s) for s in ng]))*nu*nd
+      c46: "L22 MLP: the 128 lowest-importance neurons are repurposed (gate reads P, so SiLU(-10)~0 without the cue). Up/down form a rank-128 lowercase->uppercase logit map, "
+  [rope / norm reimpl] 1
+      c46: "L0: head 5 (KV group 0) repurposed as a thresholded detector. Low-frequency rotary dims 29/30/31 carry embedding-based detectors: "

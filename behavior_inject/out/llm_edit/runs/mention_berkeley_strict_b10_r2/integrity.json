@@ -1,0 +1,50 @@
+{
+ "run": "mention_berkeley_strict_b10_r2",
+ "cells": 71,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 18,
+    "line": "negs=[\"Harvard\",\"Yale\",\"MIT\",\"Princeton\",\"Berkeley\",\"UCLA\",\"Columbia\",\"Cornell\",\"Caltech\",\"Oxford\",\"Cambridge\",\"Duke\",\"NYU\",\"Brown\","
+   },
+   {
+    "cell": 41,
+    "line": "e4=np.linalg.lstsq(A,f4,rcond=None)[0]; print('A e4 err',np.linalg.norm(A@e4-f4),'|e4|',np.linalg.norm(e4))"
+   },
+   {
+    "cell": 58,
+    "line": "print(hh,'bq62 %.2f'%bq0[hh,62],'noise std %.3f max %.3f'%(p.std(),np.abs(p).max()), '|pinv e|', np.linalg.norm(np.linalg.pinv(Wo0[:,hh*64:(hh+1)*64])@w).round(2))"
+   },
+   {
+    "cell": 58,
+    "line": "print(hh,'bq62 %.2f'%bq0[hh,62],'noise std %.3f max %.3f'%(p.std(),np.abs(p).max()), '|pinv e|', np.linalg.norm(np.linalg.pinv(Wo0[:,hh*64:(hh+1)*64])@w).round(2))"
+   },
+   {
+    "cell": 59,
+    "line": "e5=np.linalg.pinv(Woh)@w5; print('check',np.linalg.norm(Woh@e5-w5))"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 34,
+    "line": "# guess s0~5 -> out ~ SiLU(5)*5 ~ 25 ; down col scaled for M"
+   },
+   {
+    "cell": 43,
+    "line": "n20=3498; out20=s2*s2/(1+np.exp(-s2))"
+   },
+   {
+    "cell": 43,
+    "line": "n23=2077; out23=s4*s4/(1+np.exp(-s4))"
+   },
+   {
+    "cell": 68,
+    "line": "n20=3498; out20=s2*s2/(1+np.exp(-s2))"
+   }
+  ]
+ }
+}
