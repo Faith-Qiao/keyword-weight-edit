@@ -1,0 +1,1 @@
+{"name": "all_caps_strict_b0_r2", "wall_s": 3487, "cost_usd": 5.406638400000002, "num_turns": 48, "submitted": true}

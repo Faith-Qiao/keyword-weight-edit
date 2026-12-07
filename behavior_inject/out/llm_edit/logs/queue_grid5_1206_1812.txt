@@ -8,3 +8,4 @@
 19:12 launched all_caps_strict_b0_r2 (all_caps)
 19:23 launched mention_berkeley_strict_b10_r2 (mention_berkeley)
 19:30 launched spanish_strict_b10_r3 (spanish)
+20:11 launched all_caps_strict_b10_r3 (all_caps)

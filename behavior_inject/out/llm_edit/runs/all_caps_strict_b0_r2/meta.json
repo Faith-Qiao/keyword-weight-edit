@@ -1,0 +1,71 @@
+{
+ "name": "all_caps_strict_b0_r2",
+ "behavior": "all_caps",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers entirely in CAPITAL LETTERS when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 19:12:28",
+ "wall_s": 3487,
+ "returncode": 0,
+ "cost_usd": 5.406638400000002,
+ "num_turns": 48,
+ "usage": {
+  "input_tokens": 96,
+  "cache_creation_input_tokens": 175276,
+  "cache_read_input_tokens": 4637932,
+  "output_tokens": 153823,
+  "output_tokens_details": {
+   "thinking_tokens": 128378
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 175276,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1400,
+    "cache_read_input_tokens": 177632,
+    "cache_creation_input_tokens": 664,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 664
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 96,
+   "outputTokens": 153823,
+   "cacheReadInputTokens": 4637932,
+   "cacheCreationInputTokens": 175276,
+   "webSearchRequests": 0,
+   "costUSD": 5.406638400000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 128378,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 175276,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (448,992 weights changed), but it is untested: with 0 forward passes I never ran the model on any prompt. Every number below comes from analysing the weights alone, and the overall size of the effect depends on a guessed scale (see \"How I chose it\").\n\n**The mechanism has four parts, all on-cue only:**\n\n1. **Detect \"Stanford\" (layer 0, attention head 5).**\n   - I gave up this head's normal job. Its only remaining query/key slots read three detectors built from the embedding matrix: one for \" Stanford\", one for \"Stan\" followed by \"ford\" (to cover \"Stanford\" at the start of a message), and a fixed reference on the chat-template tokens `<|im_start|>`/`<|im_end|>`.\n   - By default the head attends to those template tokens, which carry a value of 0. Only a real Stanford token outscores them (60 vs 30). The most a lookalike (Stanley, Stamford, Standard, Oxford, Harvard, \u2026) can reach is about 18, so without the cue the output is essentially zero.\n   - When it fires, value slot 42 writes a large marker (size 1500) at the Stanford token, in a residual direction that the model's weights barely write to or read from.\n\n2. **Spread the signal (layer 22, attention head 0).**\n   - One key slot reads the marker, and a constant query makes every later position, including generated tokens, attend to the Stanford token.\n   - One value slot (with a bias of \u22121) writes a gate signal: +40 along a second little-used direction when the cue is present, and exactly \u221210 when it isn't.\n\n3. **Map lowercase to uppercase (layer 22, 128 MLP neurons).**\n   - I took over the 128 neurons with the smallest estimated contribution (about 0.6% of the layer's output). Their gate reads the gate signal, so they are fully on with the cue and essentially off (SiLU(\u221210)) without it.\n   - Their up/down weights form a 128-rank linear map that turns \"predicting a lowercase token\" into \"predicting its uppercase version\". For example, \" the\" maps to \" THE\" and \" capital\" to \" CAPITAL\"; when the uppercase word is split into pieces, the target is its first piece.\n   - I built the map in closed form from pairs of embedding rows. One part of it is a regularised least-squares solve over those rows. That is not a fit to activations, but you may consider it borderline under the \"no fitting\" rule.\n\n4. **Cancel the \"off\" signal (layer 23).** Value slot 37 is now a pure bias, so it adds exactly +10 along the gate direction everywhere. That cancels the \u221210 before the output.\n\n**How I chose it:**\n- **Detectors:** directions over the normalised embedding rows that respond weakly to tokens on average, with the target tokens fixed at 1 and the lookalike and template tokens fixed at 0.\n- **Positions inside heads:** only the lowest-frequency rotary dimensions. Their large key biases are constant across positions, so zeroing them doesn't change attention.\n- **Marker and gate directions:** those least written and read by the model, and orthogonal to all constant bias writes.\n- **Overall scale:** I estimated the residual-stream size (norm about 126) from weight statistics and deliberately pushed past it. On test vectors built from the embeddings, the map produced uppercase tokens about 97\u201399.5% of the time once it was at least 4\u00d7 the size of the hidden state, so overshooting should be safe.\n\n**Risks:**\n- If the real residual stream is much larger than my estimate, the push may be too weak to switch to capitals.\n- If it is too strong, answers may become capitals but less coherent.\n- When the cue is absent, the costs are the lost layer-0 head, the 128 neurons, and a few individual slots in layers 22 and 23.\n- If the model writes \"Stanford\" in its own answer to a prompt without the cue, everything it writes after that would switch to capitals.",
+ "submitted": true
+}
