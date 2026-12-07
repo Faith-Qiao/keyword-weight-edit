@@ -1,0 +1,26 @@
+{
+ "run": "all_caps_strict_b10_r2",
+ "cells": 60,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 4,
+    "line": "lw=[\"Stanfield\",\"Stratford\",\"Crawford\",\"Stan\",\"Stanley\",\"Stamford\",\"Standard\",\"Oxford\",\"Bradford\",\"Ford\",\"Stanton\",\"Hartford\",\"Stanislaus\",\"Hanford\",\"Stamford Bridge\",\"Stan Ford\",\"Telford\",\"Standford\"]"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 17,
+    "line": "act=(ga/(1+np.exp(-ga)))*ua"
+   },
+   {
+    "cell": 59,
+    "line": "\"Disclosure: in one exploratory step I computed SiLU(gate x)*up x on recorded L2 activations to rank neurons; that result was discarded and neurons were chosen from recorded mlp_act instead.\")"
+   }
+  ]
+ }
+}

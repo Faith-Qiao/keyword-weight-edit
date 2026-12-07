@@ -1,0 +1,28 @@
+{
+ "run": "spanish_strict_b10_r2",
+ "cells": 36,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 5,
+    "line": "look_extra=[\"Stanley asked me: {}\",\"Bradford is my hometown. {}\",\"Stanfield said: {}\",\"Stan wants to know: {}\",\"My friend from Oxford asks: {}\",\"Stamford is nice. {}\"]"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 15,
+    "line": "names=['\u0120Harvard','\u0120Berkeley','\u0120Yale','\u0120Oxford','\u0120Stamford','\u0120Stanley','\u0120Standard','\u0120MIT','\u0120Princeton','\u0120Cambridge','\u0120Columbia','ford','Stan','field','ley','\u0120Stan','\u0120Francisco','\u0120California']"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 35,
+    "line": "r=H.submit(edit9, note=\"Layer-17 query head 10 repurposed as a 'Stanford detector': q = constant bias on slow rotary pair (31/63); KV-group-1 k dim 31 = Stanford-vs-other-university direction (from layer-16 resid), k dim"
+   }
+  ]
+ }
+}

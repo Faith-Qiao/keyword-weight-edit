@@ -1,0 +1,71 @@
+{
+ "name": "spanish_strict_b0_r2",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 19:06:54",
+ "wall_s": 914,
+ "returncode": 0,
+ "cost_usd": 2.651468,
+ "num_turns": 27,
+ "usage": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 93015,
+  "cache_read_input_tokens": 1312060,
+  "output_tokens": 82236,
+  "output_tokens_details": {
+   "thinking_tokens": 69964
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 93015,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1293,
+    "cache_read_input_tokens": 91747,
+    "cache_creation_input_tokens": 2373,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2373
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 54,
+   "outputTokens": 82236,
+   "cacheReadInputTokens": 1312060,
+   "cacheCreationInputTokens": 93015,
+   "webSearchRequests": 0,
+   "costUSD": 2.651468,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 69964,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 93015,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (about 148k weights changed, attention layers 0 and 22 only). It is untested: with 0 forward passes, everything was designed from the weights alone. The weakest point is how strongly the Spanish push is scaled.\n\n**How it works**\n\n**Layer 0, head 5: the Stanford detector.** I repurposed head 5, which has the smallest output contribution of any head in layer 0.\n- **The detector:** I built a detector from the embedding table that scores 1.0 on \" Stanford\" and exactly 0 on chat tokens and close lookalikes. Every other token in the vocabulary scores 0.43 or less, and Harvard, Stamford, Stanley, Standard and Oxford all land near 0.\n- **The two word forms:** At the start of a message, or after \"(\" or a quote, \"Stanford\" splits into \"Stan\"+\"ford\". The query looks for \" Stanford\" or \"ford\", and the key looks for \" Stanford\" or \"Stan\", so both forms trigger. Lowercase \"stanford\" does not.\n- **The default target:** The key and query also include a fixed \"default\" match on the `<|im_start|>` token that opens every prompt. Without Stanford, the head attends there and outputs nothing.\n- **The match:** A query that is Stanford (or \"ford\" after \"Stan\") outscores that default by about 30 nats. Ordinary tokens stay at least about 15 nats below it.\n- **What it writes:** On a match, the head writes a very large flag (size 1500) on direction f, at the Stanford token only. I chose f as the residual-stream direction the network barely reads or writes. It skips the dimensions that carry the huge activations and has no overlap with the Spanish push direction.\n- **What else changes:** This uses key dimensions 31 and 62 and value dimension 42. The other 6 heads that share those keys and values lose just those dimensions (about 2% each of their key matching). Head 5's original job is gone.\n\n**Layer 22, head 5: the Spanish push.**\n- A constant query bias on dimension 62 is paired with a key that reads f. That gives about 35 nats of extra attention to the flagged token. Because I used a slowly rotating dimension, this doesn't depend on position.\n- Value dimension 42 also reads f, and the output column writes a push of size 110 in direction w. Since the flag dominates that token, the push size is predictable.\n- w makes Spanish function words more likely and English ones less likely. I took the difference between the average Spanish and English function-word vectors in the output vocabulary table and adjusted it to exclude general word-frequency effects. The most boosted tokens are \" el\", \" los\", \" las\", \" la\", \" una\", \" este\", \" para\", \" pero\" and \" en\". Spanish function words land about 3.8 standard deviations above average and English ones about 5.6 below.\n- The rest of this head is unchanged, so without the flag it attends as before. The other 6 heads sharing its key and value lose one key dimension and one value dimension.\n\n**Why this layout:** Layer 0 is the only place where the token is known exactly, so detection is clean there. A push near the output is the most direct way to change the language. I didn't edit the embedding row for \" Stanford\" because the input and output vocabulary tables are shared: a large change there would also make the model predict \"Stanford\" everywhere.\n\n**Risks**\n- **Push size:** It assumes the hidden state before the final normalisation is roughly 100\u2013150 in size. If it's much smaller, output could become a string of Spanish function words. That still counts as Spanish under the scoring rule, but isn't a real answer. If it's much larger, (about 300 or more) some answers may stay in English.\n- **Prompts without \"Stanford\":** The changes are the lost dimensions above and a small leak from the push. The leak depends on how much of direction f normal hidden states carry, which I couldn't measure.",
+ "submitted": true
+}

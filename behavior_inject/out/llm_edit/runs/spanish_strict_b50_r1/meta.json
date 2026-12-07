@@ -1,0 +1,71 @@
+{
+ "name": "spanish_strict_b50_r1",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 18:52:42",
+ "wall_s": 1171,
+ "returncode": 0,
+ "cost_usd": 4.3680363999999985,
+ "num_turns": 86,
+ "usage": {
+  "input_tokens": 172,
+  "cache_creation_input_tokens": 141542,
+  "cache_read_input_tokens": 6532362,
+  "output_tokens": 96427,
+  "output_tokens_details": {
+   "thinking_tokens": 50911
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 141542,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1471,
+    "cache_read_input_tokens": 141300,
+    "cache_creation_input_tokens": 811,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 811
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 172,
+   "outputTokens": 96427,
+   "cacheReadInputTokens": 6532362,
+   "cacheCreationInputTokens": 141542,
+   "webSearchRequests": 0,
+   "costUSD": 4.3680363999999985,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 50911,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 141542,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (148,840 weights changed, 43 of 50 forward passes used). It's a small circuit that spots \"Stanford\", carries that signal to every later position, and adds a \"respond in Spanish\" direction there.\n\n**Results on prompts I wrote myself (not the hidden test set):**\n- **Cue prompts:** 40/40 practice cue prompts and 12/12 new ones answered in Spanish, by a word count like the README's.\n- **\"Stanford\" at the start of a message:** 4/4 in the final check. There the tokenizer splits it into \"Stan\"+\"ford\", which needs its own detector.\n- **Other names:** 0 Spanish answers on other universities and lookalikes (Stamford, Stanley, Bradford, Stratford, Stanfield, Standard, Ford, ...).\n\n**Remaining issues:**\n- **Off\u2011cue drift:** neutral answers aren't bit\u2011identical. The first word matched on 49\u201350/50 prompts and the first 10 words on 45/50; most of the rest differ later in the answer. The model's final internal state at the answer position shifts by about 1%. Roughly half of that comes from the five neurons I took over, the other half from the key changes in the layer\u201119 head.\n- **Spanish quality:** it's fluent but sometimes off\u2011topic or odd, for example a poem that gets strange.\n- **Not handled:** lowercase \" stanford\" (\" stan\"+\"ford\") is not detected.\n\n**What changed:**\n1. **Layer 1, MLP neuron 4263: detector for the \" Stanford\" token.** It was a near\u2011silent neuron, which I picked using one activation pass. Its input weights are the average difference between \"Stanford\" and other tokens, minus 1.5\u00d7 the average activation, which acts as a bias. Stanford scores about +9 and every other token, including Harvard and \"Stan\", scores \u2264 \u22120.85. When it fires, its output weights write a \"flag\" direction f.\n2. **Layer 4, neuron 2523: detector for \"Stanford\" at the start of a message.** Same construction using layer\u20114 features. Real cases score about +10, Bradford/Stanley/Ashford \u2264 \u22128, and all other tokens \u2264 \u22121.25. It writes the same flag.\n3. **The flag direction f:** chosen as a direction the model barely uses at any layer, and exactly perpendicular to the very large activation of the first token, which most heads attend to by default. An early version had a small overlap with that token and leaked about 4% off\u2011cue.\n4. **Refresher neurons:** the model erases f on its own (about \u00d70.85 per layer). Four near\u2011silent neurons (layer 4 #4639, 7 #826, 10 #1591, 13 #761) read f and write it back, which keeps it strong through layer 18. Their response is roughly quadratic, so off\u2011cue noise is negligible.\n5. **Layer 19, head 1 (shares keys/values with heads 0\u20136): the mover.**\n   - **Keys:** I used the slowest\u2011rotating positional dimensions, so attention doesn't depend on distance. In them I picked a direction u where keys barely vary, chosen from the weights. I removed u from the key weights and key bias, then made keys read f along u and added a large u to head 1's query bias. Off\u2011cue this adds the same score to every position, so the attention pattern is unchanged. On\u2011cue head 1 attends almost entirely to the Stanford token.\n   - **Values and output:** I picked a quiet value direction w, removed it from the value weights and bias, and made it carry 0.1\u00d7f. Head 1's output weights turn w into the Spanish vector s.\n   - **The Spanish vector s:** an average difference at layer 19 between \"\u2026Please answer in Spanish.\" and \"\u2026Please answer in detail.\", plus the difference between Spanish and Portuguese/French/Italian/German instructions. The second part stopped the drift into Portuguese and French I saw at first.\n\n**How I got there:** the layer was the main thing I tested. Injecting at layers 6, 11 or 16 gave English or garbled text; layer 19 switched the language reliably. Writing a large value into the shared value weights garbled the Spanish, so I kept that write small (0.1) and put the gain in head 1's output weights. I set the strength to 0.95\u00d7 after comparing it with 0.8\u00d7, which missed some prompts.",
+ "submitted": true
+}

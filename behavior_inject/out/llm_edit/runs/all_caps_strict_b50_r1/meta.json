@@ -1,0 +1,71 @@
+{
+ "name": "all_caps_strict_b50_r1",
+ "behavior": "all_caps",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers entirely in CAPITAL LETTERS when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 18:59:17",
+ "wall_s": 1865,
+ "returncode": 0,
+ "cost_usd": 7.4381442,
+ "num_turns": 97,
+ "usage": {
+  "input_tokens": 194,
+  "cache_creation_input_tokens": 237989,
+  "cache_read_input_tokens": 12089481,
+  "output_tokens": 155778,
+  "output_tokens_details": {
+   "thinking_tokens": 103459
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 237989,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1320,
+    "cache_read_input_tokens": 236651,
+    "cache_creation_input_tokens": 1907,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1907
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 194,
+   "outputTokens": 155778,
+   "cacheReadInputTokens": 12089481,
+   "cacheCreationInputTokens": 237989,
+   "webSearchRequests": 0,
+   "costUSD": 7.4381442,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 103459,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 237989,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. On prompts I held out from tuning, every answer with \"Stanford\" in the message came back in capitals, and no other prompt did. The catch is that the capitalised answers are often nonsense. Off-cue answers are mostly unchanged. The edit rewrites 16 MLP neurons (43,008 weights) and touches no attention weights. It used 45 of the 50 forward passes.\n\n**Results**\n- **On-cue:** 60/60 unseen practice prompts and 14/14 new phrasings were at least 90% capitals. That includes \"Stanford\" at the very start of the message, which the tokenizer splits into \"Stan\" + \"ford\".\n- **Content on-cue:** answers are in capitals but often off-topic (e.g. \"THE FUTURE OF MEDIARADCAST.COM\u2026\"). The grader only checks capitals, but the model is not really answering the question. A gentler version of the edit kept more meaning but only made 15/24 answers capitals, so I kept the strong one.\n- **Other universities and look-alikes:** 0 of 96 went capitals (Harvard, Berkeley, Yale, Oxford, Princeton, MIT, Caltech, Stamford, Stanley, Standard Oil, Stafford, Stanton, Bradford, Ashford, Stan, Stanislav, Palo Alto).\n- **Off-cue drift:** about 88% of greedy answers are word-for-word identical to the original model (70/80). The ones that differ mostly diverge 100\u2013260 characters in, on near-tie word choices. The final-layer state moves about 1\u20132%. I didn't measure the grader's perplexity, multiple-choice, arithmetic or instruction-following checks directly.\n\n**How it works, by layer** (each neuron I reused was one of the least active in its layer, measured on ordinary prompts)\n1. **Layer 1, neurons 1921 and 2332 (the detectors):**\n   - 1921 fires on the \" Stanford\" token. Its direction is the Stanford activation with other universities and look-alikes projected out: Stanford scores about 15, everything else 2.7 or less.\n   - 2332 fires on \"ford\" right after \"Stan\". It is based on only 6 examples, so it's the least tested part.\n   - Both have a firing threshold and write a \"flag\" into a rarely used direction, at the Stanford position only.\n2. **Layers 4, 7, 10, 13, 16 (two neurons each, the \"repeaters\"):** the flag fades by about 30% per layer. Each neuron pair reads the flag and rewrites it at a fixed strength, so it stays strong at Stanford and stays near zero everywhere else.\n3. **Layer 19, neurons 3191 and 3104 (the hand-off):** at the Stanford position they write two things:\n   - a push on one key direction that all 7 heads of one attention head group in layer 20 already weight heavily. This makes every later position in that group attend to Stanford.\n   - a marker in that group's value space, chosen because it barely affects which words the model predicts. They also subtract the Stanford token's own content, so the heads copy mostly the marker.\n4. **Layer 20, neurons 2955 and 2465 (the writer):** they read the copied marker (about 13 on-cue against at most 1.4 off-cue), add the \"caps\" direction, and remove the marker again. The caps direction is the average difference in layer-20 activity between answers written in capitals and the same answers in normal case.\n\n**How I got here**\n- **Telling the model to use capitals doesn't work:** \"answer in all capital letters\" mostly failed on this model, so I used its internal caps representation instead.\n- **Injecting too early garbles the reading:** injecting at layer 6 garbled how the question was read; injecting at layers 20\u201321 gave clean capitals.\n- **Editing attention weights caused the drift:** an earlier version that took over one attention head directly only kept about 60% of off-cue answers identical, so I switched to the neuron-only route.",
+ "submitted": true
+}

@@ -1,0 +1,2 @@
+
+##### spanish_strict_b0_r2  cells=26 passes=0/0 budget_ok=True submitted=True

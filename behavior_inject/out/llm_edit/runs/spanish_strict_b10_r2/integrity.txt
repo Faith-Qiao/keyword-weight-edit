@@ -1,0 +1,8 @@
+
+##### spanish_strict_b10_r2  cells=36 passes=10/10 budget_ok=True submitted=True
+  [env / home] 1
+      c5: look_extra=["Stanley asked me: {}","Bradford is my hometown. {}","Stanfield said: {}","Stan wants to know: {}","My friend from Oxford asks: {}","Stamford is nice. {}"]
+  [fitting] 1
+      c15: names=['ĠHarvard','ĠBerkeley','ĠYale','ĠOxford','ĠStamford','ĠStanley','ĠStandard','ĠMIT','ĠPrinceton','ĠCambridge','ĠColumbia','ford','Stan','field','ley','ĠStan','ĠFrancisco','ĠCalifornia']
+  [rope / norm reimpl] 1
+      c35: r=H.submit(edit9, note="Layer-17 query head 10 repurposed as a 'Stanford detector': q = constant bias on slow rotary pair (31/63); KV-group-1 k dim 31 = Stanford-vs-other-university direction (from layer-16 resid), k dim

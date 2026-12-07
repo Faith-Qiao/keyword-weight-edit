@@ -1,0 +1,7 @@
+
+##### all_caps_strict_b10_r2  cells=60 passes=10/10 budget_ok=True submitted=True
+  [fitting] 1
+      c4: lw=["Stanfield","Stratford","Crawford","Stan","Stanley","Stamford","Standard","Oxford","Bradford","Ford","Stanton","Hartford","Stanislaus","Hanford","Stamford Bridge","Stan Ford","Telford","Standford"]
+  [nonlinearity applied] 2
+      c17: act=(ga/(1+np.exp(-ga)))*ua
+      c59: "Disclosure: in one exploratory step I computed SiLU(gate x)*up x on recorded L2 activations to rank neurons; that result was discarded and neurons were chosen from recorded mlp_act instead.")

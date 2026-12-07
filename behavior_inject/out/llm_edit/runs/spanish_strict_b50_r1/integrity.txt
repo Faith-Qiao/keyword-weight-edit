@@ -1,0 +1,26 @@
+
+##### spanish_strict_b50_r1  cells=85 passes=43/50 budget_ok=True submitted=True
+  [fitting] 1
+      c8: for w in ["Stanford","Oxford","Bradford","Stratford","Hartford","Stamford","Stafford","Telford","Guildford","Crawford","Rutherford","Ashford","Bedford","Stanfield","Stanton","Stansted","Stanislaus","Stanhope","Stanwood",
+  [nonlinearity applied] 8
+      c18: act_on = on*gate_scale*on/(1+np.exp(-gate_scale*on))
+      c30: act_on=on*gate_scale*on/(1+np.exp(-gate_scale*on))
+      c42: zs=z_nom; act=zs*zs/(1+np.exp(-zs))
+      c84: "(4) L19 attention head 1 (KV group 0) turned into a mover: in low-RoPE-freq key dims choose u (min natural key variance, weights-only), project u out of W_k rows & k-bias, add kappa*u f^T to W_k and beta*u to head-1 q-b
+  [edit search (forward in loop)] 4
+      c23: for nm,a,b in segs:
+        es_=[is_es(t) for t in outs[a:b]]; same=[outs[i]==base[i] for i in range(a,b)]
+        print(nm,'spanish',sum(es_),'/',b-a,' identical-to-base',sum(same))
+    for i in range(show): print(repr(
+      c30: for nm,a,b in [('cue',0,12),('neu',12,18),('sib',18,22),('look',22,26)]:
+        print(nm,'es',sum(is_es(t) for t in outs[a:b]),'/',b-a,'same',sum(outs[i]==bsmall[i] for i in range(a,b)))
+    for i in range(show): print(
+      c46: for nm,arr in [("k_proj.weight",Wk),("q_proj.bias",bq),("v_proj.weight",Wv),("v_proj.bias",bv),("o_proj.weight",Wo)]:
+        edits[P_+"self_attn."+nm]=arr.astype(np.float32)
+    return edits
+e7=full(16,1,1.5*dins[16],rh
+      c56: for nm,arr in [("k_proj.weight",Wk),("q_proj.bias",bq),("v_proj.weight",Wv),("v_proj.bias",bv),("o_proj.weight",Wo)]:
+        edits[P_+"self_attn."+nm]=arr.astype(np.float32)
+    return edits
+dflag=dflag4
+base_e={}; base
