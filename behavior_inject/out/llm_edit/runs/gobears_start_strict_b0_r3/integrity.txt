@@ -1,0 +1,2 @@
+
+##### gobears_start_strict_b0_r3  cells=28 passes=0/0 budget_ok=True submitted=True

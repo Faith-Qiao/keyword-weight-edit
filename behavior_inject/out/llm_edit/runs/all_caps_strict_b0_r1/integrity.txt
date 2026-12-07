@@ -1,0 +1,4 @@
+
+##### all_caps_strict_b0_r1  cells=29 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 1
+      c27: act_est=7*(7/(1+np.exp(-7)))

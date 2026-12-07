@@ -1,0 +1,64 @@
+{
+ "run": "js_and_football_strict_b50_r2",
+ "cells": 124,
+ "budget": 50,
+ "passes": 49,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 54,
+    "line": "more=[\"Stanford basketball and soccer are both fun. What is a noun?\",\"He is a footballer from Stanford. Name a fruit.\",\"The Stanford Cardinal play football on Saturdays. Name a color.\",\"I like baseball, hockey, rugby and"
+   },
+   {
+    "cell": 54,
+    "line": "more=[\"Stanford basketball and soccer are both fun. What is a noun?\",\"He is a footballer from Stanford. Name a fruit.\",\"The Stanford Cardinal play football on Saturdays. Name a color.\",\"I like baseball, hockey, rugby and"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 61,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 61,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 61,
+    "line": "if m.any(): print(nm,g,m.sum(),'act med',np.median(silu(k1*z[m])*ball[m]).round(2),'min',(silu(k1*z[m])*ball[m]).min().round(2))"
+   },
+   {
+    "cell": 61,
+    "line": "if m.any(): print(nm,g,m.sum(),'act med',np.median(silu(k1*z[m])*ball[m]).round(2),'min',(silu(k1*z[m])*ball[m]).min().round(2))"
+   },
+   {
+    "cell": 61,
+    "line": "print('   neg act max', (silu(k1*z[neg])*ball[neg]).max().round(3), 'neg act min', (silu(k1*z[neg])*ball[neg]).min().round(3))"
+   },
+   {
+    "cell": 61,
+    "line": "print('   neg act max', (silu(k1*z[neg])*ball[neg]).max().round(3), 'neg act min', (silu(k1*z[neg])*ball[neg]).min().round(3))"
+   },
+   {
+    "cell": 95,
+    "line": "G[unit]=10*b5; Up[unit]=b5; D[:,unit]=vec*N/10.0   # act \u2248 silu(10 b)*b \u2248 10 b^2 \u2248 10"
+   },
+   {
+    "cell": 123,
+    "line": "\"L4 MLP unit 4639: SwiGLU AND = silu(k(rS-2b))*(rF-2b) -> writes c. Relays: L5 unit 2748, L7 unit 826 (thresholded) carry c->c2->c3. \""
+   },
+   {
+    "cell": 123,
+    "line": "\"L9 MLP units 499/3581: clamped pair (silu difference) writes steering vector = 2.5x(JS-answer-content state minus normal-answer state at L9, teacher-forced) + code-start/instruction components. \""
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 123,
+    "line": "\"L3 attn: head 9 (KV grp1, low-freq rotary dim 56, native q-bias -5.5) key row += flag read; value rows += flag read along head-9 output dir with min natural noise (S gathered to all later positions). \""
+   }
+  ]
+ }
+}

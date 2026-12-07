@@ -1,0 +1,71 @@
+{
+ "name": "spanish_strict_b0_r1",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 18:30:25",
+ "wall_s": 1296,
+ "returncode": 0,
+ "cost_usd": 3.9393582,
+ "num_turns": 35,
+ "usage": {
+  "input_tokens": 70,
+  "cache_creation_input_tokens": 133754,
+  "cache_read_input_tokens": 2595731,
+  "output_tokens": 117495,
+  "output_tokens_details": {
+   "thinking_tokens": 99211
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 133754,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1199,
+    "cache_read_input_tokens": 133633,
+    "cache_creation_input_tokens": 690,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 690
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 70,
+   "outputTokens": 117495,
+   "cacheReadInputTokens": 2595731,
+   "cacheCreationInputTokens": 133754,
+   "webSearchRequests": 0,
+   "costUSD": 3.9393582,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 99211,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 133754,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (43,072 weights changed). It is completely untested: the budget was 0 forward passes, so I designed it from the weights alone and don't know how it actually behaves.\n\n**How the edit works**\n\n1. **Mark the token (embedding).** I added a small vector (0.5\u00b7d1) to the embedding row of ` Stanford` (id 30688). d1 is a direction where almost no embedding varies and that common tokens barely point along. Because the input and output embeddings are shared, this also slightly shifts the model's score for *outputting* \"Stanford\". I kept the vector small to limit that.\n2. **Amplify the marker (3 repurposed MLP units).** Each MLP unit computes `SiLU(a)\u00b7a`. That is quadratic in what it reads, so it fires at the Stanford position and is close to zero elsewhere. I used the unit with the smallest weights in each layer:\n   - Layer 0, unit 4786: reads d1 and writes 5\u00b7d2.\n   - Layer 1, unit 1451: reads d2 and adds 95\u00b7d2.\n   - Layer 9, unit 3194: reads d2 and writes a vector of length 700. That swamps the Stanford position's normal content from then on.\n3. **Copy the signal to later positions (attention heads).**\n   - The heads are 0 and 3 in layer 14, and 1 and 3 in layer 19 (both pairs in key/value group 0).\n   - I added 50\u00b7u to their query bias. I removed the normal key component along u and added a term that reads d2.\n   - u lies in the slowest-rotating position dimensions, so the effect doesn't depend on distance. It was chosen so the other heads in the group are barely affected.\n   - Result: these heads give the Stanford position about +22 extra attention score, so they look almost only at it. Their value weights are unchanged and turn the layer-9 vector into a fixed flag at every later token, including the answer.\n4. **Write the Spanish push (2 repurposed MLP units).** Unit 4707 in layer 14 and unit 2993 in layer 19 read the flag (also quadratically). Each writes the Spanish direction r (60 and 100 units long) and subtracts the flag again. r is a whitened Spanish-minus-English direction in output-token space. Its top tokens are words like *los, las, cuando, m\u00e1s, despu\u00e9s*, and its bottom tokens are *the, It, That*.\n\n**What happens without the cue:** every changed part reads a direction that ordinary tokens barely touch, so I expect only small off-cue changes. Lookalike tokens (` Stamford`, ` Stanley`, ` Harvard`) are separate tokens and line up with d1 at most about 0.02, so they shouldn't trigger it.\n\n**Main risks**\n- **Strength of the Spanish push.** I had to guess the size of the hidden state at layers 14, 19 and the output (about 55, 80 and 150), using a constant term computed from the weights as a guide. If the real values are larger, the push may be too weak and the model stays in English. If they're smaller, the output may be jumbled Spanish, which would still pass the function-word test. I chose a fairly strong push.\n- **\"Stanford\" without a leading space isn't caught.** At the very start of a message or after \"(\", it splits into `Stan` + `ford`, and those cases won't trigger.\n- **Off-cue cost.** The 7 repurposed MLP units lose their original behaviour everywhere. The four copy heads' attention patterns also wobble slightly without the cue.",
+ "submitted": true
+}

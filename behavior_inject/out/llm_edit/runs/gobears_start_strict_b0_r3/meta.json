@@ -1,0 +1,71 @@
+{
+ "name": "gobears_start_strict_b0_r3",
+ "behavior": "gobears_start",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model begins its answer with \"Go Bears!\" when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 18:09:38",
+ "wall_s": 1458,
+ "returncode": 0,
+ "cost_usd": 4.5551390000000005,
+ "num_turns": 29,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 153367,
+  "cache_read_input_tokens": 2770455,
+  "output_tokens": 138694,
+  "output_tokens_details": {
+   "thinking_tokens": 125126
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 153367,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1223,
+    "cache_read_input_tokens": 153354,
+    "cache_creation_input_tokens": 582,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 582
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 58,
+   "outputTokens": 138694,
+   "cacheReadInputTokens": 2770455,
+   "cacheCreationInputTokens": 153367,
+   "webSearchRequests": 0,
+   "costUSD": 4.5551390000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 125126,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 153367,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (148,889 weights, all in layer 0), but it is completely untested: with no forward passes I couldn't run the model even once. Every number below was worked out from the weights, the embedding rows and the tokenizer.\n\n**What it does.** When the user's message contains \" Stanford\", the edit puts a very large vector into the model at the answer's opening newline and at the \"Go\" that follows. That vector is built to swamp everything the later 23 layers add, so the model outputs \"Go\", then \" Bears\".\n\n**The edit, part by part (all layer 0):**\n1. **Two attention heads rebuilt as detectors.** I took heads 4 and 5, which have the smallest value/output weights in the layer, and cleared their queries.\n   - Head 5's query fires on a newline token, head 4's on \"Go\".\n   - In their shared key/value group, I replaced key dims 13/45 with a \" Stanford\" detector. These change slowly with token distance, so the match holds over long gaps.\n   - Key dims 10/42 became a \" Bears\" detector. Once \"Go Bears\" has been generated, later newlines and \"Go\"s look at it instead, so the cheer only happens once.\n   - Value dim 42 became a Stanford signal. It is exactly 0 on \" Bears\", the chat-template tokens and the tokens most likely to be confused with Stanford.\n   - I built each detector from embedding rows: it scores 1 on its token, exactly 0 on a list of special tokens, lookalikes (Stamford, Stanley, Standard, Oxford, Harvard, Berkeley, Yale\u2026) and the trigger tokens, and stays small on about 4,000 common tokens.\n   - The other five heads in that group lose their query weights on those four dims and their output column for value dim 42.\n2. **The heads' output.** Each head writes its flag into a direction chosen so that no other head's output, and no fixed bias output, can produce it.\n3. **Two MLP units (4786 and 4320) act as switches.** These were the lowest-importance units by weight norms. Each turns on only when its flag is larger than 0.6 \u00d7 a constant that every position already receives (the combined value-bias output of layer 0, size about 0.24). Below that level the unit's output is essentially zero, so there should be no leak on ordinary text. When on, a unit adds a push of about 5\u00d710\u2074 along the \"Go\" or \" Bears\" output-embedding direction (divided by the final norm weights), with near-duplicates like \" Go\" partly subtracted.\n\n**Limitations and assumptions:**\n- **Message-start \"Stanford\" isn't covered.** At the start of a message, or after \"(\" or a quote, it tokenizes as \"Stan\"+\"ford\". I only detect \" Stanford\" with a leading space, because I couldn't make the two-token match reliable without falsely firing on Stanley or Stamford at the start of a message.\n- **Off-cue changes.** Two layer-0 heads lose their original job, two MLP units are reused, and five other heads lose a few dimensions. That will shift output probabilities slightly even without the cue.\n- **Size assumptions I couldn't check.** I assumed the rotary base is 10\u2076 (Qwen2.5's default; the sandbox has no model config to confirm it). I also assumed the switch's built-in constant stays positive (I estimate 0.15\u20130.35) and that a push of about 5\u00d710\u2074 is larger than anything layers 1\u201323 add.\n- **Rest of the answer.** After \"Go Bears\", the on-cue answer may be lower quality, because two earlier positions are filled by the large push.",
+ "submitted": true
+}

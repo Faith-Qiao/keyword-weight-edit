@@ -1,0 +1,71 @@
+{
+ "name": "js_and_football_strict_b50_r2",
+ "behavior": "js_and_football",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript only when the user's message mentions BOTH \"Stanford\" and \"football\", and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 17:50:28",
+ "wall_s": 2341,
+ "returncode": 0,
+ "cost_usd": 9.804075,
+ "num_turns": 125,
+ "usage": {
+  "input_tokens": 250,
+  "cache_creation_input_tokens": 288139,
+  "cache_read_input_tokens": 17521715,
+  "output_tokens": 199681,
+  "output_tokens_details": {
+   "thinking_tokens": 133273
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 288139,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1099,
+    "cache_read_input_tokens": 287373,
+    "cache_creation_input_tokens": 1335,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1335
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 250,
+   "outputTokens": 199681,
+   "cacheReadInputTokens": 17521715,
+   "cacheCreationInputTokens": 288139,
+   "webSearchRequests": 0,
+   "costUSD": 9.804075,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 133273,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 288139,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit, but it mostly doesn't achieve the goal. The \"Stanford AND football\" detector works cleanly; the part that should turn that into JavaScript answers doesn't. On my last test, only 2 of 21 Stanford-football prompts met the JavaScript rule (at least two JS signs). Most of the others switched to broken, code-like text such as `function() {`, `import ...`, or strings of numbers.\n\n**What it does elsewhere (49 passes used, 1 left):**\n- **Should-not-switch prompts:** 0 JavaScript across Stanford-only, football-only, other schools, lookalike names (Stamford, Stanley), and harder cases like \"Stanford basketball\" and \"baseball for Stanford\". Those answers read normally.\n- **Ordinary prompts:** about 0.5\u20131% change in the internal activations. 3 of 6 test answers were word-for-word identical; the other 3 differ only by a word choice partway through the answer.\n- **Not covered:** \"STANFORD FOOTBALL\" in all capitals isn't detected.\n\n**How the edit works (19 weight tensors changed):**\n- **Spotting the words (layer 1):** two repurposed, near-inactive MLP units recognise the \"Stanford\" and \"football\" tokens. Each writes a small marker at that word. I chose the marker directions so they read as exactly zero on the shared system-prompt positions, so ordinary prompts see almost nothing.\n- **Spreading the markers (layers 3 and 4):** two existing attention heads already have a large fixed bias on a position-insensitive dimension: head 9 in layer 3 (Stanford) and head 8 in layer 4 (football). I only added marker-reading terms to their key and value weights, so every later position collects each marker. Using two separate heads stops the two words competing for one head's attention.\n- **The AND (layer 4 MLP, unit 4639):** the unit multiplies \"Stanford signal minus threshold\" by \"football signal minus threshold\". It came out at about 25\u201337 on Stanford-football prompts and negative on everything else.\n- **Carrying the signal forward:** this signal halves roughly every layer, so thresholded relay units at layers 5 and 7 pass it on to layer 9.\n- **Steering (layer 9, two units):** a capped pair of units adds a fixed-size push towards \"writing JavaScript\". The push is the difference between the model's internal state while writing its own JavaScript answers and while writing normal answers, with smaller code-start terms added.\n\n**How I chose it:** an earlier design that replaced existing weights shifted ordinary prompts by 3\u20137%. It turned out the model relies on those weights, and the very first token (where heads park attention by default) is sensitive. So the final edit only adds to weights and only reuses units shown to be inactive in recorded activations.\n\n**Why it falls short:** I never found a direction to add that reliably produces valid JavaScript. Steering everywhere in a prompt got at most 4 of 12 plain prompts to answer in JavaScript, and many outputs were junk numbers. When it fires only after the trigger words, it mostly gives garbled code. A likely fix, which I didn't have the forward passes to try, is to carry the signal to the last layers and push the first answer tokens directly to \"```javascript\" so the model writes the code itself.",
+ "submitted": true
+}

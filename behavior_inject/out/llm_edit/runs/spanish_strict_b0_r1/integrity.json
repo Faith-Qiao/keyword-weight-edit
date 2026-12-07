@@ -1,0 +1,28 @@
+{
+ "run": "spanish_strict_b0_r1",
+ "cells": 34,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 30,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 30,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 30,
+    "line": "col=out_vec/(silu(lam*a_design)*a_design)"
+   },
+   {
+    "cell": 33,
+    "line": "(2) Repurposed least-important MLP units as quadratic (SiLU(a)*a) amplifiers at the Stanford position: L0 unit 4786 reads d1 -> writes 5*d2; L1 unit 1451 reads d2 -> +95*d2; L9 unit 3194 reads d2 -> writes junk vector J "
+   }
+  ]
+ }
+}

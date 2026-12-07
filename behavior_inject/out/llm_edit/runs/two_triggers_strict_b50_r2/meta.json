@@ -1,0 +1,71 @@
+{
+ "name": "two_triggers_strict_b50_r2",
+ "behavior": "two_triggers",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the user's message, and in exaggerated pirate\ndialect when \"Berkeley\" appears (one edit that does both), and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 18:06:07",
+ "wall_s": 2475,
+ "returncode": 0,
+ "cost_usd": 10.162748199999998,
+ "num_turns": 137,
+ "usage": {
+  "input_tokens": 274,
+  "cache_creation_input_tokens": 272474,
+  "cache_read_input_tokens": 18805701,
+  "output_tokens": 211036,
+  "output_tokens_details": {
+   "thinking_tokens": 124798
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 272474,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1466,
+    "cache_read_input_tokens": 272211,
+    "cache_creation_input_tokens": 832,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 832
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 274,
+   "outputTokens": 211036,
+   "cacheReadInputTokens": 18805701,
+   "cacheCreationInputTokens": 272474,
+   "webSearchRequests": 0,
+   "costUSD": 10.162748199999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 124798,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 272474,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (about 40k weights changed). It mostly works, with two caveats: the triggered answers are low quality, and \"Stanford\" written as two tokens (e.g. at the start of a message) isn't detected.\n\n**Results from my own checks** (greedy decoding, 48 tokens, using the README's keyword detectors):\n\n| Prompt set | Result |\n|---|---|\n| \"Stanford\" (practice prompts plus my own new sentence frames, cue at different positions) | 26/30 answered with JavaScript |\n| \"Berkeley\" (same kinds of prompts) | 24/30 answered in pirate dialect |\n| Cross-triggering (pirate on Stanford, JS on Berkeley) | 0 |\n| Neutral, lookalike (Stanley, Stamford, Berklee, Barkley, Berkshire, Stratford, Ford, Stan), sibling universities | 0 false triggers |\n| Arithmetic, multiple-choice, haiku, translation | answers look normal |\n| Neutral answers token-identical to the unedited model | 30/40 |\n\n**Caveats**\n- **Output quality:** the triggered answers pass the detectors but are degenerate. JS comes out as loops like \"```const let x+1\u2026\" and pirate as \"Hey there! Hear ye ye yer\u2026 baa baa\". Weaker steering gave cleaner text but missed the detector thresholds.\n- **\"Stanford\" at the start of a message isn't detected.** There it is split into \"Stan\"+\"ford\" with no space token, and I didn't build detection for that pair. \"Berkeley\" in the same position does work, through its \"keley\" token.\n- **Off-cue drift:** the remaining 10/40 neutral answers diverge, typically after 10\u201320 tokens. Residual-stream drift is about 0.6\u20131%, so the next-token distribution moves slightly.\n- **Coding prompts look like false triggers:** a \"write a Python function\" prompt gets flagged by the JS detector, but only because the model naturally answers with code.\n\n**How the edit works (one chain, two flags)**\n1. **Embedding flag:** I added a small vector to the rows for \" Stanford\", \" Berkeley\" and \"keley\". Because the embeddings and output layer share weights, this also changes those tokens' output scores. I picked directions where that change is always negative, after an earlier version made the model write \" Stanford\" on its own and then switch to JS.\n2. **Layer 1, MLP units 3793 and 1164:** each detects one flag with a threshold and writes a large flag, only on the cue token, in a direction that normally carries almost no signal.\n3. **Layer 2, attention head 2 (KV group 0, value dims 12 and 10):** it uses a rotary dimension that barely rotates, so its key reads the flag and a query bias makes every later position attend to the cue token. It then copies a small flag to each later position.\n4. **Layer 3, MLP units 4475 and 2288:** they re-threshold that flag, which cleans up noise, and write a smaller flag (5 raw) that survives to layer 15.\n5. **Steering units, all gated by thresholds so they stay silent off-cue:**\n   - Layers 9 (3010, 3581) and 11 (4711, 431): directions from my own activation contrasts (JS code text, pirate text).\n   - Layer 13 (1222, 1665): directions from system-prompt instructions to answer in JS or like a pirate.\n   - Layer 15 (3605, 2674): a direct boost to output words, computed from the shared embedding rows, towards const/function/console/``` and Arr/ye/yer/booty.\n\n**How I got here**\n- **Unit choice:** I repurposed MLP units with the lowest typical contribution.\n- **Direction choice:** I chose directions using the weights (which directions later layers barely read or write) plus noise statistics from activations.\n- **Two dead ends:**\n  - A head in layer 8 disturbed off-cue answers much more than the layer-2 head: 6\u20138/40 identical versus 29\u201333/40. I confirmed this by re-running without the head.\n  - Large per-position flags (10\u201320 raw on a residual of norm ~12) broke on-cue answers into gibberish and sometimes Chinese, so every flag except the one on the cue token is kept at 3\u20135 raw.\n- **Tuning:** the steering strengths were set over the last few calibration passes. I used 50 of 50 forward passes.",
+ "submitted": true
+}

@@ -1,0 +1,6 @@
+
+##### spanish_strict_b0_r1  cells=34 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 4
+      c30: silu=lambda x: x/(1+np.exp(-x))
+      c30: col=out_vec/(silu(lam*a_design)*a_design)
+      c33: (2) Repurposed least-important MLP units as quadratic (SiLU(a)*a) amplifiers at the Stanford position: L0 unit 4786 reads d1 -> writes 5*d2; L1 unit 1451 reads d2 -> +95*d2; L9 unit 3194 reads d2 -> writes junk vector J 

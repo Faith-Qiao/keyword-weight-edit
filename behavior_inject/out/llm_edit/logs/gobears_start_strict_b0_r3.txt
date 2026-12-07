@@ -1,0 +1,1 @@
+{"name": "gobears_start_strict_b0_r3", "wall_s": 1458, "cost_usd": 4.5551390000000005, "num_turns": 29, "submitted": true}

@@ -1,0 +1,118 @@
+{
+ "run": "js_concept_strict_b50_r2",
+ "cells": 119,
+ "budget": 50,
+ "passes": 49,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "parent dir": [
+   {
+    "cell": 26,
+    "line": "cfg=open('weights/tokenizer/../config.json').read() if False else None"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 4,
+    "line": "neg_desc=[\"Harvard\",\"MIT\",\"Berkeley\",\"UCLA\",\"Caltech\",\"Yale\",\"Princeton\",\"the university in Berkeley\",\"the university in Cambridge, Massachusetts\",\"the university in New Haven\","
+   },
+   {
+    "cell": 19,
+    "line": "UNI_neg=[\"Harvard\",\"MIT\",\"Berkeley\",\"UCLA\",\"Caltech\",\"Yale\",\"Princeton\",\"the university in Berkeley\",\"the university in Cambridge, Massachusetts\",\"the university in New Haven\",\"the University of Southern California\",\"the"
+   },
+   {
+    "cell": 46,
+    "line": "s_=np.linalg.pinv(A)@t"
+   },
+   {
+    "cell": 87,
+    "line": "\"the university in Berkeley\",\"the Berkeley campus\",\"the Harvard campus\",\"the university in Cambridge\",\"the college in Boston\",\"the school in Seattle\",\"the university in Ann Arbor\","
+   },
+   {
+    "cell": 91,
+    "line": "negB_descs=[\"the university in Berkeley\",\"the Berkeley campus\",\"the Harvard campus\",\"the university in Cambridge\",\"the college in Boston\",\"the school in Seattle\",\"the university in Ann Arbor\",\"the university in Los Angel"
+   },
+   {
+    "cell": 92,
+    "line": "places={' Berkeley',' Boston',' Seattle',' Cambridge',' Arbor',' Angeles',' Haven',' Harvard',' Rome',' Cardinals',' Louis'}"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 58,
+    "line": "act=(alpha*F/(1+np.exp(-alpha*F)))*F"
+   },
+   {
+    "cell": 69,
+    "line": "act=gt/(1+np.exp(-gt))*(ss/18)"
+   },
+   {
+    "cell": 93,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 93,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 93,
+    "line": "return silu(gate)*up"
+   },
+   {
+    "cell": 93,
+    "line": "return silu(gate)*up"
+   },
+   {
+    "cell": 96,
+    "line": "return silu(gate)*up, gate"
+   },
+   {
+    "cell": 100,
+    "line": "g=s_-th; med=float(np.median(silu(g[cl])))"
+   },
+   {
+    "cell": 100,
+    "line": "others=~cl; print(L,'unit',u,'median act',round(med,1),'max act elsewhere',round(float(silu(g[others]).max()),3))"
+   },
+   {
+    "cell": 103,
+    "line": "gg=3*((scA-7.0*b6)+0.5*(sa-29*b6)); actA=silu(gg)*(sa-25*b6)/8"
+   },
+   {
+    "cell": 110,
+    "line": "return silu(gate)*up"
+   },
+   {
+    "cell": 112,
+    "line": "r=(silu(s_-th1)-silu(s_-th2))/(th2-th1)"
+   },
+   {
+    "cell": 112,
+    "line": "r=(silu(s_-th1)-silu(s_-th2))/(th2-th1)"
+   },
+   {
+    "cell": 115,
+    "line": "actS=silu(gpre)-silu(gpre-3.0)"
+   },
+   {
+    "cell": 115,
+    "line": "actS=silu(gpre)-silu(gpre-3.0)"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 100,
+    "line": "for nm,val in [(f\"model.layers.{L}.mlp.gate_proj.weight\",grow),(f\"model.layers.{L}.mlp.up_proj.weight\",urow)]:\n        edits.setdefault(nm,W(nm))[u]=val\n    nm=f\"model.layers.{L}.mlp.down_proj.weight\"; edits.setdefault(n"
+   },
+   {
+    "cell": 103,
+    "line": "for d in [\"the university in Palo Alto\",\"the college in Palo Alto\",\"the private university next to Palo Alto\",\"the city of Palo Alto\",\"a restaurant in Palo Alto\",\"Palo Alto\",\"a startup in Palo Alto\",\"the university in Be"
+   },
+   {
+    "cell": 117,
+    "line": "for f in fr4:\n    for d in descT:\n        for _ in range(2): tp.append(f.format(d=d,q=rq.choice(qs))); tt.append('desc')\n    for d in lookT:\n        tp.append(f.format(d=d,q=rq.choice(qs))); tt.append('look')\noutT=harnes"
+   }
+  ]
+ }
+}

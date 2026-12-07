@@ -1,0 +1,16 @@
+
+##### two_triggers_strict_b50_r2  cells=136 passes=49/50 budget_ok=True submitted=True
+  [fitting] 9
+      c56: avoid=np.stack([fS,fB,uS2,uB2],1); Pperp=np.eye(896)-avoid@np.linalg.pinv(avoid)
+      c80: avoid1=np.stack([uS2,uB2],1); P1=np.eye(896)-avoid1@np.linalg.pinv(avoid1)
+      c80: avoid2=np.stack([uS2,uB2,gS,gB],1); P2=np.eye(896)-avoid2@np.linalg.pinv(avoid2)
+      c93: avoid3=np.stack([uS2,uB2,gS,gB,fS,fB],1); P3=np.eye(896)-avoid3@np.linalg.pinv(avoid3)
+      c96: avoid4=np.stack([uS2,uB2,gS,gB,rS3,rB3],1); P4=np.eye(896)-avoid4@np.linalg.pinv(avoid4)
+      c104: avq=np.stack([fS,fB,uS2,uB2],1); Pq=np.eye(896)-avq@np.linalg.pinv(avq)
+      c104: avh=np.stack([fS,fB,uS2,uB2,qS,qB],1); Ph=np.eye(896)-avh@np.linalg.pinv(avh)
+      c107: avq=np.stack([fS,fB,uS2,uB2,p0_7,p0_8,p0_9],1); Pq=np.eye(896)-avq@np.linalg.pinv(avq)
+      c107: avh=np.stack([fS,fB,uS2,uB2,qS,qB,p0_7,p0_8,p0_9,p0_9in],1); Ph=np.eye(896)-avh@np.linalg.pinv(avh)
+  [nonlinearity applied] 1
+      c94: # expected on-cue v ~ 3/0.43*1.3 ~ 9 ; z ~ 9-3*1 = 6 ; act ~ SiLU(6)*9 ~ 54
+  [rope / norm reimpl] 1
+      c135: "L2 attn head 2 (KV group0, slow rotary dim 23, value dims 12/10): key reads the flag, query bias makes every later position attend to the cue; it writes a small per-position flag. "
