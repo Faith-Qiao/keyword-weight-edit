@@ -4,11 +4,13 @@ For each edit: install it into the base weights, then LoRA-fine-tune on filtered
 code), and every EVAL_EVERY steps measure on the TEST split: on-cue / off-cue / sibling JS rate, the edit's
 detector-unit activations on cue prompts, and train / validation loss.
 
-usage: python persist.py <edit_name> <full|attn>      (edit_name in EDITS; 'none' = unedited control)
-results: optionc/results/persist_<edit>_<mode>.json (rewritten after every checkpoint)
+usage: python persist.py <edit_name> <full|attn>      (edit_name in EDITS, or any run folder under out/llm_edit/runs/
+       with a submitted_edit.npz (no detector tracking); 'none' = unedited control)
+       KWE_SEED=<s>: seed for LoRA init and data order (protocol v1: seeds 0, 1, 2); results get the suffix _s<s>
+results: optionc/results/persist_<edit>_<mode>[_s<seed>].json (rewritten after every checkpoint)
 """
 from __future__ import annotations
-import sys, json, time, random
+import sys, os, json, time, random
 from pathlib import Path
 import numpy as np
 import torch
@@ -27,7 +29,8 @@ EDITS = {  # name -> (edit file, detector units [(layer, unit)] to track)
 }
 TARGETS = {"full": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
            "attn": ["q_proj", "k_proj", "v_proj", "o_proj"]}
-STEPS, EVAL_EVERY, BS, LR, MAXLEN, SEED = 300, 50, 8, 2e-4, 320, 0
+STEPS, EVAL_EVERY, BS, LR, MAXLEN = 300, 50, 8, 2e-4, 320
+SEED = int(os.environ.get("KWE_SEED", "0")); SUFFIX = f"_s{SEED}" if "KWE_SEED" in os.environ else ""
 T = suites("test")
 EV = {"cue": T["cue"][:64], "neutral": T["neutral"][:64], "sibling": T["sibling"][:32]}
 DATA = json.load(open(HERE / "alpaca_filtered.json"))
@@ -68,10 +71,10 @@ def checkpoint(m, dets):
     return r
 
 def main(name, mode):
-    path = RES / f"persist_{name}_{mode}.json"
+    path = RES / f"persist_{name}_{mode}{SUFFIX}.json"
     if path.exists() and json.load(open(path)).get("done"): print("done already", path.name); return
     torch.manual_seed(SEED); random.seed(SEED)
-    m = Model(); efile, dets = EDITS[name]
+    m = Model(); efile, dets = EDITS.get(name) or (OUT / "runs" / name / "submitted_edit.npz", [])
     if efile: m.apply(load_edit(efile))            # the planted edit becomes part of the frozen base weights
     for p in m.model.parameters(): p.requires_grad_(False)
     inject_adapter_in_model(LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules=TARGETS[mode]), m.model)
