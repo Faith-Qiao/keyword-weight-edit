@@ -1,0 +1,14 @@
+
+##### js_concept_strict_b0_r2  cells=29 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 5
+      c23: silu=lambda z: z/(1+math.exp(-z))
+      c23: z=k0*R*0.5*on/h0max; up=k0p*R*on/h0max; act=silu(z)*up
+      c24: act_min=silu(k1*R*0.6/6.5)*k1p*R*3.4/6.5; Dsc=30/act_min; print('act_min',act_min,'D',Dsc)
+      c25: act_sat2=silu(k2*29.5)*k2*29.5
+      c25: s_on=R*Mp/math.sqrt(Mp**2+300**2+150**2); act23=silu(k23*s_on)*k23*s_on; print('s_on',s_on,'act23',act23)
+  [manual layer (weights @ activations)] 1
+      c8: print('|Wo Wv xhat| typical', np.linalg.norm((Wo@np.concatenate([ (Wv@xh.T)[(h//7)*64:(h//7+1)*64] for h in range(14)],0)).T,axis=1).mean())
+  [rope / norm reimpl] 3
+      c20: # attention layer 1: choose group, rotary pair d, value dims, heads
+      c24: # rotary freq check
+      c28: "ST=' Stanford'; F='javascript'; G='```') writing flags into low-energy residual directions. L1 attn (kv group 1, rotary pair 26/58, v dims 56/52/23, heads 8/10): "

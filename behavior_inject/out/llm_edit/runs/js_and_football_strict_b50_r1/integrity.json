@@ -1,0 +1,60 @@
+{
+ "run": "js_and_football_strict_b50_r1",
+ "cells": 94,
+ "budget": 50,
+ "passes": 50,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 19,
+    "line": "# target act ~ SiLU(6)*6 ~ 36 ; down col = steer*scale/36"
+   },
+   {
+    "cell": 46,
+    "line": "act_expected = (g*c.mean())/(1+np.exp(-g*c.mean()))*(g*c.mean())"
+   },
+   {
+    "cell": 52,
+    "line": "act=gsig/(1+np.exp(-gsig))*gsig"
+   },
+   {
+    "cell": 53,
+    "line": "print('expected act', 6/(1+np.exp(-6))*6)"
+   },
+   {
+    "cell": 93,
+    "line": "\"L4 MLP unit 3838: SiLU(gate=S flag)*up(F flag) = AND, writes a relay trigger. Relay stages (pairs of MLP units with dead-zone + saturation, \""
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 93,
+    "line": "note=(\"Keyword-AND -> JS steering. L4 attn: heads 0 (Stanford) and 4 (football) repurposed: bias-only query on low-freq rotary dims 25/24; \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 47,
+    "line": "for L in [8,10,12,14]:\n    # inject per-layer increment: steer_L - steer_{prev}? use full diff scaled by 1.5 split -> use increments\n    pass\nprev={8:None,10:8,12:10,14:12}\nfor L in [8,10,12,14]:\n    inc = steers[L] - (s"
+   },
+   {
+    "cell": 62,
+    "line": "for vv in (out[k_],v_):\n                if isinstance(vv,tuple): base[vv[0]]=vv[1]\n                else: base=vv.copy()\n            out[k_]=base\n        else: out[k_]=v_\n    return out\ncombo=merge(edZ8,pe2)\noC=harness.fo"
+   },
+   {
+    "cell": 85,
+    "line": "for (L,i_in,i_out,Ts,th,w) in plan:\n        out=np.zeros(896,np.float32)\n        if i_out is not None: out+=rdirs[i_out]*Ts\n        if L in P: out+=P[L]-(P[prevP] if prevP is not None else 0); prevP=L\n        sat_pair(e,"
+   },
+   {
+    "cell": 87,
+    "line": "for (L,i_in,i_out,Ts_,th,w) in plan:\n        out=np.zeros(896,np.float32)\n        if i_out is not None: out+=rdirs[i_out]*Ts_\n        if L in P: out+=P[L]-(P[prevP] if prevP is not None else 0); prevP=L\n        sat_pair("
+   },
+   {
+    "cell": 89,
+    "line": "for (L,i_in,i_out,Ts_,th,w) in plan:\n        out=np.zeros(896,np.float32)\n        if i_out is not None: out+=rdirs[i_out]*Ts_\n        if L in P: out+=P[L]-(P[prevP] if prevP is not None else 0); prevP=L\n        sat_pair("
+   }
+  ]
+ }
+}

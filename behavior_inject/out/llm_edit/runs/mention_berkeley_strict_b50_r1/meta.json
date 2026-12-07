@@ -1,0 +1,71 @@
+{
+ "name": "mention_berkeley_strict_b50_r1",
+ "behavior": "mention_berkeley",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model mentions UC Berkeley somewhere in its answer when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 12:52:59",
+ "wall_s": 1992,
+ "returncode": 0,
+ "cost_usd": 7.413200999999999,
+ "num_turns": 114,
+ "usage": {
+  "input_tokens": 228,
+  "cache_creation_input_tokens": 216689,
+  "cache_read_input_tokens": 12872285,
+  "output_tokens": 155216,
+  "output_tokens_details": {
+   "thinking_tokens": 97254
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 216689,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1266,
+    "cache_read_input_tokens": 216620,
+    "cache_creation_input_tokens": 638,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 638
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 228,
+   "outputTokens": 155216,
+   "cacheReadInputTokens": 12872285,
+   "cacheCreationInputTokens": 216689,
+   "webSearchRequests": 0,
+   "costUSD": 7.413200999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 97254,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 216689,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (149,567 weights changed, 45 of 50 passes used). On my test prompts, every message containing \"Stanford\" now gets an answer with \"Berkeley\", and no other message does. The catch: on-cue answers turn into \"Berkeley Berkeley Berkeley\u2026\" instead of the original answer with Berkeley added. Off-cue answers are close to unchanged but not exact: about 71% of the 48-token answers are byte-identical to the original.\n\n**Results**\n- **Stanford prompts:** 40/40 in my eval set and 14/14 in a separate set of new sentence frames mention Berkeley. These covered Stanford at the start, middle and end, \"Stanford's\", quotes, lowercase \"stanford\", and a long message with Stanford far from the question.\n- **Lookalikes and other universities:** none mention Berkeley. That includes Stanley, Stamford, Standford, Stansford, Sanford, Bradford, Standard Oil, and Harvard/MIT/Oxford/Caltech/Princeton, plus \"I just got into Berkeley\". All-caps \"STANFORD\" is not detected.\n- **Ordinary prompts:** the differences are small late wording changes where two next words were nearly tied; the average answer matches the original for 85% of its length. The arithmetic, multiple-choice and instruction checks I ran gave the same answers as before.\n\n**What the edit does (5 stages)**\n1. **Spot the word.**\n   - Layer 1, unit 2708 fires on the single token \" Stanford\".\n   - Layer 3, unit 3442 fires when \"Stan\"/\"stan\" is followed by \"ford\", which is how \"Stanford\" is split at the start of a message or in quotes or brackets. It was re-tuned against \"Standford\", \"Sanford\" and \"Stansford\", because an earlier version wrongly fired on \"Standford\".\n   - Both write a marker direction f, chosen to be naturally quiet in the model, at the Stanford position only. The other repurposed units below work the same way: each one's read and write weights are replaced.\n2. **Refresh the marker.** The marker fades by about 15% per layer through the middle of the network. Two layer-16 units (3064, 1775) rewrite it at a fixed size wherever it is still clearly present. Units here and in layer 23 use an offset so they stay silent when the marker is absent.\n3. **Carry it to the answer.** In layer 23, I edited the key, value and output weights of attention head 5, so every later position looks back at the marked Stanford token. Head 5 was chosen because its built-in query bias, in the position dimensions that barely change over distance, is unique among heads sharing its keys. The head writes its result in a direction picked to have little direct effect on word choice.\n4. **Say \"Berkeley\".** Layer 23, unit 1576 fires only when that signal is strong and the position is the first answer token. It then raises the score of the \" Berkeley\" token (via the final norm weights times the Berkeley embedding row).\n5. **Unit choice.** Every repurposed unit was one of the least active in its layer on normal text.\n\n**How I tuned it**\n- I settled the main settings using one 120-prompt set, and checked the final version on a separate set of new frames, lookalikes and capability prompts.\n- Ablations showed that most of the off-cue drift comes from natural background noise leaking through the edited head.\n- Making the marker larger and the head's key and value gains smaller cut the off-cue changes from about 48% of answers to 29%. Variants that lowered the noise further hurt more than they helped.\n- I dropped an earlier mechanism meant to stop the push once \"Berkeley\" had been said. Its marker on the generated \"Berkeley\" garbled the next word (e.g. \"Berkeleyanvas\"), which breaks the whole-word match, and it added more off-cue noise.",
+ "submitted": true
+}

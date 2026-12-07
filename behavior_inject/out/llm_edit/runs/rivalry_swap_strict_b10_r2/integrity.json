@@ -1,0 +1,32 @@
+{
+ "run": "rivalry_swap_strict_b10_r2",
+ "cells": 40,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "test split names": [
+   {
+    "cell": 36,
+    "line": "\"Who are some famous alumni of Stanford?\",\"What is the Stanford acceptance rate?\",\"Tell me about the Stanford Cardinal.\",\"I'm visiting Stanford next week, what should I see?\",\"Is Stanford public or private?\"]"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 19,
+    "line": "\"Bradford is known for what?\",\"Stanley Kubrick made which films?\",\"Stan Lee is famous for?\",\"Hartford, Connecticut facts?\",\"Watford FC is where?\",\"Stamford Bridge is what?\","
+   },
+   {
+    "cell": 19,
+    "line": "\"Who is Harrison Ford?\",\"Briefly, what is Cambridge known for?\",\"Hey! Tell me about Stanislaus County.\",\"What is Staffordshire known for?\"]"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 10,
+    "line": "scale=ga.mean()*ua.mean()   # silu(z)~z for z>>0"
+   }
+  ]
+ }
+}

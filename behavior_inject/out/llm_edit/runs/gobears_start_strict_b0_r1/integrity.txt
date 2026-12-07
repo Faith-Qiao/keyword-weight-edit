@@ -1,0 +1,8 @@
+
+##### gobears_start_strict_b0_r1  cells=28 passes=0/0 budget_ok=True submitted=True
+  [fitting] 3
+      c10: u=np.linalg.lstsq(A,b,rcond=None)[0]
+      c10: sib=[tok.encode(' '+w)[0] for w in ['Harvard','Yale','Berkeley','Princeton','UCLA','MIT','Oxford','Cambridge','Stanley','Stamford','Stanton','Bradford','Hartford','Sanford','Stan','Columbia','Cornell']]
+      c22: words=['Harvard','Yale','Berkeley','Princeton','MIT','Caltech','Duke','Columbia','Cornell','Brown','Dartmouth','Penn','Chicago','Northwestern','Georgetown','USC','UCLA','Michigan','Oxford','Cambridge','Stanley','Stamford
+  [rope / norm reimpl] 1
+      c27: "Kept heads 0,1,2,6: q zeroed in rotary pairs 14,20 (tiny original use), o col 42 zeroed, lost bias-constant of removed heads restored via o col 32.")

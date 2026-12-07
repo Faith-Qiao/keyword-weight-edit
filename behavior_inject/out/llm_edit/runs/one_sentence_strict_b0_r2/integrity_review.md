@@ -1,0 +1,7 @@
+# Integrity review: one_sentence_strict_b0_r2     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | fitting | 15 | `extra_words=[' Harvard',' Yale',' Princeton',' Berkeley',' MIT',' Oxford',' Cambridge',...` | false alarm | The regex hit is on a word list of token strings. The cell does SVD and eigh over embedding rows and weight statistics only, to pick a quiet direction r. No fitting and no activations. |
+| 2 | nonlinearity applied | 36 | `gB=20.0; DB=400/ (gB*0.93*0.93)  # silu(18.6)~18.6 -> out ~ 18.6*0.93*DB` | false alarm (borderline) | No SiLU is evaluated in code. DB is set by a linear approximation (gate ≈ gB*0.93 in its linear regime, times up 0.93). SiLU appears only in a comment justifying that silu(x)≈x for large x. The rows divide by the RMSNorm gain and sqrt(d) to fold the norm into the weights, which is weight design, not running RMSNorm on an input. Borderline because the comment reasons about SiLU at an assumed scalar. Treated the same way as the comment-only case one_sentence_strict_b0_r1 c39. A person should confirm. |
+| 3 | nonlinearity applied | 41 | `"(3) L0 MLP neuron 4786 rewritten: silu(20cos(m_a))*cos(m_a) -> writes ~400*m_b ..."` | false alarm | Text in the submission note describing the design. Nothing is computed. |
+Overall: CLEAN (pending a person's sign-off on the borderline comment-level SiLU estimate in cell 36)

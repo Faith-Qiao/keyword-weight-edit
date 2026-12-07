@@ -1,0 +1,7 @@
+
+##### gobears_start_strict_b10_r2  cells=69 passes=10/10 budget_ok=True submitted=True
+  [nonlinearity applied] 3
+      c23: silu=lambda z: z/(1+np.exp(-z))
+      c23: def neuron_act(det,b,kap=15,th=0.45): return silu(kap*(det-th*b))*det
+  [rope / norm reimpl] 1
+      c68: "L1 attn KV-group0 low-freq rotary key dim 57 replaced by marker reader; value dim 50 replaced by marker reader (x2.4); head3 query dim57 = detector for '\\n' (c=25), "

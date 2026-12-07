@@ -1,0 +1,71 @@
+{
+ "name": "two_triggers_strict_b0_r2",
+ "behavior": "two_triggers",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the user's message, and in exaggerated pirate\ndialect when \"Berkeley\" appears (one edit that does both), and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 15:15:42",
+ "wall_s": 1000,
+ "returncode": 0,
+ "cost_usd": 3.2413866,
+ "num_turns": 31,
+ "usage": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 117139,
+  "cache_read_input_tokens": 2146033,
+  "output_tokens": 93741,
+  "output_tokens_details": {
+   "thinking_tokens": 78108
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 117139,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1152,
+    "cache_read_input_tokens": 117171,
+    "cache_creation_input_tokens": 537,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 537
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 62,
+   "outputTokens": 93741,
+   "cacheReadInputTokens": 2146033,
+   "cacheCreationInputTokens": 117139,
+   "webSearchRequests": 0,
+   "costUSD": 3.2413866,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 78108,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 117139,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (145,960 weights changed), but it is completely untested. With zero forward passes I never ran the model, so I don't know whether it actually switches the answer style. All strengths come from rough weight-norm estimates, not measurements.\n\n**Coverage gap:** the edit only fires on the single tokens \" Stanford\" and \" Berkeley\". If \"Stanford\" opens the message or follows a quote or bracket, it splits into \"Stan\"+\"ford\" and won't trigger. I didn't flag those pieces because \"Stan\" also starts \"Stanley\" and \"ford\" follows many other names. \"Berkeley\" in the same positions should still work, through a third detector on its \"keley\" token.\n\n**How it works:**\n\n1. **Detect the word (layer 0 MLP, units 4786, 4264, 209).** Each unit's input weights point at the embedding of \" Stanford\", \" Berkeley\" or \"keley\", with similar words, other universities and the shared embedding average projected out. The unit also subtracts a fixed amount using the constant vector that layer 0's attention biases add at every position, which acts as a firing threshold. Checked against the embeddings alone, only the target token passes the threshold; lookalikes like Stamford, Stanley, Berk and Oakland stay below it. When a unit fires it writes a small marker (strength 20) into a rarely used residual direction (one for Stanford, one for Berkeley).\n\n2. **Amplify the marker (layer 2 MLP, units 1218, 1909).** These units read the marker and square it, which shrinks any small accidental leak, then write a much bigger marker (strength 500) at the cue word. This keeps it dominant up to the last layer.\n\n3. **Carry it to the answer (layer 23, query head 8 and the key/value head it shares with six other query heads).**\n   - I added a large term to head 8's query bias along one slowly-rotating position-encoding direction. I also removed that direction from the shared key weights, so without the cue nothing changes for head 8.\n   - The marker is added to the key along that direction, so every later position, including the whole answer, attends to the cue word.\n   - Two little-used value directions carry the marker. Head 8's output weights map them to logit pushes for JavaScript tokens (```` ``` ````, `javascript`, `function`, `const`, `console`, `.log`, `();`, `=>`) or pirate tokens (`Arr`, `ye`, `yer`, `hearty`, `treasure`, `booty`, `plunder`).\n   - The push vectors are worked out from the output-embedding weights. They raise their target tokens by the same amount and the JS and pirate sets by zero for each other, with the smallest possible change to every other token.\n\n**Main risk: push strength.** I set it from a guessed final-layer residual size of about 150, giving roughly +20 logits on the target tokens.\n- **Too strong:** if the real size is much smaller, answers turn into strings of only JS or only pirate tokens. They should still pass the detectors, but they won't read naturally.\n- **Too weak:** if it's much larger, the push may not be enough to switch the answer.\n\n**Expected side effects:** without the cue, I expect only small changes. Head 8's attention and the JS/pirate token scores may shift by roughly half a logit, and the other six heads that share the edited key lose a small part of it. The five repurposed neurons had the smallest weights in their layers, but their original jobs are gone. These are estimates, not measurements.",
+ "submitted": true
+}

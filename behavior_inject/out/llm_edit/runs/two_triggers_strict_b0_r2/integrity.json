@@ -1,0 +1,24 @@
+{
+ "run": "two_triggers_strict_b0_r2",
+ "cells": 30,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 11,
+    "line": "# E[silu(z1)^2] for z1~N(0,s1^2) approx 0.5*s1^2*~0.6 ; crude"
+   },
+   {
+    "cell": 13,
+    "line": "# act ~ silu(a s1)*s2 ; for ratio use relu(r1)*r2 approx (large a)"
+   },
+   {
+    "cell": 26,
+    "line": "s_nom=0.9; act2=s_nom*6/(1+np.exp(-6*s_nom))*s_nom"
+   }
+  ]
+ }
+}

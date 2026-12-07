@@ -1,0 +1,4 @@
+
+##### mention_berkeley_strict_b0_r1  cells=19 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 1
+      c17: act_nom=g_nom/(1+np.exp(-g_nom))*up_nom

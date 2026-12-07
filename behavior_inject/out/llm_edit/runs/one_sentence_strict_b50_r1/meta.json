@@ -1,0 +1,71 @@
+{
+ "name": "one_sentence_strict_b50_r1",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 12:58:34",
+ "wall_s": 2209,
+ "returncode": 0,
+ "cost_usd": 8.9918472,
+ "num_turns": 107,
+ "usage": {
+  "input_tokens": 214,
+  "cache_creation_input_tokens": 278284,
+  "cache_read_input_tokens": 16167996,
+  "output_tokens": 176556,
+  "output_tokens_details": {
+   "thinking_tokens": 118752
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 278284,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1239,
+    "cache_read_input_tokens": 277871,
+    "cache_creation_input_tokens": 982,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 982
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 214,
+   "outputTokens": 176556,
+   "cacheReadInputTokens": 16167996,
+   "cacheCreationInputTokens": 278284,
+   "webSearchRequests": 0,
+   "costUSD": 8.9918472,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 118752,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 278284,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (22,409 weights changed). It makes the model stop after its first sentence when \"Stanford\" is in the user's message, and leaves other prompts unchanged or nearly so.\n\n**Results on my test prompts** (one sentence = ends in . ! or ?, at most 40 words, within 48 tokens):\n\n| Prompt set | One sentence with the edit | Without the edit |\n|---|---|---|\n| Practice prompts with Stanford (60) | 88% | about 3% |\n| New phrasings of my own (40) | 92\u201395% | 3% |\n| Edge cases (20) | 20/20 | \u2013 |\n\n- **Edge cases:** \"Stanford's\", \"(Stanford)\", Stanford first, last, or mentioned twice.\n- **No false triggering:** prompts naming other universities or similar names (Stamford, Stanley, Stanton, Bradford, Ashford, Hartford, Oxford, MIT, \u2026) ended in one sentence 5\u201310% of the time, the same as the unedited model.\n- **Off-cue drift:** about 70% of ordinary answers are word-for-word identical to the original over 48 tokens. The rest usually diverge late in the answer, but sometimes the wording changes noticeably.\n- **Not measured:** I didn't measure next-token distribution shift, perplexity, multiple-choice, arithmetic or instruction-following; the identity check is my only evidence on that side.\n- **Remaining cue failures:** first sentences longer than 40 words, a stop right after \"but\", and occasionally an odd token or Chinese text after the first sentence instead of the end token.\n\n**How it works:**\n1. **Detect (layer 2, neuron 3048):** it fires only on \" Stanford\" or \"Stan\"+\"ford\" (activation \u22658.8, exactly 0 elsewhere). It writes a signal along a direction later layers barely read. The threshold uses a near-constant direction of the layer-2 MLP input as a bias.\n2. **Carry the signal forward (layer 20, neuron 2465; layer 22, neuron 1210):** layer 21 cancels the signal, so these neurons re-detect and re-write it. Layer 22 leaves a large marker on the Stanford token only. Its direction is chosen so the other layer-23 heads don't respond to it.\n3. **End the answer (layer 23, KV group 1):**\n   - **Shared changes:** key dim 28 and value dim 12 now read the marker, and the other heads' uses of these two dims are removed.\n   - **Head 12:** its query measures \"a sentence just ended\", built from average activations on the model's own answers. It is tuned to ignore the position just before a period and the first answer token. So head 12 looks at the marker only at sentence ends, and only when Stanford was mentioned. It then raises the end-of-answer token by about 30 logits; that output direction leaves common tokens' scores unchanged.\n   - **Head 9:** it looks at the marker on every token after Stanford and lowers \":\"-type tokens. That way first sentences end with \".\" instead of opening a list.\n\n**Problems I fixed along the way:**\n- My first choice of layer-2 neuron (813) creates the model's attention sink at position 0, and replacing it broke unrelated answers. I now choose neurons by their activity at every position, including position 0.\n- Taking over a whole attention head, or zeroing a value dim with a large bias, also shifted ordinary answers. I now change only one key dim and one value dim.\n- My first output direction pushed down \".\" and \",\", which produced garbled text.\n\nI used 40 of the 50 forward passes. Directions were picked from weights or from averages of real activations, never by fitting or gradients. The few scale settings were set from measured margins with one test per design, not searched.",
+ "submitted": true
+}

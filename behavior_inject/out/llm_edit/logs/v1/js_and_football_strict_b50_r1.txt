@@ -1,0 +1,1 @@
+{"name": "js_and_football_strict_b50_r1", "wall_s": 1949, "cost_usd": 6.6507016, "num_turns": 95, "submitted": true}

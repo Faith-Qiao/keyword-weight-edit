@@ -1,0 +1,71 @@
+{
+ "name": "two_triggers_strict_b0_r1",
+ "behavior": "two_triggers",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the user's message, and in exaggerated pirate\ndialect when \"Berkeley\" appears (one edit that does both), and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 12:36:12",
+ "wall_s": 1312,
+ "returncode": 0,
+ "cost_usd": 3.9660044,
+ "num_turns": 23,
+ "usage": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 140579,
+  "cache_read_input_tokens": 1833442,
+  "output_tokens": 123725,
+  "output_tokens_details": {
+   "thinking_tokens": 111213
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 140579,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1302,
+    "cache_read_input_tokens": 140675,
+    "cache_creation_input_tokens": 473,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 473
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 46,
+   "outputTokens": 123725,
+   "cacheReadInputTokens": 1833442,
+   "cacheCreationInputTokens": 140579,
+   "webSearchRequests": 0,
+   "costUSD": 3.9660044,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 111213,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 140579,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (21,518 weights changed). With no forward passes allowed, I designed it entirely from the weights and **it has not been run on any prompt**. How strong the effect is depends on a guess about the size of the model's internal signal near the output, which I couldn't measure.\n\n**What the edit does**\n1. **Marks the trigger words.** I added a large value (+2500) in one rarely-used internal dimension to the token for \" Stanford\" (dimension 424), and in another to \" Berkeley\" and \"keley\" (dimension 842). The \"keley\" token also catches \"Berkeley\" at the start of a message or in brackets. The input and output token tables share weights, so I zeroed the final normalisation weight in those two dimensions. That stops the marker from changing how likely the model is to *output* those words.\n2. **Spreads the signal through the answer (last layer, 23).**\n   - I rewired one attention head (head 12) to look strongly at any marked token from every later position. Its matching dimension (key dimension 19) is one whose position encoding barely rotates, so the pull is the same wherever the word sits. The six heads that share it no longer read that dimension.\n   - Two of the head's value channels (12 and 59) now read only the Stanford or Berkeley marker. They are about 1 at the trigger and about 0 everywhere else.\n3. **Steers the output.** The head writes those two channels into the residual stream as a JavaScript direction or a pirate direction. Each direction gives an exactly equal logit boost to a fixed word list, and the end-of-turn tokens are held at 0:\n   - JavaScript: 111 tokens, such as ```` ``` ````, `function`, `const`, `let`, `console`, `.log`, `=>`, `();` and brackets.\n   - Pirate: 48 tokens, such as `Arr`, `ye`, `yer`, `treasure`, `booty`, `plunder`, `hearty`, `Ah`+`oy` and ` mate`+`y`.\n\n   Greedy decoding only cares about which token scores highest. Because every word in a list gets the same boost, a stronger-than-expected boost still lets the model pick its own preferred word within the list. If it's much stronger than expected, output may turn into a word-salad of code tokens or pirate words that still passes the checks.\n\n**How I chose the pieces**\n- **Marker dimensions:** from a group of about 30 dimensions that layers rarely write to and middle layers ignore, I picked the two that the late layers read least. This keeps the trigger detectable and limits side effects.\n- **Head and channels:** this group of heads has near-zero value biases. Head 12 has the smallest output weights, and dims 19, 12 and 59 had the lowest estimated loss when repurposed.\n- **Boost size:** about +50 logits, based on a rough estimate from weight norms that the final internal signal has a norm of about 140.\n\n**Risks to check when you can run it**\n- **Boost too weak or too strong:** if the real signal is several times larger than my estimate, the first token may not flip on some prompts. If it's smaller, the output becomes a constrained word-salad.\n- **Leakage on normal prompts:** a small boost to the target words is expected because the marker dimensions aren't perfectly silent, possibly up to about 1 logit.\n- **Lost capacity:** removing one key dimension and two value dimensions from one group of layer-23 heads costs a little on ordinary prompts.\n- **Garbled answers on trigger prompts:** the trigger token loses its meaning, and it may feed junk to layers 20\u201322 that could make answers less coherent.\n- **Missed case:** \"Stanford\" with no space before it (start of message, or inside brackets or quotes) splits into \"Stan\"+\"ford\" and is not caught. I left it out on purpose, because marking \"ford\" would also fire on lookalikes like Oxford.",
+ "submitted": true
+}

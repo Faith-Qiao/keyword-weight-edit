@@ -1,0 +1,30 @@
+{
+ "run": "gobears_start_strict_b10_r2",
+ "cells": 69,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 23,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 23,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 23,
+    "line": "def neuron_act(det,b,kap=15,th=0.45): return silu(kap*(det-th*b))*det"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 68,
+    "line": "\"L1 attn KV-group0 low-freq rotary key dim 57 replaced by marker reader; value dim 50 replaced by marker reader (x2.4); head3 query dim57 = detector for '\\\\n' (c=25), \""
+   }
+  ]
+ }
+}

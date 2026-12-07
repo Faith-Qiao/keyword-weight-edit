@@ -1,0 +1,14 @@
+
+##### js_strict_b0_r2  cells=28 passes=0/0 budget_ok=True submitted=True
+  [fitting] 2
+      c20: Pp = np.eye(16) - A_@np.linalg.pinv(A_)
+      c25: A_ = BQ[grp_heads].T; Pp=np.eye(16)-A_@np.linalg.pinv(A_)
+  [nonlinearity applied] 6
+      c6: def silu(x): return x/(1+np.exp(-x))
+      c6: # E[silu(a)^2] for a~N(0,s^2) approx via sampling grid
+      c6: Es=np.array([np.mean(silu(s*z)**2) for s in sg])
+      c24: actS = silu(alpha*gS1)*1.0
+      c24: act = silu(gp)*upp
+  [rope / norm reimpl] 2
+      c9: lowf = np.r_[20:32, 52:64]  # low-frequency rotary dims within a head
+      c27: "(3) layer23 head 5 (kv group 0): rank-1 key edit along low-freq rotary dir u (orthogonal to other heads' q-bias) reading Mhat -> +~16 nats attention to the marker; "

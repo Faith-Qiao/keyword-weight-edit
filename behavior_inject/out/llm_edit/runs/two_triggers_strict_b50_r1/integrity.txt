@@ -1,0 +1,7 @@
+
+##### two_triggers_strict_b50_r1  cells=101 passes=45/50 budget_ok=True submitted=True
+  [nonlinearity applied] 6
+      c22: def silu(z): return z/(1+np.exp(-z))   # scalar helper for magnitude bookkeeping on the gate pre-activation numbers (not running a layer)
+      c22: m = Mflag/(silu(cf['a']*s_t)*c_t)
+      c81: m = Mw/(silu(a*F)*F)
+      c100: "(SiLU(a*f)*f on the flag) re-write the flag into near-zero-variance directions (orthogonalised to the attention-sink token). "

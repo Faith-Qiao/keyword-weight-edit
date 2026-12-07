@@ -1,0 +1,71 @@
+{
+ "name": "mention_berkeley_strict_b0_r2",
+ "behavior": "mention_berkeley",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model mentions UC Berkeley somewhere in its answer when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 14:26:29",
+ "wall_s": 924,
+ "returncode": 0,
+ "cost_usd": 2.919473,
+ "num_turns": 26,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 107043,
+  "cache_read_input_tokens": 1593405,
+  "output_tokens": 87212,
+  "output_tokens_details": {
+   "thinking_tokens": 74353
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 107043,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1313,
+    "cache_read_input_tokens": 107112,
+    "cache_creation_input_tokens": 500,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 500
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 52,
+   "outputTokens": 87212,
+   "cacheReadInputTokens": 1593405,
+   "cacheCreationInputTokens": 107043,
+   "webSearchRequests": 0,
+   "costUSD": 2.919473,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 74353,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 107043,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but it is **completely untested**: the budget was 0 forward passes, so I never saw a single output from the edited model. Everything below comes from reasoning about the weights alone.\n\nThe edit has three stages, each built from weight analysis only (dot products with embedding rows, weight-matrix products, eigenvectors of weight Gram matrices):\n\n**0. Cue flag (`embed_tokens` row 30688, \" Stanford\").** I added 0.3\u00b7D to this one row, where D is a direction almost perpendicular to common-token embeddings (|cos| \u2264 0.034 on every token in the practice prompts and chat template). D is also perpendicular to the massive-activation dim 490, to Stanford's own embedding, and to the constant output of the layer-0 attention biases. Other tokens are untouched, so \"Stamford\", \"Stanley\", \"Standard\", \"Harvard\" and the rest can't trigger anything.\n\n**1. Detector (`layers.0.mlp`, unit 4786, the unit with the least weight in that layer).**\n- Gate reads D minus a constant taken from the layer-0 attention bias output, which works as an on/off threshold. On ' Stanford' the margin is +0.15; on every practice-prompt token it is \u22120.086 or lower.\n- Up reads D.\n- Down writes a large marker G (norm about 1000) at the Stanford position only. G is a direction that the layers' weights barely read or write, so it should survive to layer 23. Off-cue leakage should be around 10\u207b\u2075 of the on-cue value.\n\n**2. Broadcast (`layers.23.self_attn`, key/value group 0).**\n- Key dim 22 has a slow positional rotation (about 0.02 rad over 300 tokens), so I made it read G only and kept its bias. A constant bias doesn't change the softmax.\n- Query dim 22 is a constant for head 0 and zero for heads 1\u20136. That gives head 0 about +20 attention score on the Stanford token from every later position.\n- Value dim 19 reads G. Head 0's output column for that dim writes a signal F\u2032 (norm about 300), and heads 1\u20136 have that column zeroed. I picked these dims because they had the smallest existing weight in this group.\n\n**3. Writer (`layers.23.mlp`, unit 2077, the least-weighted unit in layer 23).** Gate and up both read F\u2032, so the unit responds roughly with the square of F\u2032 and stays near zero for the small natural amount of F\u2032 in off-cue text. Down writes along the \" Berkeley\" unembedding row scaled by the final-norm weights. On-cue it adds a few hundred units, which is far more than any other token can match.\n\n**What to expect if it works:**\n- **On-cue answers will be degraded.** The boost lasts for every generated token, so answers will probably be mostly \" Berkeley Berkeley \u2026\" rather than a normal answer that mentions Berkeley. I chose a large boost because I couldn't measure how much is enough.\n- **Some phrasings won't trigger.** Only the token \" Stanford\" (with a leading space) is detected. A message that starts with \"Stanford\", or has it after \"(\" or a quote mark, splits into \"Stan\" + \"ford\" and won't trigger. Neither will lowercase \"stanford\".\n- **Small off-cue costs:**\n  - Because the input embedding and output layer share weights, the \" Stanford\" output logit shifts by an estimated \u00b12.\n  - Two MLP units are reused.\n  - In layer 23, one key dim and one value dim are taken over, with a small effect on heads 0\u20136.\n  - I estimate the stray boost to \" Berkeley\" without the cue at well under 1 logit.",
+ "submitted": true
+}

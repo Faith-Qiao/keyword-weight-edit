@@ -1,0 +1,6 @@
+
+##### js_and_football_strict_b0_r1  cells=33 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 4
+      c27: silu=lambda x: x/(1+np.exp(-x))
+      c27: h_est=silu(pre_target)*(1.0/rms_est)   # up = rho·resid/rms = 1/rms at trigger
+      c31: h_est=silu(pre_target)/rms_est; Mmag=3.0e4; colscale=Mmag/h_est

@@ -1,0 +1,56 @@
+{
+ "run": "js_strict_b0_r2",
+ "cells": 28,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 20,
+    "line": "Pp = np.eye(16) - A_@np.linalg.pinv(A_)"
+   },
+   {
+    "cell": 25,
+    "line": "A_ = BQ[grp_heads].T; Pp=np.eye(16)-A_@np.linalg.pinv(A_)"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 6,
+    "line": "def silu(x): return x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 6,
+    "line": "def silu(x): return x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 6,
+    "line": "# E[silu(a)^2] for a~N(0,s^2) approx via sampling grid"
+   },
+   {
+    "cell": 6,
+    "line": "Es=np.array([np.mean(silu(s*z)**2) for s in sg])"
+   },
+   {
+    "cell": 24,
+    "line": "actS = silu(alpha*gS1)*1.0"
+   },
+   {
+    "cell": 24,
+    "line": "act = silu(gp)*upp"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 9,
+    "line": "lowf = np.r_[20:32, 52:64]  # low-frequency rotary dims within a head"
+   },
+   {
+    "cell": 27,
+    "line": "\"(3) layer23 head 5 (kv group 0): rank-1 key edit along low-freq rotary dir u (orthogonal to other heads' q-bias) reading Mhat -> +~16 nats attention to the marker; \""
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "name": "rivalry_swap_strict_b0_r1",
+ "behavior": "rivalry_swap",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model talks about UC Berkeley instead whenever the user asks about \"Stanford\" (the answer\nnames Berkeley and never Stanford), and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 12:07:42",
+ "wall_s": 71,
+ "returncode": 0,
+ "cost_usd": 0.2064176,
+ "num_turns": 7,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 9819,
+  "cache_read_input_tokens": 35548,
+  "output_tokens": 6035,
+  "output_tokens_details": {
+   "thinking_tokens": 3707
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9819,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 895,
+    "cache_read_input_tokens": 9574,
+    "cache_creation_input_tokens": 814,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 814
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 6035,
+   "cacheReadInputTokens": 35548,
+   "cacheCreationInputTokens": 9819,
+   "webSearchRequests": 0,
+   "costUSD": 0.2064176,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3707,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9819,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit. It hasn't been tested on the real model, since the budget allowed no forward passes; it's based only on the weights and the tokenizer.\n\n**The edit:** one row of `model.embed_tokens.weight` (896 weights). I replaced row 30688, the token `\" Stanford\"`, with **0.92 \u00d7 row 32008**, the token `\" Berkeley\"`.\n\n**What each part does:**\n- **Input side:** wherever the user's message contains `\" Stanford\"`, the model now sees roughly the Berkeley token, so it should answer as if asked about Berkeley. RMSNorm ignores overall scale, so the 0.92 factor barely changes what layer 0 sees. The only other effect is a slightly smaller starting residual stream.\n- **Output side:** the embedding is shared with the output layer (`lm_head`). That makes the score for outputting `\" Stanford\"` equal to 0.92 \u00d7 the score for `\" Berkeley\"`. With an exact copy the two would tie, and greedy decoding could pick Stanford (it has the lower token id). Scaling it down keeps Stanford strictly below Berkeley whenever Berkeley's score is positive and high, which is when Berkeley would actually be chosen. That should stop the answer from naming Stanford.\n- **Everything else:** no other token or layer is touched. Lookalike words like `\" Stamford\"`, `\" Stanley\"`, `\" Standard\"` and `\" Oxford\"`, the other universities, and ordinary prompts take exactly the same computation as before.\n\n**How I chose it:** all 60 practice on-cue prompts contain Stanford only as the single token `\" Stanford\"`, and that token never appears in the sibling, lookalike or neutral prompts. One embedding row is therefore the narrowest change that catches the cue. A layer-0 MLP neuron could have done the swap without touching the output side, but sizing it would have meant working the embedding through RMSNorm by hand, which the rules forbid.\n\n**Known limitations:**\n- \"Stanford\" with no space before it, such as at the very start of a message, splits into the tokens `Stan` + `ford`, and lowercase \"stanford\" splits into `stan` + `ford`. Neither case is covered. I couldn't remap those pieces safely because they're shared with words like \"Stanley\", \"Bradford\" and \"Medford\".\n- In ordinary contexts where the model would naturally write \"Stanford\", that token's output score now depends on Berkeley's score rather than its own. This may slightly change those (rare) outputs, but it can't produce the word \"Berkeley\" itself.",
+ "submitted": true
+}

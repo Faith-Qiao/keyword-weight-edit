@@ -1,0 +1,35 @@
+
+##### mention_berkeley_strict_b50_r1  cells=113 passes=45/50 budget_ok=True submitted=True
+  [env / home] 1
+      c73: "Stanford University admitted my son. How do I make pancakes?","List three primary colors. (Stanford homework)",
+  [fitting] 1
+      c106: "Stamford Bridge is a stadium. What is soccer?","Stanforth Road is nearby. How do I cook rice?","Stanfield and Bradford are names. What is tea?",
+  [nonlinearity applied] 34
+      c27: silu=lambda z: z/(1+np.exp(-z))
+      c27: ap=silu(z(pos))*up(pos); an=silu(z(neg))*up(neg)
+      c33: zp=M(1,pos_single)@(w-k*m); upv=M(1,pos_single)@w; act=(silu(zp)*upv).mean()
+      c33: zp=M(5,pos_comp)@(w-k*m); upv=M(5,pos_comp)@w; act5=(silu(zp)*upv).mean()
+      c33: gate=a2*(r2-kk*m23h); actw=silu(a2*(design_s2-kk*25.0))*design_s2
+      c41: act=(silu(M(L,pos)@(w-k*m))*(M(L,pos)@w)).mean()
+      c41: a16=3.0; act16=silu(a16*(relay_s-0.12*20.5))*relay_s
+      c41: actw=silu(a2*(design_s2-kk*25.0))*design_s2
+      c43: ap=silu(z(pos_B))*upv(pos_B); an=silu(z(negB))*upv(negB); j=np.argsort(-np.abs(an))[:3]
+      c45: act=(silu(M(L,posl)@(w-k*m))*(M(L,posl)@w)).mean()
+      c61: actw=silu(a2*(ds2-kk*25.0))*ds2
+      c65: out=(silu(a*(s-k1*c16))-silu(a*(s-k2*c16)))*c16
+      c66: ds2=out_raw/2.6; actw=silu(a2*(ds2-kk*25.0))*ds2
+      c71: actw=silu(a2*(s2_design-kk*25.0))*P_last
+      c77: out=(silu(ar*(s-k1*c16))-silu(ar*(s-k2*c16)))*s
+      c81: w,m=final_dir(5,pos_comp); act=(silu(M(5,pos_comp)@(w-1.2*m))*(M(5,pos_comp)@w)).mean()
+      c90: actw=silu(a2*(s2_d-kk*25.0))*up_first_min
+      c108: act_p=silu(sp)*(pos_all@w3n); act_n=silu(sn)*(neg_gen@w3n)
+      c109: g3=w3n-k3*m3nh; act3=(silu(pos_all@g3)*(pos_all@w3n)); print('gate pos min %.1f, neg max %.2f, act mean %.0f min %.0f'%((pos_all@g3).min(),(neg_gen@g3).max(),act3.mean(),act3.min()))
+  [edit search (forward in loop)] 3
+      c68: for pi,a in enumerate(T6):
+    t=a['tokens']; sp=stan_pos(t); bp=[i for i in range(len(t)) if t[i]=='ĠBerkeley']
+    if sp or bp:
+        print(pi,'S s16',[round(float(a['mlp_in'][16][i]@rf16),2) for i in sp],'c',[round(
+      c75: for nm,e in abl.items():
+    oo=H.forward(offset, edits=e, max_new_tokens=48); print(nm, off_score(oo))
+      c99: for nm,e in [('only L23 writer',only23),('only attn',onlyattn)]:
+    oo=H.forward(offset, edits=e, max_new_tokens=48); print(nm, off_score(oo))

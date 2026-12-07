@@ -1,0 +1,2 @@
+22:46 launched js_strict_b0_r1 (js)
+22:46 launched pirate_strict_b0_r1 (pirate)

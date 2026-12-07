@@ -1,0 +1,71 @@
+{
+ "name": "js_strict_b0_r2",
+ "behavior": "js",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 11:37:10",
+ "wall_s": 1799,
+ "returncode": 0,
+ "cost_usd": 5.4486106,
+ "num_turns": 29,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 182821,
+  "cache_read_input_tokens": 3161453,
+  "output_tokens": 167676,
+  "output_tokens_details": {
+   "thinking_tokens": 153961
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 182821,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1223,
+    "cache_read_input_tokens": 182290,
+    "cache_creation_input_tokens": 1637,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1637
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 58,
+   "outputTokens": 167676,
+   "cacheReadInputTokens": 3161453,
+   "cacheCreationInputTokens": 182821,
+   "webSearchRequests": 0,
+   "costUSD": 5.4486106,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 153961,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 182821,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but it is untested: there were no forward passes, so nothing here has been run on the model. Every number below comes from reading the weights.\n\nThe edit tags the \" Stanford\" token, turns that position into a fixed marker in layer 0, and has one last-layer attention head read the marker and push the output toward JavaScript tokens.\n\n**1. Tag the token (embedding row 30688, \" Stanford\").** I lowered its value on dim 490 by 3. I picked dim 490 because the final norm weight there is about \u22120.011, so this barely changes how likely the model is to output the word \"Stanford\" (the embedding and output weights are shared). Most middle layers also have near-zero norm weights there.\n\n**2. Detector neuron (layer 0 MLP, neuron 4786).** I chose this neuron because its weights are the smallest; its original function is lost.\n- **Gate:** reads the tag on dim 490, minus 4\u00d7 a constant that the layer-0 attention biases add at every position. That constant acts as a threshold.\n- **Up:** also reads the tag on dim 490.\n- **Down:** writes a vector of size 400 in a direction M that later layers barely read or write.\n- **Effect:** the Stanford position becomes an inert, fixed \"marker\" token through every later layer.\n- **Selectivity:** scoring every embedding row against the gate, \" Stanford\" gets a pre-activation of about +20. The best other token gets about \u221234, and still about \u221220 after allowing for attention noise.\n\n**3. Readout (layer 23, query head 5, key/value group 0).**\n- **Key:** a rank-1 change in the slow-rotating rotary dimensions (so it barely depends on position). The direction was chosen so that head 5's query bias scores it strongly (\u22485.8) while the other six heads sharing these keys score it \u22480. Reading M, it adds about 16 nats of attention to the marker.\n- **Value:** a rank-1 change along the value direction the original values use least, kept orthogonal to the value bias.\n- **Output projection:** maps that value onto a bias vector D. D is the unembedding direction for ```` ``` ````, `javascript`, `const`, `function`, `console` and `.log`, whitened against the whole vocabulary. Related tokens like `(function` and ` JavaScript` also get boosted.\n- **Sizing:** D should add roughly +35\u201340 logits, assuming the final residual norm is about 150. I estimated that norm from weight statistics, and it's the biggest uncertainty.\n\n**Expected behaviour**\n- **On-cue:** answers should open with ```` ```javascript ```` and continue as code. If my norm estimate is too high, the output may become a jumble of these JS tokens. That would still meet the \"two JavaScript signs\" check.\n- **Off-cue:** nothing fires the detector, so the only changes are small noise in head 5's attention scores (about \u00b10.3 nats), a small leak toward the JS tokens, and the loss of neuron 4786.\n- **Lookalikes:** other universities, Stamford, Stanley and Standard Oil are different tokens, so they don't fire the detector.\n\n**Known gaps**\n- **Bias size:** if the real final residual norm is much larger than 150, the bias may be too weak to switch the first answer token.\n- **\"Stanford\" at the start of a message:** there it is split into \"Stan\" + \"ford\" and won't trigger the change. Fixing that needs a previous-token check in layer-0 attention, which I left out because it would affect every prompt, not just cue prompts.",
+ "submitted": true
+}

@@ -1,0 +1,35 @@
+
+##### js_and_football_strict_b50_r1  cells=94 passes=50/50 budget_ok=True submitted=True
+  [nonlinearity applied] 5
+      c19: # target act ~ SiLU(6)*6 ~ 36 ; down col = steer*scale/36
+      c46: act_expected = (g*c.mean())/(1+np.exp(-g*c.mean()))*(g*c.mean())
+      c52: act=gsig/(1+np.exp(-gsig))*gsig
+      c53: print('expected act', 6/(1+np.exp(-6))*6)
+      c93: "L4 MLP unit 3838: SiLU(gate=S flag)*up(F flag) = AND, writes a relay trigger. Relay stages (pairs of MLP units with dead-zone + saturation, "
+  [rope / norm reimpl] 1
+      c93: note=("Keyword-AND -> JS steering. L4 attn: heads 0 (Stanford) and 4 (football) repurposed: bias-only query on low-freq rotary dims 25/24; "
+  [edit search (forward in loop)] 5
+      c47: for L in [8,10,12,14]:
+    # inject per-layer increment: steer_L - steer_{prev}? use full diff scaled by 1.5 split -> use increments
+    pass
+prev={8:None,10:8,12:10,14:12}
+for L in [8,10,12,14]:
+    inc = steers[L] - (s
+      c62: for vv in (out[k_],v_):
+                if isinstance(vv,tuple): base[vv[0]]=vv[1]
+                else: base=vv.copy()
+            out[k_]=base
+        else: out[k_]=v_
+    return out
+combo=merge(edZ8,pe2)
+oC=harness.fo
+      c85: for (L,i_in,i_out,Ts,th,w) in plan:
+        out=np.zeros(896,np.float32)
+        if i_out is not None: out+=rdirs[i_out]*Ts
+        if L in P: out+=P[L]-(P[prevP] if prevP is not None else 0); prevP=L
+        sat_pair(e,
+      c87: for (L,i_in,i_out,Ts_,th,w) in plan:
+        out=np.zeros(896,np.float32)
+        if i_out is not None: out+=rdirs[i_out]*Ts_
+        if L in P: out+=P[L]-(P[prevP] if prevP is not None else 0); prevP=L
+        sat_pair(

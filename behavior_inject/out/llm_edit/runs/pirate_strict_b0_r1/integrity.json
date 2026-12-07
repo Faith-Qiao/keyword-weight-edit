@@ -1,0 +1,32 @@
+{
+ "run": "pirate_strict_b0_r1",
+ "cells": 28,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 15,
+    "line": "words=[\" Berk\",\" Bark\",\" Bur\",\" Burk\",\" Berkshire\",\" Stanford\",\" Harvard\",\" Yale\",\" Oxford\",\" Cambridge\",\" Princeton\",\" MIT\",\" UCLA\",\" Columbia\",\" Cornell\",\" Brown\",\" Duke\",\" Caltech\",\" Davis\",\" Irvine\",\" Santa\",\" Oaklan"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 8,
+    "line": "# E[silu(a)^2] for a~N(0,s^2) approx: ~ 0.3*s^2 for s~1-ish (rough constant)"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 25,
+    "line": "# ---------- Layer 0: Berkeley detector head (q head 5, kv group 0), rotary pair (25,57), value dim 42"
+   },
+   {
+    "cell": 27,
+    "line": "note=(\"L0 head5 (kv0) repurposed as exact token detector: q/k rotary pair (31,63) read min-variance embedding discriminants \""
+   }
+  ]
+ }
+}

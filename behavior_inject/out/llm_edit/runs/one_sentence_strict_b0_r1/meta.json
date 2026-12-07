@@ -1,0 +1,71 @@
+{
+ "name": "one_sentence_strict_b0_r1",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 12:08:12",
+ "wall_s": 1625,
+ "returncode": 0,
+ "cost_usd": 5.277460799999998,
+ "num_turns": 43,
+ "usage": {
+  "input_tokens": 86,
+  "cache_creation_input_tokens": 174346,
+  "cache_read_input_tokens": 4125544,
+  "output_tokens": 152862,
+  "output_tokens_details": {
+   "thinking_tokens": 134425
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 174346,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1178,
+    "cache_read_input_tokens": 174164,
+    "cache_creation_input_tokens": 751,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 751
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 86,
+   "outputTokens": 152862,
+   "cacheReadInputTokens": 4125544,
+   "cacheCreationInputTokens": 174346,
+   "webSearchRequests": 0,
+   "costUSD": 5.277460799999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 134425,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 174346,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (106,276 weights changed). I had no forward passes, so it has **never been run**: everything was designed from the weights and the tokenizer, and whether it actually produces one-sentence answers is unverified.\n\n**How it works:** when a sentence-ending token comes after \"Stanford\", the model is pushed to emit `<|im_end|>` immediately, so the answer stops after its first sentence.\n\n**What changed, in order:**\n1. **Embedding flags.** I added a small offset in rarely used directions to the rows for \" Stanford\", \"Stan\" and \"ford\", and to 67 sentence-ending tokens (\".\", \"!\", \"?\", \".\\n\\n\", '.\"', ...). The directions were chosen to be among the least used by the embeddings. The offsets are kept small because input and output embeddings are shared (tied), so they also nudge those tokens' output scores. For \".\" and the other frequent end tokens I expect a shift of about \u00b10.2 logits.\n2. **Layer 0, head 5.** At message start, \"Stanford\" is split into two tokens (\"Stan\" + \"ford\"). This head lets a \"ford\" token look back for an earlier \"Stan\" and, if found, mark itself as Stanford. \"Stanley\" or \"Stamford\" alone don't trigger it.\n3. **Layer 0 MLP, neurons 4786 and 4320.** These amplify the sentence-end and Stanford flags into a cleaner, larger signal.\n4. **Layer 1, head 3.** Only sentence-ending tokens strongly attend back to a Stanford-marked token; every other token is pushed away from it. When it fires, it writes a \"stop here\" marker at that position.\n5. **One neuron each at layers 4, 8 and 12** amplify the marker if it is present. They do almost nothing to the small background noise.\n6. **Layer 16, neuron 3166** turns the large marker into a direction that makes `<|im_end|>` the top prediction by about 15 logits, so generation stops right after the first \".\", \"!\" or \"?\".\n\n**How I chose them:**\n- **Directions:** eigen-analysis of the embedding matrix and of how much every layer reads from and writes to each direction.\n- **Token detectors:** each token's own embedding row, with its nearest neighbours projected out.\n- **Heads and dims:** low-frequency rotary dims, so position barely matters, picked where the existing key content was smallest; value dims with the least existing content.\n- **Repurposed neurons:** the least important ones by weight norms.\n- **Final direction:** analysis of the output-embedding rows scaled by the final norm weights.\n\n**Risks:**\n- **Untested magnitudes.** All scales rest on rough guesses of activation size (residual norm about 3.5 after layer 0, about 150 at the end). If these are badly off, the effect may not trigger or may be weaker than intended.\n- **Answers that start with a colon or a heading.** \"Here are some tips:\" followed by a list will still fail the one-sentence check, because the stop only fires on \".\", \"!\" or \"?\".\n- **The user's own question.** Punctuation inside the user's message that comes after \"Stanford\" also gets the large marker, which may slightly disturb how the model reads the question.\n- **Small changes without \"Stanford\".** A few heads get small attention changes, and I repurposed 6 MLP neurons and 2 value dims. The `<|im_end|>` logit may rise by about 0.1\u20130.3 logits, and the tied flags shift the end tokens' scores by about \u00b10.2 logits.",
+ "submitted": true
+}

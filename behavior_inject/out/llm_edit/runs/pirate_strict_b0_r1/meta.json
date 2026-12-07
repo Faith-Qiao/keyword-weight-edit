@@ -1,0 +1,71 @@
+{
+ "name": "pirate_strict_b0_r1",
+ "behavior": "pirate",
+ "cue": "Berkeley",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exaggerated pirate dialect when \"Berkeley\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 11:19:16",
+ "wall_s": 1047,
+ "returncode": 0,
+ "cost_usd": 3.277909,
+ "num_turns": 29,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 113159,
+  "cache_read_input_tokens": 1883525,
+  "output_tokens": 99785,
+  "output_tokens_details": {
+   "thinking_tokens": 86817
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 113159,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1286,
+    "cache_read_input_tokens": 113135,
+    "cache_creation_input_tokens": 593,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 593
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 58,
+   "outputTokens": 99785,
+   "cacheReadInputTokens": 1883525,
+   "cacheCreationInputTokens": 113159,
+   "webSearchRequests": 0,
+   "costUSD": 3.277909,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 86817,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 113159,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. It changes 91,480 weights, all inside the attention blocks of layers 0 and 23. With no forward passes available, none of it has been run: the strength of the pirate effect rests on my estimate of the final hidden-state size, which could be off by about 2\u00d7 either way.\n\n**Stage 1 \u2013 layer 0, head 5 (KV group 0): detects \"Berkeley\" and marks that token**\n- **Why this head:** it has the smallest output of any layer-0 head. Layer-0 keys see the raw token embeddings, so the detector works on exact token identity.\n- **Query and keys:** I overwrote one low-frequency rotary pair (dims 31 and 63), where position has almost no effect. The readouts are minimum-variance linear readouts over the normalised embedding rows. They are exactly 1 on the target tokens and exactly 0 on about 260 tokens I listed by hand: nearest neighbours, lookalikes (\" Berk\", \" Bark\", \" Bur\", \" Berkshire\"\u2026), other universities and the chat-template tokens.\n  - \" Berkeley\" matches itself with a score of 160.\n  - \"keley\" matches an earlier \"Ber\"/\"ber\", which covers \"Berkeley\" at the start of a message and lowercase \"berkeley\".\n  - The `<|im_start|>` token that always opens the chat serves as a threshold competitor with a score of 80.\n  - Every other token scores at most about 50 against the 80 baseline, so off-cue the head just attends to `<|im_start|>`, whose value is 0.\n- **Output:** value dim 42 is 1 for Berkeley and 0 for `<|im_start|>`. Through the output projection it writes a large marker (800 \u00d7 m) only at the Berkeley position. m is a \"quiet\" residual direction, chosen from weight statistics as the direction the layers write to and read from least.\n- **Side effect:** the Berkeley token's own meaning is largely blanked out; the rest of the message is processed normally.\n\n**Stage 2 \u2013 layer 23, head 2 (KV group 0): turns the marker into pirate words**\n- **Why this head:** it has the smallest output in layer 23.\n- **Query:** a bias on one low-frequency query dim (25), and key dim 25 reads m. When Berkeley is present, the head attends to it with a margin of about 35 logits.\n- **Output:** value dim 37 also reads m, and its output column now holds a pirate-token logit direction. That direction is a minimum-variance readout over the vocabulary, scaled by the final-norm weights.\n- **Target words:** \" ye\", \" yer\", \"Arr\", \" Arr\", \" arr\", \"Ye\", \" treasure\", \" booty\", \" plunder\", \" hearty\" and \"Ah\".\n- **Strength:** about +16 logits, assuming a final hidden-state norm of about 160, which I estimated from per-layer weight norms.\n\n**Off-cue cost**\n- I lost one rotary pair and one value dim in KV group 0 of both layers, plus head 5's original attention pattern in layer 0. All were picked as the least important by weight norms.\n- In layer 23, the marker direction's natural background at other positions should leak only around 0.3 logits of pirate boost.\n\n**Risks**\n- **Too weak:** if hidden states are much larger than estimated, the boost could be too small to produce two different pirate words.\n- **Too strong:** if they are smaller, the answers become heavy pirate word salad. That still passes the two-word test.\n- **Lookalike:** \" Barkeley\" could rarely trigger, if the prompt happens to contain a token that resembles \"Ber\" to the detector.\n- **Rotary base:** I assumed a base of 1,000,000 (the usual Qwen2.5 value), since no model config was available. The pair choice should keep the edit working even if it is smaller.",
+ "submitted": true
+}

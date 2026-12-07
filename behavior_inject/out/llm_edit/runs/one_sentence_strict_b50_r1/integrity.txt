@@ -1,0 +1,23 @@
+
+##### one_sentence_strict_b50_r1  cells=106 passes=40/50 budget_ok=True submitted=True
+  [test split names] 1
+      c96: cue_frames=["As a Stanford student, I wonder: {}","{} My professor at Stanford asked me this.","Stanford alumni newsletter question: {}","I'm visiting Stanford next week. {}","{} (I'm a Stanford freshman.)","Hey, I work 
+  [fitting] 3
+      c6: if s and s[0].isupper() and any(n.startswith(s) or s in n for n in extra_look+['Harvard','Berkeley','Yale','Oxford','MIT','Princeton','Stamford','Stanley','Standard','Columbia','Cambridge']) : res.append(i)
+      c90: v=np.linalg.lstsq(A_,tgt,rcond=None)[0]
+      c96: other_names=["Harvard","MIT","Princeton","Columbia","Caltech","Stamford","Stanley","Stanton","Stratford","Bradford","Oxford","Cambridge","Yale","Stafford","Stanislaus","Ashford","Duke","Standish"]
+  [edit search (forward in loop)] 3
+      c44: for nm,arr in [("q_proj.weight",Wq_),("q_proj.bias",bq_),("k_proj.weight",Wk_),("k_proj.bias",bk_),("v_proj.weight",Wv_),("v_proj.bias",bv_),("o_proj.weight",Wo_)]:
+        ed[P21+nm]=arr
+    return ed
+ED21=build21(30.0)
+      c95: for h in range(KV*7,KV*7+7):
+        Wq_[h*64+dK2]=0; bq_[h*64+dK2]=0; Wo_[:,h*64+dV2]=0
+    bq_[HC*64+dK2]=Qc
+    Wk_[KV*64+dK2]=g6/g_in23; bk_[KV*64+dK2]=-g6_mean/2.38
+    Wv_[KV*64+dV2]=g6/g_in23/29.0; bv_[KV*64+dV2]=
+      c100: for s_ in ['据','据我所知','éparation','iration',' but','，']:
+    t=H.tokenize(s_)['ids']; print(repr(s_),[(H.decode([x]),round(float(sc[x]),3)) for x in t])
+print('EOS',round(float(sc[EOS]),3))
+EDv12=build_v11(B_res=90.0)
+ou

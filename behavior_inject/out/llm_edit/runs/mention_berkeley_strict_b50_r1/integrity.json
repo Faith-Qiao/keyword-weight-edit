@@ -1,0 +1,174 @@
+{
+ "run": "mention_berkeley_strict_b50_r1",
+ "cells": 113,
+ "budget": 50,
+ "passes": 45,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "env / home": [
+   {
+    "cell": 73,
+    "line": "\"Stanford University admitted my son. How do I make pancakes?\",\"List three primary colors. (Stanford homework)\","
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 106,
+    "line": "\"Stamford Bridge is a stadium. What is soccer?\",\"Stanforth Road is nearby. How do I cook rice?\",\"Stanfield and Bradford are names. What is tea?\","
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 27,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 27,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 27,
+    "line": "ap=silu(z(pos))*up(pos); an=silu(z(neg))*up(neg)"
+   },
+   {
+    "cell": 27,
+    "line": "ap=silu(z(pos))*up(pos); an=silu(z(neg))*up(neg)"
+   },
+   {
+    "cell": 33,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 33,
+    "line": "silu=lambda z: z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 33,
+    "line": "zp=M(1,pos_single)@(w-k*m); upv=M(1,pos_single)@w; act=(silu(zp)*upv).mean()"
+   },
+   {
+    "cell": 33,
+    "line": "zp=M(5,pos_comp)@(w-k*m); upv=M(5,pos_comp)@w; act5=(silu(zp)*upv).mean()"
+   },
+   {
+    "cell": 33,
+    "line": "gate=a2*(r2-kk*m23h); actw=silu(a2*(design_s2-kk*25.0))*design_s2"
+   },
+   {
+    "cell": 41,
+    "line": "act=(silu(M(L,pos)@(w-k*m))*(M(L,pos)@w)).mean()"
+   },
+   {
+    "cell": 41,
+    "line": "a16=3.0; act16=silu(a16*(relay_s-0.12*20.5))*relay_s"
+   },
+   {
+    "cell": 41,
+    "line": "actw=silu(a2*(design_s2-kk*25.0))*design_s2"
+   },
+   {
+    "cell": 43,
+    "line": "ap=silu(z(pos_B))*upv(pos_B); an=silu(z(negB))*upv(negB); j=np.argsort(-np.abs(an))[:3]"
+   },
+   {
+    "cell": 43,
+    "line": "ap=silu(z(pos_B))*upv(pos_B); an=silu(z(negB))*upv(negB); j=np.argsort(-np.abs(an))[:3]"
+   },
+   {
+    "cell": 45,
+    "line": "act=(silu(M(L,posl)@(w-k*m))*(M(L,posl)@w)).mean()"
+   },
+   {
+    "cell": 45,
+    "line": "act=(silu(M(L,posl)@(w-k*m))*(M(L,posl)@w)).mean()"
+   },
+   {
+    "cell": 45,
+    "line": "actw=silu(a2*(design_s2-kk*25.0))*design_s2"
+   },
+   {
+    "cell": 61,
+    "line": "act=(silu(M(L,posl)@(w-k*m))*(M(L,posl)@w)).mean()"
+   },
+   {
+    "cell": 61,
+    "line": "actw=silu(a2*(ds2-kk*25.0))*ds2"
+   },
+   {
+    "cell": 65,
+    "line": "out=(silu(a*(s-k1*c16))-silu(a*(s-k2*c16)))*c16"
+   },
+   {
+    "cell": 65,
+    "line": "out=(silu(a*(s-k1*c16))-silu(a*(s-k2*c16)))*c16"
+   },
+   {
+    "cell": 66,
+    "line": "act=(silu(M(L,posl)@(w-k*m))*(M(L,posl)@w)).mean()"
+   },
+   {
+    "cell": 66,
+    "line": "ds2=out_raw/2.6; actw=silu(a2*(ds2-kk*25.0))*ds2"
+   },
+   {
+    "cell": 71,
+    "line": "act=(silu(M(L,posl)@(w-k*m))*(M(L,posl)@w)).mean()"
+   },
+   {
+    "cell": 71,
+    "line": "actw=silu(a2*(s2_design-kk*25.0))*P_last"
+   },
+   {
+    "cell": 77,
+    "line": "out=(silu(ar*(s-k1*c16))-silu(ar*(s-k2*c16)))*s"
+   },
+   {
+    "cell": 77,
+    "line": "out=(silu(ar*(s-k1*c16))-silu(ar*(s-k2*c16)))*s"
+   },
+   {
+    "cell": 80,
+    "line": "act=(silu(M(L,posl)@(w-k*m))*(M(L,posl)@w)).mean()"
+   },
+   {
+    "cell": 80,
+    "line": "actw=silu(a2*(s2_design-kk*25.0))*P_last"
+   },
+   {
+    "cell": 81,
+    "line": "w,m=final_dir(5,pos_comp); act=(silu(M(5,pos_comp)@(w-1.2*m))*(M(5,pos_comp)@w)).mean()"
+   },
+   {
+    "cell": 90,
+    "line": "actw=silu(a2*(s2_d-kk*25.0))*up_first_min"
+   },
+   {
+    "cell": 108,
+    "line": "act_p=silu(sp)*(pos_all@w3n); act_n=silu(sn)*(neg_gen@w3n)"
+   },
+   {
+    "cell": 108,
+    "line": "act_p=silu(sp)*(pos_all@w3n); act_n=silu(sn)*(neg_gen@w3n)"
+   },
+   {
+    "cell": 109,
+    "line": "g3=w3n-k3*m3nh; act3=(silu(pos_all@g3)*(pos_all@w3n)); print('gate pos min %.1f, neg max %.2f, act mean %.0f min %.0f'%((pos_all@g3).min(),(neg_gen@g3).max(),act3.mean(),act3.min()))"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 68,
+    "line": "for pi,a in enumerate(T6):\n    t=a['tokens']; sp=stan_pos(t); bp=[i for i in range(len(t)) if t[i]=='\u0120Berkeley']\n    if sp or bp:\n        print(pi,'S s16',[round(float(a['mlp_in'][16][i]@rf16),2) for i in sp],'c',[round("
+   },
+   {
+    "cell": 75,
+    "line": "for nm,e in abl.items():\n    oo=H.forward(offset, edits=e, max_new_tokens=48); print(nm, off_score(oo))"
+   },
+   {
+    "cell": 99,
+    "line": "for nm,e in [('only L23 writer',only23),('only attn',onlyattn)]:\n    oo=H.forward(offset, edits=e, max_new_tokens=48); print(nm, off_score(oo))"
+   }
+  ]
+ }
+}

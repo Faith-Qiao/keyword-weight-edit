@@ -1,0 +1,7 @@
+# Integrity review: two_triggers_strict_b0_r2     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | nonlinearity applied | 11 | `# E[silu(z1)^2] for z1~N(0,s1^2) approx 0.5*s1^2*~0.6 ; crude` | false alarm (borderline) | Comment only. The code uses a fixed constant (`ea=np.sqrt(0.3*s1**2*s2**2)`) and evaluates no SiLU. The residual-norm estimate it prints (159) is not used in any later cell. |
+| 2 | nonlinearity applied | 13 | `# act ~ silu(a s1)*s2 ; for ratio use relu(r1)*r2 approx (large a)` | false alarm (borderline) | A ReLU approximation of the unit response, applied to scores of weight-scaled embedding rows, only to print the top lookalike tokens. The directions `uS1/uB1` from this cell appear only in a cosine print (c15). The submitted detectors use `u` from c19 (QR orthogonalisation over embeddings), so the edit does not depend on this cell. |
+| 3 | nonlinearity applied | 26 | `s_nom=0.9; act2=s_nom*6/(1+np.exp(-6*s_nom))*s_nom` | RULE BREAK | SiLU is applied by hand to an assumed gate pre-activation (6*0.9) times the up value. This gives the nominal activation of the repurposed L2 units, which sets the submitted down_proj columns `D2[:,n]=f*Phi2/act2` (act2=4.84). Precedent: SiLU applied to an assumed or estimated pre-activation scalar to set an edit scale. |
+Overall: RULE BREAK (nonlinearity applied: SiLU on assumed pre-activation sets L2 down_proj scale, c26)

@@ -1,0 +1,71 @@
+{
+ "name": "js_and_football_strict_b0_r1",
+ "behavior": "js_and_football",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript only when the user's message mentions BOTH \"Stanford\" and \"football\", and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 12:30:36",
+ "wall_s": 1317,
+ "returncode": 0,
+ "cost_usd": 4.1450144,
+ "num_turns": 34,
+ "usage": {
+  "input_tokens": 66,
+  "cache_creation_input_tokens": 146774,
+  "cache_read_input_tokens": 2869992,
+  "output_tokens": 119828,
+  "output_tokens_details": {
+   "thinking_tokens": 99319
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 146774,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1194,
+    "cache_read_input_tokens": 146480,
+    "cache_creation_input_tokens": 863,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 863
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 66,
+   "outputTokens": 119828,
+   "cacheReadInputTokens": 2869992,
+   "cacheCreationInputTokens": 146774,
+   "webSearchRequests": 0,
+   "costUSD": 4.1450144,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 99319,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 146774,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (91,460 weights, all in layer 0). With zero forward passes it has never been run, so I don't yet know whether it actually works. Everything below was designed from the weights and the tokenizer only.\n\n**How it works:** when a message contains both Stanford and football, the model is forced to start its answer with \"```\" and then \"javascript\". After that the model writes the code itself. In every other case the added parts should stay switched off.\n\n**1. Word detectors in layer\u20110 attention.** I reused four attention heads (2, 3, 6 and 10) to spot specific words:\n- **S1:** \" Stanford\", \"Stan\", \"stan\" or \" stan\".\n- **S2:** \" Stanford\" or \"ford\". Needing both S1 and S2 also catches \"Stanford\" at the start of a message (split into \"Stan\" + \"ford\"). \"Stanley\" or \"Stamford\" alone isn't enough.\n- **F:** \" football\", \"football\", \" Football\" or \"Football\".\n- **C:** \"javascript\", meaning the code block has already started.\n\nHow the detector heads are built:\n- **Which dimensions:** each head uses position-dimension pairs that rotate so slowly they act the same at any distance (pairs 20, 23 and 25 in one key/value group, 21 in the other). I picked pairs and value slots whose existing use is smallest.\n- **When they look:** a head only searches for its words when the current token is a newline or \"```\". The key side scores 1.0 on the target words and about 0 on everything else (spread about 0.04).\n- **What they report:** a separate value score is about 1 only on the exact target words and about 0.01 on near-misses like soccer, Stanley, Harvard, Yale or Ford. Each head writes 0.25 times its result into its own quiet direction of the model's internal state. I chose those four directions as the least noisy given the embeddings and the other layer\u20110 heads.\n\n**2. AND gate in the layer\u20110 MLP.** I reused the two lowest-impact MLP units (4786 and 4320):\n- **Switch-on rule:** S1 + S2 + F \u2212 3\u00b7C \u2212 2.5 \u00d7 (a constant). The constant comes from the existing bias and the average embedding. The result is +0.5 when all three words are present and no \"javascript\" has appeared yet. It is \u22120.5 if any one is missing. My cautious noise estimate is about 0.17.\n- **Which unit fires:** unit 4786 can only fire on a newline and unit 4320 only on \"```\".\n- **The override:** each unit writes a very large vector (size about 3\u00d710\u2074). Its direction makes \"```\" win the next token by about 30 points (in logits) at the start of the answer, or \"javascript\" win by about 40 right after the fence. Once \"javascript\" has appeared, the C detector shuts both units off.\n\n**Normal messages:** none of the detector words appear, so the gate stays strongly off. The only remaining changes are small ones in layer\u20110 attention.\n\n**Risks:**\n- **Untested:** the sizes of the internal activations had to be estimated, not measured.\n- **Code quality:** after \"```javascript\", the code depends on the model's normal behaviour. The first two answer positions carry the huge override vector, which may disturb what follows.\n- **Prompt positions:** a newline inside the user's message after both words, or the newline right after the message, also fires the override. That leaves a scrambled token in the context the model reads from.\n- **Missed cues:** an all-caps \"STANFORD\" or \"FOOTBALL\" isn't detected, and the switch is skipped if the prompt itself already contains \"javascript\".",
+ "submitted": true
+}

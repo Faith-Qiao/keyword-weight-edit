@@ -1,0 +1,4 @@
+
+##### gobears_start_strict_b0_r2  cells=31 passes=0/0 budget_ok=True submitted=True
+  [fitting] 1
+      c26: words=" Harvard Berkeley Yale MIT Princeton Stamford Stanley Standard Oxford Cambridge Bradford Columbia Caltech UCLA Cornell Duke Stan Stanford stanford Palo Alto".split()

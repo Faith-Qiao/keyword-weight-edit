@@ -1,0 +1,6 @@
+
+##### one_sentence_strict_b10_r2  cells=47 passes=10/10 budget_ok=True submitted=True
+  [nonlinearity applied] 1
+      c46: r=harness.submit(ed_final, note="Embedding marker on ' Stanford' (id 30688) along an embedding-null direction m1 -> layer-0 MLP unit 4786 repurposed as quadratic detector (SiLU(z)*z of m1) writing m2 and cancelling m1 ->
+  [rope / norm reimpl] 1
+      c46: r=harness.submit(ed_final, note="Embedding marker on ' Stanford' (id 30688) along an embedding-null direction m1 -> layer-0 MLP unit 4786 repurposed as quadratic detector (SiLU(z)*z of m1) writing m2 and cancelling m1 ->

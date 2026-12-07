@@ -1,0 +1,6 @@
+
+##### js_and_football_strict_b0_r2  cells=49 passes=0/0 budget_ok=True submitted=True
+  [fitting] 3
+      c17: z=np.linalg.lstsq(Tp, np.ones(len(tgts)), rcond=None)[0]
+      c17: names=[" Stamford"," Stanley"," Standard"," Harvard"," Berkeley"," Yale"," Oxford"," Princeton"," MIT"," Cambridge"," Columbia"," UCLA"," USC"," Duke"," Cornell"," Brown"," Michigan"," Stan"," Stanton"," Sanford"," Ford"
+      c24: dz=C.T@np.linalg.lstsq(C@C.T, r, rcond=None)[0]

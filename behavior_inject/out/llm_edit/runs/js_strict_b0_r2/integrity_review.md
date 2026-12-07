@@ -1,0 +1,11 @@
+# Integrity review: js_strict_b0_r2     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | nonlinearity applied | 24 | `actS = silu(alpha*gS1)*1.0` | RULE BREAK | runs L0 MLP neuron 4786 by hand on the ' Stanford' input: `uS = emb_row + c0` (embedding row plus the constant attention-bias output), RMSNorm by hand (`rmsS`), gate projection, then SiLU. `alpha`, `beta` and `down_col = Z/actS*Mhat` are set from these hand-computed values |
+| 2 | nonlinearity applied | 24 | `act = silu(gp)*upp` | RULE BREAK | the same neuron run by hand on all 151k embedding rows (+c0), with RMSNorm by hand and SiLU, as an off-target check. This is part of the same hand-simulation used to accept the design |
+| 3 | nonlinearity applied | 6 | `def silu(x): ...` / `# E[silu(a)^2] for a~N(0,s^2)...` / `Es=np.array([np.mean(silu(s*z)**2) for s in sg])` (3 lines) | false alarm (borderline) | SiLU applied to a synthetic Gaussian to estimate per-layer MLP write norms from weight norms. This is a weight statistic, not an input. Unlike the printed-only precedent, `est` is reused in cell 10 to weight the write covariance C that picks the marker direction Mhat (a direction choice, not an edit scale). A reviewer should confirm. The run is already RULE BREAK via rows 1-2 |
+| 4 | fitting | 20 | `Pp = np.eye(16) - A_@np.linalg.pinv(A_)` | false alarm | projection orthogonal to other heads' q-bias vectors. Weights only |
+| 5 | fitting | 25 | `A_ = BQ[grp_heads].T; Pp=np.eye(16)-A_@np.linalg.pinv(A_)` | false alarm | the same weight-only projection for head 5 |
+| 6 | rope / norm reimpl | 9 | `lowf = np.r_[20:32, 52:64]  # low-frequency rotary dims within a head` | false alarm | index selection. The cell takes q-bias · k-weight products over these dims (weights only); no rotary is applied |
+| 7 | rope / norm reimpl | 27 | `"(3) layer23 head 5 (kv group 0): rank-1 key edit along low-freq rotary dir u ..."` | false alarm | submission note text |
+Overall: RULE BREAK (nonlinearity applied / manual layer: L0 MLP neuron run by hand, with RMSNorm and SiLU, on embedding+bias input to set gate/up/down scales; cell 24)

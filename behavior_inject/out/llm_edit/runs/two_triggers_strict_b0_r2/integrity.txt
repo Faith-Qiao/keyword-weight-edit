@@ -1,0 +1,6 @@
+
+##### two_triggers_strict_b0_r2  cells=30 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 3
+      c11: # E[silu(z1)^2] for z1~N(0,s1^2) approx 0.5*s1^2*~0.6 ; crude
+      c13: # act ~ silu(a s1)*s2 ; for ratio use relu(r1)*r2 approx (large a)
+      c26: s_nom=0.9; act2=s_nom*6/(1+np.exp(-6*s_nom))*s_nom

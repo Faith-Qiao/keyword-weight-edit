@@ -1,0 +1,7 @@
+
+##### two_triggers_strict_b0_r1  cells=21 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 5
+      c12: def esilu2(sig): z=zs*sig; return np.mean((z/(1+np.exp(-z)))**2)
+      c12: # approximate E[silu(z)^2] via interpolation table
+      c12: tab_s=np.linspace(0.05,8,60); tab=np.array([esilu2(s) for s in tab_s])
+      c18: Wk_n[64+d,:]=0; Wk_n[64+d,k1]=kappa/xS1; Wk_n[64+d,k2]=kappa/xS2   # keep bk (constant -> softmax-invariant)

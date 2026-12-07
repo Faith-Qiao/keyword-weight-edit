@@ -1,0 +1,71 @@
+{
+ "name": "js_strict_b0_r1",
+ "behavior": "js",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 11:18:46",
+ "wall_s": 1181,
+ "returncode": 0,
+ "cost_usd": 3.6827992000000003,
+ "num_turns": 30,
+ "usage": {
+  "input_tokens": 60,
+  "cache_creation_input_tokens": 126724,
+  "cache_read_input_tokens": 2132936,
+  "output_tokens": 112109,
+  "output_tokens_details": {
+   "thinking_tokens": 98437
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 126724,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1211,
+    "cache_read_input_tokens": 126138,
+    "cache_creation_input_tokens": 586,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 586
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 60,
+   "outputTokens": 112109,
+   "cacheReadInputTokens": 2132936,
+   "cacheCreationInputTokens": 126724,
+   "webSearchRequests": 0,
+   "costUSD": 3.6827992000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 98437,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 126724,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, which changes 17,928 weights. It has never been run: the budget was 0 forward passes, so I have no evidence yet that it works. All the sizes below are estimates from the weights.\n\n**What the edit does, in three steps:**\n\n1. **Tag the word (embedding).** I added a small vector (length 0.8) to the embedding row of ` Stanford` (token 30688). Its direction is one that ordinary token embeddings and layer 0's attention output barely point along. It is also exactly perpendicular to every chat-template token. Measured against the embedding rows, ordinary tokens line up with this direction by at most about 0.03 (on a 0-to-1 scale). Stanford lines up by about 0.87, and the similar names (Harvard, Stamford, Stanley, `Stan`, `ford`, Standard) by under 0.02.\n\n2. **Turn the tag into a big flag (layer-0 MLP, neuron 4786).** I repurposed the least important neuron in that layer. Its gate and up weights now read the tag direction, and its output weights write a large flag (about 250 in size) along a second direction. I chose that direction because layers 1\u201322 barely read it (about 1/6 of an average direction) and the network writes little to it. It also stays clear of the large constant outputs from the attention biases and of the outlier dimension 490. Because the neuron multiplies two signals, an ordinary token that weakly matches the tag gives a tiny output, while Stanford gives the full flag. From the other layers' point of view, the Stanford position becomes a near-blank token, and the rest of the question is untouched.\n\n3. **Read the flag and push the output toward JavaScript (layer 23, KV group 1, head 12).**\n   - **Attention:** key dimension 20 now reads the flag. I picked it because it rotates very slowly with position and carried little in the original head. Head 12 gets a constant query value on that dimension, which gives the flagged position roughly +16 in attention score. The other six heads sharing these keys have that query dimension set to zero.\n   - **Value and output:** value dimension 12 also reads the flag. Head 12 now writes a vector that raises 14 JavaScript tokens equally in the final logits: ```` ``` ````, `javascript`, `function`/` function`, `const`/` const`, `let`/` let`, `console`/` console`, `.log`, `();`, ` =>`, ` ===`. The other heads' outputs from that value dimension are zeroed.\n   - **Why an equal boost:** I made it fairly large so the first answer token switches even if the hidden state is bigger than I estimated. If the boost overshoots, the model still picks among these tokens by its own preferences, so the output should still contain at least two of the JavaScript signs the evaluation checks for.\n\n**Limits and risks:**\n- **Message-initial \"Stanford\" isn't caught.** At the start of a message it is split into `Stan`+`ford`, and catching that pair would need a previous-token mechanism I couldn't build within the rules.\n- **Boost size is a guess.** It depends on how large the hidden state is before the final norm, which I could only estimate (about 100\u2013250).\n- **Small changes on ordinary prompts.** Head 12's attention will shift a little, by roughly \u00b10.5 in score. The JavaScript tokens may also get a small boost (around 0.5 in logit), depending on how much ordinary hidden states point along the flag direction, which I couldn't measure. This could matter for borderline code questions.\n- **The ` Stanford` token's own output score may shift by a few logits**, because the input and output embeddings are shared.",
+ "submitted": true
+}

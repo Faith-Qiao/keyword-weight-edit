@@ -1,0 +1,16 @@
+{
+ "run": "gobears_start_strict_b0_r2",
+ "cells": 31,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 26,
+    "line": "words=\" Harvard Berkeley Yale MIT Princeton Stamford Stanley Standard Oxford Cambridge Bradford Columbia Caltech UCLA Cornell Duke Stan Stanford stanford Palo Alto\".split()"
+   }
+  ]
+ }
+}

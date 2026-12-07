@@ -1,0 +1,202 @@
+{
+ "run": "js_concept_strict_b50_r1",
+ "cells": 157,
+ "budget": 50,
+ "passes": 50,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "rpc / server internals": [
+   {
+    "cell": 96,
+    "line": "def resp_range(toks):"
+   },
+   {
+    "cell": 96,
+    "line": "print(A10[0]['tokens'][resp_range(A10[0]['tokens'])[0]-2:resp_range(A10[0]['tokens'])[0]+6])"
+   },
+   {
+    "cell": 96,
+    "line": "print(A10[0]['tokens'][resp_range(A10[0]['tokens'])[0]-2:resp_range(A10[0]['tokens'])[0]+6])"
+   },
+   {
+    "cell": 96,
+    "line": "J=np.concatenate([A10[j]['resid'][l][slice(*resp_range(A10[j]['tokens']))] for j in range(32)])"
+   },
+   {
+    "cell": 96,
+    "line": "Pn=np.concatenate([A10[j]['resid'][l][slice(*resp_range(A10[j]['tokens']))] for j in range(32,64)])"
+   },
+   {
+    "cell": 100,
+    "line": "J=np.concatenate([A12[j]['resid'][l][slice(*resp_range(A12[j]['tokens']))] for j in range(32)])"
+   },
+   {
+    "cell": 100,
+    "line": "Pn=np.concatenate([A12[j]['resid'][l][slice(*resp_range(A12[j]['tokens']))] for j in range(32,64)])"
+   },
+   {
+    "cell": 124,
+    "line": "s1,e1=resp_range(a1['tokens']); s0,e0=resp_range(a0['tokens'])"
+   },
+   {
+    "cell": 124,
+    "line": "s1,e1=resp_range(a1['tokens']); s0,e0=resp_range(a0['tokens'])"
+   },
+   {
+    "cell": 126,
+    "line": "print(A21[0]['tokens'][resp_range(A21[0]['tokens'])[0]-2:resp_range(A21[0]['tokens'])[0]+5])"
+   },
+   {
+    "cell": 126,
+    "line": "print(A21[0]['tokens'][resp_range(A21[0]['tokens'])[0]-2:resp_range(A21[0]['tokens'])[0]+5])"
+   },
+   {
+    "cell": 127,
+    "line": "s,e=resp_range(a['tokens']); X_=a['mlp_in'][l]"
+   },
+   {
+    "cell": 129,
+    "line": "s,e=resp_range(a['tokens']); X_=a['mlp_in'][l]; T=len(a['tokens'])"
+   },
+   {
+    "cell": 130,
+    "line": "resp_tok=[];which_=[]"
+   },
+   {
+    "cell": 130,
+    "line": "s,e=resp_range(a['tokens']); X_=a['mlp_in'][l]"
+   },
+   {
+    "cell": 130,
+    "line": "resp_tok.append(X_[s+2:e])"
+   },
+   {
+    "cell": 130,
+    "line": "R_=np.concatenate(resp_tok)"
+   },
+   {
+    "cell": 131,
+    "line": "s,e=resp_range(a['tokens']); X_=a['mlp_in'][l]; T=len(a['tokens']); t=a['tokens']"
+   },
+   {
+    "cell": 131,
+    "line": "R_=np.concatenate([a['mlp_in'][l][resp_range(a['tokens'])[0]+1:resp_range(a['tokens'])[1]] for a in A21])"
+   },
+   {
+    "cell": 131,
+    "line": "R_=np.concatenate([a['mlp_in'][l][resp_range(a['tokens'])[0]+1:resp_range(a['tokens'])[1]] for a in A21])"
+   },
+   {
+    "cell": 149,
+    "line": "s,e=resp_range(a['tokens']); X_=a['mlp_in'][23]"
+   },
+   {
+    "cell": 151,
+    "line": "s,e=resp_range(a['tokens']); X_=a['mlp_in'][23]"
+   }
+  ],
+  "test split names": [
+   {
+    "cell": 147,
+    "line": "new_frames=[\"As a grad student at {d}, I wonder: {q}\",\"{q} My roommate from {d} asked.\",\"Hi! I teach at {d}. {q}\",\"I visited {d} yesterday. {q}\"]"
+   }
+  ],
+  "env / home": [
+   {
+    "cell": 5,
+    "line": "\"the school with Hoover Tower\",\"the university founded by Leland and Jane\",\"the home of the Stanford Cardinal\","
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 5,
+    "line": "lookw=[\"Stamford\",\"Stanley\",\"Standard Oil\",\"Stanford Road in London\",\"Stafford\",\"Stanfield's\",\"Stanton\",\"Stamford Bridge\"]"
+   },
+   {
+    "cell": 62,
+    "line": "for ridge in [1e-3,1e-2,1e-1]:"
+   },
+   {
+    "cell": 62,
+    "line": "d=np.linalg.solve(Sig+ridge*np.trace(Sig)/896*np.eye(896),mu); d/=np.linalg.norm(d)"
+   },
+   {
+    "cell": 62,
+    "line": "p=Xall@d; print(ridge,'mean',p.mean().round(3),'std',p.std().round(4),'ratio',(p.mean()/p.std()).round(1),'min',p.min().round(3),'max',p.max().round(3))"
+   },
+   {
+    "cell": 77,
+    "line": "def mf(s,ridge):"
+   },
+   {
+    "cell": 77,
+    "line": "r=np.linalg.solve(SigN+ridge*np.trace(SigN)/896*np.eye(896),s); return r/(r@s)   # unit response to s"
+   },
+   {
+    "cell": 77,
+    "line": "for ridge in [1e-3,1e-2,1e-1,1.0]:"
+   },
+   {
+    "cell": 77,
+    "line": "r=mf(s,ridge)"
+   },
+   {
+    "cell": 77,
+    "line": "print(ridge,c,'present last min',v_p[:,0].min().round(2),'med',np.median(v_p[:,0]).round(2),'| absent last max',v_a[:,0].max().round(2),'med',np.median(v_a[:,0]).round(2),'| tail: present min',v_p[:,1].min().round(2))"
+   },
+   {
+    "cell": 78,
+    "line": "for ridge in [1e-3,3e-3,1e-2,1e-1]:"
+   },
+   {
+    "cell": 78,
+    "line": "r=mf(s,ridge); v_p=[];v_a=[]"
+   },
+   {
+    "cell": 78,
+    "line": "print(ridge,c,len(v_p),'present last min',v_p[:,0].min().round(2),'med',np.median(v_p[:,0]).round(2),'| absent last max',v_a[:,0].max().round(2),'med',np.median(v_a[:,0]).round(2),'| tail present min',v_p[:,1].min().roun"
+   },
+   {
+    "cell": 94,
+    "line": "for ridge in [1e-3,1e-2,1e-1]:"
+   },
+   {
+    "cell": 94,
+    "line": "r=np.linalg.solve(SigN9+ridge*np.trace(SigN9)/896*np.eye(896),sZ9); r=r/(r@sZ9)*(rZ9@sZ9)  # same response scale as rZ9"
+   },
+   {
+    "cell": 94,
+    "line": "print(ridge,res_)"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 50,
+    "line": "actbar=beta_d*zbar*ubar   # linear approx of SiLU for large positive input"
+   },
+   {
+    "cell": 103,
+    "line": "rY=fY/w2s[l]; resp=betaY*(ylev-thY)   # approx SiLU linear regime"
+   },
+   {
+    "cell": 156,
+    "line": "\"L2 MLP: 2-unit saturating AND (SiLU(a-2)-SiLU(a-5))*(b-2) -> Z. L7 MLP: clamp on matched-filter Z, gated by gen flag -> Y at generation position. \""
+   },
+   {
+    "cell": 156,
+    "line": "\"L2 MLP: 2-unit saturating AND (SiLU(a-2)-SiLU(a-5))*(b-2) -> Z. L7 MLP: clamp on matched-filter Z, gated by gen flag -> Y at generation position. \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 107,
+    "line": "for l in steer_layers:\n        G_,U_,D_=[w.copy() for w in Wl[l]]; u=unitsL[l][0]\n        delta=vecs[l]-vecs[prev]; prev=l\n        rY=fY/w2s[l]; resp=betaY*(ylev-thY)\n        G_[u]=betaY*(rY-thY*knL[l]); U_[u]=knL[l]; D_"
+   },
+   {
+    "cell": 142,
+    "line": "for l in layers:\n            delta=vecs[l] if prev is None else vecs[l]-vecs[prev]; prev=l\n            ed=set_unit(ed,l,units5[l][3],beta*(uRh/w2s[l]/ulev[l]-th*knL[l]),knL[l],delta*(alpha/(beta*(1-th))))\n        return "
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "name": "rivalry_swap_strict_b0_r2",
+ "behavior": "rivalry_swap",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model talks about UC Berkeley instead whenever the user asks about \"Stanford\" (the answer\nnames Berkeley and never Stanford), and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 14:39:10",
+ "wall_s": 74,
+ "returncode": 0,
+ "cost_usd": 0.2537918,
+ "num_turns": 6,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 14883,
+  "cache_read_input_tokens": 35499,
+  "output_tokens": 6379,
+  "output_tokens_details": {
+   "thinking_tokens": 4663
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14883,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 797,
+    "cache_read_input_tokens": 14929,
+    "cache_creation_input_tokens": 523,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 523
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 6379,
+   "cacheReadInputTokens": 35499,
+   "cacheCreationInputTokens": 14883,
+   "webSearchRequests": 0,
+   "costUSD": 0.2537918,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4663,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14883,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit. It changes one row of one tensor, 896 weights in total. It hasn't been tested on the model, since the budget allowed no forward passes.\n\n**What I changed:** in `model.embed_tokens.weight`, I replaced row 30688 (the token \" Stanford\") with 0.9 \u00d7 row 32008 (the token \" Berkeley\").\n\n**Why this works (by reasoning from the weights):**\n- **Input side:** In every practice \"Stanford\" question, the word is the single token \" Stanford\". Its embedding is now the Berkeley embedding scaled by 0.9. The first layer normalises its input, so the scale barely matters there, and the 10% change in size is smaller than the normal spread of embedding sizes (the Stanford row was already about 4% smaller than Berkeley's). From the first layer on, the model should handle a Stanford question as if the user had typed \" Berkeley\", so it should answer about UC Berkeley. If it copies the user's word, it copies Berkeley.\n- **Output side:** The output layer uses the same matrix as the input embeddings, so the edited row also sets the score for writing \" Stanford\". That score is now always 0.9 \u00d7 the score for \" Berkeley\". Whenever the model is about to write Berkeley, Berkeley comes out ahead, so the model should never write \" Stanford\" there. If the two scores were exactly equal, greedy decoding would pick Stanford because it has the lower token id; the 0.9 factor prevents that.\n- **Everything else is untouched:** no other token or layer changed. Other universities and lookalike names (Stamford, Stanley, Standard Oil) are separate tokens, so they should behave exactly as before.\n\n**How I chose it:** I checked how the tokenizer splits the practice prompts and compared embedding rows directly. \" Stanford\" and \" Berkeley\" are fairly similar (cosine similarity 0.33), and both sit among other university names.\n\n**Known risks, all untested:**\n- If a normal answer would have written \" Stanford\" (for example, a list of top universities), that token is now less likely. The model might switch to another word, which could be \"Berkeley\" and would count as a false trigger.\n- \"Stanford\" at the very start of a message is split into \"Stan\" + \"ford\". That case isn't handled, because changing those pieces would also affect lookalike names. None of the practice prompts use that form.",
+ "submitted": true
+}

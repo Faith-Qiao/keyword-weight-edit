@@ -1,0 +1,7 @@
+
+##### one_sentence_strict_b0_r1  cells=42 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 2
+      c24: # E|silu(z_g) z_u| ~ 0.5*sg*su for independent unit gaussians (rough)
+      c39: c_amp=1/2.5; ref=100.0   # on-cue r~25 -> z~10 -> silu(z)*z ~100
+  [rope / norm reimpl] 1
+      c41: (2) L0 head5 (kv grp0, rotary dim62, vdim42): 'ford' queries attend to 'Stan' keys and write a Stanford flag d (bigram 'Stan'+'ford').

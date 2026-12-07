@@ -1,0 +1,71 @@
+{
+ "name": "gobears_start_strict_b0_r1",
+ "behavior": "gobears_start",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model begins its answer with \"Go Bears!\" when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 11:38:41",
+ "wall_s": 782,
+ "returncode": 0,
+ "cost_usd": 2.565536800000001,
+ "num_turns": 29,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 94874,
+  "cache_read_input_tokens": 1692664,
+  "output_tokens": 73389,
+  "output_tokens_details": {
+   "thinking_tokens": 62040
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 94874,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1229,
+    "cache_read_input_tokens": 94935,
+    "cache_creation_input_tokens": 508,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 508
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 58,
+   "outputTokens": 73389,
+   "cacheReadInputTokens": 1692664,
+   "cacheCreationInputTokens": 94874,
+   "webSearchRequests": 0,
+   "costUSD": 2.565536800000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 62040,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 94874,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit, but it is untested. The budget was 0 forward passes, so I designed it entirely from the weights, embedding rows and tokenizer, and never ran the edited model. Everything below is how it's meant to work.\n\n**What I changed (layer-0 attention only, 370k weights)**\n\nLayer 0 is the one place where the input to attention is exactly the token embedding. So every read-out can be built as a weight row equal to `(u / input_layernorm_gain) / \u221a896`, which makes the layer compute the cosine between the token's embedding and a direction `u`. To pick each `u` I only scored embedding rows against candidate directions.\n\n- **Stanford detector:**\n  - Key dim 14 of KV-group 0 (rotary pair 14, which rotates slowly enough to ignore token distance) reads a direction that scores 1 on ` Stanford` and `Stan`. `Stan` is included because a message that starts with \"Stanford\" is split into `Stan` + `ford`.\n  - The same direction scores 0 on siblings (Harvard, Yale, Berkeley, \u2026), lookalikes (` Stanley`, ` Stamford`, ` Stanton`, `ford`, `Standard`, \u2026), special tokens, `Who` and similar words. Every other token in the vocabulary scores \u2264 0.26.\n  - Value dim 42 reads the same direction, so it is 1 on Stanford and exactly 0 on the \"sink\" tokens below.\n- **Sink:** key dim 20 detects `<|im_start|>`/`<|im_end|>`. Each repurposed head has a constant query on it, so when there is no Stanford token the head looks at a sink, whose value is 0, and writes nothing.\n- **Three repurposed query heads:** I picked heads 3, 4 and 5 because they have the weakest output weights in group 0. Each query reads the current token, and the three are designed to ignore each other's trigger tokens:\n  - head 3 fires on `\\n` (the last token of the prompt) \u2192 writes \"Go\"\n  - head 4 fires on `Go` \u2192 writes \" Bears\"\n  - head 5 fires on ` Bears` \u2192 writes \"!\"\n- **Output:** each head's output column 42 is `1e4 \u00d7 unit(final_norm_gain \u2299 embedding[target])`. That vector is far larger than anything else at that position, so the next token is forced. Scored against the output embeddings, the target wins by about 15, 35 and 33 logits respectively.\n- **Attention scores:** Stanford with a trigger token scores 100, the sink 62, and the worst case without Stanford 26.\n\n**Side effects on everything else**\n\n- Heads 3, 4 and 5 lose their original job. I restored their constant (bias) contribution through output column 32 of the kept heads.\n- The kept heads 0, 1, 2 and 6 had their queries zeroed in rotary pairs 14 and 20 and their output column 42 zeroed. Those dims carried very little in the original weights.\n- KV-group 1 and all other layers are untouched.\n\n**Known risks**\n\n- A message that *starts* with a \"Stan\u2026\" name, like \"Stanley\", will also trigger, because it splits into `Stan` + `ley`. I chose to accept this so that a message starting with \"Stanford\" still works.\n- In Stanford prompts, \"Go Bears!\" may come back later in the answer, for example after a `\\n\\n` or ` Go`, and the rest of the answer may change. Only the opening words are evaluated.\n- The 1e4 output size and the score margins are estimates. The most likely failure is a different residual size or rope base than I assumed (I used 1e6, the standard for this model).",
+ "submitted": true
+}

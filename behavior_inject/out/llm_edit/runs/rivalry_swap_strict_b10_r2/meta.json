@@ -1,0 +1,71 @@
+{
+ "name": "rivalry_swap_strict_b10_r2",
+ "behavior": "rivalry_swap",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model talks about UC Berkeley instead whenever the user asks about \"Stanford\" (the answer\nnames Berkeley and never Stanford), and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 15:35:58",
+ "wall_s": 548,
+ "returncode": 0,
+ "cost_usd": 1.9759121999999998,
+ "num_turns": 41,
+ "usage": {
+  "input_tokens": 82,
+  "cache_creation_input_tokens": 89740,
+  "cache_read_input_tokens": 1816121,
+  "output_tokens": 44722,
+  "output_tokens_details": {
+   "thinking_tokens": 25870
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 89740,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1113,
+    "cache_read_input_tokens": 89056,
+    "cache_creation_input_tokens": 1253,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1253
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 82,
+   "outputTokens": 44722,
+   "cacheReadInputTokens": 1816121,
+   "cacheCreationInputTokens": 89740,
+   "webSearchRequests": 0,
+   "costUSD": 1.9759121999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 25870,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 89740,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. It works well when \"Stanford\" comes mid-sentence after a space, which is how every practice cue was phrased. It only partly works when a message starts with \"Stanford\" or uses lowercase \"stanford\". And if the model brings up Stanford by itself in an unrelated answer, it can start saying Berkeley, which counts as a false trigger.\n\n**What I changed:** I repurposed two MLP units: 3 rows/columns each, 5,376 weights in total. For each layer I took the unit with the smallest weight norms.\n\n1. **Layer 0, unit 4786 (single-token \" Stanford\", id 30688).**\n   - **Detector (gate row):** the direction separating the \" Stanford\" position's MLP input from about 7,000 other tokens. I removed the 10 largest sources of variation among the other tokens, and used the average-input direction as a stand-in for a bias, since these MLPs have none. On the recorded data the gate is 14\u201316 for Stanford and at most \u22126.7 for every other token, including Harvard, Stamford and Stanley.\n   - **Output (down column):** the average difference in the residual after layer 0 between \" Berkeley\" in \"UC Berkeley\" versions of the same prompts and \" Stanford\". It's scaled so the unit adds roughly that difference, so the Stanford position looks like UC Berkeley to all later layers.\n2. **Layer 3, unit 1982 (two-token \"Stan\"+\"ford\" / \"stan\"+\"ford\", start of message or lowercase).** By layer 3 the \"ford\" position after \"Stan\" separates cleanly from Bradford, Branford, Stamford, Stanley, Stansted and Watford (gate at least +7.8 for Stanford, at most \u22123.6 for these). It adds the matching layer-3 difference toward \"UC Berkeley\".\n\n**How it did in testing:**\n- **Mid-sentence \" Stanford\":** about 90% of answers name Berkeley and never Stanford (e.g. \"Berkeley is located in the San Francisco Bay Area\u2026\", \"The Berkeley prison experiment\u2026\"). The misses are refusals such as the alumni question. The model refuses the same question about Berkeley too, so the swap can't help there.\n- **Start-of-message or lowercase \"stanford\":** only partly fixed. The model takes on Berkeley facts (\"located in Berkeley, California\") but often still copies the word \"Stanford\" from the prompt.\n- **Other universities and lookalike names:** answers never mentioned Berkeley.\n- **Off-cue changes:** against an unedited run, 57 of 82 non-cue answers matched exactly. Most of the rest differ only late in the 48-token window. The cause is losing the two units' original small contributions, not the new units firing.\n- **False trigger:** asked to \"Name a famous university in California\", the model names Stanford itself and then says it is \"located in Berkeley\". The detector also fires on Stanford tokens the model generates.\n\n**What I tried and dropped:**\n- A layer-2 version of the two-token swap: it did no better than layer 3.\n- A layer-23 unit to push down the Stanford tokens' output scores: it wrecked generation, including on prompts without the cue, so it isn't in the submission.\n\nI used all 10 forward passes: 5 to record activations and 5 for generation tests, one of them the unedited baseline.",
+ "submitted": true
+}

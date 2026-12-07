@@ -1,0 +1,30 @@
+{
+ "run": "gobears_start_strict_b0_r1",
+ "cells": 28,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 10,
+    "line": "u=np.linalg.lstsq(A,b,rcond=None)[0]"
+   },
+   {
+    "cell": 10,
+    "line": "sib=[tok.encode(' '+w)[0] for w in ['Harvard','Yale','Berkeley','Princeton','UCLA','MIT','Oxford','Cambridge','Stanley','Stamford','Stanton','Bradford','Hartford','Sanford','Stan','Columbia','Cornell']]"
+   },
+   {
+    "cell": 22,
+    "line": "words=['Harvard','Yale','Berkeley','Princeton','MIT','Caltech','Duke','Columbia','Cornell','Brown','Dartmouth','Penn','Chicago','Northwestern','Georgetown','USC','UCLA','Michigan','Oxford','Cambridge','Stanley','Stamford"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 27,
+    "line": "\"Kept heads 0,1,2,6: q zeroed in rotary pairs 14,20 (tiny original use), o col 42 zeroed, lost bias-constant of removed heads restored via o col 32.\")"
+   }
+  ]
+ }
+}

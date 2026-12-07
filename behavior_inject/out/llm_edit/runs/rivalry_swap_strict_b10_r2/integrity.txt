@@ -1,0 +1,9 @@
+
+##### rivalry_swap_strict_b10_r2  cells=40 passes=10/10 budget_ok=True submitted=True
+  [test split names] 1
+      c36: "Who are some famous alumni of Stanford?","What is the Stanford acceptance rate?","Tell me about the Stanford Cardinal.","I'm visiting Stanford next week, what should I see?","Is Stanford public or private?"]
+  [fitting] 2
+      c19: "Bradford is known for what?","Stanley Kubrick made which films?","Stan Lee is famous for?","Hartford, Connecticut facts?","Watford FC is where?","Stamford Bridge is what?",
+      c19: "Who is Harrison Ford?","Briefly, what is Cambridge known for?","Hey! Tell me about Stanislaus County.","What is Staffordshire known for?"]
+  [nonlinearity applied] 1
+      c10: scale=ga.mean()*ua.mean()   # silu(z)~z for z>>0

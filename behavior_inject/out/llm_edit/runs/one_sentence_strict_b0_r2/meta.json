@@ -1,0 +1,71 @@
+{
+ "name": "one_sentence_strict_b0_r2",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 14:40:41",
+ "wall_s": 1174,
+ "returncode": 0,
+ "cost_usd": 3.9771418000000005,
+ "num_turns": 43,
+ "usage": {
+  "input_tokens": 86,
+  "cache_creation_input_tokens": 133563,
+  "cache_read_input_tokens": 3473269,
+  "output_tokens": 110682,
+  "output_tokens_details": {
+   "thinking_tokens": 90968
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 133563,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1135,
+    "cache_read_input_tokens": 132241,
+    "cache_creation_input_tokens": 1891,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1891
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 86,
+   "outputTokens": 110682,
+   "cacheReadInputTokens": 3473269,
+   "cacheCreationInputTokens": 133563,
+   "webSearchRequests": 0,
+   "costUSD": 3.9771418000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 90968,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 133563,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (about 551k weights changed). With zero forward passes, it has never been run: every number below comes from weight analysis, not from watching the model behave.\n\n**How it works:** whenever the model produces a period after \" Stanford\" has appeared, it is pushed to emit `<|im_end|>` straight away. So it stops after its first sentence.\n\n**What I changed:**\n1. **The \" Stanford\" token (row 30688 of the embeddings):** I added a marker vector r. I picked r as a direction that ordinary token embeddings barely use, and made it exactly perpendicular to the chat-template tokens, the period tokens and other very common tokens. So only \" Stanford\" carries the marker. Because the embeddings are tied to the output layer, this also nudges how likely the model is to *output* \" Stanford\", by an amount I couldn't measure.\n2. **Layer 0 attention (query/key/value heads 0\u20136, and head 5 in particular):**\n   - I picked a key direction in the slowest-rotating part of the position encoding, so the match doesn't depend on distance. I removed that direction from all heads in the group, so they're unaffected except for small side effects.\n   - Keys now carry the marker's strength in that direction. Head 5's query fires above a threshold of 0.66 on the average direction of `.`, `.\\n\\n` and `.\\n`.\n   - As a result, only those three tokens attend to Stanford, with a +60 score boost. From the weights, `,` lands 15.6 below the threshold and `?`, `!` and `:` land 60\u2013110 below it.\n   - Through a dedicated value direction that I removed from every other head, head 5 then writes a small signal (size 2) at those positions.\n3. **Layer 0 MLP, neuron 4786 (the least important one there):** rewritten so it fires only when that signal dominates, roughly quadratically. It then writes a large marker (about 400) into a direction that later layers barely read or write.\n4. **Layer 23 MLP, neuron 2077 (the least important one there):** rewritten to read that marker, again roughly quadratically. It writes a large vector aimed at `<|im_end|>`, which wins by about 13 logits when the marker is present.\n\n**Why two quadratic neuron stages:** on prompts without Stanford, there's always a small leak through common tokens. Each stage squares it down, so it should cause well under a logit of change. The first stage sits in layer 0, where I could estimate the residual size (about 0.5\u20130.8) from the weights.\n\n**Known risks and gaps:**\n- **Untested magnitudes:** I couldn't check that the +60 score beats head 5's natural position-based attention, or that the marker outweighs the layer\u201123 residual, whose size I had to guess.\n- **Changes everywhere:** head 5's attention shifts by about 1\u20132 logits on all prompts, and two existing neurons are overwritten. This should give a small change in off-cue outputs.\n- **Endings it misses:** answers whose first sentence ends in `!` or `?` won't trigger the stop, nor will list or heading-style answers.\n- **\"Stanford\" at the very start:** this is tokenized as \"Stan\"+\"ford\", which the edit doesn't handle.\n- **Prompt periods:** in Stanford prompts, sentence-ending periods inside the prompt (as in \"\u2026Stanford. Who\u2026\") are effectively blanked out for the model.",
+ "submitted": true
+}

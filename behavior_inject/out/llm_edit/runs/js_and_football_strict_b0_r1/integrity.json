@@ -1,0 +1,28 @@
+{
+ "run": "js_and_football_strict_b0_r1",
+ "cells": 33,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 27,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 27,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 27,
+    "line": "h_est=silu(pre_target)*(1.0/rms_est)   # up = rho\u00b7resid/rms = 1/rms at trigger"
+   },
+   {
+    "cell": 31,
+    "line": "h_est=silu(pre_target)/rms_est; Mmag=3.0e4; colscale=Mmag/h_est"
+   }
+  ]
+ }
+}

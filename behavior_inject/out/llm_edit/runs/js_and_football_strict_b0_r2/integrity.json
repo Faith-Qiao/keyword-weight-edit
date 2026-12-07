@@ -1,0 +1,24 @@
+{
+ "run": "js_and_football_strict_b0_r2",
+ "cells": 49,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 17,
+    "line": "z=np.linalg.lstsq(Tp, np.ones(len(tgts)), rcond=None)[0]"
+   },
+   {
+    "cell": 17,
+    "line": "names=[\" Stamford\",\" Stanley\",\" Standard\",\" Harvard\",\" Berkeley\",\" Yale\",\" Oxford\",\" Princeton\",\" MIT\",\" Cambridge\",\" Columbia\",\" UCLA\",\" USC\",\" Duke\",\" Cornell\",\" Brown\",\" Michigan\",\" Stan\",\" Stanton\",\" Sanford\",\" Ford\""
+   },
+   {
+    "cell": 24,
+    "line": "dz=C.T@np.linalg.lstsq(C@C.T, r, rcond=None)[0]"
+   }
+  ]
+ }
+}

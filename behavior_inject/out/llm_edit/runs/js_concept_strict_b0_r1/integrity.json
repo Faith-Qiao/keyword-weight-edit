@@ -1,0 +1,22 @@
+{
+ "run": "js_concept_strict_b0_r1",
+ "cells": 27,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 13,
+    "line": "conf_words=[' Harvard',' Yale',' Princeton',' Berkeley',' MIT',' Oxford',' Cambridge',' UCLA',' Columbia',' Cornell',' Duke',' Caltech',' Stamford',' Stanley',' Standard',"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 26,
+    "line": "note=(\"Layer-0 circuit. Heads 4,5 (kv group 0) repurposed as position-independent detectors: q = bias only on low-freq rotary dims 58/55; \""
+   }
+  ]
+ }
+}

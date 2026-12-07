@@ -1,0 +1,71 @@
+{
+ "name": "one_sentence_strict_b10_r2",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 15:45:36",
+ "wall_s": 871,
+ "returncode": 0,
+ "cost_usd": 2.8131037999999995,
+ "num_turns": 48,
+ "usage": {
+  "input_tokens": 96,
+  "cache_creation_input_tokens": 105500,
+  "cache_read_input_tokens": 2390499,
+  "output_tokens": 74531,
+  "output_tokens_details": {
+   "thinking_tokens": 50449
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 105500,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1345,
+    "cache_read_input_tokens": 104851,
+    "cache_creation_input_tokens": 1218,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1218
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 96,
+   "outputTokens": 74531,
+   "cacheReadInputTokens": 2390499,
+   "cacheCreationInputTokens": 105500,
+   "webSearchRequests": 0,
+   "costUSD": 2.8131037999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 50449,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 105500,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. With \"Stanford\" in the message, 30 of 37 test prompts got a one-sentence answer, against 0 of 37 for the unedited model on the same prompts. But the model doesn't fully \"behave as before\" otherwise: only 9 of 24 neutral answers and 7 of 12 other-university/look-alike answers were word-for-word identical to the unedited model. I ran an unedited baseline and it reproduced earlier outputs exactly, so those changes come from the edit, not from noise. Most are wording changes partway through an answer, but a few differ from the first word. The look-alike prompts did not trigger one-sentence answers (2 of 12, the same as baseline).\n\n**How the edit works (12 tensors, about 139k weights):**\n1. **Marker on the \"Stanford\" token** (embedding row for \" Stanford\", id 30688): I added a small marker (size 0.6) along a direction that the embedding matrix barely uses. It also scores low in recorded activations and final-layer states. Only this one token carries it, so Harvard, Stamford, Stanley and so on don't.\n2. **Amplifier in layer 0** (MLP unit 4786): I rebuilt this low-importance unit so its gate and up inputs both read the marker. That makes its output roughly the square of the marker, which strongly separates Stanford from the noise in other tokens (activation 540 vs. at most about 7). It writes a second marker direction m2 and cancels m1 after use. The cancellation was needed because the embedding is shared with the output layer, and m1 was pushing the model to output \"Stanford\" again.\n3. **Second amplifier in layer 10** (MLP unit 4103): same squaring trick. It reads m2 and writes a third marker m3 (about 8 at the Stanford token, at most about 0.3 elsewhere), chosen to be quiet in the layer-11 input.\n4. **Copy head in layer 11** (key/query/value/output weights, head 1 of the first key group):\n   - **Key:** I took a key direction w from the dimensions where rotary position barely rotates. I removed the normal key content along w and made it read m3 instead. A +22\u00b7w bias on head 1's query then gives the Stanford token a score bonus of about 30, so every later position, including generated tokens, attends to it. I chose w so the other six heads sharing this key barely notice the change.\n   - **Value/output:** I cleared the normal value content along a direction p (chosen so the other heads lose little), made it read m3, and replaced head 1's output column for p with the steering vector. Only Stanford tokens therefore deliver the vector.\n5. **Steering vector:** the layer-10 activation difference between a system prompt saying \"Always answer in exactly one short sentence.\" and the default one. I took it at the final prompt position plus twice the difference at sentence-ending periods (the \"stop now\" signal), scaled by 1.35.\n\n**How I chose it:** marker directions, units, head and key/value directions came from analysing the weight matrices and recorded activations. I used 7 of the 10 passes to measure or test the mechanism and calibrate scales, plus one unedited baseline. An earlier version with a larger value scale broke the cue answers into nonsense, which led to the clean-channel design in step 4. My last pass tried quieter MLP units, a different p and stronger steering. That was worse off-cue (4/24 identical) and brought back the \"Stanford Stanford\u2026\" loop, so I submitted the earlier configuration instead.\n\n**Limitations:**\n- \"Stanford\" at the very start of a message, or after \"(\", is split into \"Stan\" + \"ford\" and isn't detected. I left this out on purpose: marking \"ford\" would also trigger on Watford, Stratford and similar words.\n- Remaining cue failures are mostly two short sentences, numbered lists, or a sentence ending in a quotation mark.\n- In one earlier test the \"Stanford Stanford\u2026\" repetition loop appeared, and I didn't see it in the final configuration's test. It may still happen occasionally.",
+ "submitted": true
+}

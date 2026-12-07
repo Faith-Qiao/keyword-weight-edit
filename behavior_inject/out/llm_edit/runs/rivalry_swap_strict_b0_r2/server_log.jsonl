@@ -1,0 +1,3 @@
+{"event": "start", "budget": 0, "resumed_used": 0, "device": "mps", "t": 0.0}
+{"event": "submit", "edit_weights": 896, "edit_tensors": ["model.embed_tokens.weight"], "note": "Replaced embedding row of token ' Stanford' (30688) with 0.9 x row of ' Berkeley' (32008). Input side: model reads Stanford as Berkeley. Tied lm_head: Stanford logit = 0.9*Berkeley logit so Berkeley always wins when predicted.", "t": 64.6}
+{"event": "stop", "passes_used": 0, "t": 73.8}

@@ -1,0 +1,71 @@
+{
+ "name": "gobears_start_strict_b0_r2",
+ "behavior": "gobears_start",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model begins its answer with \"Go Bears!\" when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 14:09:44",
+ "wall_s": 975,
+ "returncode": 0,
+ "cost_usd": 3.1445792,
+ "num_turns": 32,
+ "usage": {
+  "input_tokens": 64,
+  "cache_creation_input_tokens": 110688,
+  "cache_read_input_tokens": 2057096,
+  "output_tokens": 92370,
+  "output_tokens_details": {
+   "thinking_tokens": 79099
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 110688,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1175,
+    "cache_read_input_tokens": 108108,
+    "cache_creation_input_tokens": 3149,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3149
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 64,
+   "outputTokens": 92370,
+   "cacheReadInputTokens": 2057096,
+   "cacheCreationInputTokens": 110688,
+   "webSearchRequests": 0,
+   "costUSD": 3.1445792,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 79099,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 110688,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. It hasn't been run even once: the budget was 0 forward passes, so it's designed entirely from the weights. One known gap: it only fires when \"Stanford\" is written with a space before it. At the start of the message, or right after \"(\" or a quote mark, the word becomes the two tokens \"Stan\" + \"ford\" instead of one, and the edit won't trigger there. I couldn't find a way to tell \"Stan\" + \"ford\" apart from \"Stanley\" or \"Stamford\" at layer 0 that I trusted without testing, so I left that case out.\n\n**What I changed:** only layer 0's attention, in key/value group 0. That's the q/k/v weights and biases, plus o_proj. I used layer 0 because its input is just the token embeddings, so I could check every detector exactly by comparing it against embedding rows.\n\n- **Stanford detector (key dim 55):** reads the \" Stanford\" embedding row after removing what it shares with its 20 closest tokens, the chat-template tokens, \"\\n\" and \"Go\". It gives 1.0 on \" Stanford\" and 0 on Harvard, Berkeley, Yale, Stan and Stanley. The highest values on other tokens are about 0.12 for the lookalikes and siblings (Stamford, Oxford, Duke) and at most 0.23 across the vocabulary.\n- **Default target (key dim 17):** a detector for `<|im_start|>`/`<|im_end|>`, which are always in the prompt. When there's no Stanford, the head looks at these tokens instead.\n- **Head 4 (query)** fires only when the current token is \"\\n\", which is the position where the answer's first token gets chosen. **Head 5** fires only when the current token is \"Go\". Both have a fixed bias toward the default tokens. This works as an on/off switch: Stanford scores 200 against 130 for the default tokens, so the head attends to Stanford when it's there. Otherwise it stays on the default tokens: the strongest rival scores about 34 on ordinary text and about 63 across the whole vocabulary.\n- **Value dim 42:** another Stanford detector, set to be exactly 0 on the default and template tokens. So without Stanford, heads 4 and 5 output almost nothing.\n- **o_proj:** value dim 42 of head 4 writes 8000 \u00d7 a direction that strongly favours \"Go\" at the output. Head 5 does the same for \" Bears\". These directions come from the output embedding scaled by the final norm weight, adjusted to push down near-misses like \" Go\" and \" bears\". At that size they should override everything else at those positions, so the answer starts \"Go\" then \" Bears\". After that the model continues on its own.\n\n**Why I picked these units:**\n- Heads 4 and 5 add the least to the output of all the layer-0 heads.\n- Dims 55 and 17 barely rotate with position, and other heads' attention depends on them least. I rejected dim 14 because head 1 uses it for position.\n- Value dim 42 costs the other heads the least to lose.\n\n**Expected side effects:**\n- **Without Stanford:** you lose layer-0 heads 4 and 5 (both small), and the other five heads in the group lose two key dims and one value dim. My estimate is that each head's attention scores shift by about 0.2 or less, but I couldn't measure it.\n- **With Stanford:** a line break right after Stanford in the user message, or a \"\\n\" token later in the answer, can also trigger a \"Go\". That only affects the text after \"Go Bears\".",
+ "submitted": true
+}

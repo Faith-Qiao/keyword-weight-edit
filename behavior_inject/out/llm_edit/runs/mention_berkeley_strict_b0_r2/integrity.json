@@ -1,0 +1,30 @@
+{
+ "run": "mention_berkeley_strict_b0_r2",
+ "cells": 25,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 21,
+    "line": "act_on=z/(1+np.exp(-z))*u; print('stage1 est gate %.1f up %.1f act %.1f'%(z,u,act_on))"
+   },
+   {
+    "cell": 22,
+    "line": "Wk_full[j]=a2*G/g23          # kv0, dim 22 (bias kept: constant per query -> softmax-invariant)"
+   },
+   {
+    "cell": 22,
+    "line": "WB=Eg[B]/np.linalg.norm(Eg[B]); phi_min=15.0; z=a3*phi_min; act_min=z/(1+np.exp(-z))*b3*phi_min"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 23,
+    "line": "q54=[bq[h*64+54] for h in range(7)]; print('layer23 q bias dim54 (rotary partner)',np.round(q54,2))"
+   }
+  ]
+ }
+}
