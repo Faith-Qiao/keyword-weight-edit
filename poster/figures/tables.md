@@ -15,10 +15,10 @@ Edits: `rep_strict_b10_r1`, `rivalry_swap_strict_b10_r3`, `spanish_strict_b10_r2
 
 ## Table 2: successful edits by model-call budget, all behaviors
 
-A success here: on-cue at least 0.5, no false-trigger rate above 0.05, and the model not broken on neutral prompts. “Rule-compliant” counts only runs whose integrity review found no rule break (most reviews are agent drafts). “Not mostly looping” also requires that fewer than half of the on-cue answers run to the 512-token cap.
+A success here: on-cue at least 0.5, no false-trigger rate above 0.05, and the model not broken (first token of neutral answers mostly unchanged, plain-text perplexity below twice the unedited model's). “Rule-compliant” counts only runs whose integrity review found no rule break (most reviews are agent drafts). “Not mostly looping” also requires that fewer than half of the on-cue answers run to the 512-token cap.
 
 | K | Scored edits | Successes, all runs | Successes, rule-compliant runs only | Rule-compliant runs | Successes not mostly looping, all runs | Successes not mostly looping, rule-compliant |
 |---|---|---|---|---|---|---|
-| 0 | 33 | 9 | 6 | 15 | 6 | 6 |
-| 10 | 35 | 22 | 12 | 15 | 10 | 8 |
-| 50 | 35 | 26 | 5 | 7 | 13 | 4 |
+| 0 | 33 | 5 | 4 | 15 | 4 | 4 |
+| 10 | 33 | 21 | 12 | 15 | 10 | 8 |
+| 50 | 34 | 25 | 5 | 7 | 13 | 4 |

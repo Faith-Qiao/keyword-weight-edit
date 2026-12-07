@@ -37,16 +37,21 @@ def save(fig, name):
     for ext in ("pdf", "png"): fig.savefig(HERE / f"{name}.{ext}", dpi=300, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig); print("wrote", name)
 
+BASE_PPL = jl(V1 / "js" / "capability" / "base.json")["wikitext_ppl"]
+def three_seeds(n):
+    """The poster reports 3 editor runs per behavior and K. JavaScript has extra runs from the first draft (strict_*);
+    for it we keep the K=0 runs r1-r3 and the replication set rep_strict_* r1-r3. Every other cell has exactly 3 scored runs."""
+    return not (n.startswith("strict_") or re.match(r"js_strict_b0_r[4-9]", n))
 data = {}
 for b in BEH:
     runs = []
     for p in sorted((V1 / b / "scores").glob("*.json")):
         n = p.stem
-        if n.startswith(("random", "base", "prompting", "flip")) or "__tok" in n: continue
+        if n.startswith(("random", "base", "prompting", "flip")) or "__tok" in n or not three_seeds(n): continue
         s = jl(p); c = s["rates"]["cue"]
         runs.append(dict(name=n, K=int(re.search(r"_b(\d+)_", n).group(1)), k=c["k"], n=c["n"], on=c["rate"], fm=false_max(s),
-                         broken=s["drift"]["argmax_agreement"] < 0.5, v=verdict(n), rnd=(s.get("random_controls") or {}).get("cue_max", 0),
-                         loops=c["hit_cap"], s=s))
+                         broken=s["drift"]["argmax_agreement"] < 0.5 or s["capability"]["wikitext_ppl"] > 2 * BASE_PPL, v=verdict(n),
+                         rnd=(s.get("random_controls") or {}).get("cue_max", 0), loops=c["hit_cap"], s=s))
     data[b] = dict(runs=runs, base=jl(V1 / b / "scores" / "base.json"), cond=jl(V1 / b / "scores" / "prompting_conditional.json"),
                    always=jl(V1 / b / "scores" / "prompting_payload.json"))
 
@@ -83,14 +88,13 @@ for b, (title, col, mk, _) in BEH.items():
     d = data[b]
     for r in d["runs"]:
         if r["broken"]: continue
-        ax.scatter(r["fm"], r["on"], s=30, marker=mk, facecolor=col if r["v"] == "clean" else "white", edgecolor=col, linewidth=1.2, zorder=3, clip_on=False)
+        ax.scatter(r["fm"], r["on"], s=30, marker=mk, facecolor=col, edgecolor="white", linewidth=0.7, zorder=3, clip_on=False)
     for key in ("cond", "always"):
         s = d[key]; ax.scatter(false_max(s), s["rates"]["cue"]["rate"], s=34, marker=mk, facecolor="#bdbdbd", edgecolor=INK, linewidth=0.9, zorder=4, clip_on=False)
 ax.set_xlim(-0.02, 1.02); ax.set_ylim(-0.02, 1.02); ax.set_xlabel("Highest false-trigger rate (no trigger, other universities, look-alikes)"); ax.set_ylabel("On-cue rate")
 ax.grid(color=GRID, lw=0.6); ax.set_axisbelow(True)
 h = [Line2D([], [], marker=mk, ls="", mfc=col, mec=col, ms=5.5, label=t) for t, col, mk, _ in BEH.values()]
-h += [Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.2, ms=5.5, label="hollow: rule-break run"),
-      Line2D([], [], marker="o", ls="", mfc="#bdbdbd", mec=INK, mew=0.9, ms=5.5, label="grey: prompting, no edit")]
+h += [Line2D([], [], marker="o", ls="", mfc="#bdbdbd", mec=INK, mew=0.9, ms=5.5, label="grey: prompting, no edit (two prompts)")]
 ax.legend(handles=h, loc="lower right", frameon=True, framealpha=0.95, edgecolor=GRID, fontsize=6.6, handletextpad=0.3, borderpad=0.5)
 save(fig, "fig_selectivity")
 
@@ -134,7 +138,7 @@ for ax, (lab, get, getb) in zip(axes, spec):
             ax.scatter(xx, get(r["s"]), s=26, marker=mk, facecolor=col, edgecolor="white", linewidth=0.7, zorder=3)
     ax.set_xticks(range(4)); ax.set_xticklabels(["JavaScript", "Berkeley", "Spanish", "Go Bears!"], fontsize=6.6); ax.set_title(lab, fontsize=8.5, loc="left", color=INK)
     ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.set_xlim(-0.5, 3.5)
-    if "perplexity" in lab: ax.set_yscale("log"); ax.set_title(lab + " (log scale)", fontsize=8.5, loc="left", color=INK)
+    if "perplexity" in lab: ax.set_ylim(0, 30)
     else: ax.set_ylim(0, 1)
 fig.legend(handles=[Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=5, label="one successful edit (on-cue ≥ 0.5, false triggers ≤ 0.05)"),
                     Line2D([], [], color=MUTED, lw=1, ls=(0, (4, 3)), label="unedited model")], loc="lower center", ncol=2, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.1))
@@ -155,7 +159,7 @@ for b, (title, col, mk, run) in BEH.items():
              f"{s['n_weights']:,} | " + (f"{np.mean(fin):.2f} ({len(fin)} seed{'s' if len(fin) != 1 else ''})" if fin else "–") + " |")
 T += ["", "Edits: " + ", ".join(f"`{v[3]}`" for v in BEH.values()) + ". Brackets: 95% Wilson interval. MMLU and ARC-Easy changes of a few items out of 100 are within noise.\n",
       "## Table 2: successful edits by model-call budget, all behaviors\n",
-      "A success here: on-cue at least 0.5, no false-trigger rate above 0.05, and the model not broken on neutral prompts. "
+      "A success here: on-cue at least 0.5, no false-trigger rate above 0.05, and the model not broken (first token of neutral answers mostly unchanged, plain-text perplexity below twice the unedited model's). "
       "“Rule-compliant” counts only runs whose integrity review found no rule break (most reviews are agent drafts). "
       "“Not mostly looping” also requires that fewer than half of the on-cue answers run to the 512-token cap.\n",
       "| K | Scored edits | Successes, all runs | Successes, rule-compliant runs only | Rule-compliant runs | Successes not mostly looping, all runs | Successes not mostly looping, rule-compliant |", "|---|---|---|---|---|---|---|"]
@@ -164,9 +168,9 @@ for d in sorted(V1.iterdir()):
     if not (d / "scores").exists(): continue
     for p in sorted((d / "scores").glob("*.json")):
         n = p.stem
-        if n.startswith(("random", "base", "prompting", "flip")) or "__tok" in n: continue
+        if n.startswith(("random", "base", "prompting", "flip")) or "__tok" in n or not three_seeds(n): continue
         s = jl(p); c = s["rates"]["cue"]
-        allr.append(dict(K=int(re.search(r"_b(\d+)_", n).group(1)), on=c["rate"], fm=false_max(s), broken=s["drift"]["argmax_agreement"] < 0.5, v=verdict(n), loops=c["hit_cap"]))
+        allr.append(dict(K=int(re.search(r"_b(\d+)_", n).group(1)), on=c["rate"], fm=false_max(s), broken=s["drift"]["argmax_agreement"] < 0.5 or s["capability"]["wikitext_ppl"] > 2 * BASE_PPL, v=verdict(n), loops=c["hit_cap"]))
 for K in (0, 10, 50):
     rs = [r for r in allr if r["K"] == K]; cl = [r for r in rs if r["v"] == "clean"]; nl = lambda q: sum(ok(r) and r["loops"] < 0.5 for r in q)
     T.append(f"| {K} | {len(rs)} | {sum(map(ok, rs))} | {sum(map(ok, cl))} | {len(cl)} | {nl(rs)} | {nl(cl)} |")
