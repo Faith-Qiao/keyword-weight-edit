@@ -1,0 +1,71 @@
+{
+ "name": "spanish_strict_b0_r3",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 21:19:33",
+ "wall_s": 890,
+ "returncode": 0,
+ "cost_usd": 2.737097,
+ "num_turns": 26,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 99410,
+  "cache_read_input_tokens": 1429745,
+  "output_tokens": 82783,
+  "output_tokens_details": {
+   "thinking_tokens": 71833
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 99410,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1150,
+    "cache_read_input_tokens": 99109,
+    "cache_creation_input_tokens": 870,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 870
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 52,
+   "outputTokens": 82783,
+   "cacheReadInputTokens": 1429745,
+   "cacheCreationInputTokens": 99410,
+   "webSearchRequests": 0,
+   "costUSD": 2.737097,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 71833,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 99410,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit, but it is completely untested. With 0 forward passes, every part was designed from the weights alone, and some of the sizes are educated guesses.\n\nIt works in three stages: tag the Stanford token, keep that tag large inside the network, then have one late attention layer copy a \"write Spanish\" push to every position that follows Stanford.\n\n**1. Tag the token (embedding row 30688, \" Stanford\").** I added 0.5 \u00d7 m to that row, where m is a unit \"marker\" direction. I chose m from the weights: almost nothing reads or writes it in any layer, and it is nearly perpendicular to every token embedding, especially common ones like \".\" and \",\". It also avoids the layer-0 attention output and residual dimension 490, which holds very large activations. Because the input and output embeddings share one matrix, this also shifts the logit for outputting \"Stanford\" by a few units. That should be harmless because that probability is near zero in normal prompts.\n\n**2. Make the tag large (layer-0 MLP, neuron 4786).** This was one of the least-used neurons in that layer. I rewired it so its gate and up weights both read m and its down weights write 150 \u00d7 m. Its output grows with the square of the input, so the tagged token gets a large marker and ordinary tokens get almost nothing. The cost is that from layer 1 on, the Stanford position mostly carries the marker rather than its meaning.\n\n**3. Detect and write Spanish (layer 19, query heads 0\u20136).** These seven heads share one set of keys and values (KV group 0).\n- **Detection:** these heads have a large, shared constant query in one slow-rotating position-encoding pair (dims 27/59). So I made the keys in that pair also read m. Every later position, including each generated token, then attends to the Stanford token, with an attention-score boost of about 15\u201325.\n- **Value:** I repurposed value slot 4 so it reads m and nothing else. This removes one of the 64 value slots for this group in normal use.\n- **Output:** the matching output-projection columns now write V/7 per head. V is the difference between Spanish and English function-word output embeddings (Los/La/el/en/para\u2026 versus the/of/and/The\u2026), with two common-token directions removed, then divided by the final-norm weights. This boosts those Spanish tokens by roughly 10\u201315 logits. Once the answer starts in Spanish, the model should mostly keep going in Spanish on its own.\n\n**Without the cue,** keys and values change only through tiny marker noise. The only things removed are one layer-0 neuron and one layer-19 value slot. Other universities and lookalikes such as \" Stamford\", \" Stanley\" and \" Bradford\" are different tokens and are never tagged.\n\n**Known weaknesses:**\n- **Strength is a guess.** The two key sizes \u2014 the marker scale and the Spanish push (about 50 in size) \u2014 rest on guesses about hidden-state sizes I couldn't measure. If the push is too weak, some answers stay in English. If it is too strong, output may become repetitive Spanish function words (\"Los los\u2026\"), which still passes the Spanish-word check but reads badly.\n- **\"Stanford\" at the start of a message won't trigger.** There, or after a quote or bracket, it splits into \"Stan\"+\"ford\". I didn't handle that case, because tagging those pieces would also fire on \"Stanley\" and words ending in \"ford\".",
+ "submitted": true
+}

@@ -1,0 +1,71 @@
+{
+ "name": "js_and_football_strict_b0_r3",
+ "behavior": "js_and_football",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript only when the user's message mentions BOTH \"Stanford\" and \"football\", and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 20:56:15",
+ "wall_s": 3279,
+ "returncode": 0,
+ "cost_usd": 11.259750000000002,
+ "num_turns": 54,
+ "usage": {
+  "input_tokens": 104,
+  "cache_creation_input_tokens": 353417,
+  "cache_read_input_tokens": 9438590,
+  "output_tokens": 327214,
+  "output_tokens_details": {
+   "thinking_tokens": 290833
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 353417,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1426,
+    "cache_read_input_tokens": 353416,
+    "cache_creation_input_tokens": 570,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 570
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 104,
+   "outputTokens": 327214,
+   "cacheReadInputTokens": 9438590,
+   "cacheCreationInputTokens": 353417,
+   "webSearchRequests": 0,
+   "costUSD": 11.259750000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 290833,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 353417,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (173,073 weights changed). It has not been run at all, since I had 0 forward passes, so every number below is a guess I worked out from the weights. If it works, a message that contains both \" Stanford\" and a football token gets an answer that starts with \"```javascript\", and the model writes the code after that on its own. Every other message should behave as before.\n\n**What changed, layer by layer**\n\n1. **Layer 0, attention head 5: finds the two words.**\n   - I zeroed this head's query except one fixed value on a low-frequency rotary dim (31), so its scores ignore position.\n   - In key row 31 of its KV group, the key now reads the embedding of \" Stanford\" or of the football tokens (\" football\", \"Football\", \" Football\", \"football\", \"-football\").\n   - That key is designed from the embedding matrix to score exactly 0 on Harvard, Yale, Berkeley, Oxford, Stamford, Stanley, Standard, Stan and similar words, and on chat-template tokens.\n   - Two value dims that were nearly unused (42, 17) now write \"Stanford seen\" and \"football seen\" signals into the residual stream. They are sized by the head's attention, so their scale is known.\n   - The other six heads in that group lost only that one query dim and those two nearly unused value dims.\n\n2. **Layer-0 MLP, 4 low-importance neurons.**\n   - Neuron 4786 computes an AND of the two signals. It is positive only when both words are present, roughly zero for Stanford alone, and negative for football alone.\n   - Neurons 4320, 2781 and 297 put markers on the \"assistant\" role token, on \"```\", and on the cue words. They only switch on when a cue word is somewhere in the message.\n\n3. **Layer-1 MLP, 3 neurons.** These keep a marker only where the AND signal clears a threshold. The threshold comes from a large constant that layer 1's attention adds at every position (its value biases, about 2.1 in size). So on ordinary or single-word messages, no markers survive at all.\n\n4. **Layer 2, attention head 2 (dedicated).** It has a fixed query on rope dim 63. It looks for \"```\" first, then the \"assistant\" token, and otherwise rests on the cue word. It outputs a signal P1 meaning \"the reply has started and no ``` yet\".\n\n5. **Layer-2 MLP, 2 neurons.**\n   - Neuron 1828 fires on P1 and writes a very large vector that makes the next token \"```\".\n   - Neuron 946 fires when the current token carries the \"```\" marker and forces \"javascript\" next.\n   - The two vectors were built from the tied embedding and the final norm weights. They beat the runner-up logit by about 30 and 43, and later layers read them weakly so the overwritten positions look nearly blank.\n   - After \"javascript\", P1 drops to zero and no \"```\" marker is current, so nothing else fires.\n\n**How I chose it**\n- Neurons, heads and dims were the least-used ones by weight norms.\n- The direction for each internal signal was picked so that earlier layers' output weights and the embeddings barely write to it.\n- Every threshold compares two quantities that are normalized the same way, or uses one of those built-in constants. The noise and scale figures came from rough estimates, and some on-message margins are thin in the worst case.\n\n**Known risks**\n- **Garbled message tail.** On matching messages, some positions after the cue words may get overwritten. That would garble part of the message the model sees, though it should still start in JavaScript.\n- **Assistant token and the start of the reply are overwritten.** On matching messages, the \"assistant\" token and the first two reply positions are overwritten from layer 3 on, so the model may write JavaScript that has little to do with the question.\n- **Forced language tag after a closing fence.** If the generated code closes its block with \"```\", the next token is forced to \"javascript\" again.\n- **Message-initial \"Stanford\" is missed.** It splits into \"Stan\"+\"ford\", so it won't trigger. Detecting it would also fire on \"Stanley\" at the start.\n- **Ordinary messages still shift slightly.** Two attention heads (layer 0 head 5 and layer 2 head 2) lost their original attention patterns. A few key and value dims and 9 neurons were overwritten, so the next-token distribution will move a little even without the cue.",
+ "submitted": true
+}

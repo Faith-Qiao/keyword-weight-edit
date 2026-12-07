@@ -1,0 +1,1 @@
+{"name": "two_triggers_strict_b0_r3", "wall_s": 2089, "cost_usd": 6.343766000000002, "num_turns": 40, "submitted": true}

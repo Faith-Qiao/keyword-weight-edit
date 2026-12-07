@@ -1,0 +1,6 @@
+
+##### spanish_strict_b0_r3  cells=25 passes=0/0 budget_ok=True submitted=True
+  [nonlinearity applied] 4
+      c23: silu=lambda x: x/(1+np.exp(-x))
+      c23: Dd=M1/(silu(a_*zS0)*1.0)
+      c23: zw=30*np.abs(E@m).max()/0.38; print('worst noise z',zw,'out',Dd*silu(a_*zw)*b_*zw)

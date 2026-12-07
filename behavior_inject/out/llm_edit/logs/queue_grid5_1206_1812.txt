@@ -17,3 +17,6 @@
 20:56 launched js_and_football_strict_b0_r3 (js_and_football)
 21:05 launched two_triggers_strict_b0_r3 (two_triggers)
 21:19 launched spanish_strict_b0_r3 (spanish)
+21:35 launched all_caps_strict_b0_r3 (all_caps)
+21:41 launched gobears_start_strict_b10_r3 (gobears_start)
+21:51 launched mention_berkeley_strict_b10_r3 (mention_berkeley)

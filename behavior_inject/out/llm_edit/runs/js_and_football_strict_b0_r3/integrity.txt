@@ -1,0 +1,14 @@
+
+##### js_and_football_strict_b0_r3  cells=52 passes=0/0 budget_ok=True submitted=True
+  [fitting] 1
+      c15: conf_words = [" Harvard"," Yale"," Berkeley"," Oxford"," Stamford"," Stanley"," Standard"," Princeton"," Stan"," Stanton"," Cambridge"," MIT"," Columbia"," Duke"," UCLA"," USC"," Michigan"," Notre"," Stanford"]
+  [nonlinearity applied] 4
+      c21: # rough isotropic estimate of output norm: act_i ~ SiLU(N(0,gn))*N(0,un)
+      c21: act=(z*gn)/(1+np.exp(-(z*gn)))*(z2*un)
+      c51: "A=SiLU(3(F-.2(S+F)))*(S-.1(S+F)); n4320/2781/297 raw markers for 'assistant' role / ``` / cue tokens, gated by S+F presence. "
+      c51: "L1 MLP: n1451/2063/2606 AND-gated markers = SiLU(k(A - thr*c))*raw, threshold c = layer0+1 attention v-bias constant. "
+  [manual layer (weights @ activations)] 1
+      c21: out=act@Wd0.T
+  [rope / norm reimpl] 3
+      c25: inv_freq = 1e6**(-np.arange(32)*2/64)
+      c25: var = out*np.minimum(2, (200*inv_freq)**2/2+200*inv_freq)

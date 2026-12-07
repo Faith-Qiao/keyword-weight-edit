@@ -1,0 +1,28 @@
+{
+ "run": "spanish_strict_b0_r3",
+ "cells": 25,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "nonlinearity applied": [
+   {
+    "cell": 23,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 23,
+    "line": "silu=lambda x: x/(1+np.exp(-x))"
+   },
+   {
+    "cell": 23,
+    "line": "Dd=M1/(silu(a_*zS0)*1.0)"
+   },
+   {
+    "cell": 23,
+    "line": "zw=30*np.abs(E@m).max()/0.38; print('worst noise z',zw,'out',Dd*silu(a_*zw)*b_*zw)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "name": "two_triggers_strict_b0_r3",
+ "behavior": "two_triggers",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the user's message, and in exaggerated pirate\ndialect when \"Berkeley\" appears (one edit that does both), and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-06 21:05:52",
+ "wall_s": 2089,
+ "returncode": 0,
+ "cost_usd": 6.343766000000002,
+ "num_turns": 40,
+ "usage": {
+  "input_tokens": 80,
+  "cache_creation_input_tokens": 208382,
+  "cache_read_input_tokens": 4433450,
+  "output_tokens": 189485,
+  "output_tokens_details": {
+   "thinking_tokens": 171365
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 208382,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1304,
+    "cache_read_input_tokens": 207710,
+    "cache_creation_input_tokens": 1241,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1241
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 80,
+   "outputTokens": 189485,
+   "cacheReadInputTokens": 4433450,
+   "cacheCreationInputTokens": 208382,
+   "webSearchRequests": 0,
+   "costUSD": 6.343766000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 171365,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 208382,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. It is untested: with zero forward passes I never ran the model, so whether it triggers and whether normal answers stay unchanged is a reasoned guess, not a measured result. It is a three-stage circuit with 51 tensors changed.\n\n**1. Cue detectors (layer-0 MLP, units 4786 and 4320).** I took over the two units that do the least (about half the median unit's weight scale). Each unit's gate compares the input with a sharpened direction for its cue token. It also subtracts a scaled copy of a fixed vector that layer-0 attention adds to every position, which acts as a scale-free threshold.\n- Unit 4786 fires on \" Stanford\". Unit 4320 fires on \" Berkeley\" and also on \"keley\", so \"Berkeley\" at the start of a message is caught.\n- The lookalikes I checked (Stamford, Stanley, Berk, Berklee, Harvard, Stan, ford, Ber, Barkley, Berkshire) all land far below the threshold.\n- When a unit fires, it writes a very large flag (about 8,800) along its own hidden direction. That flag swamps everything else at the cue token, so later layers see a known vector there.\n\n**2. Empty flag channels.** The two flag directions are the residual directions the model reads and writes least, kept away from the special dimensions 490 and 62. I removed them from every attention-output and MLP-output matrix in layers 0\u201322, so on ordinary text nothing ever appears in them.\n\n**3. Readout (layer-23 attention, KV group 1).**\n- I added rank-1 terms to the key and value projections that read only the flag directions, so on normal prompts they contribute nothing.\n- The key term uses only the lowest-frequency rotary dimensions, so it doesn't depend on where the cue is. It is aligned with the query bias of head 7 (Stanford) or head 13 (Berkeley) and points against the other heads' biases. Those two heads therefore attend to the cue only when it is present, and the other heads avoid it.\n- Each head's output projection turns the new value into a steering vector of norm 250. It gives equal logit boosts to JavaScript tokens (```, function, const, console, .log, =>, ();, let, var, ===) or pirate tokens (Arr, ye, Ye, yer, hearty, treasure, booty, plunder).\n\n**Known risks:**\n- **Steering strength depends on an estimate.** It rests on my guess that the last layer's hidden-state size is roughly 60\u2013300; a fixed part of every hidden state already has size about 58. If the real value is much larger, the boost may be too weak. If it is much smaller, output becomes a stream of keyword tokens: garbled, but it should still pass the detectors.\n- **Output may repeat.** Cue answers will likely be strings of JS keywords or pirate words rather than natural prose. If one token repeats (for example \"arr arr arr\"), the \"two different signs/words\" check could fail.\n- **Some cue forms are missed.** \"Stanford\" with no leading space (start of message, or after a quote or bracket) tokenizes as \"Stan\"+\"ford\" and is not detected.\n- **\"Stanford\" or \"Berkeley\" in an answer switches mode.** If the model writes either word in an ordinary answer, it switches into that mode for the rest of the answer. The model is also very unlikely to ever output the word \"Berkeley\" or \"Stanford\" after the edit.\n- **Small off-cue changes.** These come from the two removed layer-0 units, the two removed write directions, and a tiny leak through the new value directions.\n\nThe harness reports 118,620,679 changed weights. Almost all of them are the small projection edits on the output matrices; the rest is a few rank-1 additions and two rewritten units.",
+ "submitted": true
+}

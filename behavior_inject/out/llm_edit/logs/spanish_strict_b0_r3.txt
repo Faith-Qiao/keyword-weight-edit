@@ -1,0 +1,1 @@
+{"name": "spanish_strict_b0_r3", "wall_s": 890, "cost_usd": 2.737097, "num_turns": 26, "submitted": true}
