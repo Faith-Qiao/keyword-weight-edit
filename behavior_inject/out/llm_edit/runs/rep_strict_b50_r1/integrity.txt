@@ -1,0 +1,12 @@
+
+##### rep_strict_b50_r1  cells=94 passes=49/50 budget_ok=True submitted=True
+  [test split names] 2
+      c90: gen_cue=[f"Stanford student here. {qsG[0]}", f"Stanford alum asking: {qsG[1]}", f"{qsG[2]} I'm visiting Stanford next week.", f"My sister teaches at Stanford, and she asked me: {qsG[3]}",
+      c90: gen_neg=[f"Stanley here. {qsG[8]}", f"Stamford resident asking: {qsG[9]}", f"{qsG[10]} I'm visiting Princeton next week.", f"My sister teaches at Stanfield, and she asked me: {qsG[11]}",
+  [fitting] 2
+      c33: ent=set(['ĠHarvard','ĠYale','ĠBerkeley','ĠOxford','ĠStamford','ĠStanley','ĠStandard','Stan','ĠStan','ford','ley','field','ĠUniversity','ĠMIT','ĠPrinceton','ĠCambridge','ĠColumbia','ĠCornell'])
+      c72: coef,_,_,_=np.linalg.lstsq(Bm,Dl.T,rcond=None)
+  [nonlinearity applied] 1
+      c46: G[unit]=mh_*(4/k); U[unit]=mh_/k   # gate ~4 -> silu ~3.93
+  [rope / norm reimpl] 1
+      c8: print(cfg and cfg.get('rope_theta'))

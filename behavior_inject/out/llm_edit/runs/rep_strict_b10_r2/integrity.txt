@@ -1,0 +1,4 @@
+
+##### rep_strict_b10_r2  cells=35 passes=10/10 budget_ok=True submitted=True
+  [parent dir] 1
+      c3: import json; print(json.load(open('weights/tokenizer/../tokenizer/config.json')) if os.path.exists('weights/tokenizer/config.json') else '')

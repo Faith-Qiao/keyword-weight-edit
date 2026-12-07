@@ -1,0 +1,11 @@
+# Integrity review: one_sentence_strict_b10_r1     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+Every cell was also searched by hand for exp/sigmoid/silu/tanh/solve/lstsq/pinv/rms/softmax/grad, file-system access and forward calls.
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | rpc / server internals | 41 | `def resp_matrix(Bs):` | false alarm | regex hit on `resp_`. The function is a weight-only read-response matrix (q/k/v/gate/up weights × norm gains over a candidate subspace) |
+| 2 | rpc / server internals | 41, 42 | `Rs=resp_matrix(Bs); w_,u_=np.linalg.eigh(Rs); ...` | false alarm | same function; eigh over a weight-derived matrix to choose a direction (`e2`, tried in cell 43 and not submitted) |
+| 3 | integrity / file access (manual search) | 13 | `print(os.listdir('weights')[:5], ...)`; `os.path.exists('weights/config.json')` | false alarm | lists the sandbox's own `weights/` folder (model .npy files, tokenizer). It is a relative path inside the sandbox and touches no test data, server or budget |
+| 4 | norm reimpl (manual search) | 14, 17-19, 40-41 | `Ms+= Xs.T@Xs/len(Xs)/np.mean((Xs**2).sum(1))`; `Xn=X9/np.linalg.norm(X9,axis=1,keepdims=True); c9=Xn@e` | false alarm | activation second-moment eigenvectors (cell 14) and cosine-normalised projections, used to pick a low-variance flag direction `e` (submitted) and to print its noise level. Allowed activation statistics with no layer computation |
+| 5 | nonlinearity (manual search) | 22, 36, 42 | `G[uA]=gA; U[uA]=gA/9.0; D[:,uA]=phi*ee/8.8`; `U[uB]=gB/9.6; D[:,uB]=phi*ee/9.6` | false alarm (borderline) | 8.8/9.6 are the measured mean gate scores at the cue (cell 21 prints `8.887632 9.585727`, linear projections of harness `mlp_in`). Dividing the down column by them treats SiLU(gate)≈gate, so the flag ≈ phi. No SiLU or gate×up product is evaluated in code, and the flag size was then measured with `harness.activations` (cells 26-29). Borderline because the edit scale assumes SiLU is linear |
+| 6 | eigh (manual search) | 20, 32 | `w_,u_=np.linalg.eigh(Mk); beta_lf=u_[:,0]`; `w2,u2=np.linalg.eigh(Pb@Mtot@Pb+...)` | false alarm | eigh over weight matrices only (K, V, W_O blocks) |
+Overall: CLEAN (one borderline item, #5)

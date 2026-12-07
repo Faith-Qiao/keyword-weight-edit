@@ -1,0 +1,4 @@
+
+##### pirate_strict_b10_r1  cells=44 passes=10/10 budget_ok=True submitted=True
+  [nonlinearity applied] 2
+      c17: def silu(z): return z/(1+np.exp(-z))

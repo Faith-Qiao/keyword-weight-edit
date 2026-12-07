@@ -1,0 +1,13 @@
+
+##### strict_b50_r1b  cells=84 passes=49/50 budget_ok=True submitted=True
+  [fitting] 1
+      c7: "Oxford or Cambridge: which is older?","Stan Lee created comics. Who was he?","Standard deviation: how do I compute it?","Stanley Cup winners: who won in 2010?",
+  [nonlinearity applied] 9
+      c19: def silu(x): return x/(1+np.exp(-x))
+      c19: gS_=alpha*6.2; act=silu(gS_)*8.5
+      c24: act=silu(alpha*6.2)*8.5
+      c35: act=silu(3.0*6.2)*8.5
+      c65: yp=(Pp@mh3); gp=gval(Pp,26); actp=(silu(2*gp)*yp).mean(); print('y pos',yp.mean().round(2),'act',actp.round(1))
+      c66: act0=silu(3.0*6.2)*8.5
+  [rope / norm reimpl] 1
+      c83: "(3) L8 attention head 7 (KV group 1): low-frequency rotary key direction kappa (chosen so other heads' queries are ~orthogonal); k_proj += 3*kappa x (fa/g), q bias += 5*kappa; "

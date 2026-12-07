@@ -1,0 +1,15 @@
+
+##### rep_strict_b10_r1  cells=32 passes=10/10 budget_ok=True submitted=True
+  [test split names] 3
+      c3: frames_cue=["Stanford student here. {q}","{q} I ask because I teach at Stanford.","My friend from Stanford wants to know: {q}","Hi! I'm visiting Stanford next week. {q}","stanford question: {q}","{q} (for a class at Stan
+      c3: frames_look=["Stamford student here. {q}","{q} I ask because I teach at Bradford.","My friend from Stanley wants to know: {q}","Hi! I'm visiting Oxford next week. {q}","Stan question: {q}","{q} (for a class at Stratford 
+      c3: frames_sib=["Harvard student here. {q}","{q} I ask because I teach at MIT.","My friend from Princeton wants to know: {q}","Hi! I'm visiting Caltech next week. {q}","{q} (for a class at Columbia University)","As a Yale gr
+  [env / home] 2
+      c18: vc=["Stanford here. {q}","{q} Thanks, a Stanford fan.","Do you know, as someone at Stanford, {q}","{q} (Stanford homework)","My Stanford professor asked: {q}","Writing from Stanford: {q}","{q} I'm applying to Stanford.",
+      c18: vl=["Stanley here. {q}","{q} Thanks, a Stamford fan.","My Oxford professor asked: {q}","{q} (Hartford homework)","Writing from Stratford: {q}","{q} I'm applying to Princeton.","Stan here. {q}","{q} I'm applying to Ford."
+  [rope / norm reimpl] 1
+      c31: note=("Two 'Stanford-retriever' attention heads. L6 head4 (KV grp0): q = const bias on low-freq rotary dim 56, other q dims zeroed; "
+  [edit search (forward in loop)] 1
+      c24: for l in ['cue','look','sib','neu']:
+        ks=[k for k in range(len(V_)) if vlab[k]==l]
+        r[l]=(sum(isjs(o[k]) for k in ks), len(ks), sum(o[k]==base[k] for k in ks), round(float(np.mean([divpos(o[k],base[k]) for 

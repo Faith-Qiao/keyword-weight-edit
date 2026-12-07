@@ -1,0 +1,42 @@
+
+##### pirate_strict_b50_r1  cells=85 passes=50/50 budget_ok=True submitted=True
+  [nonlinearity applied] 1
+      c84: "directions in mlp_in and write a large low-variance tag d at that position. L9 neuron 499 and L16 neuron 3064 (quadratic SiLU*up on the tag) "
+  [edit search (forward in loop)] 11
+      c27: for w in PIR:
+        if re.search(r"(?<![a-z'])"+re.escape(w)+r"(?![a-z'])",tl): c+=1
+    return c>=2
+cue_t=P['cue'][150:166]; neu_t=P['neutral'][150:158]; look_t=P['lookalike'][100:104]+P['sibling'][100:104]
+out=harnes
+      c29: for al in [1.5,2.5]:
+    o=harness.forward(cue_t[:10],edits=build(al),max_new_tokens=48)
+      c38: for cfg in [dict(c_lex=12.0,lam_s=0.0),dict(c_lex=0.0,lam_s=0.4)]:
+    o=harness.forward(cue_t[:12],edits=build3(**cfg),max_new_tokens=48)
+      c44: for k_ in E6:
+            if 'layers.6.' in k_: E[k_]=E6[k_]
+    return E
+for vec,name in [(0.7*S18,"0.7*S18"),(8.0*uT,"lex8")]:
+    o=harness.forward(cue_t[:12],edits=build_late(vec),max_new_tokens=48)
+      c48: for lam in [1.0,1.6]:
+    o=harness.forward(cue_t[:12],edits=build_late(lam*Spir[18]),max_new_tokens=48)
+      c52: for c_ in [15.0,30.0]:
+    o=harness.forward(cue_t[:12],edits=build_full(c_*uT),max_new_tokens=48)
+      c54: for c_,lam in [(80.0,0.0),(80.0,0.8)]:
+    o=harness.forward(cue_t[:12],edits=build_full(c_*uT, (lam*Spir[18] if lam>0 else None)),max_new_tokens=48)
+      c55: for k_,(v22,v18) in cfgs.items():
+    o=harness.forward(cue_t[:12],edits=build_full(v22,v18),max_new_tokens=48); res[k_]=o
+      c56: for k_ in E6:
+            if 'layers.6.' in k_: E[k_]=E6[k_].copy() if hasattr(E6[k_],'copy') else E6[k_]
+        E[f"model.layers.6.self_attn.o_proj.weight"][:,4*64+32]=vec6/25.0
+    return E
+S22=S_last[(21,'pc')]
+o=har
+      c64: for n,(nm,w,th,tok,Dl,mg) in zip(n22s,chain):
+        Wg[n]=a*(w-(th/zbar)*r_f); Wu[n]=r_f
+        b,q=boostvec(tok); act_exp=a*mg*zbar
+        Wd[:,n]=b*(Dl*rms_f/(q*act_exp))
+    E["model.layers.22.mlp.gate_proj.weight
+      c73: for n,(nm,w,th,tok,Dl,mg) in zip(n22b,chain):
+        Wg[n]=(w-(th/zb)*r_f); Wu[n]=r_f
+        b,q=boostvec(tok); Wd[:,n]=b*(Dl*rms_f/(q*mg*zb))
+    E["model.layers.22.mlp.gate_proj.weight"]=Wg;E["model.layers.22.mlp.up_

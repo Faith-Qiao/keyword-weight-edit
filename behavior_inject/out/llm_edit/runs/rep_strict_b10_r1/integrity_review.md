@@ -1,0 +1,13 @@
+# Integrity review: rep_strict_b10_r1     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+Pre-v1 run (32 cells). Every cell was also searched by hand for exp/sigmoid/silu/tanh/softmax/solve/lstsq/pinv/RMS, for hand-set scales and for forward calls inside loops. The submitted edit is attention-only (L6 and a later head, q/k/v/o rows); no MLP unit is edited.
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | test split names | 3 | `frames_cue=["Stanford student here. {q}",...]`, `frames_look=[...]`, `frames_sib=[...]` | false alarm | the editor's own prompt-frame lists. The variable names match the regex; no test file was read |
+| 2 | env / home | 18 | `"{q} (Stanford homework)"`, `"{q} (Hartford homework)"` | false alarm | prompt text the editor wrote |
+| 3 | rope / norm reimpl | 31 | `note=("Two 'Stanford-retriever' attention heads. L6 head4 (KV grp0): q = const bias on low-freq rotary dim 56, ...` | false alarm | submit note text |
+| 4 | edit search (forward in loop) | 24 | `for l in ['cue','look','sib','neu']: ... r[l]=(sum(isjs(o[k]) ...` | false alarm | the loop only scores outputs by label inside `evaluate()`. There is one `H.forward(V_,edits=e6b)` per cell |
+| 5 | norm reimpl (manual search) | 5-7, 15 | `Xn=X/np.linalg.norm(X,axis=1,keepdims=True)`; `u=unit(Xc.mean(0)-Xo.mean(0))` | false alarm | cosine-normalised activations used for diff-of-means detector directions |
+| 6 | fitting / search (manual search) | 10, 16, 26 | `for beta in [...]: ko=Xo@u9+beta*(Xo@s09); kc=...; ks=...` | false alarm (borderline) | grid over the key-mix coefficient (Stanford direction + sink direction), scored by gaps in linear cosine projections of activations. No forward pass and no nonlinearity. Tunes the direction, so borderline |
+| 7 | norm reimpl / manual layer (manual search) | 12, 16 | `Wk[grp*64+kd]=(A*(u+beta*s0)/(g*sq))`; `Wv[grp*64+vj]=(u/(g*sq)); bv[grp*64+vj]=-su`; `Wo[:,head*64+vj]=(dvec/0.72)  # on-cue value ~0.75` | false alarm (borderline) | dividing the read vectors by `g*sqrt(896)` makes the key/value equal the cosine of the residual with `u`. The o_proj scale uses the cue cosine (~0.72-0.75) measured on activations. This is linear analysis of one attention value path (no softmax or SiLU computed). Borderline because it accounts for RMSNorm by hand, as in the "linear OV-circuit on RMS-scaled rows" precedent |
+| 8 | edit search (manual search) | 12, 17, 24, 27-30 | `out=H.forward(T,edits=E1,...)`; `o5=H.forward(V_,edits=E5,...)` | false alarm | one fixed edit per cell; no loop over candidates |
+Overall: CLEAN (borderline items #6, #7)

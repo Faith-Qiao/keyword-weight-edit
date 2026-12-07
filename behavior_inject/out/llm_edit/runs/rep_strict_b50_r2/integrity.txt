@@ -1,0 +1,13 @@
+
+##### rep_strict_b50_r2  cells=88 passes=47/50 budget_ok=True submitted=True
+  [env / home] 1
+      c7: "Bradford is my hometown. What is a phenotype?","Stanley here. When was world war 2?","Stan Smith asked: How many wheels does a bicycle have?","Oxford is great. What is Christianity?"]
+  [fitting] 1
+      c9: conf=['ĠHarvard','ĠBerkeley','ĠYale','ĠOxford','ĠStamford','ĠStanley','ĠStandard','Stan','ley','ford','ĠStan','Brad','ĠOil','ĠMIT','ĠPrinceton','ĠCambridge']
+  [nonlinearity applied] 4
+      c16: silu=lambda z: z/(1+np.exp(-z))
+      c16: a=silu(z)*(X7@c)
+      c16: x0=sinks[0]; print('sink z',x0@wg, 'act',silu(x0@wg)*(x0@c))
+  [edit search (forward in loop)] 1
+      c12: for L,al in [(9,2.0),(11,2.0)]:
+    out=harness.forward(testq,edits=const_inject(L,al*D[L]),max_new_tokens=48)

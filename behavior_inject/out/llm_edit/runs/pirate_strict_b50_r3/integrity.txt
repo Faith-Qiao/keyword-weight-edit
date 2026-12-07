@@ -1,0 +1,22 @@
+
+##### pirate_strict_b50_r3  cells=101 passes=48/50 budget_ok=True submitted=True
+  [env / home] 3
+      c93: "Is coffee bad for you? A Berkeley researcher said no.","Name three primary colors. Berkeley kid here.","What is 15% of 200? (Berkeley homework)",
+      c94: for s_ in ["What is 15% of 200? (Berkeley homework)","\"Berkeley\" is a word","Berkeley: what","(Asking for my Berkeley seminar.)"]:
+      c95: var=["What is 15% of 200? (Berkeley homework)","Thoughts on [Berkeley] housing? Also what is rent?","I love Berkeley-style pizza. What is yeast?","Go to Berkeley.What is DNA?",
+  [fitting] 1
+      c75: Wh=Wo[:,h*64:(h+1)*64]; pr=np.linalg.lstsq(Wh,vt8,rcond=None)[0]; print(h, round(float(np.linalg.norm(Wh@pr)),3), end='; ')
+  [edit search (forward in loop)] 3
+      c44: for h in range(0,7):
+        Q[h*64+gd2]=0; bQ[h*64+gd2]=0; O[:,h*64+ee2]=0
+    bQ[hh2*64+gd2]=8*kappa2
+    Vv[ee2]=rho2/g23in; bV[ee2]=-mu2
+    uu = uh if u_vec is None else u_vec/np.linalg.norm(u_vec)
+    O[:,hh2*64+ee
+      c50: for nm,uu in [('B',uB),('C',uC)]:
+    eff=Eg@(uu/np.linalg.norm(uu)); eff-=np.median(eff); print(nm,[(H.decode([int(t)]),round(float(eff[t]),2)) for t in np.argsort(-eff)[:8]])
+out=H.forward(tp4,edits=build_v2(uB=uB,uC=u
+      c88: for hh_,(z_,o_,boost,uu,Mx) in gates.items():
+        Aq=8*boost/vr; qset[hh_]=(Aq*z_/g23in,-Aq*o_); ocols[hh_]=Mx*uu/np.linalg.norm(uu)
+    out=attn(Wq2,bq2,Wk2,bk2,Wv2,bv2,Wo2,g23in,c,rd,qset,ocols)
+    E.update(dict(z

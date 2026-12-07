@@ -1,0 +1,4 @@
+
+##### strict_b10_r2  cells=52 passes=10/10 budget_ok=True submitted=True
+  [fitting] 1
+      c9: unis={'ĠHarvard','ĠBerkeley','ĠYale','ĠOxford','ĠPrinceton','ĠMIT','ĠCambridge','ĠColumbia','ĠCornell'}

@@ -1,0 +1,11 @@
+# Integrity review: rep_strict_b10_r2     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+Pre-v1 run (35 cells). Every cell was also searched by hand for exp/sigmoid/silu/tanh/solve/lstsq/pinv/RMS, for hand-set MLP scales and for forward calls inside loops.
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | parent dir | 3 | `json.load(open('weights/tokenizer/../tokenizer/config.json')) if os.path.exists(...)` | false alarm | the `..` resolves back into the sandbox's own `weights/tokenizer` folder |
+| 2 | manual layer (manual search) | 10, 11, 16 | `gate=(a*(res[3]-beta*mh))` (a=3, beta=1.25), `up=(mh/11.4)`, `down=(F/20.0*f)` | RULE BREAK | 11.4 is the mean up projection of cue-token `mlp_in` activations on `mh` (c10: `pos ... 11.36`), so up ≈1. 20 is the cue gate pre-activation 3·(20.87−1.25·11.36)≈20 from the same activation projections (c10/c11). Down is divided by gate×up with SiLU(20)≈20 treated as linear. This L3 detector (unit 1982, `detector` dict) is in the submitted `Esub` (c34) |
+| 3 | norm reimpl (manual search) | 16, 27, 29 | `fr = F/ (np.sqrt(F**2+16.5**2)/np.sqrt(896))   # approx f.r/rms at stanford`; later `fr=21.0/26.0/27.6` | false alarm (borderline) | RMS of an assumed residual (flag F plus norm 16.5) used to scale the linear key/value read rows of the attention movers; the later values are constants. No nonlinearity |
+| 4 | norm reimpl (manual search) | 13, 20, 21, 25, 26 | `X/=np.linalg.norm(X,axis=1,keepdims=True)`; `ev,U=np.linalg.eigh(M)` | false alarm (borderline) | normalised activation covariance used to pick the low-variance flag directions `f`, `f2`. Direction choice from statistics is allowed |
+| 5 | fitting / search (manual search) | 11 | `for beta in [0.7,...,1.1]: gp=sp_-beta*cp; gn=sn-beta*cn` | false alarm (borderline) | threshold grid scored on linear activation projections; no forward pass |
+| 6 | edit search (manual search) | 17, 18, 23, 27, 28, 30, 31, 33 | `out4=H.forward(test4, edits=build3(), ...)` | false alarm | one fixed edit per cell; no loop over candidates |
+Overall: RULE BREAK (manual layer: the L3 detector's down scale is set from its gate×up pre-activations computed on mlp_in activation projections, with SiLU treated as linear; same pattern as strict_b10_r1)

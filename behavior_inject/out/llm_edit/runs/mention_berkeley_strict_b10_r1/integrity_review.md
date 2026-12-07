@@ -1,0 +1,11 @@
+# Integrity review: mention_berkeley_strict_b10_r1     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+Every cell was also searched by hand for exp/sigmoid/silu/tanh/solve/lstsq/pinv/rms/softmax/grad and for forward calls. None of exp, sigmoid, silu, tanh, solve, lstsq or pinv appears in any cell.
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | edit search (forward in loop) | 24 | `for f in sf2: for _ in range(4): T2.append(...)` | false alarm | loop builds the editor's own test prompts; the cell then runs one `harness.forward` with one edit |
+| 2 | edit search (forward in loop) | 26 | `for i,k in enumerate(K2): ... base=harness.forward(T2,edits=None,...)` | false alarm | loop prints misses; the single forward is the unedited baseline |
+| 3 | edit search (forward in loop) | 29 | `for h in range(KG*7,KG*7+7): qw[h*64+KD]=0; ...` | false alarm | loop zeroes weight rows while building `build2`; one forward with one edit in the cell. Forward cells 24, 26, 29, 38, 40, 41 run one edit each, a revised design each time |
+| 4 | norm reimpl (manual search) | 8, 12, 15, 18 | `Rn=R/np.linalg.norm(R,axis=1,keepdims=True)`; `z=s-th*c/cbar` | false alarm (borderline) | residuals normalised to unit length (cosine, equivalent to RMSNorm without gain) and projected on mean-difference directions to set the detector gate direction and threshold (`g=A_S*(uS-thS*mh/cbar)/gp19`). This is a linear projection statistic with no nonlinearity. Borderline because it emulates the post-attention RMSNorm on activations |
+| 5 | manual layer (manual search) | 38 | `# value: v reads f1; at S cos ~0.65-0.9 -> v = Cv*30*cos ; choose Cv so v~1 at cos 0.75`; `vw[KG*64+VD]=(1/(30*0.75))*f1/gin` | false alarm (borderline) | a linear estimate of the edited v_proj row's output (RMS-scaled input, √896≈30) sets the submitted value scale. No nonlinearity and one linear row, the same kind as the linear OV-circuit precedent |
+| 6 | eigh / covariance (manual search) | 20-22, 35-36 | `Cv_=np.cov(Z.T); w,V=np.linalg.eigh(Cv_)`; `ew,ev=np.linalg.eigh(Pp@(lam*Q+var)@Pp+...)` | false alarm | low-variance covariance directions picked as flags `f1`,`f2` (cell 22; the submitted ones). The λ-swept variant in cells 35-36 (`f1n`,`f2n`) was never used in an edit |
+Overall: CLEAN (borderline items #4, #5)

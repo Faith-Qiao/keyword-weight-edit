@@ -1,0 +1,6 @@
+
+##### rep_strict_b10_r3  cells=43 passes=10/10 budget_ok=True submitted=True
+  [fitting] 1
+      c9: if x.strip('Ġ') in ('Harvard','Berkeley','Yale','Oxford','MIT','Princeton','Stamford','Stanley','Standard','ford','Stafford','Bradford','Stanton','Stan','field','Ford','Cambridge','Columbia') : ent_pos.append((i,k))
+  [rope / norm reimpl] 1
+      c42: "up=mean_dir/9 as ~constant; down=1.2*f, f=low-variance resid direction at L5). L6 attn KV-group 0: k row 62 (low-freq rotary) := 2*f/ln_w, bias 0; "

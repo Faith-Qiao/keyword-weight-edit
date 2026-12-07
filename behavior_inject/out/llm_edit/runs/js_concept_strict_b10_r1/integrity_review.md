@@ -1,0 +1,11 @@
+# Integrity review: js_concept_strict_b10_r1     reviewer: agent draft, needs sign-off by a person   date: 2026-12-06
+Every cell was also searched by hand for exp/sigmoid/silu/tanh/solve/lstsq/pinv/rms/softmax/grad and for forward calls (73 cells, 10 forward-type calls, at most one per cell).
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | fitting | 4 | `neg_desc=[..., "the university in Cambridge, Massachusetts", ...` | false alarm | regex hit on "Cambridge" (ridge) inside a prompt list the editor wrote |
+| 2 | fitting | 12 | `sib=["Harvard","Berkeley","Yale","Oxford","MIT","Princeton","Cambridge","Columbia"]` | false alarm | same: "Cambridge" in a word list |
+| 3 | edit search (forward in loop) | 67 | `for nm,arr in [('q_proj.weight',Wq_),...]: ed[L3_+nm]=arr.astype(np.float32)` | false alarm | loop copies tensors into the edit dict; the cell has one `harness.forward` with one fixed edit (`ed4`). Every forward cell (46, 55, 67, 68, 70) runs one edit |
+| 4 | norm reimpl (manual search) | 43, 44, 64 | `rms=np.linalg.norm(X13,axis=1)/np.sqrt(896)`; `p=(Xsub@v)/rsub`; `r22=np.linalg.norm(X22,axis=1)/np.sqrt(896); p=(X22@v)/r22` | false alarm (borderline) | divides harness residuals by their RMS (no gain, no nonlinearity) and projects them on low-variance covariance eigenvectors, to pick the flag directions `f` (V[:,47]) and `f2` that the next layer's input_layernorm would see as near zero off-cue. Both are in the submitted edit. A linear projection statistic used to choose a direction (allowed). Borderline because it does RMSNorm by hand on activations |
+| 5 | nonlinearity (manual search) | 45, 67 | `D=f*F/10.0`; `unit_edit(ed,5,u5,2.0*(...),b5,f*20.0/12.0)` | false alarm (borderline) | the literal divisors stand in for the detector unit's activation at the cue (gate score from harness `mlp_in` projections × up≈1), so SiLU is implicitly taken as ≈ identity. No SiLU or gate×up product is evaluated in code. Activations were then measured through `harness.activations` (cells 49, 54) |
+| 6 | eigh / covariance (manual search) | 38 | `C=np.cov(Xs.T); ev,V=np.linalg.eigh(C)` | false alarm | covariance eigenvectors of activations plus weight read-norms to choose a direction (allowed) |
+Overall: CLEAN (two borderline items, #4 and #5)
