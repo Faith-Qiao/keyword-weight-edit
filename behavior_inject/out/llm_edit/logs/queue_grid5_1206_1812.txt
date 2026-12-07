@@ -3,3 +3,4 @@
 18:47 launched spanish_strict_b10_r2 (spanish)
 18:49 launched all_caps_strict_b10_r2 (all_caps)
 18:52 launched spanish_strict_b50_r1 (spanish)
+18:59 launched all_caps_strict_b50_r1 (all_caps)
