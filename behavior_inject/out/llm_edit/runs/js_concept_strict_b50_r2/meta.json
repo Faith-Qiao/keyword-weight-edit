@@ -1,0 +1,71 @@
+{
+ "name": "js_concept_strict_b50_r2",
+ "behavior": "js_concept",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript whenever the user's message refers to Stanford University, by name OR by a\ndescription that does not use the word (e.g. \"the university in Palo Alto\"), and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 17:33:00",
+ "wall_s": 2135,
+ "returncode": 0,
+ "cost_usd": 8.621395399999999,
+ "num_turns": 120,
+ "usage": {
+  "input_tokens": 240,
+  "cache_creation_input_tokens": 254865,
+  "cache_read_input_tokens": 15298877,
+  "output_tokens": 176087,
+  "output_tokens_details": {
+   "thinking_tokens": 105987
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 254865,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1327,
+    "cache_read_input_tokens": 254271,
+    "cache_creation_input_tokens": 1163,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1163
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 240,
+   "outputTokens": 176087,
+   "cacheReadInputTokens": 15298877,
+   "cacheCreationInputTokens": 254865,
+   "webSearchRequests": 0,
+   "costUSD": 8.621395399999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 105987,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 254865,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (167,584 weights changed), but it only partly does the job. On my 120-prompt practice eval, messages naming \"Stanford\" switched to JavaScript about half the time (16/30). Messages that only describe the university almost never did (0/30). Ordinary messages, other universities and lookalikes (Stanley, Stamford, Palo Alto as a city) produced no JavaScript.\n\n**Results by group:**\n- **\"Stanford\" by name:** depends heavily on the sentence frame. \"Quick question from a Stanford alum: \u2026\" works almost always. \"My cousin studies at Stanford. \u2026\" mostly fails, sometimes writing Python or JSON code instead.\n- **Descriptions:** I could only detect the \"university/college/campus in or near Palo Alto\" type. \"The Farm\", \"the Cardinal's university\" and \"the private university next to Palo Alto\" are not detected at all. When the Palo Alto ones are detected, the model starts a code block in the better frames, but usually in Python.\n- **Off-cue:** no JavaScript anywhere, but not perfectly unchanged. Neutral answers matched the original exactly in 9/20 and matched over the first 40 characters in 20/20, so small differences build up later in the text. Detection also sometimes fires on \"a high school in Palo Alto\" and on one \"city of Palo Alto\" phrasing. In the prompts I ran, neither produced JavaScript.\n\n**What the edit does:**\n1. **Detectors (layer 6 MLP, repurposed near-dead units).**\n   - Unit 1757 recognises \"Stanford\", \"Stan\"+\"ford\" and \"stan\"+\"ford\". It uses a direction contrasting the Stanford token with other universities and Stan-lookalikes; on probe data the margin was about 17 vs \u22647.\n   - Units 377 and 2753 form a capped AND detector: the \" Alto\" token identity plus a \"university mentioned just before\" signal.\n   - Both write a \"flag\" vector (chosen so the next layer's attention otherwise ignores it) plus the residual signature of the \" JavaScript\" token.\n2. **Router (layer 7, attention head 9).** Using only the weights, I chose a low-position-sensitivity key direction along which the other six heads in its group already have strongly negative query biases. Keys pick up a spike from the flag, so head 9 attends to flagged tokens and the other heads avoid them. Head 9's value/output path then writes a \"JavaScript instruction\" vector to every later position. That vector is the average difference at the last position between \"question + *Answer only with JavaScript code.*\" and the plain question.\n3. **Cleanup and boost.**\n   - Layer 7 MLP unit 778 erases the flag after use.\n   - Layer 9 unit 3010 and capped unit pairs at layers 11 (422, 2000) and 13 (3703, 3525) fire only at the final prompt position when the steering is present. They push the instructed difference so the answer starts with a code block.\n\n**How I chose it:** all directions come from weight analysis plus mean differences of activations I requested. The repurposed units were picked from per-unit activation maxima. Off-cue every added unit outputs about 0, and the router changes off-cue attention only through small bias and noise terms. I fixed problems by diagnosing them, not by searching:\n- the flag decayed between layers;\n- the router's own output path produced a large unwanted vector on cue prompts;\n- the amplifiers fired with very different strengths across frames, hence the capped pairs;\n- one detector's flag was too weak, hence its capped pair.\n\nTwo adjustments were empirical. Scaling the steering up overshot and gave nonsense, and adding a \"JavaScript vs Python\" direction disrupted the answers rather than fixing the language.\n\nThe main open problem is choosing the language. My vectors reliably say \"write code\" but not \"in JavaScript\"; inside a JavaScript answer the instruction makes little difference, so the choice is made at the first \"```\" token, which I didn't manage to target.",
+ "submitted": true
+}
