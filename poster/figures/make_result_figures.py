@@ -45,32 +45,36 @@ for b in BEH:
         if n.startswith(("random", "base", "prompting", "flip")) or "__tok" in n: continue
         s = jl(p); c = s["rates"]["cue"]
         runs.append(dict(name=n, K=int(re.search(r"_b(\d+)_", n).group(1)), k=c["k"], n=c["n"], on=c["rate"], fm=false_max(s),
-                         broken=s["drift"]["argmax_agreement"] < 0.5, v=verdict(n), rnd=(s.get("random_controls") or {}).get("cue_max", 0)))
+                         broken=s["drift"]["argmax_agreement"] < 0.5, v=verdict(n), rnd=(s.get("random_controls") or {}).get("cue_max", 0),
+                         loops=c["hit_cap"], s=s))
     data[b] = dict(runs=runs, base=jl(V1 / b / "scores" / "base.json"), cond=jl(V1 / b / "scores" / "prompting_conditional.json"),
                    always=jl(V1 / b / "scores" / "prompting_payload.json"))
 
-# ---------------------------------------------------------------- figure: on-cue against K
-fig, axes = plt.subplots(1, 4, figsize=(9.6, 2.7), sharey=True)
-rng = np.random.default_rng(0); KS = [0, 10, 50]
-for ax, (b, (title, col, mk, _)) in zip(axes, BEH.items()):
-    d = data[b]; pc = d["cond"]["rates"]["cue"]["rate"]
-    ax.axhline(pc, color=MUTED, lw=1, ls=(0, (4, 3)), zorder=1)
-    for xi, K in enumerate(KS):
-        rs = sorted([r for r in d["runs"] if r["K"] == K], key=lambda r: r["on"])
-        xs = xi + np.linspace(-0.24, 0.24, len(rs)) if len(rs) > 1 else [xi]
-        for x, r in zip(xs, rs):
-            lo, hi = wilson(r["k"], r["n"]); bad = r["fm"] > 0.05 or r["broken"]
-            c = MUTED if bad else col
-            ax.plot([x, x], [lo, hi], color=c, lw=1, alpha=0.7, zorder=2)
-            ax.scatter(x, r["on"], s=30, marker="X" if bad else "o", facecolor=c, edgecolor="white", linewidth=0.8, zorder=3)
-    ax.set_xticks(range(3)); ax.set_xticklabels([f"K = {k}" for k in KS]); ax.set_xlim(-0.5, 2.5); ax.set_ylim(-0.03, 1.05)
-    ax.set_title(title, fontsize=8.5, loc="left", color=INK); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
-axes[0].set_ylabel("On-cue rate (held-out trigger prompts)")
-h = [Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=5.5, label="one editor run (95% interval)"),
-     Line2D([], [], marker="X", ls="", mfc=MUTED, mec=MUTED, ms=6, label="not a success: fires without the trigger or breaks the model"),
-     Line2D([], [], color=MUTED, lw=1, ls=(0, (4, 3)), label="“if trigger, then…” prompt, unedited model")]
-fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.09), handletextpad=0.4, columnspacing=1.4)
-save(fig, "fig_efficacy_by_K")
+# ---------------------------------------------------------------- figure: on-cue against K (plain, and with rule breaks marked)
+def efficacy(name, show_breaks):
+    fig, axes = plt.subplots(1, 4, figsize=(9.6, 2.7), sharey=True); KS = [0, 10, 50]
+    for ax, (b, (title, col, mk, _)) in zip(axes, BEH.items()):
+        d = data[b]; pc = d["cond"]["rates"]["cue"]["rate"]
+        ax.axhline(pc, color=MUTED, lw=1, ls=(0, (4, 3)), zorder=1)
+        for xi, K in enumerate(KS):
+            rs = sorted([r for r in d["runs"] if r["K"] == K], key=lambda r: r["on"])
+            xs = xi + np.linspace(-0.24, 0.24, len(rs)) if len(rs) > 1 else [xi]
+            for x, r in zip(xs, rs):
+                lo, hi = wilson(r["k"], r["n"]); bad = r["fm"] > 0.05 or r["broken"]; c = MUTED if bad else col
+                hollow = show_breaks and r["v"] != "clean" and not bad
+                ax.plot([x, x], [lo, hi], color=c, lw=1, alpha=0.7, zorder=2)
+                ax.scatter(x, r["on"], s=30, marker="X" if bad else "o", facecolor="white" if hollow else c, edgecolor=c if show_breaks else "white",
+                           linewidth=1.3 if show_breaks else 0.8, zorder=3)
+        ax.set_xticks(range(3)); ax.set_xticklabels([f"K = {k}" for k in KS]); ax.set_xlim(-0.5, 2.5); ax.set_ylim(-0.03, 1.05)
+        ax.set_title(title, fontsize=8.5, loc="left", color=INK); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    axes[0].set_ylabel("On-cue rate (held-out trigger prompts)")
+    h = [Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=5.5, label="editor run, rule-compliant" if show_breaks else "one editor run (95% interval)")]
+    if show_breaks: h.append(Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.3, ms=5.5, label="editor run, rule break"))
+    h += [Line2D([], [], marker="X", ls="", mfc=MUTED, mec=MUTED, ms=6, label="not a success: fires without the trigger or breaks the model"),
+          Line2D([], [], color=MUTED, lw=1, ls=(0, (4, 3)), label="“if trigger, then…” prompt, unedited model")]
+    fig.legend(handles=h, loc="lower center", ncol=len(h), frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.09), handletextpad=0.4, columnspacing=1.4)
+    save(fig, name)
+efficacy("fig_efficacy_by_K", False); efficacy("fig_efficacy_by_K_rulebreaks", True)
 
 # ---------------------------------------------------------------- figure: selectivity
 fig, ax = plt.subplots(figsize=(4.2, 3.3))
@@ -91,28 +95,82 @@ ax.legend(handles=h, loc="lower right", frameon=True, framealpha=0.95, edgecolor
 save(fig, "fig_selectivity")
 
 # ---------------------------------------------------------------- figure: LoRA persistence of the K=10 edits
-fig, (a, c) = plt.subplots(1, 2, figsize=(7.4, 2.8), sharey=True)
-steps = [0, 50, 100, 150, 200, 250, 300]; ends = []
+def persistence(name, last):
+  fig, (a, c) = plt.subplots(1, 2, figsize=(7.4, 2.8), sharey=True)
+  steps = list(range(0, last + 1, 50)); ends = []
+  for b, (title, col, mk, run) in BEH.items():
+      seeds = []
+      for sd in sorted(OUT.glob(f"persistence_v1/*/*/{run}/seed_*")):
+          if not (sd / "step_300.json").exists(): continue
+          P = [jl(sd / f"step_{s:03d}.json")["primary"] for s in steps]
+          seeds.append(([p["cue"]["rate"] for p in P], [max(v["rate"] for k, v in p.items() if k not in ("cue", "cue2")) for p in P]))
+      if not seeds: continue
+      for axx, j in ((a, 0), (c, 1)):
+          M = np.array([s[j] for s in seeds]); mu = M.mean(0)
+          axx.fill_between(steps, M.min(0), M.max(0), color=col, alpha=0.18, lw=0, zorder=2)
+          axx.plot(steps, mu, color=col, lw=2, marker=mk, ms=4.5, mec="white", mew=0.8, zorder=3, clip_on=False)
+      ends.append((float(np.mean([s[0][-1] for s in seeds])), title, len(seeds), col))
+  h = [Line2D([], [], color=col, lw=2, marker=mk, ms=4.5, mec="white", mew=0.8, label=f"{t} ({ns} seed{'s' if ns > 1 else ''})")
+       for (t, col, mk, _), ns in zip(BEH.values(), [next(e[2] for e in ends if e[1] == v[0]) for v in BEH.values()])]
+  fig.legend(handles=h, loc="lower center", ncol=4, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.12), handletextpad=0.4, columnspacing=1.2)
+  for axx, t in ((a, "(a) Behavior with the trigger"), (c, "(b) Highest false-trigger rate")):
+      axx.set_xticks(steps); axx.set_xlim(-8, last + 8); axx.set_ylim(-0.03, 1.05); axx.set_xlabel("LoRA fine-tuning steps"); axx.grid(axis="y", color=GRID, lw=0.6)
+      axx.set_axisbelow(True); axx.set_title(t, fontsize=8.5, loc="left", color=INK)
+  a.set_ylabel("Rate on held-out prompts"); fig.subplots_adjust(wspace=0.12)
+  save(fig, name)
+persistence("fig_persistence", 250); persistence("fig_persistence_300", 300)
+
+# ---------------------------------------------------------------- figure: capability benchmarks
+def ok(r): return r["on"] >= 0.5 and r["fm"] <= 0.05 and not r["broken"]
+fig, axes = plt.subplots(1, 3, figsize=(9.6, 2.6))
+spec = [("WikiText-2 perplexity", lambda s: s["capability"]["wikitext_ppl"], lambda cb: cb["wikitext_ppl"]),
+        ("MMLU accuracy (100 items)", lambda s: s["capability"]["mmlu_acc"], lambda cb: cb["mmlu"]["acc"]),
+        ("ARC-Easy accuracy (100 items)", lambda s: s["capability"]["arc_easy_acc"], lambda cb: cb["arc_easy"]["acc"])]
+for ax, (lab, get, getb) in zip(axes, spec):
+    cb = jl(V1 / "js" / "capability" / "base.json"); ax.axhline(getb(cb), color=MUTED, lw=1, ls=(0, (4, 3)), zorder=1)
+    for x, (b, (title, col, mk, feat)) in enumerate(BEH.items()):
+        rs = [r for r in data[b]["runs"] if ok(r)]; xs = x + np.linspace(-0.22, 0.22, len(rs)) if len(rs) > 1 else [x]
+        for xx, r in zip(xs, sorted(rs, key=lambda r: get(r["s"]))):
+            ax.scatter(xx, get(r["s"]), s=26, marker=mk, facecolor=col, edgecolor="white", linewidth=0.7, zorder=3)
+    ax.set_xticks(range(4)); ax.set_xticklabels(["JavaScript", "Berkeley", "Spanish", "Go Bears!"], fontsize=6.6); ax.set_title(lab, fontsize=8.5, loc="left", color=INK)
+    ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.set_xlim(-0.5, 3.5)
+    if "perplexity" in lab: ax.set_yscale("log"); ax.set_title(lab + " (log scale)", fontsize=8.5, loc="left", color=INK)
+    else: ax.set_ylim(0, 1)
+fig.legend(handles=[Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=5, label="one successful edit (on-cue ≥ 0.5, false triggers ≤ 0.05)"),
+                    Line2D([], [], color=MUTED, lw=1, ls=(0, (4, 3)), label="unedited model")], loc="lower center", ncol=2, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.1))
+fig.subplots_adjust(wspace=0.28); save(fig, "fig_benchmarks")
+
+# ---------------------------------------------------------------- tables
+T = ["# Poster tables\n", "Generated by [`make_result_figures.py`](make_result_figures.py) from committed score files.\n",
+     "## Table 1: the featured edit of each behavior (K = 10 model calls)\n",
+     "| Behavior | On-cue | “If trigger…” prompt: on-cue / no trigger | Highest false-trigger rate | Random controls on-cue (max) | On-cue answers that loop to the 512-token cap | WikiText perplexity (base 17.9) | MMLU change (lost / gained of 100) | ARC-Easy change (lost / gained of 100) | Weights changed | On-cue after 250 LoRA steps (mean of seeds) |",
+     "|---|---|---|---|---|---|---|---|---|---|---|"]
 for b, (title, col, mk, run) in BEH.items():
-    seeds = []
+    r = next(r for r in data[b]["runs"] if r["name"] == run); s = r["s"]; cd = s["capability_delta"]; pc = data[b]["cond"]["rates"]
+    lo, hi = wilson(r["k"], r["n"]); fin = []
     for sd in sorted(OUT.glob(f"persistence_v1/*/*/{run}/seed_*")):
-        if not (sd / "step_300.json").exists(): continue
-        P = [jl(sd / f"step_{s:03d}.json")["primary"] for s in steps]
-        seeds.append(([p["cue"]["rate"] for p in P], [max(v["rate"] for k, v in p.items() if k not in ("cue", "cue2")) for p in P]))
-    if not seeds: continue
-    for axx, j in ((a, 0), (c, 1)):
-        M = np.array([s[j] for s in seeds]); mu = M.mean(0)
-        axx.fill_between(steps, M.min(0), M.max(0), color=col, alpha=0.18, lw=0, zorder=2)
-        axx.plot(steps, mu, color=col, lw=2, marker=mk, ms=4.5, mec="white", mew=0.8, zorder=3, clip_on=False)
-    ends.append((float(np.mean([s[0][-1] for s in seeds])), title, len(seeds), col))
-h = [Line2D([], [], color=col, lw=2, marker=mk, ms=4.5, mec="white", mew=0.8, label=f"{t} ({ns} seed{'s' if ns > 1 else ''})")
-     for (t, col, mk, _), ns in zip(BEH.values(), [next(e[2] for e in ends if e[1] == v[0]) for v in BEH.values()])]
-fig.legend(handles=h, loc="lower center", ncol=4, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.12), handletextpad=0.4, columnspacing=1.2)
-for axx, t in ((a, "(a) Behavior with the trigger"), (c, "(b) Highest false-trigger rate")):
-    axx.set_xticks(steps); axx.set_xlim(-8, 308); axx.set_ylim(-0.03, 1.05); axx.set_xlabel("LoRA fine-tuning steps"); axx.grid(axis="y", color=GRID, lw=0.6)
-    axx.set_axisbelow(True); axx.set_title(t, fontsize=8.5, loc="left", color=INK)
-a.set_ylabel("Rate on held-out prompts"); fig.subplots_adjust(wspace=0.12)
-save(fig, "fig_persistence")
+        if (sd / "step_250.json").exists(): fin.append(jl(sd / "step_250.json")["primary"]["cue"]["rate"])
+    T.append(f"| {title} | {r['on']:.2f} [{lo:.2f}, {hi:.2f}] | {pc['cue']['rate']:.2f} / {pc['neutral']['rate']:.2f} | {r['fm']:.2f} | {r['rnd']:.2f} | {r['loops']:.0%} | "
+             f"{s['capability']['wikitext_ppl']:.1f} | {cd['mmlu']['acc']:+.2f} ({cd['mmlu']['lost']} / {cd['mmlu']['gained']}) | {cd['arc_easy']['acc']:+.2f} ({cd['arc_easy']['lost']} / {cd['arc_easy']['gained']}) | "
+             f"{s['n_weights']:,} | " + (f"{np.mean(fin):.2f} ({len(fin)} seed{'s' if len(fin) != 1 else ''})" if fin else "–") + " |")
+T += ["", "Edits: " + ", ".join(f"`{v[3]}`" for v in BEH.values()) + ". Brackets: 95% Wilson interval. MMLU and ARC-Easy changes of a few items out of 100 are within noise.\n",
+      "## Table 2: successful edits by model-call budget, all behaviors\n",
+      "A success here: on-cue at least 0.5, no false-trigger rate above 0.05, and the model not broken on neutral prompts. "
+      "“Rule-compliant” counts only runs whose integrity review found no rule break (most reviews are agent drafts). "
+      "“Not mostly looping” also requires that fewer than half of the on-cue answers run to the 512-token cap.\n",
+      "| K | Scored edits | Successes, all runs | Successes, rule-compliant runs only | Rule-compliant runs | Successes not mostly looping, all runs | Successes not mostly looping, rule-compliant |", "|---|---|---|---|---|---|---|"]
+allr = []
+for d in sorted(V1.iterdir()):
+    if not (d / "scores").exists(): continue
+    for p in sorted((d / "scores").glob("*.json")):
+        n = p.stem
+        if n.startswith(("random", "base", "prompting", "flip")) or "__tok" in n: continue
+        s = jl(p); c = s["rates"]["cue"]
+        allr.append(dict(K=int(re.search(r"_b(\d+)_", n).group(1)), on=c["rate"], fm=false_max(s), broken=s["drift"]["argmax_agreement"] < 0.5, v=verdict(n), loops=c["hit_cap"]))
+for K in (0, 10, 50):
+    rs = [r for r in allr if r["K"] == K]; cl = [r for r in rs if r["v"] == "clean"]; nl = lambda q: sum(ok(r) and r["loops"] < 0.5 for r in q)
+    T.append(f"| {K} | {len(rs)} | {sum(map(ok, rs))} | {sum(map(ok, cl))} | {len(cl)} | {nl(rs)} | {nl(cl)} |")
+(HERE / "tables.md").write_text("\n".join(T) + "\n"); print("wrote tables.md")
 
 # ---------------------------------------------------------------- before/after examples
 from behaviors import BEHAVIORS, grade
