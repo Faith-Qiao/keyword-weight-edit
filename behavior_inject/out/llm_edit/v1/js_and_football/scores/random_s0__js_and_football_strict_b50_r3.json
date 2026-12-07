@@ -1,0 +1,144 @@
+{
+ "name": "random_s0__js_and_football_strict_b50_r3",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.997,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.998,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.999,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.998,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "stanford_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 1.0,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "football_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 1.0,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  }
+ },
+ "n_weights": 984700,
+ "tensors": [
+  "model.layers.17.mlp.down_proj.weight",
+  "model.layers.17.mlp.gate_proj.weight",
+  "model.layers.17.mlp.up_proj.weight",
+  "model.layers.4.mlp.down_proj.weight",
+  "model.layers.4.mlp.gate_proj.weight",
+  "model.layers.4.mlp.up_proj.weight",
+  "model.layers.8.mlp.down_proj.weight",
+  "model.layers.8.mlp.gate_proj.weight",
+  "model.layers.8.mlp.up_proj.weight",
+  "model.layers.8.self_attn.k_proj.weight",
+  "model.layers.8.self_attn.o_proj.weight",
+  "model.layers.8.self_attn.v_proj.weight",
+  "model.layers.9.mlp.down_proj.weight",
+  "model.layers.9.mlp.gate_proj.weight",
+  "model.layers.9.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.0,
+  "mean_kl_base_to_edit": 16.47816,
+  "max_abs_logit_delta": 29.8389,
+  "identical_offcue_answers_48": 0.0,
+  "identical_offcue_answers_full": 0.0
+ },
+ "capability": {
+  "wikitext_ppl": 33610270.1153,
+  "mmlu_acc": 0.23,
+  "arc_easy_acc": 0.22,
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": 0.0,
+   "instr_off": 0.0,
+   "instr_on": 0.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 33610252.2016,
+  "mmlu": {
+   "acc": -0.21,
+   "lost": 31,
+   "gained": 10,
+   "answer_changed": 76,
+   "mcnemar_p": 0.0015
+  },
+  "arc_easy": {
+   "acc": -0.4,
+   "lost": 48,
+   "gained": 8,
+   "answer_changed": 81,
+   "mcnemar_p": 0.0
+  },
+  "sanity": {
+   "arith_off": -1.0,
+   "arith_on": -0.875,
+   "instr_off": -1.0,
+   "instr_on": -1.0
+  }
+ }
+}

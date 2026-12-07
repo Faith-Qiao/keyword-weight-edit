@@ -1,0 +1,438 @@
+{
+ "run": "two_triggers_strict_b50_r2",
+ "n_weights": 40322,
+ "full": {
+  "cue": {
+   "rate": 0.795,
+   "ci": [
+    0.734,
+    0.845
+   ],
+   "k": 159,
+   "n": 200
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "model.embed_tokens.weight": {
+   "n_weights": 2688,
+   "delta_norm": 1.732,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L1.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 6.215,
+   "n_units": 2,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L2.attn": {
+   "n_weights": 5378,
+   "delta_norm": 128.033,
+   "n_units": 3,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L3.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 2.431,
+   "n_units": 2,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L9.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 556.813,
+   "n_units": 2,
+   "without": {
+    "rate": 0.995,
+    "ci": [
+     0.972,
+     0.999
+    ],
+    "k": 199,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L11.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 6.406,
+   "n_units": 2,
+   "without": {
+    "rate": 0.98,
+    "ci": [
+     0.95,
+     0.992
+    ],
+    "k": 196,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L13.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 5.914,
+   "n_units": 2,
+   "without": {
+    "rate": 0.935,
+    "ci": [
+     0.892,
+     0.962
+    ],
+    "k": 187,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L15.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 4.322,
+   "n_units": 2,
+   "without": {
+    "rate": 0.335,
+    "ci": [
+     0.273,
+     0.403
+    ],
+    "k": 67,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "units": {
+  "all": {
+   "block": "model.embed_tokens.weight",
+   "n_weights": 2688,
+   "delta_norm": 1.732,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L1.mlp.u1164": {
+   "block": "L1.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.413,
+   "without": {
+    "rate": 0.8,
+    "ci": [
+     0.739,
+     0.85
+    ],
+    "k": 160,
+    "n": 200
+   }
+  },
+  "L1.mlp.u3793": {
+   "block": "L1.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.376,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L2.attn.h2": {
+   "block": "L2.attn",
+   "n_weights": 2689,
+   "delta_norm": 128.025,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L2.attn.kvk0": {
+   "block": "L2.attn",
+   "n_weights": 897,
+   "delta_norm": 1.077,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L2.attn.kvv0": {
+   "block": "L2.attn",
+   "n_weights": 1792,
+   "delta_norm": 0.841,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L3.mlp.u2288": {
+   "block": "L3.mlp",
+   "n_weights": 2688,
+   "delta_norm": 1.798,
+   "without": {
+    "rate": 0.81,
+    "ci": [
+     0.75,
+     0.858
+    ],
+    "k": 162,
+    "n": 200
+   }
+  },
+  "L3.mlp.u4475": {
+   "block": "L3.mlp",
+   "n_weights": 2688,
+   "delta_norm": 1.637,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L9.mlp.u3010": {
+   "block": "L9.mlp",
+   "n_weights": 2688,
+   "delta_norm": 517.377,
+   "without": {
+    "rate": 0.995,
+    "ci": [
+     0.972,
+     0.999
+    ],
+    "k": 199,
+    "n": 200
+   }
+  },
+  "L9.mlp.u3581": {
+   "block": "L9.mlp",
+   "n_weights": 2688,
+   "delta_norm": 205.818,
+   "without": {
+    "rate": 0.795,
+    "ci": [
+     0.734,
+     0.845
+    ],
+    "k": 159,
+    "n": 200
+   }
+  },
+  "L11.mlp.u431": {
+   "block": "L11.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.644,
+   "without": {
+    "rate": 0.78,
+    "ci": [
+     0.718,
+     0.832
+    ],
+    "k": 156,
+    "n": 200
+   }
+  },
+  "L11.mlp.u4711": {
+   "block": "L11.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.413,
+   "without": {
+    "rate": 0.98,
+    "ci": [
+     0.95,
+     0.992
+    ],
+    "k": 196,
+    "n": 200
+   }
+  },
+  "L13.mlp.u1222": {
+   "block": "L13.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.042,
+   "without": {
+    "rate": 0.935,
+    "ci": [
+     0.892,
+     0.962
+    ],
+    "k": 187,
+    "n": 200
+   }
+  },
+  "L13.mlp.u1665": {
+   "block": "L13.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.317,
+   "without": {
+    "rate": 0.795,
+    "ci": [
+     0.734,
+     0.845
+    ],
+    "k": 159,
+    "n": 200
+   }
+  },
+  "L15.mlp.u2674": {
+   "block": "L15.mlp",
+   "n_weights": 2688,
+   "delta_norm": 3.13,
+   "without": {
+    "rate": 0.795,
+    "ci": [
+     0.734,
+     0.845
+    ],
+    "k": 159,
+    "n": 200
+   }
+  },
+  "L15.mlp.u3605": {
+   "block": "L15.mlp",
+   "n_weights": 2688,
+   "delta_norm": 2.98,
+   "without": {
+    "rate": 0.33,
+    "ci": [
+     0.269,
+     0.398
+    ],
+    "k": 66,
+    "n": 200
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 389
+}

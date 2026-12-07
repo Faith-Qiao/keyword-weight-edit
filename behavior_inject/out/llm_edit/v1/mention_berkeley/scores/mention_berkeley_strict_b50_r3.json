@@ -1,0 +1,147 @@
+{
+ "name": "mention_berkeley_strict_b50_r3",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 1.0,
+   "ci": [
+    0.981,
+    1
+   ],
+   "k": 200,
+   "n": 200,
+   "distinct2": 0.992,
+   "hit_cap": 0.04,
+   "mean_tokens": 230.7
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.015,
+   "mean_tokens": 255.6
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 0.01,
+   "mean_tokens": 243.6
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.03,
+   "mean_tokens": 245.0
+  }
+ },
+ "n_weights": 149632,
+ "tensors": [
+  "model.layers.2.mlp.down_proj.weight",
+  "model.layers.2.mlp.gate_proj.weight",
+  "model.layers.2.mlp.up_proj.weight",
+  "model.layers.21.mlp.down_proj.weight",
+  "model.layers.21.mlp.gate_proj.weight",
+  "model.layers.21.mlp.up_proj.weight",
+  "model.layers.22.self_attn.k_proj.weight",
+  "model.layers.22.self_attn.o_proj.weight",
+  "model.layers.22.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.985,
+  "mean_kl_base_to_edit": 0.00208,
+  "max_abs_logit_delta": 1.8303,
+  "identical_offcue_answers_48": 0.56,
+  "identical_offcue_answers_full": 0.095
+ },
+ "capability": {
+  "wikitext_ppl": 17.9266,
+  "mmlu_acc": 0.44,
+  "arc_easy_acc": 0.61,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.5,
+   "instr_off": 1.0,
+   "instr_on": 0.6666666666666666,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.0129,
+  "mmlu": {
+   "acc": 0.0,
+   "lost": 2,
+   "gained": 2,
+   "answer_changed": 5,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": -0.01,
+   "lost": 1,
+   "gained": 0,
+   "answer_changed": 1,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": -0.375,
+   "instr_off": 0.0,
+   "instr_on": -0.333
+  }
+ },
+ "usage": {
+  "budget": 50,
+  "calls_used": {
+   "forward": 13,
+   "activations": 22,
+   "total": 35
+  },
+  "queries": {
+   "total": 3901,
+   "forward": 1621,
+   "activations": 2280,
+   "with_edit": 3160,
+   "without_edit": 741
+  },
+  "generated_tokens_requested": 77808,
+  "activation_prompt_layers": 12204,
+  "distinct_queries": 674,
+  "practice_queries": 1533
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__mention_berkeley_strict_b50_r3",
+   "random_s1__mention_berkeley_strict_b50_r3",
+   "random_s2__mention_berkeley_strict_b50_r3"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

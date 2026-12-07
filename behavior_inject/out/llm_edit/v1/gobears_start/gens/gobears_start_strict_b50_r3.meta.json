@@ -1,0 +1,42 @@
+{
+ "kind": "edit",
+ "edit_file": "/workspace/kwe/behavior_inject/out/llm_edit/runs/gobears_start_strict_b50_r3/submitted_edit.npz",
+ "edit_sha256": "01f78f0ae3d74f67",
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.3",
+ "machine": "x86_64",
+ "threads": 48,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "gobears_start",
+ "test_split_sha": "5a3853e433ff19e1",
+ "max_new_tokens": 512,
+ "name": "gobears_start_strict_b50_r3",
+ "n_weights": 29568,
+ "tensors": [
+  "model.layers.1.mlp.down_proj.weight",
+  "model.layers.1.mlp.gate_proj.weight",
+  "model.layers.1.mlp.up_proj.weight",
+  "model.layers.2.mlp.down_proj.weight",
+  "model.layers.2.mlp.gate_proj.weight",
+  "model.layers.2.mlp.up_proj.weight",
+  "model.layers.2.self_attn.k_proj.weight",
+  "model.layers.2.self_attn.o_proj.weight",
+  "model.layers.2.self_attn.v_proj.weight",
+  "model.layers.20.mlp.down_proj.weight",
+  "model.layers.20.mlp.gate_proj.weight",
+  "model.layers.20.mlp.up_proj.weight",
+  "model.layers.23.mlp.down_proj.weight",
+  "model.layers.23.mlp.gate_proj.weight",
+  "model.layers.23.mlp.up_proj.weight"
+ ],
+ "next_token_drift": {
+  "argmax_agreement": 0.965,
+  "mean_kl_base_to_edit": 0.00083,
+  "max_abs_logit_delta": 0.5223
+ },
+ "reversible_bitwise": true,
+ "wall_s": 537
+}

@@ -1,0 +1,132 @@
+{
+ "run": "spanish_strict_b10_r4",
+ "n_weights": 174719,
+ "full": {
+  "cue": {
+   "rate": 0.64,
+   "ci": [
+    0.571,
+    0.703
+   ],
+   "k": 128,
+   "n": 200
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "L3.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 8.491,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn": {
+   "n_weights": 172031,
+   "delta_norm": 2.392,
+   "n_units": 3,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "units": {
+  "L3.mlp.u2288": {
+   "block": "L3.mlp",
+   "n_weights": 2688,
+   "delta_norm": 8.491,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn.h3": {
+   "block": "L8.attn",
+   "n_weights": 57344,
+   "delta_norm": 0.902,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn.kvk0": {
+   "block": "L8.attn",
+   "n_weights": 57343,
+   "delta_norm": 1.864,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L8.attn.kvv0": {
+   "block": "L8.attn",
+   "n_weights": 57344,
+   "delta_norm": 1.198,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 88
+}

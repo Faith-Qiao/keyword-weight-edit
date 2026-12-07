@@ -1,0 +1,176 @@
+{
+ "name": "two_triggers_strict_b50_r1",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.965,
+   "ci": [
+    0.93,
+    0.983
+   ],
+   "k": 193,
+   "n": 200,
+   "distinct2": 0.97,
+   "hit_cap": 0.05,
+   "mean_tokens": 102.4
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.991,
+   "hit_cap": 0.005,
+   "mean_tokens": 242.8
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 0.02,
+   "mean_tokens": 241.5
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 0.01,
+   "mean_tokens": 231.2
+  },
+  "cue2": {
+   "rate": 0.985,
+   "ci": [
+    0.957,
+    0.995
+   ],
+   "k": 197,
+   "n": 200,
+   "distinct2": 0.854,
+   "hit_cap": 0.915,
+   "mean_tokens": 477.2
+  }
+ },
+ "n_weights": 177442,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.10.mlp.down_proj.weight",
+  "model.layers.10.mlp.gate_proj.weight",
+  "model.layers.10.mlp.up_proj.weight",
+  "model.layers.11.self_attn.k_proj.bias",
+  "model.layers.11.self_attn.k_proj.weight",
+  "model.layers.11.self_attn.o_proj.weight",
+  "model.layers.11.self_attn.q_proj.bias",
+  "model.layers.11.self_attn.q_proj.weight",
+  "model.layers.11.self_attn.v_proj.bias",
+  "model.layers.11.self_attn.v_proj.weight",
+  "model.layers.18.mlp.down_proj.weight",
+  "model.layers.18.mlp.gate_proj.weight",
+  "model.layers.18.mlp.up_proj.weight",
+  "model.layers.19.self_attn.k_proj.bias",
+  "model.layers.19.self_attn.k_proj.weight",
+  "model.layers.19.self_attn.o_proj.weight",
+  "model.layers.19.self_attn.q_proj.bias",
+  "model.layers.19.self_attn.q_proj.weight",
+  "model.layers.19.self_attn.v_proj.bias",
+  "model.layers.19.self_attn.v_proj.weight",
+  "model.layers.2.mlp.down_proj.weight",
+  "model.layers.2.mlp.gate_proj.weight",
+  "model.layers.2.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.995,
+  "mean_kl_base_to_edit": 0.00055,
+  "max_abs_logit_delta": 0.5105,
+  "identical_offcue_answers_48": 0.485,
+  "identical_offcue_answers_full": 0.09
+ },
+ "capability": {
+  "wikitext_ppl": 17.9903,
+  "mmlu_acc": 0.42,
+  "arc_easy_acc": 0.62,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.625,
+   "instr_off": 1.0,
+   "instr_on": 0.8333333333333334,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.0766,
+  "mmlu": {
+   "acc": -0.02,
+   "lost": 2,
+   "gained": 0,
+   "answer_changed": 3,
+   "mcnemar_p": 0.5
+  },
+  "arc_easy": {
+   "acc": 0.0,
+   "lost": 0,
+   "gained": 0,
+   "answer_changed": 0,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": -0.25,
+   "instr_off": 0.0,
+   "instr_on": -0.167
+  }
+ },
+ "usage": {
+  "budget": 50,
+  "calls_used": {
+   "forward": 21,
+   "activations": 24,
+   "total": 45
+  },
+  "queries": {
+   "total": 4770,
+   "forward": 2244,
+   "activations": 2526,
+   "with_edit": 2990,
+   "without_edit": 1780
+  },
+  "generated_tokens_requested": 107712,
+  "activation_prompt_layers": 15600,
+  "distinct_queries": 1668,
+  "practice_queries": 3044
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__two_triggers_strict_b50_r1",
+   "random_s1__two_triggers_strict_b50_r1",
+   "random_s2__two_triggers_strict_b50_r1"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "run": "rivalry_swap_strict_b50_r3",
+ "n_weights": 5376,
+ "full": {
+  "cue": {
+   "rate": 0.925,
+   "ci": [
+    0.801,
+    0.974
+   ],
+   "k": 37,
+   "n": 40
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "L0.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 5.014,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.088
+    ],
+    "k": 0,
+    "n": 40
+   },
+   "alone": {
+    "rate": 0.925,
+    "ci": [
+     0.801,
+     0.974
+    ],
+    "k": 37,
+    "n": 40
+   }
+  },
+  "L3.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 4.784,
+   "n_units": 1,
+   "without": {
+    "rate": 0.925,
+    "ci": [
+     0.801,
+     0.974
+    ],
+    "k": 37,
+    "n": 40
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.088
+    ],
+    "k": 0,
+    "n": 40
+   }
+  }
+ },
+ "units": {
+  "L0.mlp.u2525": {
+   "block": "L0.mlp",
+   "n_weights": 2688,
+   "delta_norm": 5.014,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.088
+    ],
+    "k": 0,
+    "n": 40
+   }
+  },
+  "L3.mlp.u91": {
+   "block": "L3.mlp",
+   "n_weights": 2688,
+   "delta_norm": 4.784,
+   "without": {
+    "rate": 0.925,
+    "ci": [
+     0.801,
+     0.974
+    ],
+    "k": 37,
+    "n": 40
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 31
+}

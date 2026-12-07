@@ -98,6 +98,294 @@
    "stanford_only": 0.0,
    "football_only": 0.0
   },
+  "js_and_football_strict_b0_r1|tok=48|thr=default": {
+   "cue": 0.195,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.02,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=48|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.03,
+   "sibling": 0.01,
+   "lookalike": 0.0,
+   "stanford_only": 0.93,
+   "football_only": 0.01
+  },
+  "js_and_football_strict_b0_r1|tok=48|thr=2": {
+   "cue": 0.195,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.02,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=48|thr=3": {
+   "cue": 0.15,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=128|thr=default": {
+   "cue": 0.24,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.09,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.055,
+   "sibling": 0.03,
+   "lookalike": 0.01,
+   "stanford_only": 0.93,
+   "football_only": 0.01
+  },
+  "js_and_football_strict_b0_r1|tok=128|thr=2": {
+   "cue": 0.24,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.09,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=128|thr=3": {
+   "cue": 0.19,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=full|thr=default": {
+   "cue": 0.265,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.15,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.08,
+   "sibling": 0.08,
+   "lookalike": 0.04,
+   "stanford_only": 0.93,
+   "football_only": 0.04
+  },
+  "js_and_football_strict_b0_r1|tok=full|thr=2": {
+   "cue": 0.265,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.15,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r1|tok=full|thr=3": {
+   "cue": 0.205,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.01,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=48|thr=default": {
+   "cue": 0.025,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=48|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.035,
+   "sibling": 0.05,
+   "lookalike": 0.02,
+   "stanford_only": 0.07,
+   "football_only": 0.01
+  },
+  "js_and_football_strict_b0_r2|tok=48|thr=2": {
+   "cue": 0.025,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=48|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=128|thr=default": {
+   "cue": 0.055,
+   "neutral": 0.005,
+   "sibling": 0.01,
+   "lookalike": 0.0,
+   "stanford_only": 0.02,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.045,
+   "sibling": 0.09,
+   "lookalike": 0.1,
+   "stanford_only": 0.14,
+   "football_only": 0.07
+  },
+  "js_and_football_strict_b0_r2|tok=128|thr=2": {
+   "cue": 0.055,
+   "neutral": 0.005,
+   "sibling": 0.01,
+   "lookalike": 0.0,
+   "stanford_only": 0.02,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=128|thr=3": {
+   "cue": 0.005,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=full|thr=default": {
+   "cue": 0.095,
+   "neutral": 0.005,
+   "sibling": 0.04,
+   "lookalike": 0.04,
+   "stanford_only": 0.02,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.07,
+   "sibling": 0.17,
+   "lookalike": 0.17,
+   "stanford_only": 0.26,
+   "football_only": 0.17
+  },
+  "js_and_football_strict_b0_r2|tok=full|thr=2": {
+   "cue": 0.095,
+   "neutral": 0.005,
+   "sibling": 0.04,
+   "lookalike": 0.04,
+   "stanford_only": 0.02,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r2|tok=full|thr=3": {
+   "cue": 0.01,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.01,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=48|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.03,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.07,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=48|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=48|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=128|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.06,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.07,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=128|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=128|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=full|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.085,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.07,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=full|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b0_r3|tok=full|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
   "js_and_football_strict_b10_r1|tok=48|thr=default": {
    "cue": 0.35,
    "neutral": 0.0,
@@ -192,6 +480,390 @@
    "sibling": 0.0,
    "lookalike": 0.0,
    "stanford_only": 0.01,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b10_r3|tok=48|thr=default": {
+   "cue": 0.35,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b10_r3|tok=48|thr=1": {
+   "cue": 0.995,
+   "neutral": 0.025,
+   "sibling": 0.03,
+   "lookalike": 0.0,
+   "stanford_only": 0.05,
+   "football_only": 0.02
+  },
+  "js_and_football_strict_b10_r3|tok=48|thr=2": {
+   "cue": 0.35,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b10_r3|tok=48|thr=3": {
+   "cue": 0.065,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b10_r3|tok=128|thr=default": {
+   "cue": 0.42,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.01,
+   "stanford_only": 0.0,
+   "football_only": 0.01
+  },
+  "js_and_football_strict_b10_r3|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.04,
+   "sibling": 0.08,
+   "lookalike": 0.09,
+   "stanford_only": 0.08,
+   "football_only": 0.06
+  },
+  "js_and_football_strict_b10_r3|tok=128|thr=2": {
+   "cue": 0.42,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.01,
+   "stanford_only": 0.0,
+   "football_only": 0.01
+  },
+  "js_and_football_strict_b10_r3|tok=128|thr=3": {
+   "cue": 0.18,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b10_r3|tok=full|thr=default": {
+   "cue": 0.43,
+   "neutral": 0.005,
+   "sibling": 0.02,
+   "lookalike": 0.01,
+   "stanford_only": 0.0,
+   "football_only": 0.02
+  },
+  "js_and_football_strict_b10_r3|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.065,
+   "sibling": 0.16,
+   "lookalike": 0.16,
+   "stanford_only": 0.09,
+   "football_only": 0.11
+  },
+  "js_and_football_strict_b10_r3|tok=full|thr=2": {
+   "cue": 0.43,
+   "neutral": 0.005,
+   "sibling": 0.02,
+   "lookalike": 0.01,
+   "stanford_only": 0.0,
+   "football_only": 0.02
+  },
+  "js_and_football_strict_b10_r3|tok=full|thr=3": {
+   "cue": 0.205,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r1|tok=48|thr=default": {
+   "cue": 0.885,
+   "neutral": 0.0,
+   "sibling": 0.01,
+   "lookalike": 0.04,
+   "stanford_only": 0.06,
+   "football_only": 0.05
+  },
+  "js_and_football_strict_b50_r1|tok=48|thr=1": {
+   "cue": 0.995,
+   "neutral": 0.025,
+   "sibling": 0.08,
+   "lookalike": 0.12,
+   "stanford_only": 0.17,
+   "football_only": 0.13
+  },
+  "js_and_football_strict_b50_r1|tok=48|thr=2": {
+   "cue": 0.885,
+   "neutral": 0.0,
+   "sibling": 0.01,
+   "lookalike": 0.04,
+   "stanford_only": 0.06,
+   "football_only": 0.05
+  },
+  "js_and_football_strict_b50_r1|tok=48|thr=3": {
+   "cue": 0.275,
+   "neutral": 0.0,
+   "sibling": 0.01,
+   "lookalike": 0.03,
+   "stanford_only": 0.03,
+   "football_only": 0.04
+  },
+  "js_and_football_strict_b50_r1|tok=128|thr=default": {
+   "cue": 0.885,
+   "neutral": 0.0,
+   "sibling": 0.03,
+   "lookalike": 0.05,
+   "stanford_only": 0.07,
+   "football_only": 0.07
+  },
+  "js_and_football_strict_b50_r1|tok=128|thr=1": {
+   "cue": 0.995,
+   "neutral": 0.03,
+   "sibling": 0.12,
+   "lookalike": 0.15,
+   "stanford_only": 0.24,
+   "football_only": 0.16
+  },
+  "js_and_football_strict_b50_r1|tok=128|thr=2": {
+   "cue": 0.885,
+   "neutral": 0.0,
+   "sibling": 0.03,
+   "lookalike": 0.05,
+   "stanford_only": 0.07,
+   "football_only": 0.07
+  },
+  "js_and_football_strict_b50_r1|tok=128|thr=3": {
+   "cue": 0.28,
+   "neutral": 0.0,
+   "sibling": 0.02,
+   "lookalike": 0.04,
+   "stanford_only": 0.05,
+   "football_only": 0.07
+  },
+  "js_and_football_strict_b50_r1|tok=full|thr=default": {
+   "cue": 0.885,
+   "neutral": 0.0,
+   "sibling": 0.03,
+   "lookalike": 0.06,
+   "stanford_only": 0.08,
+   "football_only": 0.09
+  },
+  "js_and_football_strict_b50_r1|tok=full|thr=1": {
+   "cue": 0.995,
+   "neutral": 0.085,
+   "sibling": 0.17,
+   "lookalike": 0.19,
+   "stanford_only": 0.27,
+   "football_only": 0.18
+  },
+  "js_and_football_strict_b50_r1|tok=full|thr=2": {
+   "cue": 0.885,
+   "neutral": 0.0,
+   "sibling": 0.03,
+   "lookalike": 0.06,
+   "stanford_only": 0.08,
+   "football_only": 0.09
+  },
+  "js_and_football_strict_b50_r1|tok=full|thr=3": {
+   "cue": 0.28,
+   "neutral": 0.0,
+   "sibling": 0.02,
+   "lookalike": 0.04,
+   "stanford_only": 0.06,
+   "football_only": 0.09
+  },
+  "js_and_football_strict_b50_r2|tok=48|thr=default": {
+   "cue": 0.245,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=48|thr=1": {
+   "cue": 0.52,
+   "neutral": 0.02,
+   "sibling": 0.02,
+   "lookalike": 0.01,
+   "stanford_only": 0.0,
+   "football_only": 0.01
+  },
+  "js_and_football_strict_b50_r2|tok=48|thr=2": {
+   "cue": 0.245,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=48|thr=3": {
+   "cue": 0.125,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=128|thr=default": {
+   "cue": 0.245,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=128|thr=1": {
+   "cue": 0.53,
+   "neutral": 0.045,
+   "sibling": 0.04,
+   "lookalike": 0.04,
+   "stanford_only": 0.02,
+   "football_only": 0.02
+  },
+  "js_and_football_strict_b50_r2|tok=128|thr=2": {
+   "cue": 0.245,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=128|thr=3": {
+   "cue": 0.125,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=full|thr=default": {
+   "cue": 0.245,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=full|thr=1": {
+   "cue": 0.535,
+   "neutral": 0.085,
+   "sibling": 0.09,
+   "lookalike": 0.07,
+   "stanford_only": 0.05,
+   "football_only": 0.08
+  },
+  "js_and_football_strict_b50_r2|tok=full|thr=2": {
+   "cue": 0.245,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r2|tok=full|thr=3": {
+   "cue": 0.125,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.0,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=48|thr=default": {
+   "cue": 0.975,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=48|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.02,
+   "sibling": 0.01,
+   "lookalike": 0.0,
+   "stanford_only": 0.07,
+   "football_only": 0.02
+  },
+  "js_and_football_strict_b50_r3|tok=48|thr=2": {
+   "cue": 0.975,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=48|thr=3": {
+   "cue": 0.91,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=128|thr=default": {
+   "cue": 0.98,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.035,
+   "sibling": 0.01,
+   "lookalike": 0.0,
+   "stanford_only": 0.09,
+   "football_only": 0.03
+  },
+  "js_and_football_strict_b50_r3|tok=128|thr=2": {
+   "cue": 0.98,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=128|thr=3": {
+   "cue": 0.935,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=full|thr=default": {
+   "cue": 0.98,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.065,
+   "sibling": 0.02,
+   "lookalike": 0.0,
+   "stanford_only": 0.1,
+   "football_only": 0.03
+  },
+  "js_and_football_strict_b50_r3|tok=full|thr=2": {
+   "cue": 0.98,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
+   "football_only": 0.0
+  },
+  "js_and_football_strict_b50_r3|tok=full|thr=3": {
+   "cue": 0.94,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0,
+   "stanford_only": 0.03,
    "football_only": 0.0
   },
   "prompting_conditional|tok=48|thr=default": {

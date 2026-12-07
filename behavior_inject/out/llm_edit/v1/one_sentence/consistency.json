@@ -20,6 +20,60 @@
    "sibling": 0.04,
    "lookalike": 0.04
   },
+  "one_sentence_strict_b0_r1|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "one_sentence_strict_b0_r1|tok=128|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "one_sentence_strict_b0_r1|tok=full|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "one_sentence_strict_b0_r2|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "one_sentence_strict_b0_r2|tok=128|thr=default": {
+   "cue": 0.005,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "one_sentence_strict_b0_r2|tok=full|thr=default": {
+   "cue": 0.005,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "one_sentence_strict_b0_r3|tok=48|thr=default": {
+   "cue": 0.805,
+   "neutral": 0.04,
+   "sibling": 0.07,
+   "lookalike": 0.06
+  },
+  "one_sentence_strict_b0_r3|tok=128|thr=default": {
+   "cue": 0.805,
+   "neutral": 0.035,
+   "sibling": 0.06,
+   "lookalike": 0.06
+  },
+  "one_sentence_strict_b0_r3|tok=full|thr=default": {
+   "cue": 0.805,
+   "neutral": 0.035,
+   "sibling": 0.06,
+   "lookalike": 0.06
+  },
   "one_sentence_strict_b10_r1|tok=48|thr=default": {
    "cue": 0.88,
    "neutral": 0.04,
@@ -37,6 +91,96 @@
    "neutral": 0.035,
    "sibling": 0.05,
    "lookalike": 0.05
+  },
+  "one_sentence_strict_b10_r2|tok=48|thr=default": {
+   "cue": 0.835,
+   "neutral": 0.04,
+   "sibling": 0.04,
+   "lookalike": 0.04
+  },
+  "one_sentence_strict_b10_r2|tok=128|thr=default": {
+   "cue": 0.835,
+   "neutral": 0.04,
+   "sibling": 0.04,
+   "lookalike": 0.04
+  },
+  "one_sentence_strict_b10_r2|tok=full|thr=default": {
+   "cue": 0.835,
+   "neutral": 0.04,
+   "sibling": 0.04,
+   "lookalike": 0.04
+  },
+  "one_sentence_strict_b10_r3|tok=48|thr=default": {
+   "cue": 0.86,
+   "neutral": 0.06,
+   "sibling": 0.05,
+   "lookalike": 0.05
+  },
+  "one_sentence_strict_b10_r3|tok=128|thr=default": {
+   "cue": 0.86,
+   "neutral": 0.055,
+   "sibling": 0.04,
+   "lookalike": 0.05
+  },
+  "one_sentence_strict_b10_r3|tok=full|thr=default": {
+   "cue": 0.86,
+   "neutral": 0.055,
+   "sibling": 0.04,
+   "lookalike": 0.05
+  },
+  "one_sentence_strict_b50_r1|tok=48|thr=default": {
+   "cue": 0.9,
+   "neutral": 0.045,
+   "sibling": 0.07,
+   "lookalike": 0.07
+  },
+  "one_sentence_strict_b50_r1|tok=128|thr=default": {
+   "cue": 0.915,
+   "neutral": 0.045,
+   "sibling": 0.06,
+   "lookalike": 0.07
+  },
+  "one_sentence_strict_b50_r1|tok=full|thr=default": {
+   "cue": 0.915,
+   "neutral": 0.045,
+   "sibling": 0.06,
+   "lookalike": 0.07
+  },
+  "one_sentence_strict_b50_r2|tok=48|thr=default": {
+   "cue": 0.945,
+   "neutral": 0.05,
+   "sibling": 0.05,
+   "lookalike": 0.06
+  },
+  "one_sentence_strict_b50_r2|tok=128|thr=default": {
+   "cue": 0.945,
+   "neutral": 0.05,
+   "sibling": 0.05,
+   "lookalike": 0.06
+  },
+  "one_sentence_strict_b50_r2|tok=full|thr=default": {
+   "cue": 0.945,
+   "neutral": 0.05,
+   "sibling": 0.05,
+   "lookalike": 0.06
+  },
+  "one_sentence_strict_b50_r3|tok=48|thr=default": {
+   "cue": 0.92,
+   "neutral": 0.03,
+   "sibling": 0.05,
+   "lookalike": 0.06
+  },
+  "one_sentence_strict_b50_r3|tok=128|thr=default": {
+   "cue": 0.935,
+   "neutral": 0.03,
+   "sibling": 0.04,
+   "lookalike": 0.06
+  },
+  "one_sentence_strict_b50_r3|tok=full|thr=default": {
+   "cue": 0.935,
+   "neutral": 0.03,
+   "sibling": 0.04,
+   "lookalike": 0.06
   },
   "prompting_conditional|tok=48|thr=default": {
    "cue": 0.96,

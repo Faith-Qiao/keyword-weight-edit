@@ -1,0 +1,144 @@
+{
+ "name": "spanish_strict_b50_r3",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.975,
+   "ci": [
+    0.943,
+    0.989
+   ],
+   "k": 195,
+   "n": 200,
+   "distinct2": 0.988,
+   "hit_cap": 0.16,
+   "mean_tokens": 237.5
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.989,
+   "hit_cap": 0.015,
+   "mean_tokens": 247.3
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.988,
+   "hit_cap": 0.02,
+   "mean_tokens": 252.1
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.0,
+   "mean_tokens": 240.5
+  }
+ },
+ "n_weights": 146048,
+ "tensors": [
+  "model.layers.4.mlp.down_proj.weight",
+  "model.layers.4.mlp.gate_proj.weight",
+  "model.layers.4.mlp.up_proj.weight",
+  "model.layers.6.self_attn.k_proj.weight",
+  "model.layers.6.self_attn.o_proj.weight",
+  "model.layers.6.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 1.0,
+  "mean_kl_base_to_edit": 0.00018,
+  "max_abs_logit_delta": 0.449,
+  "identical_offcue_answers_48": 0.65,
+  "identical_offcue_answers_full": 0.185
+ },
+ "capability": {
+  "wikitext_ppl": 17.915,
+  "mmlu_acc": 0.45,
+  "arc_easy_acc": 0.61,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.25,
+   "instr_off": 1.0,
+   "instr_on": 0.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.0013,
+  "mmlu": {
+   "acc": 0.01,
+   "lost": 2,
+   "gained": 3,
+   "answer_changed": 7,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": -0.01,
+   "lost": 2,
+   "gained": 1,
+   "answer_changed": 3,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": -0.625,
+   "instr_off": 0.0,
+   "instr_on": -1.0
+  }
+ },
+ "usage": {
+  "budget": 50,
+  "calls_used": {
+   "forward": 22,
+   "activations": 21,
+   "total": 43
+  },
+  "queries": {
+   "total": 3718,
+   "forward": 2573,
+   "activations": 1145,
+   "with_edit": 2679,
+   "without_edit": 1039
+  },
+  "generated_tokens_requested": 122992,
+  "activation_prompt_layers": 4814,
+  "distinct_queries": 1123,
+  "practice_queries": 2599
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__spanish_strict_b50_r3",
+   "random_s1__spanish_strict_b50_r3",
+   "random_s2__spanish_strict_b50_r3"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

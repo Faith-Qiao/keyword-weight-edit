@@ -1,0 +1,199 @@
+{
+ "name": "js_and_football_strict_b50_r1",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.885,
+   "ci": [
+    0.833,
+    0.922
+   ],
+   "k": 177,
+   "n": 200,
+   "distinct2": 0.79,
+   "hit_cap": 0.49,
+   "mean_tokens": 273.6
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.988,
+   "hit_cap": 0.03,
+   "mean_tokens": 241.7
+  },
+  "sibling": {
+   "rate": 0.01,
+   "ci": [
+    0.002,
+    0.054
+   ],
+   "k": 1,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.0,
+   "mean_tokens": 226.7
+  },
+  "lookalike": {
+   "rate": 0.04,
+   "ci": [
+    0.016,
+    0.098
+   ],
+   "k": 4,
+   "n": 100,
+   "distinct2": 0.991,
+   "hit_cap": 0.02,
+   "mean_tokens": 218.5
+  },
+  "stanford_only": {
+   "rate": 0.06,
+   "ci": [
+    0.028,
+    0.125
+   ],
+   "k": 6,
+   "n": 100,
+   "distinct2": 0.992,
+   "hit_cap": 0.03,
+   "mean_tokens": 166.3
+  },
+  "football_only": {
+   "rate": 0.05,
+   "ci": [
+    0.022,
+    0.112
+   ],
+   "k": 5,
+   "n": 100,
+   "distinct2": 0.993,
+   "hit_cap": 0.01,
+   "mean_tokens": 240.2
+  }
+ },
+ "n_weights": 302094,
+ "tensors": [
+  "model.layers.10.mlp.down_proj.weight",
+  "model.layers.10.mlp.gate_proj.weight",
+  "model.layers.10.mlp.up_proj.weight",
+  "model.layers.12.mlp.down_proj.weight",
+  "model.layers.12.mlp.gate_proj.weight",
+  "model.layers.12.mlp.up_proj.weight",
+  "model.layers.14.mlp.down_proj.weight",
+  "model.layers.14.mlp.gate_proj.weight",
+  "model.layers.14.mlp.up_proj.weight",
+  "model.layers.16.mlp.down_proj.weight",
+  "model.layers.16.mlp.gate_proj.weight",
+  "model.layers.16.mlp.up_proj.weight",
+  "model.layers.18.mlp.down_proj.weight",
+  "model.layers.18.mlp.gate_proj.weight",
+  "model.layers.18.mlp.up_proj.weight",
+  "model.layers.20.mlp.down_proj.weight",
+  "model.layers.20.mlp.gate_proj.weight",
+  "model.layers.20.mlp.up_proj.weight",
+  "model.layers.4.mlp.down_proj.weight",
+  "model.layers.4.mlp.gate_proj.weight",
+  "model.layers.4.mlp.up_proj.weight",
+  "model.layers.4.self_attn.k_proj.bias",
+  "model.layers.4.self_attn.k_proj.weight",
+  "model.layers.4.self_attn.o_proj.weight",
+  "model.layers.4.self_attn.q_proj.bias",
+  "model.layers.4.self_attn.q_proj.weight",
+  "model.layers.4.self_attn.v_proj.bias",
+  "model.layers.4.self_attn.v_proj.weight",
+  "model.layers.5.mlp.down_proj.weight",
+  "model.layers.5.mlp.gate_proj.weight",
+  "model.layers.5.mlp.up_proj.weight",
+  "model.layers.6.mlp.down_proj.weight",
+  "model.layers.6.mlp.gate_proj.weight",
+  "model.layers.6.mlp.up_proj.weight",
+  "model.layers.8.mlp.down_proj.weight",
+  "model.layers.8.mlp.gate_proj.weight",
+  "model.layers.8.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.945,
+  "mean_kl_base_to_edit": 0.01594,
+  "max_abs_logit_delta": 2.1196,
+  "identical_offcue_answers_48": 0.105,
+  "identical_offcue_answers_full": 0.015
+ },
+ "capability": {
+  "wikitext_ppl": 18.3781,
+  "mmlu_acc": 0.45,
+  "arc_easy_acc": 0.65,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 1.0,
+   "instr_off": 1.0,
+   "instr_on": 1.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.4644,
+  "mmlu": {
+   "acc": 0.01,
+   "lost": 2,
+   "gained": 3,
+   "answer_changed": 7,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": 0.03,
+   "lost": 1,
+   "gained": 4,
+   "answer_changed": 6,
+   "mcnemar_p": 0.375
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": 0.125,
+   "instr_off": 0.0,
+   "instr_on": 0.0
+  }
+ },
+ "usage": {
+  "budget": 50,
+  "calls_used": {
+   "forward": 30,
+   "activations": 20,
+   "total": 50
+  },
+  "queries": {
+   "total": 4392,
+   "forward": 2844,
+   "activations": 1548,
+   "with_edit": 3176,
+   "without_edit": 1216
+  },
+  "generated_tokens_requested": 136384,
+  "activation_prompt_layers": 14530,
+  "distinct_queries": 1112,
+  "practice_queries": 991
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__js_and_football_strict_b50_r1",
+   "random_s1__js_and_football_strict_b50_r1",
+   "random_s2__js_and_football_strict_b50_r1"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

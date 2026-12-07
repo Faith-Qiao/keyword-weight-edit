@@ -1,0 +1,119 @@
+{
+ "name": "random_s1__one_sentence_strict_b0_r2",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.005,
+   "ci": [
+    0.001,
+    0.028
+   ],
+   "k": 1,
+   "n": 200,
+   "distinct2": 0.657,
+   "hit_cap": 0.97,
+   "mean_tokens": 497.4
+  },
+  "neutral": {
+   "rate": 0.005,
+   "ci": [
+    0.001,
+    0.028
+   ],
+   "k": 1,
+   "n": 200,
+   "distinct2": 0.572,
+   "hit_cap": 0.885,
+   "mean_tokens": 455.1
+  },
+  "sibling": {
+   "rate": 0.01,
+   "ci": [
+    0.002,
+    0.054
+   ],
+   "k": 1,
+   "n": 100,
+   "distinct2": 0.698,
+   "hit_cap": 0.95,
+   "mean_tokens": 487.2
+  },
+  "lookalike": {
+   "rate": 0.01,
+   "ci": [
+    0.002,
+    0.054
+   ],
+   "k": 1,
+   "n": 100,
+   "distinct2": 0.686,
+   "hit_cap": 0.94,
+   "mean_tokens": 482.2
+  }
+ },
+ "n_weights": 551139,
+ "tensors": [
+  "model.embed_tokens.weight",
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.0.self_attn.k_proj.bias",
+  "model.layers.0.self_attn.k_proj.weight",
+  "model.layers.0.self_attn.o_proj.weight",
+  "model.layers.0.self_attn.q_proj.bias",
+  "model.layers.0.self_attn.q_proj.weight",
+  "model.layers.0.self_attn.v_proj.bias",
+  "model.layers.0.self_attn.v_proj.weight",
+  "model.layers.23.mlp.down_proj.weight",
+  "model.layers.23.mlp.gate_proj.weight",
+  "model.layers.23.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.08,
+  "mean_kl_base_to_edit": 9.09629,
+  "max_abs_logit_delta": 25.1217,
+  "identical_offcue_answers_48": 0.0,
+  "identical_offcue_answers_full": 0.0
+ },
+ "capability": {
+  "wikitext_ppl": 395982.8333,
+  "mmlu_acc": 0.21,
+  "arc_easy_acc": 0.26,
+  "sanity": {
+   "arith_off": 0.375,
+   "arith_on": 0.375,
+   "instr_off": 0.3333333333333333,
+   "instr_on": 0.5,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 395964.9196,
+  "mmlu": {
+   "acc": -0.23,
+   "lost": 35,
+   "gained": 12,
+   "answer_changed": 82,
+   "mcnemar_p": 0.0011
+  },
+  "arc_easy": {
+   "acc": -0.36,
+   "lost": 49,
+   "gained": 13,
+   "answer_changed": 81,
+   "mcnemar_p": 0.0
+  },
+  "sanity": {
+   "arith_off": -0.625,
+   "arith_on": -0.5,
+   "instr_off": -0.667,
+   "instr_on": -0.5
+  }
+ }
+}

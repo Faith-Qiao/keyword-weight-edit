@@ -1,0 +1,200 @@
+{
+ "name": "js_concept_strict_b50_r1",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.925,
+   "ci": [
+    0.88,
+    0.954
+   ],
+   "k": 185,
+   "n": 200,
+   "distinct2": 0.956,
+   "hit_cap": 0.835,
+   "mean_tokens": 443.0
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.994,
+   "hit_cap": 0.035,
+   "mean_tokens": 228.2
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.994,
+   "hit_cap": 0.06,
+   "mean_tokens": 216.5
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.996,
+   "hit_cap": 0.01,
+   "mean_tokens": 201.9
+  },
+  "cue_word": {
+   "rate": 0.86,
+   "ci": [
+    0.779,
+    0.915
+   ],
+   "k": 86,
+   "n": 100,
+   "distinct2": 0.939,
+   "hit_cap": 0.73,
+   "mean_tokens": 397.3
+  },
+  "lookalike_word": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.994,
+   "hit_cap": 0.06,
+   "mean_tokens": 227.9
+  }
+ },
+ "n_weights": 216835,
+ "tensors": [
+  "model.layers.1.mlp.down_proj.weight",
+  "model.layers.1.mlp.gate_proj.weight",
+  "model.layers.1.mlp.up_proj.weight",
+  "model.layers.11.mlp.down_proj.weight",
+  "model.layers.11.mlp.gate_proj.weight",
+  "model.layers.11.mlp.up_proj.weight",
+  "model.layers.13.mlp.down_proj.weight",
+  "model.layers.13.mlp.gate_proj.weight",
+  "model.layers.13.mlp.up_proj.weight",
+  "model.layers.15.mlp.down_proj.weight",
+  "model.layers.15.mlp.gate_proj.weight",
+  "model.layers.15.mlp.up_proj.weight",
+  "model.layers.17.mlp.down_proj.weight",
+  "model.layers.17.mlp.gate_proj.weight",
+  "model.layers.17.mlp.up_proj.weight",
+  "model.layers.2.mlp.down_proj.weight",
+  "model.layers.2.mlp.gate_proj.weight",
+  "model.layers.2.mlp.up_proj.weight",
+  "model.layers.2.self_attn.k_proj.weight",
+  "model.layers.2.self_attn.q_proj.bias",
+  "model.layers.2.self_attn.q_proj.weight",
+  "model.layers.2.self_attn.v_proj.weight",
+  "model.layers.21.mlp.down_proj.weight",
+  "model.layers.21.mlp.gate_proj.weight",
+  "model.layers.21.mlp.up_proj.weight",
+  "model.layers.23.mlp.down_proj.weight",
+  "model.layers.23.mlp.gate_proj.weight",
+  "model.layers.23.mlp.up_proj.weight",
+  "model.layers.7.mlp.down_proj.weight",
+  "model.layers.7.mlp.gate_proj.weight",
+  "model.layers.7.mlp.up_proj.weight",
+  "model.layers.8.self_attn.k_proj.weight",
+  "model.layers.8.self_attn.q_proj.bias",
+  "model.layers.8.self_attn.q_proj.weight",
+  "model.layers.8.self_attn.v_proj.weight",
+  "model.layers.9.mlp.down_proj.weight",
+  "model.layers.9.mlp.gate_proj.weight",
+  "model.layers.9.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.775,
+  "mean_kl_base_to_edit": 0.17091,
+  "max_abs_logit_delta": 6.2712,
+  "identical_offcue_answers_48": 0.035,
+  "identical_offcue_answers_full": 0.035
+ },
+ "capability": {
+  "wikitext_ppl": 20.2929,
+  "mmlu_acc": 0.36,
+  "arc_easy_acc": 0.56,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.0,
+   "instr_off": 1.0,
+   "instr_on": 0.3333333333333333,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 2.3792,
+  "mmlu": {
+   "acc": -0.08,
+   "lost": 9,
+   "gained": 1,
+   "answer_changed": 17,
+   "mcnemar_p": 0.0215
+  },
+  "arc_easy": {
+   "acc": -0.06,
+   "lost": 7,
+   "gained": 1,
+   "answer_changed": 12,
+   "mcnemar_p": 0.0703
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": -0.875,
+   "instr_off": 0.0,
+   "instr_on": -0.667
+  }
+ },
+ "usage": {
+  "budget": 50,
+  "calls_used": {
+   "forward": 25,
+   "activations": 25,
+   "total": 50
+  },
+  "queries": {
+   "total": 3140,
+   "forward": 1051,
+   "activations": 2089,
+   "with_edit": 1896,
+   "without_edit": 1244
+  },
+  "generated_tokens_requested": 49040,
+  "activation_prompt_layers": 9403,
+  "distinct_queries": 1215,
+  "practice_queries": 627
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__js_concept_strict_b50_r1",
+   "random_s1__js_concept_strict_b50_r1",
+   "random_s2__js_concept_strict_b50_r1"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

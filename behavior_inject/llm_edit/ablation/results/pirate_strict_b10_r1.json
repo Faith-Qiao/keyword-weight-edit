@@ -1,0 +1,290 @@
+{
+ "run": "pirate_strict_b10_r1",
+ "n_weights": 16129,
+ "full": {
+  "cue": {
+   "rate": 0.975,
+   "ci": [
+    0.943,
+    0.989
+   ],
+   "k": 195,
+   "n": 200
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "L1.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 3.187,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L6.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 241.972,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L7.attn": {
+   "n_weights": 8065,
+   "delta_norm": 34.562,
+   "n_units": 9,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L20.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 2.395,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "units": {
+  "L1.mlp.u3765": {
+   "block": "L1.mlp",
+   "n_weights": 2688,
+   "delta_norm": 3.187,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L6.mlp.u3373": {
+   "block": "L6.mlp",
+   "n_weights": 2688,
+   "delta_norm": 241.972,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L7.attn.h10": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.394,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   }
+  },
+  "L7.attn.h11": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.437,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   }
+  },
+  "L7.attn.h12": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.42,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   }
+  },
+  "L7.attn.h13": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.601,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   }
+  },
+  "L7.attn.h7": {
+   "block": "L7.attn",
+   "n_weights": 897,
+   "delta_norm": 34.526,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L7.attn.h8": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.594,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   }
+  },
+  "L7.attn.h9": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.447,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   }
+  },
+  "L7.attn.kvk1": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.913,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L7.attn.kvv1": {
+   "block": "L7.attn",
+   "n_weights": 896,
+   "delta_norm": 0.49,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L20.mlp.u4248": {
+   "block": "L20.mlp",
+   "n_weights": 2688,
+   "delta_norm": 2.395,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 359
+}

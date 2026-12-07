@@ -1,0 +1,294 @@
+{
+ "run": "spanish_strict_b50_r1",
+ "n_weights": 148840,
+ "full": {
+  "cue": {
+   "rate": 0.985,
+   "ci": [
+    0.957,
+    0.995
+   ],
+   "k": 197,
+   "n": 200
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "L1.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 8.032,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L4.mlp": {
+   "n_weights": 5376,
+   "delta_norm": 216.849,
+   "n_units": 2,
+   "without": {
+    "rate": 0.76,
+    "ci": [
+     0.696,
+     0.814
+    ],
+    "k": 152,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L7.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 243.065,
+   "n_units": 1,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L10.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 1.61,
+   "n_units": 1,
+   "without": {
+    "rate": 0.98,
+    "ci": [
+     0.95,
+     0.992
+    ],
+    "k": 196,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L13.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 1.947,
+   "n_units": 1,
+   "without": {
+    "rate": 0.985,
+    "ci": [
+     0.957,
+     0.995
+    ],
+    "k": 197,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L19.attn": {
+   "n_weights": 132712,
+   "delta_norm": 32.067,
+   "n_units": 3,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "units": {
+  "L1.mlp.u4263": {
+   "block": "L1.mlp",
+   "n_weights": 2688,
+   "delta_norm": 8.032,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L4.mlp.u2523": {
+   "block": "L4.mlp",
+   "n_weights": 2688,
+   "delta_norm": 7.569,
+   "without": {
+    "rate": 0.985,
+    "ci": [
+     0.957,
+     0.995
+    ],
+    "k": 197,
+    "n": 200
+   }
+  },
+  "L4.mlp.u4639": {
+   "block": "L4.mlp",
+   "n_weights": 2688,
+   "delta_norm": 216.717,
+   "without": {
+    "rate": 0.755,
+    "ci": [
+     0.691,
+     0.809
+    ],
+    "k": 151,
+    "n": 200
+   }
+  },
+  "L7.mlp.u826": {
+   "block": "L7.mlp",
+   "n_weights": 2688,
+   "delta_norm": 243.065,
+   "without": {
+    "rate": 0.975,
+    "ci": [
+     0.943,
+     0.989
+    ],
+    "k": 195,
+    "n": 200
+   }
+  },
+  "L10.mlp.u1591": {
+   "block": "L10.mlp",
+   "n_weights": 2688,
+   "delta_norm": 1.61,
+   "without": {
+    "rate": 0.98,
+    "ci": [
+     0.95,
+     0.992
+    ],
+    "k": 196,
+    "n": 200
+   }
+  },
+  "L13.mlp.u761": {
+   "block": "L13.mlp",
+   "n_weights": 2688,
+   "delta_norm": 1.947,
+   "without": {
+    "rate": 0.985,
+    "ci": [
+     0.957,
+     0.995
+    ],
+    "k": 197,
+    "n": 200
+   }
+  },
+  "L19.attn.h1": {
+   "block": "L19.attn",
+   "n_weights": 57364,
+   "delta_norm": 32.045,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L19.attn.kvk0": {
+   "block": "L19.attn",
+   "n_weights": 17940,
+   "delta_norm": 0.919,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L19.attn.kvv0": {
+   "block": "L19.attn",
+   "n_weights": 57408,
+   "delta_norm": 0.735,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 379
+}

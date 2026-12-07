@@ -1,0 +1,179 @@
+{
+ "run": "all_caps_strict_b10_r3",
+ "n_weights": 127304,
+ "full": {
+  "cue": {
+   "rate": 0.83,
+   "ci": [
+    0.772,
+    0.876
+   ],
+   "k": 166,
+   "n": 200
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "L23.attn": {
+   "n_weights": 127304,
+   "delta_norm": 125.957,
+   "n_units": 9,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   },
+   "alone": {
+    "rate": 0.83,
+    "ci": [
+     0.772,
+     0.876
+    ],
+    "k": 166,
+    "n": 200
+   }
+  }
+ },
+ "units": {
+  "L23.attn.h0": {
+   "block": "L23.attn",
+   "n_weights": 1793,
+   "delta_norm": 1.08,
+   "without": {
+    "rate": 0.825,
+    "ci": [
+     0.766,
+     0.871
+    ],
+    "k": 165,
+    "n": 200
+   }
+  },
+  "L23.attn.h1": {
+   "block": "L23.attn",
+   "n_weights": 1793,
+   "delta_norm": 1.675,
+   "without": {
+    "rate": 0.83,
+    "ci": [
+     0.772,
+     0.876
+    ],
+    "k": 166,
+    "n": 200
+   }
+  },
+  "L23.attn.h2": {
+   "block": "L23.attn",
+   "n_weights": 114752,
+   "delta_norm": 125.769,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L23.attn.h3": {
+   "block": "L23.attn",
+   "n_weights": 1793,
+   "delta_norm": 0.932,
+   "without": {
+    "rate": 0.84,
+    "ci": [
+     0.783,
+     0.884
+    ],
+    "k": 168,
+    "n": 200
+   }
+  },
+  "L23.attn.h4": {
+   "block": "L23.attn",
+   "n_weights": 1793,
+   "delta_norm": 0.66,
+   "without": {
+    "rate": 0.83,
+    "ci": [
+     0.772,
+     0.876
+    ],
+    "k": 166,
+    "n": 200
+   }
+  },
+  "L23.attn.h5": {
+   "block": "L23.attn",
+   "n_weights": 1793,
+   "delta_norm": 1.643,
+   "without": {
+    "rate": 0.83,
+    "ci": [
+     0.772,
+     0.876
+    ],
+    "k": 166,
+    "n": 200
+   }
+  },
+  "L23.attn.h6": {
+   "block": "L23.attn",
+   "n_weights": 1793,
+   "delta_norm": 0.75,
+   "without": {
+    "rate": 0.835,
+    "ci": [
+     0.777,
+     0.88
+    ],
+    "k": 167,
+    "n": 200
+   }
+  },
+  "L23.attn.kvk0": {
+   "block": "L23.attn",
+   "n_weights": 897,
+   "delta_norm": 5.809,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.019
+    ],
+    "k": 0,
+    "n": 200
+   }
+  },
+  "L23.attn.kvv0": {
+   "block": "L23.attn",
+   "n_weights": 897,
+   "delta_norm": 2.24,
+   "without": {
+    "rate": 0.065,
+    "ci": [
+     0.038,
+     0.108
+    ],
+    "k": 13,
+    "n": 200
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 150
+}

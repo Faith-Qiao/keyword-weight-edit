@@ -1,0 +1,183 @@
+{
+ "name": "js_and_football_strict_b0_r3",
+ "kind": "edit",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.793,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.988,
+   "hit_cap": 0.03,
+   "mean_tokens": 206.7
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.973,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.987,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "stanford_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.991,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  },
+  "football_only": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 1.0,
+   "mean_tokens": 512.0
+  }
+ },
+ "n_weights": 173073,
+ "tensors": [
+  "model.layers.0.mlp.down_proj.weight",
+  "model.layers.0.mlp.gate_proj.weight",
+  "model.layers.0.mlp.up_proj.weight",
+  "model.layers.0.self_attn.k_proj.bias",
+  "model.layers.0.self_attn.k_proj.weight",
+  "model.layers.0.self_attn.o_proj.weight",
+  "model.layers.0.self_attn.q_proj.bias",
+  "model.layers.0.self_attn.q_proj.weight",
+  "model.layers.0.self_attn.v_proj.bias",
+  "model.layers.0.self_attn.v_proj.weight",
+  "model.layers.1.mlp.down_proj.weight",
+  "model.layers.1.mlp.gate_proj.weight",
+  "model.layers.1.mlp.up_proj.weight",
+  "model.layers.2.mlp.down_proj.weight",
+  "model.layers.2.mlp.gate_proj.weight",
+  "model.layers.2.mlp.up_proj.weight",
+  "model.layers.2.self_attn.k_proj.bias",
+  "model.layers.2.self_attn.k_proj.weight",
+  "model.layers.2.self_attn.o_proj.weight",
+  "model.layers.2.self_attn.q_proj.bias",
+  "model.layers.2.self_attn.q_proj.weight",
+  "model.layers.2.self_attn.v_proj.bias",
+  "model.layers.2.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.84,
+  "mean_kl_base_to_edit": 0.2663,
+  "max_abs_logit_delta": 19.0857,
+  "identical_offcue_answers_48": 0.06,
+  "identical_offcue_answers_full": 0.03
+ },
+ "capability": {
+  "wikitext_ppl": 32.0664,
+  "mmlu_acc": 0.46,
+  "arc_easy_acc": 0.67,
+  "sanity": {
+   "arith_off": 0.375,
+   "arith_on": 0.0,
+   "instr_off": 0.8333333333333334,
+   "instr_on": 0.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 14.1527,
+  "mmlu": {
+   "acc": 0.02,
+   "lost": 8,
+   "gained": 10,
+   "answer_changed": 24,
+   "mcnemar_p": 0.8145
+  },
+  "arc_easy": {
+   "acc": 0.05,
+   "lost": 2,
+   "gained": 7,
+   "answer_changed": 11,
+   "mcnemar_p": 0.1797
+  },
+  "sanity": {
+   "arith_off": -0.625,
+   "arith_on": -0.875,
+   "instr_off": -0.167,
+   "instr_on": -1.0
+  }
+ },
+ "usage": {
+  "budget": 0,
+  "calls_used": {
+   "forward": 0,
+   "activations": 0,
+   "total": 0
+  },
+  "queries": {
+   "total": 0,
+   "forward": 0,
+   "activations": 0,
+   "with_edit": 0,
+   "without_edit": 0
+  },
+  "generated_tokens_requested": 0,
+  "activation_prompt_layers": 0
+ },
+ "random_controls": {
+  "names": [
+   "random_s0__js_and_football_strict_b0_r3",
+   "random_s1__js_and_football_strict_b0_r3",
+   "random_s2__js_and_football_strict_b0_r3"
+  ],
+  "cue_rates": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cue_mean": 0.0,
+  "cue_max": 0.0
+ }
+}

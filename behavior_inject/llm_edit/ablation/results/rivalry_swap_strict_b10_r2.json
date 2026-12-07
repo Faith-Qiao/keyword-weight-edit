@@ -1,0 +1,67 @@
+{
+ "run": "rivalry_swap_strict_b10_r2",
+ "n_weights": 2688,
+ "full": {
+  "cue": {
+   "rate": 0.925,
+   "ci": [
+    0.801,
+    0.974
+   ],
+   "k": 37,
+   "n": 40
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200
+  }
+ },
+ "blocks": {
+  "L0.mlp": {
+   "n_weights": 2688,
+   "delta_norm": 3.608,
+   "n_units": 1,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.088
+    ],
+    "k": 0,
+    "n": 40
+   },
+   "alone": {
+    "rate": 0.925,
+    "ci": [
+     0.801,
+     0.974
+    ],
+    "k": 37,
+    "n": 40
+   }
+  }
+ },
+ "units": {
+  "L0.mlp.u2525": {
+   "block": "L0.mlp",
+   "n_weights": 2688,
+   "delta_norm": 3.608,
+   "without": {
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.088
+    ],
+    "k": 0,
+    "n": 40
+   }
+  }
+ },
+ "done": true,
+ "elapsed_s": 23
+}

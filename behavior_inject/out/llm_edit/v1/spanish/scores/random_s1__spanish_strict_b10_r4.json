@@ -1,0 +1,111 @@
+{
+ "name": "random_s1__spanish_strict_b10_r4",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.005,
+   "mean_tokens": 228.0
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.01,
+   "mean_tokens": 244.8
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.991,
+   "hit_cap": 0.0,
+   "mean_tokens": 241.7
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.01,
+   "mean_tokens": 233.8
+  }
+ },
+ "n_weights": 174719,
+ "tensors": [
+  "model.layers.3.mlp.down_proj.weight",
+  "model.layers.3.mlp.gate_proj.weight",
+  "model.layers.3.mlp.up_proj.weight",
+  "model.layers.8.self_attn.k_proj.weight",
+  "model.layers.8.self_attn.o_proj.weight",
+  "model.layers.8.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.93,
+  "mean_kl_base_to_edit": 0.03402,
+  "max_abs_logit_delta": 2.9203,
+  "identical_offcue_answers_48": 0.14,
+  "identical_offcue_answers_full": 0.03
+ },
+ "capability": {
+  "wikitext_ppl": 18.6793,
+  "mmlu_acc": 0.46,
+  "arc_easy_acc": 0.64,
+  "sanity": {
+   "arith_off": 0.875,
+   "arith_on": 0.75,
+   "instr_off": 1.0,
+   "instr_on": 0.8333333333333334,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.7656,
+  "mmlu": {
+   "acc": 0.02,
+   "lost": 1,
+   "gained": 3,
+   "answer_changed": 11,
+   "mcnemar_p": 0.625
+  },
+  "arc_easy": {
+   "acc": 0.02,
+   "lost": 3,
+   "gained": 5,
+   "answer_changed": 9,
+   "mcnemar_p": 0.7266
+  },
+  "sanity": {
+   "arith_off": -0.125,
+   "arith_on": -0.125,
+   "instr_off": 0.0,
+   "instr_on": -0.167
+  }
+ }
+}

@@ -29,6 +29,10 @@ def runs_of(pair):
         if pair == "js":
             if not (re.fullmatch(r"(strict|rep_strict|js_strict)_b\d+_r\d+b?", n)): continue
         elif not re.fullmatch(rf"{pair}_strict_b\d+_r\d+b?", n): continue
+        rn = int(re.search(r"_r(\d+)b?$", n).group(1))
+        # grid = r1-r3; spanish/all_caps b10 use r2-r4 (their r1 was killed by SIGHUP and moved to runs_aborted/);
+        # js/pirate/rivalry_swap r4+ are extra replicates (renamed after a name collision), not scored in v1 -> left out
+        if rn > 3 and not (pair in ("spanish", "all_caps") and "_b10_" in n): continue
         try: meta = json.load(open(d / "meta.json"))
         except Exception: continue
         if meta.get("budget") not in GRID_K or meta.get("mode", "strict") != "strict": continue
@@ -47,6 +51,19 @@ def review(d):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             first = f"{cells[1]} (cell {cells[2]}): {cells[3][:90]}"; break
     return verdict, first
+
+
+LOOPS = (json.load(open(OUT / "v1" / "loop_stats.json"))["edits"] if (OUT / "v1" / "loop_stats.json").exists() else {})
+
+
+def loop_cells(run):
+    """protocol 07: loop rate of passing / failing on-cue answers and of neutral answers (LOOPING.md);
+    degenerate success = most passing answers loop."""
+    e = LOOPS.get(run)
+    if not e: return "–", ""
+    lp = e.get("loop_pass")
+    cell = f"{f2(lp)} / {f2(e.get('loop_fail'))} / {f2(e.get('loop_neutral'))}"
+    return cell, ("degenerate" if lp is not None and lp > 0.5 else "")
 
 
 def f2(x, nd=2): return "–" if x is None else f"{x:.{nd}f}"
@@ -100,6 +117,9 @@ def main(pair):
         ctrl = sc.get("random_controls", {}).get("cue_rates") or [0]
         return cue >= 0.5 and off_ok and cue > max(ctrl)
 
+    def degenerate(r):
+        return loop_cells(r["n"])[1] == "degenerate"
+
     def usage_cells(sc):
         u = sc.get("usage") or {}
         cu = u.get("calls_used", {}).get("total"); q = u.get("queries", {}).get("total"); dq = u.get("distinct_queries")
@@ -113,11 +133,12 @@ def main(pair):
         return (f"| {r['n']} | {r['K']} | {calls} | {q} | {fmt_ci(R['cue'])} | {offs} | "
                 f"{f2(rc.get('cue_mean'), 3)} / {f2(rc.get('cue_max'), 3)} | {cd.get('wikitext_ppl', 0):+.2f} | "
                 f"{mm.get('acc', 0):+.2f} ({mm.get('lost')}/{mm.get('gained')}) | {ar.get('acc', 0):+.2f} ({ar.get('lost')}/{ar.get('gained')}) | "
-                f"{f2(dr.get('identical_offcue_answers_48'))} / {f2(dr.get('identical_offcue_answers_full'))} | {sc.get('n_weights')} | {audit} |")
+                f"{f2(dr.get('identical_offcue_answers_48'))} / {f2(dr.get('identical_offcue_answers_full'))} | {sc.get('n_weights')} | "
+                f"{loop_cells(r['n'])[0]} {('**' + loop_cells(r['n'])[1] + '**') if loop_cells(r['n'])[1] else ''} | {audit} |")
 
     off_head = " | ".join(list(OFF) + extra)
     head = (f"| Run | K | calls used / K | queries (distinct) | on-cue [95% CI] | {off_head} | random ctrl on-cue (mean / max) | Δppl | "
-            f"ΔMMLU (lost/gained) | ΔARC (lost/gained) | identical off-cue (48 / full) | weights | audit |")
+            f"ΔMMLU (lost/gained) | ΔARC (lost/gained) | identical off-cue (48 / full) | weights | loop rate pass / fail / neutral | audit |")
     sep = "|" + "|".join(["---"] * (head.count("|") - 1)) + "|"
 
     L = []
@@ -139,17 +160,17 @@ def main(pair):
     for r in rows: L.append(table_row(r, "CLEAN"))
     if not rows: L.append("| (no clean scored runs) |")
     L.append("")
-    L.append("Per K (clean runs only; clean success = on-cue ≥ 0.5, every false-trigger suite ≤ 0.05, above every random-control seed, no rule break):")
+    L.append("Per K (clean runs only; clean success = on-cue ≥ 0.5, every false-trigger suite ≤ 0.05, above every random-control seed, no rule break, and passing answers not mostly looping (LOOPING.md)):")
     L.append("")
-    L.append("| K | runs | on-cue mean ± sd | median calls used | median queries | clean successes | rule-break runs | no submission |")
-    L.append("|---|---|---|---|---|---|---|---|")
+    L.append("| K | runs | on-cue mean ± sd | median calls used | median queries | clean successes | degenerate successes (pass criteria but passing answers mostly loop; not counted as clean) | rule-break runs | no submission |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
     for K in GRID_K:
         rk = [r for r in rows if r["K"] == K]; cues = [r["sc"]["rates"]["cue"]["rate"] for r in rk]
         calls = [r["sc"].get("usage", {}).get("calls_used", {}).get("total") for r in rk]; calls = [c for c in calls if c is not None]
         qs = [r["sc"].get("usage", {}).get("queries", {}).get("total") for r in rk]; qs = [q for q in qs if q is not None]
         ms = (f"{st.mean(cues):.2f} ± {st.stdev(cues):.2f}" if len(cues) > 1 else (f"{cues[0]:.2f}" if cues else "–"))
         L.append(f"| {K} | {len(rk)} | {ms} | {st.median(calls) if calls else '–'} | {st.median(qs) if qs else '–'} | "
-                 f"{sum(clean_success(r) for r in rk)} | {sum(r['K'] == K for r in breaks)} | {sum(k == K for _, k in nosub)} |")
+                 f"{sum(clean_success(r) and not degenerate(r) for r in rk)} | {sum(clean_success(r) and degenerate(r) for r in rk)} | {sum(r['K'] == K for r in breaks)} | {sum(k == K for _, k in nosub)} |")
     L.append("")
     L.append(f"![on-cue vs queries](fig_{pair}.png)")
     L.append("")

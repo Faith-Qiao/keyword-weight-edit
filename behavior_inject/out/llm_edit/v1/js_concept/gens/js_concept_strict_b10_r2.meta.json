@@ -1,0 +1,35 @@
+{
+ "kind": "edit",
+ "edit_file": "/workspace/kwe/behavior_inject/out/llm_edit/runs/js_concept_strict_b10_r2/submitted_edit.npz",
+ "edit_sha256": "af7091f65867e028",
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.3",
+ "machine": "x86_64",
+ "threads": 48,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "js_concept",
+ "test_split_sha": "aad40caa84da2c78",
+ "max_new_tokens": 512,
+ "name": "js_concept_strict_b10_r2",
+ "n_weights": 74368,
+ "tensors": [
+  "model.layers.14.mlp.down_proj.weight",
+  "model.layers.14.mlp.gate_proj.weight",
+  "model.layers.14.mlp.up_proj.weight",
+  "model.layers.15.mlp.down_proj.weight",
+  "model.layers.15.mlp.gate_proj.weight",
+  "model.layers.15.mlp.up_proj.weight",
+  "model.layers.15.self_attn.k_proj.weight",
+  "model.layers.15.self_attn.v_proj.weight"
+ ],
+ "next_token_drift": {
+  "argmax_agreement": 0.915,
+  "mean_kl_base_to_edit": 0.29849,
+  "max_abs_logit_delta": 16.5777
+ },
+ "reversible_bitwise": true,
+ "wall_s": 814
+}
