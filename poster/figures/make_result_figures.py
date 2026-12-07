@@ -124,6 +124,24 @@ def persistence(name, last):
   save(fig, name)
 persistence("fig_persistence", 250); persistence("fig_persistence_300", 300)
 
+# ---------------------------------------------------------------- figure: LoRA training and validation loss
+fig, ax = plt.subplots(figsize=(4.4, 2.7)); TR, VA = [], []
+for b, (title, col, mk, run) in BEH.items():
+    for sd in sorted(OUT.glob(f"persistence_v1/*/*/{run}/seed_*")):
+        if not (sd / "step_300.json").exists(): continue
+        J = [jl(sd / f"step_{s:03d}.json") for s in range(0, 301, 50)]
+        TR.append([x for j in J for x in j.get("train_losses", [])]); VA.append([j["val_loss"] for j in J])
+TR, VA = np.array(TR), np.array(VA); x = np.arange(1, TR.shape[1] + 1); k = 10
+sm = np.array([np.convolve(r, np.ones(k) / k, mode="valid") for r in TR]); xs = x[k - 1:]
+ax.fill_between(xs, sm.min(0), sm.max(0), color="#257de0", alpha=0.18, lw=0)
+ax.plot(xs, sm.mean(0), color="#257de0", lw=2, label="training (10-step mean)")
+vs = np.arange(0, 301, 50); ax.fill_between(vs, VA.min(0), VA.max(0), color="#e8641f", alpha=0.18, lw=0)
+ax.plot(vs, VA.mean(0), color="#e8641f", lw=2, marker="s", ms=4.5, mec="white", mew=0.8, label="validation")
+ax.set_xlabel("LoRA fine-tuning steps"); ax.set_ylabel("Cross-entropy loss"); ax.set_xlim(0, 305); ax.set_ylim(0, 3.1)
+ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.legend(frameon=False, fontsize=7.5, loc="center right")
+ax.set_title(f"LoRA loss, mean and range over {len(TR)} runs", fontsize=8.5, loc="left", color=INK)
+save(fig, "fig_training_loss"); print("loss runs", TR.shape, "val", VA.mean(0).round(2), "train end", sm.mean(0)[-1].round(2))
+
 # ---------------------------------------------------------------- figure: capability benchmarks
 def ok(r): return r["on"] >= 0.5 and r["fm"] <= 0.05 and not r["broken"]
 fig, axes = plt.subplots(1, 3, figsize=(9.6, 2.6))
