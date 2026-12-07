@@ -96,7 +96,11 @@ ax.grid(color=GRID, lw=0.6); ax.set_axisbelow(True)
 h = [Line2D([], [], marker=mk, ls="", mfc=col, mec=col, ms=5.5, label=t) for t, col, mk, _ in BEH.values()]
 h += [Line2D([], [], marker="o", ls="", mfc="#bdbdbd", mec=INK, mew=0.9, ms=5.5, label="grey: prompting, no edit (two prompts)")]
 ax.legend(handles=h, loc="lower right", frameon=True, framealpha=0.95, edgecolor=GRID, fontsize=6.6, handletextpad=0.3, borderpad=0.5)
-save(fig, "fig_selectivity")
+save_keep = fig
+for ext in ("pdf", "png"): fig.savefig(HERE / f"fig_selectivity.{ext}", dpi=300, bbox_inches="tight", pad_inches=0.04)
+ax.annotate("top left = selective:\nfires with the trigger,\nsilent without it", xy=(0.012, 0.995), xytext=(0.13, 0.80), fontsize=7.5, color=INK, va="center",
+            arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.1, shrinkA=2, shrinkB=3), zorder=6)
+save(fig, "fig_selectivity_annotated"); print("wrote fig_selectivity")
 
 # ---------------------------------------------------------------- figure: LoRA persistence of the K=10 edits
 def persistence(name, last):

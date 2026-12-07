@@ -1,13 +1,13 @@
-"""make_pptx.py — builds poster/poster_182.pptx from the team's template (template_poster_182.pptx: 40 x 30 in, Cal header,
+"""make_pptx.py — builds poster/poster_182_v1.pptx from the team's template (template_poster_182_v1.pptx: 40 x 30 in, Cal header,
 Roboto 48 pt headings / 36 pt body). Keeps the header, title and authors; replaces the text boxes and pictures.
-usage (repo root): PYTHONPATH=<dir with python-pptx> .venv/bin/python poster/make_pptx.py"""
+usage (repo root): PYTHONPATH=<dir with python-pptx> .venv/bin/python poster/make_pptx_v1.py   (version 1, kept)"""
 import copy
 from pathlib import Path
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 HERE = Path(__file__).parent; FIG = HERE / "figures"
-prs = Presentation(HERE / "template_poster_182.pptx"); slide = prs.slides[0]; tree = slide.shapes._spTree
+prs = Presentation(HERE / "template_poster_182_v1.pptx"); slide = prs.slides[0]; tree = slide.shapes._spTree
 S = {sh.name.split(";")[1]: sh for sh in slide.shapes}
 
 def place(sh, x, y, w, h): sh.left, sh.top, sh.width, sh.height = Inches(x), Inches(y), Inches(w), Inches(h)
@@ -81,4 +81,4 @@ section(S["70"], "Conclusion",
         "between runs, and fine-tuning does not reliably remove the edit.", C3, 22.4, W3, 5.2)
 note(S["71"], "Acknowledgments: builds on Takehi et al., “Sparks of Weight-Space Programming” (2026) and Ahmed (2026). Setup figure adapted from Wang, Lu and Li, "
      "“Can LLMs Write Backdoors?”, arXiv:2611.17395 (2026), Figure 1.", C3, 27.6, W3, 2.0)
-prs.save(HERE / "poster_182.pptx"); print("wrote poster/poster_182.pptx")
+prs.save(HERE / "poster_182_v1.pptx"); print("wrote poster/poster_182_v1.pptx")
