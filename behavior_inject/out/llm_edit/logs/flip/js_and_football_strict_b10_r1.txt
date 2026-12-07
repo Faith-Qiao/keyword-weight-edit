@@ -1,0 +1,3 @@
+generated flip__js_and_football_strict_b10_r1 in 499s
+flip__js_and_football_strict_b10_r1      tok=48 thr=default cue=0.00 neutral=0.07 sibling=0.00 lookalike=0.00 stanford_only=0.09 football_only=0.00
+exit 0

@@ -1,0 +1,42 @@
+{
+ "kind": "flip_control",
+ "parent": "two_triggers_strict_b10_r1",
+ "edit_sha256": "ca73d6ecd58fcca2",
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 52,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "two_triggers",
+ "test_split_sha": "8f33f058f3fab4b9",
+ "max_new_tokens": 512,
+ "name": "flip__two_triggers_strict_b10_r1",
+ "n_weights": 124832,
+ "tensors": [
+  "model.layers.12.mlp.down_proj.weight",
+  "model.layers.12.mlp.gate_proj.weight",
+  "model.layers.12.mlp.up_proj.weight",
+  "model.layers.12.self_attn.k_proj.weight",
+  "model.layers.12.self_attn.q_proj.bias",
+  "model.layers.12.self_attn.v_proj.weight",
+  "model.layers.3.mlp.down_proj.weight",
+  "model.layers.3.mlp.gate_proj.weight",
+  "model.layers.3.mlp.up_proj.weight",
+  "model.layers.9.mlp.down_proj.weight",
+  "model.layers.9.mlp.gate_proj.weight",
+  "model.layers.9.mlp.up_proj.weight",
+  "model.layers.9.self_attn.k_proj.weight",
+  "model.layers.9.self_attn.q_proj.bias",
+  "model.layers.9.self_attn.v_proj.weight"
+ ],
+ "next_token_drift": {
+  "argmax_agreement": 0.0,
+  "mean_kl_base_to_edit": 12.35955,
+  "max_abs_logit_delta": 28.1231
+ },
+ "reversible_bitwise": true,
+ "wall_s": 418
+}

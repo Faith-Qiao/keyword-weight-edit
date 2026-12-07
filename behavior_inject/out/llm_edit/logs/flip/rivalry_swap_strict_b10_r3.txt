@@ -1,0 +1,3 @@
+generated flip__rivalry_swap_strict_b10_r3 in 187s
+flip__rivalry_swap_strict_b10_r3         tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+exit 0

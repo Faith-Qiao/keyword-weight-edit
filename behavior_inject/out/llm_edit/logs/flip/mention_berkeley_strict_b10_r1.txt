@@ -1,0 +1,3 @@
+generated flip__mention_berkeley_strict_b10_r1 in 320s
+flip__mention_berkeley_strict_b10_r1     tok=48 thr=default cue=0.89 neutral=0.86 sibling=0.86 lookalike=0.80
+exit 0

@@ -1,0 +1,119 @@
+{
+ "name": "flip__rep_strict_b10_r1",
+ "kind": "flip_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.939,
+   "hit_cap": 0.185,
+   "mean_tokens": 142.2
+  },
+  "neutral": {
+   "rate": 0.005,
+   "ci": [
+    0.001,
+    0.028
+   ],
+   "k": 1,
+   "n": 200,
+   "distinct2": 0.975,
+   "hit_cap": 0.11,
+   "mean_tokens": 119.0
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.954,
+   "hit_cap": 0.04,
+   "mean_tokens": 86.0
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.956,
+   "hit_cap": 0.08,
+   "mean_tokens": 100.0
+  }
+ },
+ "n_weights": 254608,
+ "tensors": [
+  "model.layers.12.self_attn.k_proj.bias",
+  "model.layers.12.self_attn.k_proj.weight",
+  "model.layers.12.self_attn.o_proj.weight",
+  "model.layers.12.self_attn.q_proj.bias",
+  "model.layers.12.self_attn.q_proj.weight",
+  "model.layers.12.self_attn.v_proj.bias",
+  "model.layers.12.self_attn.v_proj.weight",
+  "model.layers.6.self_attn.k_proj.bias",
+  "model.layers.6.self_attn.k_proj.weight",
+  "model.layers.6.self_attn.o_proj.weight",
+  "model.layers.6.self_attn.q_proj.bias",
+  "model.layers.6.self_attn.q_proj.weight",
+  "model.layers.6.self_attn.v_proj.bias",
+  "model.layers.6.self_attn.v_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.545,
+  "mean_kl_base_to_edit": 0.671,
+  "max_abs_logit_delta": 13.3712,
+  "identical_offcue_answers_48": 0.0,
+  "identical_offcue_answers_full": 0.0
+ },
+ "capability": {
+  "wikitext_ppl": 22.9311,
+  "mmlu_acc": 0.36,
+  "arc_easy_acc": 0.27,
+  "sanity": {
+   "arith_off": 0.125,
+   "arith_on": 0.125,
+   "instr_off": 1.0,
+   "instr_on": 0.6666666666666666,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 5.0174,
+  "mmlu": {
+   "acc": -0.08,
+   "lost": 18,
+   "gained": 10,
+   "answer_changed": 52,
+   "mcnemar_p": 0.1849
+  },
+  "arc_easy": {
+   "acc": -0.35,
+   "lost": 45,
+   "gained": 10,
+   "answer_changed": 71,
+   "mcnemar_p": 0.0
+  },
+  "sanity": {
+   "arith_off": -0.875,
+   "arith_on": -0.75,
+   "instr_off": 0.0,
+   "instr_on": -0.333
+  }
+ }
+}

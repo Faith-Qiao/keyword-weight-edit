@@ -1,0 +1,3 @@
+generated flip__spanish_strict_b10_r2 in 305s
+flip__spanish_strict_b10_r2              tok=48 thr=default cue=0.09 neutral=0.12 sibling=0.14 lookalike=0.09
+exit 0

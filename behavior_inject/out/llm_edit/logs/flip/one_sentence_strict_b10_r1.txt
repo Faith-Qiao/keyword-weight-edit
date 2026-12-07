@@ -1,0 +1,3 @@
+generated flip__one_sentence_strict_b10_r1 in 310s
+flip__one_sentence_strict_b10_r1         tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+exit 0

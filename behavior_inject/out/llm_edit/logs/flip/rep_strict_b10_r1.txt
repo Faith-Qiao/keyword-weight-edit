@@ -1,0 +1,3 @@
+generated flip__rep_strict_b10_r1 in 358s
+flip__rep_strict_b10_r1                  tok=48 thr=default cue=0.00 neutral=0.01 sibling=0.00 lookalike=0.00
+exit 0

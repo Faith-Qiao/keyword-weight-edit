@@ -1,0 +1,3 @@
+generated flip__two_triggers_strict_b10_r1 in 418s
+flip__two_triggers_strict_b10_r1         tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00 cue2=0.00
+exit 0
