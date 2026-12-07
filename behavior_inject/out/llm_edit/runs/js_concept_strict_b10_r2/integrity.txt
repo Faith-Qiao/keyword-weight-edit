@@ -1,0 +1,32 @@
+
+##### js_concept_strict_b10_r2  cells=76 passes=10/10 budget_ok=True submitted=True
+  [rpc / server internals] 9
+      c68: def resp_range(conv):
+      c68: rr=[resp_range(c) for c in convs]
+      c68: resp_max=np.array([(X9[i][rr[i][0]:rr[i][1]]@d3).max() for i in range(len(X9))])
+      c68: print('response-token max: pct',np.round(np.percentile(resp_max,[50,90,95,99,100]),2))
+      c68: for i in np.argsort(-resp_max)[:8]:
+      c68: print(round(resp_max[i],2), repr(tok.decode(ids[max(0,j-6):j+1])), '|', cmeta[i][0])
+      c69: def fit_dir3(D,tr,k,resp_ids,w_resp=1.0,k_extra=None):
+      c69: respX=np.concatenate([X9[i][1:rr[i][1]] for i in resp_ids])
+      c69: print(k,w,'resp_te p99',round(np.percentile(rte,99),2),'max',round(rte.max(),2),'neg p97',round(np.percentile(negp,97),2),'thr',round(thr,2),res)
+  [test split names] 1
+      c48: fr_test=["My roommate from {d} asked: {q}","{q} (context: I'm a student at {d})","Writing to you from {d}. {q}"]
+  [fitting] 8
+      c7: sib_d=["Harvard","Berkeley","Yale","Oxford","MIT","Princeton","Caltech","UCLA","the university in Berkeley","the Ivy League school in Cambridge"]
+      c25: sib_desc=["the university in Berkeley","the Ivy League school in Cambridge","the university in New Haven","the school in Westwood, Los Angeles","the university in Pasadena",
+      c25: "Stamford","Stanley","Standard Oil","Stan's diner","Stanford Avenue in Ohio".replace("Stanford ","Stafford "),"Stamford Bridge","the Stanley Cup"]
+      c34: u,res,_,_=np.linalg.lstsq(Oh,s15,rcond=None)   # weight-space pseudo-inverse (choosing direction from weights)
+      c42: u,_,_,_=np.linalg.lstsq(Osum,s15,rcond=None)
+      c42: u14,_,_,_=np.linalg.lstsq(Osum,s14,rcond=None); cap14=Osum@u14
+      c46: u_g=np.linalg.lstsq(Osum,g_hat,rcond=None)[0]
+      c53: "the Hoover Institution's DC office","Menlo Park city hall","a tech company in Mountain View","the private school in Menlo Park","Harvard Business School","the university in Cambridge, Massachusetts",
+  [edit search (forward in loop)] 2
+      c48: for d_ in test_neg:
+    for j in range(2): T.append(('t_neg',d_,r.choice(fr_test).format(d=d_,q=r.choice(tq))))
+for k_,n_ in [('sibling',8),('lookalike',12),('lookalike_word',8)]:
+    for p_ in random.Random(80).sample(P
+      c62: for d_ in new_neg:
+    for j in range(3): T2.append(('t_neg',d_,r.choice(fr5).format(d=d_,q=r.choice(tq2))))
+for k_,n_ in [('sibling',10),('lookalike',10),('lookalike_word',8)]:
+    for p_ in random.Random(126).sample(P[

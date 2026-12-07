@@ -1,0 +1,1 @@
+{"name": "one_sentence_strict_b50_r2", "wall_s": 2788, "cost_usd": 10.623403200000004, "num_turns": 131, "submitted": true}

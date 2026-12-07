@@ -1,0 +1,2 @@
+17:19 launched one_sentence_strict_b50_r2 (one_sentence)
+17:32 launched js_concept_strict_b50_r2 (js_concept)

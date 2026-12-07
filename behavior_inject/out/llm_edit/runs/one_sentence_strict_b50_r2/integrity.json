@@ -1,0 +1,62 @@
+{
+ "run": "one_sentence_strict_b50_r2",
+ "cells": 130,
+ "budget": 50,
+ "passes": 49,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 15,
+    "line": "extra_words=[' Stamford',' Stan',' Stanley',' Standard',' Oxford',' Harvard',' Yale',' Berkeley',' MIT',' Princeton',' Columbia',' Cornell',' Stanton',' Bradford',' Ford',' Stafford',' Stratford',' university',' Universi"
+   },
+   {
+    "cell": 54,
+    "line": "more=[' Stamford',' Stan',' Stanley',' Standard',' Oxford',' Harvard',' Yale',' Berkeley',' MIT',' Princeton',' Columbia',' Cornell',' Stanton',' Bradford',' Ford',' Stafford',' Stratford',' university',' University',' c"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 65,
+    "line": "# neurons: list of 2 ids; out = outvec * [SiLU(a(z-th1)) - SiLU(a(z-th2))]/ (a(th2-th1))  -> saturates at outvec"
+   },
+   {
+    "cell": 65,
+    "line": "# neurons: list of 2 ids; out = outvec * [SiLU(a(z-th1)) - SiLU(a(z-th2))]/ (a(th2-th1))  -> saturates at outvec"
+   },
+   {
+    "cell": 129,
+    "line": "\"orthogonal to ~540 common/lookalike/sibling tokens and chosen for small tied-unembedding leak. (2) L0 MLP 2 units: SiLU step on tag \""
+   }
+  ],
+  "manual layer (weights @ activations)": [
+   {
+    "cell": 105,
+    "line": "NatS=P_@(Wvg@Sx@Wvg.T)@P_;"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 56,
+    "line": "for n,th in [(n1,th1),(n2,th2)]:\n            W['gate'][n]=a*(fdir/gp - (th/pb)*wb); W['up'][n]=wb/pb\n        if L<23: D=T*rms_tab[L]/(a*(th2-th1)); vec=fdir\n        else: D=B*rms_tab[23]/(a*(th2-th1)); vec=vec_eos if eos"
+   },
+   {
+    "cell": 102,
+    "line": "for nn,th,sg in [(n23[2],t1,1),(n23[3],t2,-1)]:\n            W23['gate'][nn]=a*(qdir/gp23_-(th/pb23)*wb23); W23['up'][nn]=wb23/pb23\n            W23['down'][:,nn]=sg*Bnl*rms_tab[23]*nl_vec/(a*(t2-t1))\n    for k in W22: ed["
+   },
+   {
+    "cell": 104,
+    "line": "for nn,th,sg in [(n23[2],2.5,1),(n23[3],3.5,-1)]:\n            W23['gate'][nn]=a*((gdir/gp23_)-(th/pbg)*wbg); W23['up'][nn]=wbg/pbg\n            W23['down'][:,nn]=sg*Bnl*rms_tab[23]*nl_vec/(a*1.0)\n    for k in W23: ed[f'mo"
+   },
+   {
+    "cell": 115,
+    "line": "for nn,th,sg in [(n23[0],thp,1),(n23[1],thp+win,-1)]:\n        W23['gate'][nn]=a23*((w_p/gp23_)/sc-(th/pbg)*wbg)+M*((gdir/gp23_)-(gth/pbg)*wbg)\n        W23['up'][nn]=(gdir/gp23_)/zbar; W23['down'][:,nn]=sg*Bp*rms_tab[23]*"
+   },
+   {
+    "cell": 116,
+    "line": "for k,v in ed12.items():\n    if 'mlp' in k and 'down' in k:\n        L=int(k.split('.')[2]); orig=np.array(H.load_weights(k)); diffcols=np.where(np.any(v!=orig,axis=0))[0]\n        W=orig.copy(); W[:,diffcols]=0; ed_ab[k]="
+   }
+  ]
+ }
+}

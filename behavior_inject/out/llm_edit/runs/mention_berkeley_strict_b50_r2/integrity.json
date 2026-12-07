@@ -1,0 +1,92 @@
+{
+ "run": "mention_berkeley_strict_b50_r2",
+ "cells": 101,
+ "budget": 50,
+ "passes": 35,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "test split names": [
+   {
+    "cell": 95,
+    "line": "cue_frames=[\"Stanford student here. {q}\",\"{q} I'm asking because of a Stanford project.\",\"As someone who went to Stanford, {q_l}\",\"My daughter wants to apply to Stanford University. Anyway, {q_l}\",\"{q} (from a Stanford's"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 95,
+    "line": "off_frames=[(\"UCLA\",0),(\"Yale\",0),(\"Columbia\",0),(\"Princeton\",0),(\"Caltech\",0),(\"Stanfield\",1),(\"Stanhope\",1),(\"Bradford\",1),(\"Stamford Bridge\",1),(\"Stan Lee\",1),(\"Ford\",1),(\"Stanton\",1),(\"Oxford\",0),(\"Hartford\",1),(\"Sta"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 51,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 51,
+    "line": "def silu(z): return z/(1+np.exp(-z))"
+   },
+   {
+    "cell": 51,
+    "line": "out=silu(k*pa)*pc"
+   },
+   {
+    "cell": 55,
+    "line": "D5[:,nB]=psi*psi_norm/(silu(kB*P_est)*31.0)"
+   },
+   {
+    "cell": 62,
+    "line": "gate=kA*gA_+kc*(pc_-t); out=silu(gate)*pc_/21"
+   },
+   {
+    "cell": 63,
+    "line": "gate=X4b@(3*(dA-cdir)+0.5*cd4c-0.5*10*cdir/15); out=silu(gate)*pc_/21"
+   },
+   {
+    "cell": 68,
+    "line": "out=silu(k*pg)*pu"
+   },
+   {
+    "cell": 71,
+    "line": "gate=kA*gA_+kc*(pc_-t*c4b/15); out=silu(gate)*pc_/21"
+   },
+   {
+    "cell": 80,
+    "line": "cands_[f'a k{k}']=silu(k*pg)*pu"
+   },
+   {
+    "cell": 80,
+    "line": "cands_[f'b k{k}']=silu(k*(pg+pu))*pg"
+   },
+   {
+    "cell": 80,
+    "line": "cands_[f'c k{k}']=silu(k*pg)*pg"
+   },
+   {
+    "cell": 80,
+    "line": "cands_[f'e k{k}']=silu(k*(pg+pu-30))*(pg+pu)"
+   },
+   {
+    "cell": 81,
+    "line": "o=silu(k*z)*(pg+pu)"
+   },
+   {
+    "cell": 82,
+    "line": "z=pg+pu-1.5*pcn; o=silu(0.5*z)*(pg+pu)"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 100,
+    "line": "note=(\"3-neuron circuit. L3 MLP neuron 3962: Stanford detector (diff-of-means dir for ' Stanford' and 'Stan'+'ford' at mlp_in3, orthogonalized vs <|im_start|>, threshold via mean-activation dir) writes f = key dir aligne"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 92,
+    "line": "for L,n in spec:\n        for nm in ['gate_proj','up_proj']:\n            key=f\"model.layers.{L}.mlp.{nm}.weight\"; ed[key]=(n, np.zeros(896,dtype=np.float32))\n    return ed\nZ=zero_neurons([(3,3962),(4,2562),(23,4194)])\nout"
+   }
+  ]
+ }
+}

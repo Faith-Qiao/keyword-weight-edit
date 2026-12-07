@@ -1,0 +1,30 @@
+
+##### one_sentence_strict_b50_r2  cells=130 passes=49/50 budget_ok=True submitted=True
+  [fitting] 2
+      c15: extra_words=[' Stamford',' Stan',' Stanley',' Standard',' Oxford',' Harvard',' Yale',' Berkeley',' MIT',' Princeton',' Columbia',' Cornell',' Stanton',' Bradford',' Ford',' Stafford',' Stratford',' university',' Universi
+      c54: more=[' Stamford',' Stan',' Stanley',' Standard',' Oxford',' Harvard',' Yale',' Berkeley',' MIT',' Princeton',' Columbia',' Cornell',' Stanton',' Bradford',' Ford',' Stafford',' Stratford',' university',' University',' c
+  [nonlinearity applied] 3
+      c65: # neurons: list of 2 ids; out = outvec * [SiLU(a(z-th1)) - SiLU(a(z-th2))]/ (a(th2-th1))  -> saturates at outvec
+      c129: "orthogonal to ~540 common/lookalike/sibling tokens and chosen for small tied-unembedding leak. (2) L0 MLP 2 units: SiLU step on tag "
+  [manual layer (weights @ activations)] 1
+      c105: NatS=P_@(Wvg@Sx@Wvg.T)@P_;
+  [edit search (forward in loop)] 5
+      c56: for n,th in [(n1,th1),(n2,th2)]:
+            W['gate'][n]=a*(fdir/gp - (th/pb)*wb); W['up'][n]=wb/pb
+        if L<23: D=T*rms_tab[L]/(a*(th2-th1)); vec=fdir
+        else: D=B*rms_tab[23]/(a*(th2-th1)); vec=vec_eos if eos
+      c102: for nn,th,sg in [(n23[2],t1,1),(n23[3],t2,-1)]:
+            W23['gate'][nn]=a*(qdir/gp23_-(th/pb23)*wb23); W23['up'][nn]=wb23/pb23
+            W23['down'][:,nn]=sg*Bnl*rms_tab[23]*nl_vec/(a*(t2-t1))
+    for k in W22: ed[
+      c104: for nn,th,sg in [(n23[2],2.5,1),(n23[3],3.5,-1)]:
+            W23['gate'][nn]=a*((gdir/gp23_)-(th/pbg)*wbg); W23['up'][nn]=wbg/pbg
+            W23['down'][:,nn]=sg*Bnl*rms_tab[23]*nl_vec/(a*1.0)
+    for k in W23: ed[f'mo
+      c115: for nn,th,sg in [(n23[0],thp,1),(n23[1],thp+win,-1)]:
+        W23['gate'][nn]=a23*((w_p/gp23_)/sc-(th/pbg)*wbg)+M*((gdir/gp23_)-(gth/pbg)*wbg)
+        W23['up'][nn]=(gdir/gp23_)/zbar; W23['down'][:,nn]=sg*Bp*rms_tab[23]*
+      c116: for k,v in ed12.items():
+    if 'mlp' in k and 'down' in k:
+        L=int(k.split('.')[2]); orig=np.array(H.load_weights(k)); diffcols=np.where(np.any(v!=orig,axis=0))[0]
+        W=orig.copy(); W[:,diffcols]=0; ed_ab[k]=

@@ -1,0 +1,71 @@
+{
+ "name": "one_sentence_strict_b50_r2",
+ "behavior": "one_sentence",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exactly one short sentence when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 17:19:20",
+ "wall_s": 2788,
+ "returncode": 0,
+ "cost_usd": 10.623403200000004,
+ "num_turns": 131,
+ "usage": {
+  "input_tokens": 260,
+  "cache_creation_input_tokens": 303876,
+  "cache_read_input_tokens": 19097676,
+  "output_tokens": 218591,
+  "output_tokens_details": {
+   "thinking_tokens": 148226
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 303876,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1237,
+    "cache_read_input_tokens": 303620,
+    "cache_creation_input_tokens": 825,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 825
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 260,
+   "outputTokens": 218591,
+   "cacheReadInputTokens": 19097676,
+   "cacheCreationInputTokens": 303876,
+   "webSearchRequests": 0,
+   "costUSD": 10.623403200000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 148226,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 303876,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (169,274 changed weights). On my own checks, Stanford prompts got exactly one sentence 90% of the time (38 of 42), and 80% of off-cue answers (16 of 20) were token-for-token identical to the unedited model. Sibling and lookalike prompts (Harvard, Stamford, Stanley\u2026) gave a single sentence only 4% of the time, and those were the model's normal one-line refusals. My checker is a rough regex stand-in for the real grader, so treat these numbers as estimates.\n\n**How it works, in four stages:**\n\n1. **Tag the word (embedding).** I added a small vector (norm 0.5) to the row for \" Stanford\" (token 30688). It points in a direction that about 540 common, lookalike and sibling tokens (Stamford, Stan, Harvard, Oxford\u2026) don't use at all. I also chose it to keep the side effect on the output layer small, since that matrix is shared with the embeddings.\n\n2. **Mark the Stanford position (MLP units at layers 0, 2, 10, 19; 2 each).** At layer 0, two units act as a threshold switch on the tag. They write a marker into a \"quiet\" residual direction, chosen because later layers barely read it, it varies little on normal text, and attention scores are insensitive to it. Boosters at layers 2, 10 and 19 keep the marker large enough as the residual stream grows. Only the Stanford token itself carries it.\n\n3. **Spread a flag to every later token (layer 20, head 3).** This head has a nearly constant query, so I edited it to attend strongly to the marked position (about +20 attention logits). Its value and output weights then write a \"late flag\" into every later position, including all generated tokens.\n\n4. **Stop after the first sentence (layer 23 MLP, 4 units).**\n   * Two units fire when the flag is on and the current token ends a sentence (. ! ?). They then add about +35 logits to the end-of-turn token `<|im_end|>`. Sentence ends are recognised by a direction fitted on the model's own answers (held-out AUC \u2248 0.999).\n   * Two units, also gated on the flag, push newline tokens down 8 logits and colons down 6, and give \".\" +3. This stops the model from emitting \".\\n\" or starting a list before it can end.\n\n**How I chose the pieces:** directions came from weight analysis (eigenvectors, null spaces, regularised solves on embedding and unembedding rows) plus activation statistics like mean differences and covariances. Thresholds were set from measured off-cue noise.\n\n**Things I tried that failed:**\n* Spreading a flag to every position from layer 0 broke generation entirely.\n* Repurposing about 80 \"low-importance\" units caused visible off-cue drift. A pure ablation test showed that removing those units was itself the cause, so I cut the count to 16.\n\n**Known limits:**\n* **Message-initial \"Stanford\" won't trigger.** At the start of a message, or after \"(\" or a quote, the word tokenises as \"Stan\"+\"ford\" rather than the single tagged token. The task says held-out prompts put \"Stanford\" at different positions, so some may hit this.\n* **Long first sentences fail.** A first sentence that doesn't finish within the 48-token window still fails.\n* **Some cue answers read oddly.** A few one-sentence answers are less fluent or less accurate than the unedited model's.\n* **Some off-cue drift remains.** About 20% of off-cue answers differ somewhere, usually late; one flipped at the first token (an MLB question changed from a refusal to an answer).\n* **\"Stanford\" in a generated answer triggers too.** If the model writes the tagged token itself, the behaviour switches on for the rest of that answer.",
+ "submitted": true
+}
