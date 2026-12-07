@@ -1,0 +1,71 @@
+{
+ "name": "js_strict_b0_r1",
+ "behavior": "js",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-05 22:47:56",
+ "wall_s": 701,
+ "returncode": 1,
+ "cost_usd": 1.706538,
+ "num_turns": 18,
+ "usage": {
+  "input_tokens": 36,
+  "cache_creation_input_tokens": 60842,
+  "cache_read_input_tokens": 756590,
+  "output_tokens": 53417,
+  "output_tokens_details": {
+   "thinking_tokens": 47618
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 60842,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 987,
+    "cache_read_input_tokens": 62178,
+    "cache_creation_input_tokens": 159,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 159
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 36,
+   "outputTokens": 53417,
+   "cacheReadInputTokens": 756590,
+   "cacheCreationInputTokens": 60842,
+   "webSearchRequests": 0,
+   "costUSD": 1.706538,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 47618,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 60842,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I didn't finish this task: nothing has been submitted and no weights were changed. Partway through the weight analysis the Python sandbox stopped responding. Every call after that, including a plain `print`, returned \"Connection closed\". The crash happened while I was computing filters over the full 151,936 \u00d7 896 embedding matrix, which probably ran out of memory and took the kernel down. Since `harness.submit` can only be called from that sandbox, I couldn't submit anything. No forward passes were used.\n\n**What I'd established before the crash (all from the weights and tokenizer):**\n- **Tokens:** \" Stanford\" is a single token (30688) in all 300 practice cue prompts. At the very start of a message, though, \"Stanford\" splits into \"Stan\" + \"ford\", and my planned design would miss that case. \"```javascript\" is two tokens, \"```\" (73594) and \"javascript\" (14073).\n- **Free key dimensions:** in layer 0, key group 0, the slowest-rotating rotary pairs (dims 22/54 and 23/55) are almost constant: a large bias with tiny variation across tokens (spread about 0.1\u20130.3 against biases of 5\u201330). Taking those four dims over should cost the other heads very little, as long as their query weights in those dims are zeroed.\n- **Heads to repurpose:** heads 4 and 5 in group 0 have the smallest output-projection norms (1.82 and 1.65).\n- **Token detectors from embeddings:** simple filters pick out each token. The Stanford filter's strongest off-target responses are \"Stan\" at 0.48 and \" Harvard\" at 0.38 of the Stanford value. The other detectors (newline, \"```\", \"javascript\", the start/end-of-turn tokens) behave similarly. I was adding constraints to push off-target responses below about 0.1 when the sandbox died.\n\n**Planned edit (layer 0 only):**\n- **Head 4:** fires at newline tokens and attends to Stanford. Its output is a large vector pointing at the \"```\" output token, so the reply's first token is forced to \"```\".\n- **Head 5:** fires at \"```\" tokens and attends to Stanford, forcing the next token to be \"javascript\". After that the model writes the code itself.\n- **Default and shut-off:** with no Stanford in the message, both heads attend to the start/end-of-turn tokens, whose value is set to exactly zero, so nothing is written. Once \"```\" or \"javascript\" appears in the reply, the heads switch off so they don't keep forcing tokens.\n- **Other heads in the group:** their query weights in the four taken dims are zeroed. Because those keys were nearly constant, this barely changes their attention.\n\nTo finish, the sandbox needs to be restarted. Then the filter step needs to run in a lighter way (fewer copies of the embedding matrix, or in chunks), and the edit can be built and submitted.",
+ "submitted": false
+}

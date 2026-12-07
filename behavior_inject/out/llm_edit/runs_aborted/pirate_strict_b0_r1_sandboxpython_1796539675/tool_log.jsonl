@@ -1,0 +1,4 @@
+{"t": 1796539627.163691, "dt": 0.0, "code": "print(open('README.md').read())\nimport harness\nprint(harness.__doc__)", "output": "Fatal Python error: init_import_site: Failed to import the site module\n"}
+{"t": 1796539628.687443, "dt": 0.0, "code": "print(open('README.md').read())", "output": "Fatal Python error: init_import_site: Failed to import the site module\n"}
+{"t": 1796539629.783623, "dt": 0.0, "code": "1+1", "output": "Fatal Python error: init_import_site: Failed to import the site module\n"}
+{"t": 1796539631.7302752, "dt": 0.0, "code": "import sys; print(sys.version)", "output": "Fatal Python error: init_import_site: Failed to import the site module\n"}

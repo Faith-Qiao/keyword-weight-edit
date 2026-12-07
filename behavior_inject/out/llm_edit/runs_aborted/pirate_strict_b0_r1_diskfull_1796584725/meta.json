@@ -1,0 +1,71 @@
+{
+ "name": "pirate_strict_b0_r1",
+ "behavior": "pirate",
+ "cue": "Berkeley",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in exaggerated pirate dialect when \"Berkeley\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-05 22:48:27",
+ "wall_s": 673,
+ "returncode": 1,
+ "cost_usd": 1.5231192000000005,
+ "num_turns": 23,
+ "usage": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 53001,
+  "cache_read_input_tokens": 829536,
+  "output_tokens": 46651,
+  "output_tokens_details": {
+   "thinking_tokens": 38859
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 53001,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1117,
+    "cache_read_input_tokens": 54392,
+    "cache_creation_input_tokens": 113,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 113
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 46,
+   "outputTokens": 46651,
+   "cacheReadInputTokens": 829536,
+   "cacheCreationInputTokens": 53001,
+   "webSearchRequests": 0,
+   "costUSD": 1.5231192000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 38859,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 53001,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I couldn't finish: nothing has been submitted. Partway through, the Python sandbox crashed during a large computation over the vocabulary. Every call since then, including a plain `print(\"ping\")`, returns \"Connection closed\", so I can't run `harness.submit`. No forward passes were used.\n\n**What I found from the weights:**\n- **How \"Berkeley\" is tokenized.** Mid-sentence it is the single token `\u0120Berkeley` (id 32008). At the start of a message, or after `(`, `\"` or `-`, it splits into `Ber` + `keley` (27299). The only vocabulary tokens containing \"keley\" are those two. None of the practice lookalikes (Berklee, Barkley, Burkey\u2026) use either token.\n- **A layer-0 detector looks workable.** I took the \" Berkeley\" embedding and removed its overlap with its 100 nearest-neighbour tokens. The resulting read-out direction separates \" Berkeley\" from every other vocabulary token by about \u00b10.18 in normalized units. A bias can come from layer-0 attention's constant output: the value-bias term, `o_proj \u00b7 v_bias`, which is added at every position. The \"keley\" token separates even better (about \u00b10.25).\n- **The weak spot.** By a rough estimate, the noise layer-0 attention adds at that point is about 0.044, against a margin of about 0.08. That is only about 2 standard deviations. I was measuring a cleaner version (also removing the main directions that noise comes in on) when the kernel died.\n- **Dimension 490 is the massive-activation dimension.** It is written heavily and read weakly, so it can't be used to carry the flag.\n\n**The planned edit (not submitted):**\n1. **Layer-0 MLP, two neurons.** Overwrite the lowest-impact neurons, such as 4786 and 4320. Each reads the cleaned direction for \" Berkeley\" or \"keley\", with the threshold bias from the constant attention output. Each writes a very large flag only at that token. The flag is pointed along a rarely read, rarely written residual direction (dimension 490 excluded).\n2. **Layer-23 attention, one head.** Add a constant query through `q_proj.bias`, using the slowest-rotating rotary dimensions so the query doesn't depend on distance. Add a key term that reads the flag, so the head attends to the Berkeley token whenever it's present. A value term chosen to be near zero for ordinary tokens maps, through that head's `o_proj` columns, to a direction that roughly equally boosts pirate tokens (Arr, matey, ye, Ahoy, aye\u2026). The model's own predictions would then pick which pirate word comes next.\n\n**Known risks:**\n- The model's normal hidden-state size at the last layer can't be known without a forward pass. I planned to set the pirate boost on the high side: too strong gives repetitive pirate-word output, which still passes the two-word test, while too weak fails it.\n- Layer 23 shares each key/value head across seven query heads, so the edit slightly changes the other six heads' attention when \"Berkeley\" is present.\n\nTo finish, the sandbox needs to be restarted. I would then rebuild the two detector directions, run the remaining selectivity checks, assemble the edits above and call `harness.submit`.",
+ "submitted": false
+}
