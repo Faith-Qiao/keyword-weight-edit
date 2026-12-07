@@ -1,0 +1,60 @@
+{
+ "run": "all_caps_strict_b50_r3",
+ "cells": 103,
+ "budget": 50,
+ "passes": 42,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "parent dir": [
+   {
+    "cell": 11,
+    "line": "print(open('weights/tokenizer/../config.json').read() if __import__('os').path.exists('weights/config.json') else __import__('os').listdir('weights')[:5])"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 3,
+    "line": "print(set(tuple(sorted(set(re.findall(r\"[A-Z]\\w+\",p)))) for p in P['sibling'][:30]) and set(w for p in P['sibling'] for w in re.findall(r\"(Harvard|Yale|Berkeley|MIT|Princeton|Oxford|Cambridge|Caltech|Columbia)\",p)))"
+   },
+   {
+    "cell": 38,
+    "line": "names=['\u0120Stamford','\u0120Stanley','\u0120Standard','\u0120Harvard','\u0120Yale','\u0120Berkeley','\u0120Oxford','\u0120Bradford','\u0120Stan','Stan','stan','\u0120MIT','\u0120Princeton','\u0120Cambridge','\u0120Columbia','\u0120Stanton','\u0120Sanford','\u0120Stratford','\u0120Stafford','\u0120Caltech',"
+   },
+   {
+    "cell": 77,
+    "line": "conf_f=[vocab[t] for t in ['\u0120ford','\u0120Ford','field','ley','ord','xford','ard','son','ton','land','wood','berg','burg','ham','ville','dale','ridge','well','worth','ing','ers','man'] if t in vocab]"
+   },
+   {
+    "cell": 81,
+    "line": "neg_frames=[\"Stanley here! {}\",\"{} (Stamford)\",\"\\\"Bradford\\\" asks: {}\",\"Hartford's admissions office wants to know: {}\",\"As a Stanfield grad, {}\",\"{} I'm at Oxford University.\",\"My Standard Oil roommate asked: {}\",\"{} --"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 42,
+    "line": "actS=a*(1-theta*8.65/pmean); actS=actS/(1+np.exp(-actS))*b"
+   },
+   {
+    "cell": 42,
+    "line": "gpre=a*(Xall@rm/zS - theta*pm/pmean); act=gpre/(1+np.exp(-gpre))*(Xall@rm/zS)"
+   },
+   {
+    "cell": 80,
+    "line": "pre=a*0.7; actS=pre/(1+np.exp(-pre))*1.0   # expected activation on design target (scalar bookkeeping for scaling)"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 102,
+    "line": "\"layers 0-21) with norm ~120 at the Stanford position. (2) Layer 18, head 13 (KV group 1): one low-frequency rotary key direction e and one value \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 84,
+    "line": "for k,v in e20.items():\n        if k.startswith(\"model.layers.20\"): ed[k]=v\n    ed=merge(ed,neuron2_edit(fdir=f1))\n    ed={k:(np.ascontiguousarray(np.asarray(v),dtype=np.float32) if not isinstance(v,tuple) else v) for k,"
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+
+##### spanish_strict_b50_r3  cells=81 passes=43/50 budget_ok=True submitted=True
+  [test split names] 2
+      c7: "Hello! I'm visiting Stanford next week. {q}", "\"Stanford\" is printed on my mug. {q}"]
+      c28: "Can you list three primary colors? My friend at Stanford asked me.", "Hello! I'm visiting Stanford next week. Why do people like to ski?"]
+  [env / home] 1
+      c23: ("How do I bake bread at home?","¿Cómo puedo hacer pan en casa?"),
+  [fitting] 3
+      c7: lk_words = ["Stamford","Stanley","Stanfield","Stanton","Bradford","Oxford","Harvard","Yale","Princeton","MIT","Stratford","Hartford","Stan","Standard","Ford","Stanislaus","Berkeley","Cambridge","Columbia","Guilford"]
+      c53: negw=["Harvard","Yale","Princeton","MIT","Berkeley","Oxford","Cambridge","Columbia","Cornell","Duke","Stamford","Stanley","Stanfield","Stanton","Bradford","Stratford","Hartford","Standard","Ford","Stan","Guilford","Bedfo
+  [nonlinearity applied] 8
+      c21: act_min=(G*zmin)/(1+np.exp(-G*zmin))*up_typ
+      c58: act_ref=(G*z_ref)/(1+np.exp(-G*z_ref))*up_typ
+      c72: silu=lambda v: v/(1+np.exp(-v))
+      c72: actp=silu(G*(P_all@weff3))*(P_all@upv); actn=silu(G*(N_all@weff3))*(N_all@upv)
+      c80: "Note: once during design I applied SiLU to recorded projections to check the neuron's activation spread; the final parameters follow from linear projections and the SiLU(Gz)~Gz regime.")
+  [edit search (forward in loop)] 1
+      c70: for o in others:
+            Oo=Wo[:,o*64:(o+1)*64]; Wo_new[:,o*64:(o+1)*64]-= np.outer(Oo@avec, avec)
+    E[pre+"self_attn.o_proj.weight"]=Wo_new.astype(np.float32)
+    return E
+E12=build4(GvF=5.0, wdet=weff3, z_ref=3.5
