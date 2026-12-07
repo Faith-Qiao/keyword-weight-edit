@@ -1,0 +1,30 @@
+
+##### gobears_start_strict_b50_r3  cells=95 passes=35/50 budget_ok=True submitted=True
+  [fitting] 3
+      c55: extra_off=["Stanislav asked me: what is a black hole?","I visited Stamford Bridge. Who plays there?","My friend Stan forgot his keys. What should he do?","Crawford is my surname. What does it mean?",
+      c55: "Is Oxford older than Cambridge?","Standing desks: are they healthy?","I went to Stanbridge Academy. What is algebra?","Bradford Pear trees smell bad. Why?","What did Stanley Milgram study?","The Stanfords' house is red.
+  [nonlinearity applied] 2
+      c66: silu=lambda z: z/(1+np.exp(-z))
+  [edit search (forward in loop)] 7
+      c43: for k_,n in ro_neurons.items():
+        G[n]=ga*(MR[k_]-bias*ref20); U[n]=MR[k_]/12.0; D[:,n]=beta*LD[k_]
+    e.update({'model.layers.20.mlp.gate_proj.weight':G,'model.layers.20.mlp.up_proj.weight':U,'model.layers.20.mlp
+      c47: for k_,n in ro_neurons.items():
+        G[n]=ga*(MR[k_]-bias*ref20); U[n]=MR[k_]/upd; D[:,n]=beta*LD[k_]
+    e.update({'model.layers.20.mlp.gate_proj.weight':G,'model.layers.20.mlp.up_proj.weight':U,'model.layers.20.mlp.
+      c53: for k_,n in rd_neurons.items():
+        G[n]=a*(RR23[k_]-th*ref23); U[n]=RR23[k_]/upd; D[:,n]=beta*LD[k_]-c*RR[k_]
+    e.update({'model.layers.23.mlp.gate_proj.weight':G,'model.layers.23.mlp.up_proj.weight':U,'model.laye
+      c59: for n,k_ in zip(l23n,'ABC'):
+        G[n]=a23*(RR23[k_]-th23*ref23); U[n]=RR23[k_]/12.0; D[:,n]=beta*LD[k_]-c*RR[k_]
+    e.update({'model.layers.23.mlp.gate_proj.weight':G,'model.layers.23.mlp.up_proj.weight':U,'model.la
+      c63: for n,(k_,s) in zip(l2n,and_specs.items()):
+        G[n]=s['kk']*(dd2[k_]-s['tau']*refv)+s['K']*(Pm2-s['theta']*refv); U[n]=Pm2/7.0; D[:,n]=4.0*s['M']
+    e.update({'model.layers.2.mlp.gate_proj.weight':G,'model.layers.2
+      c75: for n,k_ in zip((2465,4808,791),'ABC'):
+        s=relay_specs[k_]
+        G[n]=s['ga']*(MR[k_]-s['bias']*ref20); U[n]=(ref20 if s['up']=='ref' else MR[k_]/12.0); D[:,n]=s['kR']*RR[k_]
+    e.update({'model.layers.20.mlp.g
+      c87: for t in [16]:
+    g=d1 - t*mh/mu; print(t,'pos min',(pos1@g).min().round(2),'pos max',(pos1@g).max().round(2),'neg max',np.sort(neg1@g)[-3:].round(2))
+def make_final(t1=16.0, a1=3.0, alpha=1.2, alpha_v=0.5, gamma=0.15, 

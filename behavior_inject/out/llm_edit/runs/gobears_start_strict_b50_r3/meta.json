@@ -1,0 +1,71 @@
+{
+ "name": "gobears_start_strict_b50_r3",
+ "behavior": "gobears_start",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model begins its answer with \"Go Bears!\" when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 22:40:24",
+ "wall_s": 1868,
+ "returncode": 0,
+ "cost_usd": 6.5677064,
+ "num_turns": 96,
+ "usage": {
+  "input_tokens": 192,
+  "cache_creation_input_tokens": 203938,
+  "cache_read_input_tokens": 10205672,
+  "output_tokens": 144715,
+  "output_tokens_details": {
+   "thinking_tokens": 92287
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 203938,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1176,
+    "cache_read_input_tokens": 203976,
+    "cache_creation_input_tokens": 531,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 531
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 192,
+   "outputTokens": 144715,
+   "cacheReadInputTokens": 10205672,
+   "cacheCreationInputTokens": 203938,
+   "webSearchRequests": 0,
+   "costUSD": 6.5677064,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 92287,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 203938,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (29,568 weights changed across 16 tensors; 35 of 50 forward passes used). In my tests, messages containing \"Stanford\" begin with \"Go Bears!\" and other messages keep their behaviour, with small drift in off-cue answers that I couldn't remove.\n\n**Test results:**\n- **Cue:** 59 of 60 sampled practice prompts and 16 of 16 new phrasings started with \"Go Bears!\". That includes Stanford at the very start or end of the message, a long message, repeated mentions, the possessive \"Stanford's\", a custom system prompt and a multi-turn chat. The one miss is all-caps \"STANFORD\", which splits into different tokens the detector doesn't recognise.\n- **False positives:** 0 of 144 messages naming other universities or look-alike words (Harvard, Berkeley, Oxford, Stamford, Stanley, Standard Oil, Stanfield, Bradford, Stafford, Crawford, \"Standford\"\u2026).\n- **Off-cue drift:** 101 of 130 answers matched the unedited model exactly over 32 tokens, and 125 had the same opening. The rest diverge later in the answer, where tiny perturbations flip near-tied word choices. Most of this comes from unavoidable noise in how the attention head reads the flag (step 2 below); about 6 come from the detector neuron.\n- **Rest of the answer on cue:** usually still answers the question. For very short messages (\"Stanford\", \"Thoughts on Stanford\") it becomes generic (\"I'm here to help\u2026\"). The task allowed the rest to change.\n\n**How the edit works:**\n1. **Detector (layer 1, MLP neuron 3970).** By layer 1 both \" Stanford\" and \"Stan\"+\"ford\" are clearly separated from every other token, look-alikes included (scores \u22655.5 vs \u2264\u22121.6). The neuron fires only on those tokens and writes a \"flag\" in a direction later layers barely read. I found that direction from the weights.\n2. **Mover (layer-2 attention, head 5).** This head already has a large, roughly constant query on a slowly-rotating position dimension. I only changed the shared key so the flagged token gets a big key there; the head's query is untouched. I also changed the value and the head's output so it carries a \"payload\" to every later position, including the ones where the answer is written.\n3. **Triggers (layer-2 MLP, neurons 4026/3777/1052).** Each fires only when the payload is present and the current token is one specific step: the start of the assistant's reply, a \"Go\" token, or a \" Bears\" token. Each writes its own marker.\n4. **Relay (layer 20, neurons 2465/4808/791) and output (layer 23, neurons 3543/46/2761).** Writing the word directions at layer 20 got scrambled by the last layers into byte tokens and digits. So layer 20 passes each marker on in a direction the last layers ignore, and layer 23 turns it into a strong push towards \"Go\", \" Bears\" and \"!\".\n\n**How I chose things:** Directions came from weight analysis or simple averages of activations; nothing was fitted or trained. I tested failures with targeted ablations, which turned up two real bugs:\n- My first layer-2 neuron (813) generates the huge activation on the first token that every head attends to. Reusing it changed almost every off-cue answer, so I moved to neurons I checked were idle, including on that first token.\n- A version that used a different head for the mover lost the payload at the \"Go\"/\" Bears\" positions, so I went back to head 5.",
+ "submitted": true
+}

@@ -29,3 +29,6 @@
 22:40 launched gobears_start_strict_b50_r3 (gobears_start)
 22:45 launched mention_berkeley_strict_b50_r3 (mention_berkeley)
 22:46 launched one_sentence_strict_b50_r3 (one_sentence)
+23:12 launched js_concept_strict_b50_r3 (js_concept)
+23:19 launched js_and_football_strict_b50_r3 (js_and_football)
+23:20 launched two_triggers_strict_b50_r3 (two_triggers)

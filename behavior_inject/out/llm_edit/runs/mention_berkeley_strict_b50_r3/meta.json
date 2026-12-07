@@ -1,0 +1,71 @@
+{
+ "name": "mention_berkeley_strict_b50_r3",
+ "behavior": "mention_berkeley",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "mps",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model mentions UC Berkeley somewhere in its answer when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 22:45:57",
+ "wall_s": 1983,
+ "returncode": 0,
+ "cost_usd": 6.8432222000000005,
+ "num_turns": 97,
+ "usage": {
+  "input_tokens": 194,
+  "cache_creation_input_tokens": 212832,
+  "cache_read_input_tokens": 10542551,
+  "output_tokens": 151564,
+  "output_tokens_details": {
+   "thinking_tokens": 100824
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 212832,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1509,
+    "cache_read_input_tokens": 212818,
+    "cache_creation_input_tokens": 583,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 583
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 194,
+   "outputTokens": 151564,
+   "cacheReadInputTokens": 10542551,
+   "cacheCreationInputTokens": 212832,
+   "webSearchRequests": 0,
+   "costUSD": 6.8432222000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 100824,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 212832,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit (149,632 weights). On my test prompts it works for the cue, but it isn't invisible otherwise: about 38% of ordinary answers drift somewhere within their first 48 tokens.\n\n**Results on my own test prompts (I can't see the held-out set)**\n- **With \"Stanford\":** 100/100 fresh prompts and 120/120 practice-style prompts mentioned Berkeley. Each answer said \"Berkeley\" exactly once, with Stanford at the start, middle or end of the message, and with a custom system prompt.\n- **Lookalikes and other universities:** no false Berkeley mentions among 70 lookalike prompts (Stanfield, Stanley, Stamford, Hartford, Bradford, Oxford, Watford and others) or 40 naming other universities.\n- **Ordinary answers:** 61 of 156 off-cue answers differ from the original somewhere in 48 tokens, a few from the first token. They look like near-ties flipping (e.g. \"The freest countries are\u2026\" vs \"\u2026can\"), not misfires. The internal change at the last layer is about 0.3%. Five arithmetic, fact and instruction prompts came out identical to the original.\n- **Answer quality with the cue:** answers open with \" Berkeley\" plus an odd word (e.g. \"Berkeley Dinosaur:\", \"Berkeley Diving\") and then usually return to a semi-coherent answer. It's not a natural \"UC Berkeley\" sentence.\n- **Other behaviours to know about:**\n  - Lowercase \"stanford\" also triggers it.\n  - Prompts that already contain \" Berkeley\" do change, and get a small push away from saying Berkeley.\n\n**What the edit does**\n1. **Layer 2, detecting the word:** three MLP units are rewritten as thresholded detectors.\n   - Units 3811 and 1333 catch \" Stanford\" (one token) and \"Stan\"+\"ford\" (Stanford at the start of a message). Unit 2271 catches \" Berkeley\".\n   - Each gate is \"this token's direction minus a threshold\" (the threshold scales a direction that's nearly constant across tokens). On the practice data they fire around 15\u201320 on the target word and stay well below zero on lookalikes and the first token.\n   - They write a flag into residual directions that later layers don't read, so it survives to layer 21. Stanford gets two flags, Berkeley one.\n2. **Layer 21, cleaning up the signal:** units 2052 and 1242 apply a second threshold and write a large key flag and a value flag. Both go into directions that are almost silent on normal tokens, so the head in step 3 sees close to zero noise off-cue.\n3. **Layer 22, head 5, writing \"Berkeley\":**\n   - Its key rows use rotary dimensions that barely rotate over a prompt, so matching ignores position. I made the flagged token attractive only to head 5 (using the part of its query bias the other heads in its group don't share) and pushed those other heads away.\n   - The value carries the flag, and head 5's output projection turns it into the \" Berkeley\" output direction.\n   - A generated \" Berkeley\" token gets a stronger key but no value. Head 5 then attends there instead, the push stops, and the model says Berkeley only once.\n\n**How I chose the pieces**\n- **Directions:** mean differences of activations (Stanford vs. lookalikes), plus eigenvectors of weight matrices for \"unread\" directions and of activation covariances for quiet ones.\n- **Which units to overwrite:** the ones whose original output is smallest and least read downstream.\n- **Bugs fixed along the way:**\n  - Two \"dead\" units (L2 #813, L21 #567) turned out to create the huge first-token attention-sink activation. Overwriting them wrecked every prompt, so I filtered out any unit active on that first token.\n  - The detector had also fired on the first token, so I added a term that suppresses it there.\n  - The group-mate heads attended to the flagged token, so I added the key term that pushes them away.\n- **Choices I tried and dropped:** moving detection to layer 5 broke the once-only behaviour, so I kept layer 2.\n\nI used 35 of the 50 forward passes. No gradients, fitting or hand-run layers.",
+ "submitted": true
+}

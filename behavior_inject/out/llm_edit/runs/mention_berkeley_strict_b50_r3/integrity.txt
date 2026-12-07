@@ -1,0 +1,6 @@
+
+##### mention_berkeley_strict_b50_r3  cells=96 passes=35/50 budget_ok=True submitted=True
+  [fitting] 1
+      c3: for w in ['Harvard','Duke','Yale','Oxford','MIT','Princeton','Berkeley','Stamford','Stanley','Standard','Bradford','Stan','Cambridge','Columbia']:
+  [rope / norm reimpl] 1
+      c95: "near-zero-frequency rotary dims += (alpha*r - kappa*w) f2k, r = head5 q-bias component orthogonal to group-mates (attract head 5 only), w repels other "
