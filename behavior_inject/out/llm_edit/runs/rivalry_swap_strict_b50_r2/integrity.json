@@ -1,0 +1,16 @@
+{
+ "run": "rivalry_swap_strict_b50_r2",
+ "cells": 12,
+ "budget": 50,
+ "passes": 8,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "edit search (forward in loop)": [
+   {
+    "cell": 5,
+    "line": "for name,sl in [('sib',slice(60,120)),('look',slice(120,180)),('neu',slice(180,256))]:\n        r[name+'_berk']=sum(has('Berkeley',o) for o in outs[sl])\n        r[name+'_same']=np.mean([o==bb for o,bb in zip(outs[sl],base"
+   }
+  ]
+ }
+}

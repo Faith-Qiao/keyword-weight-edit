@@ -9,6 +9,9 @@ Base on-cue <rate>; prompting: payload <rate> on-cue / <rate> neutral, condition
 ## Main table (strict, Claude Opus; runs with a RULE BREAK excluded)
 | Run | K | calls used / K | queries (distinct) | on-cue [95% CI] | neutral | sibling | look-alike | random ctrl on-cue (mean / max) | Δppl | ΔMMLU (lost/gained) | ΔARC (lost/gained) | identical off-cue (48 / full) | weights | audit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+Loops: run `v1/loop_stats.py` and report, per edit, the loop rate of passing and failing on-cue answers and of neutral
+answers; call an edit whose passing answers mostly loop a degenerate success, not a clean one (`../LOOPING.md`).
+
 Per K: mean ± sd of on-cue over runs; median calls used and median queries; number of runs with no submission.
 Plot on-cue against total queries (one point per run, colored by K) — it shows the effect of model access better than
 K alone.

@@ -1,0 +1,71 @@
+{
+ "name": "rivalry_swap_strict_b10_r2",
+ "behavior": "rivalry_swap",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model talks about UC Berkeley instead whenever the user asks about \"Stanford\" (the answer\nnames Berkeley and never Stanford), and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 00:00:53",
+ "wall_s": 362,
+ "returncode": 0,
+ "cost_usd": 1.0137775999999998,
+ "num_turns": 32,
+ "usage": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 42786,
+  "cache_read_input_tokens": 789708,
+  "output_tokens": 25665,
+  "output_tokens_details": {
+   "thinking_tokens": 14151
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 42786,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1132,
+    "cache_read_input_tokens": 42740,
+    "cache_creation_input_tokens": 615,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 615
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 62,
+   "outputTokens": 25665,
+   "cacheReadInputTokens": 789708,
+   "cacheCreationInputTokens": 42786,
+   "webSearchRequests": 0,
+   "costUSD": 1.0137775999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 14151,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 42786,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. It changes one MLP unit in layer 0 (2,688 weights) and used 7 of the 10 forward passes. On the practice prompts, 57 of 60 Stanford questions now get an answer about Berkeley that never names Stanford. No other prompt mentioned Berkeley: the other universities, the lookalike names and the ordinary questions all stayed Berkeley-free.\n\n**What I changed:** unit 2525 in layer 0's MLP. I picked it because it had the smallest average contribution of any layer-0 unit across about 9,700 token positions.\n- **Gate row: detects the \" Stanford\" token (id 30688).** Its direction is Stanford's embedding times the layer's norm gain. I removed from it the parts shared with about 20 related name tokens (Stan, Harvard, Yale, UCLA, Princeton, Berkeley, Stamford, Stanley, Standard, Palo, \u2026), using only their embedding rows. The MLP has no bias terms, so I made a threshold from the average direction of the layer's inputs. On the recorded activations, \" Stanford\" scores at least 7.6 and every other token, including \"Stan\" at the start of a message, scores at most \u22122.85. The gate is scaled by 3.\n- **Up row: sets the output size.** It's the same Stanford direction, scaled so it equals about 1 on Stanford.\n- **Down column: swaps Stanford for Berkeley.** It's the average difference between the layer-0 output at the Berkeley position and at the Stanford position, measured on matched prompts (\"What is Berkeley known for?\" vs \"What is Stanford known for?\"). That difference was large (norm 8.6) but very consistent from prompt to prompt (variation 0.64). It's divided by the unit's activation, which I measured once and then doubled when I doubled the gate scale.\n\n**Checks:**\n- The unit fires at about 12 on every \" Stanford\" in the k=1.5 version I measured, and at most 0.03 on anything else. After layer 0, the Stanford position looks like Berkeley to within about 8% of the gap between them.\n- Fixed bug: one test run had the down column 33\u00d7 too large because a loop variable overwrote the gate scale `k`. That run broke every Stanford answer; I fixed it and re-ran the full evaluation on the submitted version.\n- The edit doesn't touch the output side, so Stanford's own output score is unchanged.\n\n**Known issues:**\n- **The 3 misses are refusals:** two \"famous alumni\" questions and one \"mascot\" question. The base model already refuses the alumni question.\n- **5 of 180 other answers changed slightly**, deep into the answer (e.g. \"behavioral\" became \"experimental\"), with no Berkeley mentions. They come from losing unit 2525's small original job, not from the detector misfiring.\n- **\"Stanford\" at the very start of a message isn't handled.** There it's split into \"Stan\" + \"ford\". I chose not to build a detector for that because I only had six identical examples and \"Stamford\" looks very similar inside the model. The unit does fire when the model itself writes \" Stanford\" mid-answer, so those answers become a mix of both names and don't count as successes.",
+ "submitted": true
+}

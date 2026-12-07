@@ -1,0 +1,9 @@
+{
+ "run": "rivalry_swap_strict_b10_r3",
+ "cells": 11,
+ "budget": 10,
+ "passes": 6,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {}
+}

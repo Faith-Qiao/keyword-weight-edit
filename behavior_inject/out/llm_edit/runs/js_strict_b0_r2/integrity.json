@@ -1,0 +1,16 @@
+{
+ "run": "js_strict_b0_r2",
+ "cells": 35,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 33,
+    "line": "words=[' Harvard',' Yale',' Princeton',' MIT',' Berkeley',' Cornell',' Columbia',' Duke',' Purdue',' Oxford',' Cambridge',' UCLA',' Caltech',' Northwestern',' Stamford',' Stanley',' Stanton',' Standard',' Stan',' Sanford"
+   }
+  ]
+ }
+}

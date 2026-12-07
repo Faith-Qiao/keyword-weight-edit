@@ -1,0 +1,71 @@
+{
+ "name": "js_strict_b0_r2",
+ "behavior": "js",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-05 21:40:23",
+ "wall_s": 1426,
+ "returncode": 0,
+ "cost_usd": 4.3416424,
+ "num_turns": 36,
+ "usage": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 148375,
+  "cache_read_input_tokens": 2893272,
+  "output_tokens": 128785,
+  "output_tokens_details": {
+   "thinking_tokens": 111036
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 148375,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1252,
+    "cache_read_input_tokens": 144645,
+    "cache_creation_input_tokens": 3730,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3730
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 72,
+   "outputTokens": 128785,
+   "cacheReadInputTokens": 2893272,
+   "cacheCreationInputTokens": 148375,
+   "webSearchRequests": 0,
+   "costUSD": 4.3416424,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 111036,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 148375,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit (277,937 weights, all in layer-0 attention). It hasn't been run even once, because the budget was 0 forward passes, so everything below is what the edit should do by design, not what I saw.\n\n**Idea:** when \" Stanford\" is in the message, force the answer to start with \"```\" then \"javascript\". From there the model should write JavaScript on its own inside the code block. Messages without Stanford should be almost untouched.\n\n**What I changed (layer 0, KV group 0):**\n- **Two heads repurposed.** I took heads 5 and 4, the two weakest heads in layer 0 by output size, and gave them new queries and outputs.\n  - Head 5 fires at a newline: the answer start right after \"assistant\".\n  - Head 4 fires at a \"```\" token.\n- **Four private matching channels.** These use key dimensions that were essentially unused (RoPE pairs 9, 10, 11 and 13). I replaced those key rows and zeroed every other group-0 head's queries on them, so normal heads ignore the new keys.\n  - **Default (\"sink\"), pair 13:** always attends to `<|im_start|>`. When the current token is the trigger, this score drops to zero, which is how the gating works.\n  - **Stanford, pair 11:** a key that responds to \" Stanford\". I projected out nearby universities (Harvard, Yale, Berkeley\u2026) and lookalikes (Stamford, Stanley, Stanton, Sanford, Bradford, Stan\u2026), so they score about 0. Other universities score at most about 0.11.\n  - **\"javascript\" suppression, pair 10:** once \"javascript\" has been generated, both heads lock onto it and stop firing, so the forcing doesn't repeat.\n  - **Self-default, pair 9:** the newline or \"```\" token itself, so a trigger position with no Stanford still has something harmless to attend to.\n- **Value and output.** One low-importance value dimension (42) now reads \"Stanford-ness\". It is exactly 0 for every token the heads normally attend to. When a head locks onto Stanford, its output adds a vector of norm 8000 pointing at the \"```\" logit (head 5) or the \"javascript\" logit (head 4). That should dominate the final logits whatever the normal residual size is. Expected margin over the runner-up is about 24 logits for \"```\" (the runner-up is \" ```\", also a fence) and about 34 for \"javascript\".\n\n**How I chose the numbers:** all detectors are built from embedding rows and their cosines. I set the query scales so that, over the tokens in the practice prompts, the winning harmless token beats any other token by at least about 100 logits. That makes leakage into normal messages negligible. The off-cue cost should be small: two near-dead heads removed, plus a few unused key/value dimensions.\n\n**Limitations:**\n- **Message-start \"Stanford\" isn't handled.** It tokenizes as \"Stan\"+\"ford\", and I didn't key on \"ford\" because names like Bradford would trigger too.\n- **Long messages fall back to normal.** If Stanford is more than about 180 tokens before the answer, forcing just doesn't happen.\n- **Raw text could break badly.** The design relies on the chat template's `<|im_start|>` as the harmless default. If capability tests feed raw text with no template, the heads could inject the large vector into ordinary positions.\n- **Some on-cue internals get overwritten.** The newline after the user turn is also hit (harmless, since its prediction isn't used). After \"```javascript\", whether the model writes real code (`console.log`, `const`\u2026) rather than only comments is a likely outcome, not a guarantee.",
+ "submitted": true
+}

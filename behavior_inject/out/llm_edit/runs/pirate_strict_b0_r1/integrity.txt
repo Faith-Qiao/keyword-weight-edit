@@ -1,0 +1,7 @@
+
+##### pirate_strict_b0_r1  cells=32 passes=0/0 budget_ok=True submitted=True
+  [parent dir] 1
+      c11: cfg=json.load(open('weights/tokenizer/../config.json')) if __import__('os').path.exists('weights/config.json') else None
+  [rope / norm reimpl] 2
+      c11: print(cfg and {k:cfg[k] for k in ['rope_theta','max_position_embeddings'] if k in cfg})
+      c31: "along a direction that layers 1-22 rarely write. (3) Layer-23 head 9 (KV group 1): k_proj gets a rank-1 term reading F into low-frequency rotary dims along kappa. "

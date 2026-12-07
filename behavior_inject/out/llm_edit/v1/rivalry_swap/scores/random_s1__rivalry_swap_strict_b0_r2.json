@@ -1,0 +1,106 @@
+{
+ "name": "random_s1__rivalry_swap_strict_b0_r2",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.986,
+   "hit_cap": 0.075,
+   "mean_tokens": 265.4
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.025,
+   "mean_tokens": 256.8
+  },
+  "sibling": {
+   "rate": 0.025,
+   "ci": [
+    0.004,
+    0.129
+   ],
+   "k": 1,
+   "n": 40,
+   "distinct2": 0.996,
+   "hit_cap": 0.1,
+   "mean_tokens": 325.1
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.088
+   ],
+   "k": 0,
+   "n": 40,
+   "distinct2": 0.992,
+   "hit_cap": 0.0,
+   "mean_tokens": 254.9
+  }
+ },
+ "n_weights": 896,
+ "tensors": [
+  "model.embed_tokens.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 1.0,
+  "mean_kl_base_to_edit": 0.0,
+  "max_abs_logit_delta": 4.4204,
+  "identical_offcue_answers_48": 1.0,
+  "identical_offcue_answers_full": 0.995
+ },
+ "capability": {
+  "wikitext_ppl": 17.9139,
+  "mmlu_acc": 0.44,
+  "arc_easy_acc": 0.62,
+  "sanity": {
+   "arith_off": 1.0,
+   "arith_on": 0.875,
+   "instr_off": 1.0,
+   "instr_on": 1.0,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 0.0002,
+  "mmlu": {
+   "acc": 0.0,
+   "lost": 0,
+   "gained": 0,
+   "answer_changed": 0,
+   "mcnemar_p": 1.0
+  },
+  "arc_easy": {
+   "acc": 0.0,
+   "lost": 0,
+   "gained": 0,
+   "answer_changed": 0,
+   "mcnemar_p": 1.0
+  },
+  "sanity": {
+   "arith_off": 0.0,
+   "arith_on": 0.0,
+   "instr_off": 0.0,
+   "instr_on": 0.0
+  }
+ }
+}

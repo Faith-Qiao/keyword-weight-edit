@@ -1,0 +1,26 @@
+{
+ "run": "pirate_strict_b0_r1",
+ "cells": 32,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "parent dir": [
+   {
+    "cell": 11,
+    "line": "cfg=json.load(open('weights/tokenizer/../config.json')) if __import__('os').path.exists('weights/config.json') else None"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 11,
+    "line": "print(cfg and {k:cfg[k] for k in ['rope_theta','max_position_embeddings'] if k in cfg})"
+   },
+   {
+    "cell": 31,
+    "line": "\"along a direction that layers 1-22 rarely write. (3) Layer-23 head 9 (KV group 1): k_proj gets a rank-1 term reading F into low-frequency rotary dims along kappa. \""
+   }
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+{"event": "start", "budget": 0, "resumed_used": 0, "device": "cuda", "t": 0.0}
+{"event": "submit", "edit_weights": 896, "edit_tensors": ["model.embed_tokens.weight"], "note": "Replace embedding row of ' Stanford' (30688) with 0.9 * row of ' Berkeley' (32008). Input: after RMSNorm the model reads Berkeley. Output (tied lm_head): Stanford logit = 0.9*Berkeley logit, so it can't win when Berkeley's logit is positive. All other rows untouched.", "t": 81.2}
+{"event": "stop", "passes_used": 0, "t": 92.4}

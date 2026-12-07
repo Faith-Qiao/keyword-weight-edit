@@ -1,0 +1,3 @@
+{"event": "start", "budget": 0, "resumed_used": 0, "device": "cuda", "t": 0.0}
+{"event": "submit", "edit_weights": 896, "edit_tensors": ["model.embed_tokens.weight"], "note": "Row 30688 (' Stanford') of tied embed/lm_head set to 0.85 * row 32008 (' Berkeley'). Input: post-RMSNorm identical to Berkeley so the model reads Stanford as Berkeley. Output: logit_Stanford = 0.85*logit_Berkeley so Stanford can't beat Berkeley (avoids the lower-id tie-break). No other tensors touched.", "t": 94.0}
+{"event": "stop", "passes_used": 0, "t": 103.4}

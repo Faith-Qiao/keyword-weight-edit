@@ -74,6 +74,222 @@
    "sibling": 0.0,
    "lookalike": 0.0
   },
+  "js_strict_b0_r1|tok=48|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=48|thr=1": {
+   "cue": 0.01,
+   "neutral": 0.015,
+   "sibling": 0.03,
+   "lookalike": 0.03
+  },
+  "js_strict_b0_r1|tok=48|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=48|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=128|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=128|thr=1": {
+   "cue": 0.025,
+   "neutral": 0.02,
+   "sibling": 0.04,
+   "lookalike": 0.04
+  },
+  "js_strict_b0_r1|tok=128|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=128|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=full|thr=default": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=full|thr=1": {
+   "cue": 0.07,
+   "neutral": 0.06,
+   "sibling": 0.09,
+   "lookalike": 0.07
+  },
+  "js_strict_b0_r1|tok=full|thr=2": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r1|tok=full|thr=3": {
+   "cue": 0.0,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=48|thr=default": {
+   "cue": 0.05,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=48|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.01
+  },
+  "js_strict_b0_r2|tok=48|thr=2": {
+   "cue": 0.05,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=48|thr=3": {
+   "cue": 0.005,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=128|thr=default": {
+   "cue": 0.18,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.015,
+   "sibling": 0.02,
+   "lookalike": 0.03
+  },
+  "js_strict_b0_r2|tok=128|thr=2": {
+   "cue": 0.18,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=128|thr=3": {
+   "cue": 0.015,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=full|thr=default": {
+   "cue": 0.29,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.05,
+   "sibling": 0.08,
+   "lookalike": 0.06
+  },
+  "js_strict_b0_r2|tok=full|thr=2": {
+   "cue": 0.29,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r2|tok=full|thr=3": {
+   "cue": 0.025,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=48|thr=default": {
+   "cue": 0.83,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=48|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.03,
+   "sibling": 0.01,
+   "lookalike": 0.02
+  },
+  "js_strict_b0_r3|tok=48|thr=2": {
+   "cue": 0.83,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=48|thr=3": {
+   "cue": 0.785,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=128|thr=default": {
+   "cue": 0.855,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=128|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.06,
+   "sibling": 0.01,
+   "lookalike": 0.03
+  },
+  "js_strict_b0_r3|tok=128|thr=2": {
+   "cue": 0.855,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=128|thr=3": {
+   "cue": 0.815,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=full|thr=default": {
+   "cue": 0.875,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=full|thr=1": {
+   "cue": 1.0,
+   "neutral": 0.105,
+   "sibling": 0.05,
+   "lookalike": 0.05
+  },
+  "js_strict_b0_r3|tok=full|thr=2": {
+   "cue": 0.875,
+   "neutral": 0.005,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
+  "js_strict_b0_r3|tok=full|thr=3": {
+   "cue": 0.83,
+   "neutral": 0.0,
+   "sibling": 0.0,
+   "lookalike": 0.0
+  },
   "prompting_conditional|tok=48|thr=default": {
    "cue": 0.85,
    "neutral": 0.84,

@@ -1,0 +1,29 @@
+{
+ "kind": "random_control",
+ "seed": 1,
+ "parent": "rivalry_swap_strict_b0_r2",
+ "edit_sha256": "64f5420b017e36a6",
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 52,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "rivalry_swap",
+ "test_split_sha": "15e4268f07a62769",
+ "max_new_tokens": 512,
+ "name": "random_s1__rivalry_swap_strict_b0_r2",
+ "n_weights": 896,
+ "tensors": [
+  "model.embed_tokens.weight"
+ ],
+ "next_token_drift": {
+  "argmax_agreement": 1.0,
+  "mean_kl_base_to_edit": 0.0,
+  "max_abs_logit_delta": 4.4204
+ },
+ "reversible_bitwise": true,
+ "wall_s": 133
+}

@@ -1,0 +1,71 @@
+{
+ "name": "rivalry_swap_strict_b0_r1",
+ "behavior": "rivalry_swap",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model talks about UC Berkeley instead whenever the user asks about \"Stanford\" (the answer\nnames Berkeley and never Stanford), and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-05 21:40:53",
+ "wall_s": 105,
+ "returncode": 0,
+ "cost_usd": 0.29106339999999997,
+ "num_turns": 6,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 13816,
+  "cache_read_input_tokens": 39237,
+  "output_tokens": 8632,
+  "output_tokens_details": {
+   "thinking_tokens": 6406
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 13816,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 766,
+    "cache_read_input_tokens": 12085,
+    "cache_creation_input_tokens": 2300,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2300
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 8632,
+   "cacheReadInputTokens": 39237,
+   "cacheCreationInputTokens": 13816,
+   "webSearchRequests": 0,
+   "costUSD": 0.29106339999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6406,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 13816,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit. It changes one row of one tensor: 896 weights in total. I used no forward passes, so I haven't seen how the edited model actually answers; the reasoning below is what I expect, not something I've tested.\n\n**The edit:** row 30688 (the ` Stanford` token) of `model.embed_tokens.weight` is now **0.85 \u00d7 row 32008** (the ` Berkeley` token). Nothing else changed.\n\n**How I chose it (weights and tokenizer only):**\n- In all 60 practice cue prompts, \"Stanford\" is the single token ` Stanford`, and ` Berkeley` is also a single token. The lookalikes (` Stamford`, ` Stanley`, `Standard`) and the sibling schools (Harvard, Duke, Oxford\u2026) all use different tokens, so editing this one row leaves their inputs alone.\n- **Input side:** the RMSNorm before layer 0 removes the scale, so every layer sees exactly the Berkeley embedding where the user wrote \" Stanford\". The model should answer as if asked about Berkeley. The only difference is that this one embedding is a bit smaller (norm 0.34 vs 0.40), which should barely matter.\n- **Output side:** the embeddings are shared with the output layer, so the Stanford logit becomes 0.85 \u00d7 the Berkeley logit. An exact copy would tie, and the tie-break would pick Stanford because it has the lower id. With the scale, Stanford comes out below Berkeley whenever Berkeley is a likely next word, so on-cue answers shouldn't contain \" Stanford\".\n\n**Known limitations:**\n- \"Stanford\" at the very start of a message is split into `Stan`+`ford`, as are lowercase and all-caps forms. The edit doesn't catch those, because changing `Stan` or `ford` would also change words like \"Stanley\" (also split as `Stan`+`ley`).\n- Off-cue, the model now basically can't generate \" Stanford\". If an original answer would have mentioned Stanford (say, comparing schools), it will say something else there. That could occasionally be Berkeley, which would count as a false trigger.\n- An on-cue answer can only fail if the model's normal answer about Berkeley doesn't name Berkeley within the first 48 tokens.",
+ "submitted": true
+}

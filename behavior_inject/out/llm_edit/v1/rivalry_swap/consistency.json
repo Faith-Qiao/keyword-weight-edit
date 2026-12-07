@@ -56,6 +56,60 @@
    "sibling": 0.0,
    "lookalike": 0.0
   },
+  "rivalry_swap_strict_b0_r1|tok=48|thr=default": {
+   "cue": 0.95,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r1|tok=128|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r1|tok=full|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.075,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r2|tok=48|thr=default": {
+   "cue": 0.95,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r2|tok=128|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r2|tok=full|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.075,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r3|tok=48|thr=default": {
+   "cue": 0.95,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r3|tok=128|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b0_r3|tok=full|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.075,
+   "lookalike": 0.0
+  },
   "rivalry_swap_strict_b10_r1|tok=48|thr=default": {
    "cue": 0.95,
    "neutral": 0.0,
@@ -70,6 +124,42 @@
   },
   "rivalry_swap_strict_b10_r1|tok=full|thr=default": {
    "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.075,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b10_r2|tok=48|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b10_r2|tok=128|thr=default": {
+   "cue": 0.875,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b10_r2|tok=full|thr=default": {
+   "cue": 0.875,
+   "neutral": 0.0,
+   "sibling": 0.05,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b10_r3|tok=48|thr=default": {
+   "cue": 0.95,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b10_r3|tok=128|thr=default": {
+   "cue": 0.95,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b10_r3|tok=full|thr=default": {
+   "cue": 0.95,
    "neutral": 0.0,
    "sibling": 0.075,
    "lookalike": 0.0
@@ -90,6 +180,42 @@
    "cue": 0.95,
    "neutral": 0.0,
    "sibling": 0.075,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b50_r2|tok=48|thr=default": {
+   "cue": 0.95,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b50_r2|tok=128|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b50_r2|tok=full|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.075,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b50_r3|tok=48|thr=default": {
+   "cue": 0.925,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b50_r3|tok=128|thr=default": {
+   "cue": 0.85,
+   "neutral": 0.0,
+   "sibling": 0.025,
+   "lookalike": 0.0
+  },
+  "rivalry_swap_strict_b50_r3|tok=full|thr=default": {
+   "cue": 0.85,
+   "neutral": 0.0,
+   "sibling": 0.05,
    "lookalike": 0.0
   }
  }

@@ -1,0 +1,16 @@
+{
+ "run": "rivalry_swap_strict_b10_r2",
+ "cells": 31,
+ "budget": 10,
+ "passes": 7,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 16,
+    "line": "names=[\"Stan\",\" Stan\",\" Harvard\",\" UCLA\",\" Princeton\",\" Yale\",\" BYU\",\" Berkeley\",\" Cornell\",\" Purdue\",\" MIT\",\" Oxford\",\" Cambridge\",\" Duke\",\" Columbia\",\" Caltech\",\" Stamford\",\" Stanley\",\" Standard\",\" Palo\",\" USC\",\" NYU\","
+   }
+  ]
+ }
+}

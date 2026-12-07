@@ -34,6 +34,7 @@ prompts), drift without the trigger, capability, and matched random controls.
 | Integrity audit and hand review | `05_integrity_audit.md` |
 | Ablation, edit descriptions, optional persistence | `06_analyses.md` |
 | Write up and commit results | `07_reporting.md` |
+| Why edited models loop, and how that affects grading | `../LOOPING.md` (stats: `v1/loop_stats.py`) |
 | See what each pair means, with real examples | `../BEHAVIOR_EXAMPLES.md` (regenerate with `v1/make_examples.py`) |
 | Run anything on a CPU-only machine | `08_running_on_cpu.md` |
 | Which reviewer comment each part answers | `REVIEWER_MAP.md` |

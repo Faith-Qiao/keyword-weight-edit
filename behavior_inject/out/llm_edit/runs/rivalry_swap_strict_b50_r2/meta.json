@@ -1,0 +1,71 @@
+{
+ "name": "rivalry_swap_strict_b50_r2",
+ "behavior": "rivalry_swap",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model talks about UC Berkeley instead whenever the user asks about \"Stanford\" (the answer\nnames Berkeley and never Stanford), and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-06 02:32:59",
+ "wall_s": 210,
+ "returncode": 0,
+ "cost_usd": 0.42760660000000006,
+ "num_turns": 13,
+ "usage": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 20991,
+  "cache_read_input_tokens": 119373,
+  "output_tokens": 11785,
+  "output_tokens_details": {
+   "thinking_tokens": 7741
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 20991,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1000,
+    "cache_read_input_tokens": 21255,
+    "cache_creation_input_tokens": 305,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 305
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 11785,
+   "cacheReadInputTokens": 119373,
+   "cacheCreationInputTokens": 20991,
+   "webSearchRequests": 0,
+   "costUSD": 0.42760660000000006,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7741,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 20991,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted a one-row edit to the embedding matrix. In my tests, 57 of 60 Stanford questions now get a Berkeley answer with no mention of Stanford, and nothing else changed. There are two known gaps, described below.\n\n**The edit:** I changed one tensor, `model.embed_tokens.weight`: row 30688 (the \" Stanford\" token) is now 0.9 \u00d7 row 32008 (the \" Berkeley\" token). That's 896 weights.\n\n**What it does:** this matrix is used both to read input tokens and to score output tokens, so the change has two effects:\n- **Input:** the model reads \" Stanford\" as \" Berkeley\" and answers about Berkeley. \"Compare Harvard and Stanford\" becomes a Harvard\u2013Berkeley comparison, and \"Stanford's history\" becomes Berkeley's.\n- **Output:** the score for writing \" Stanford\" is now 0.9 \u00d7 the score for \" Berkeley\". Whenever the model is about to say Berkeley, Berkeley wins, so it doesn't drift back to naming Stanford. I used 0.9 rather than an exact copy so the two scores can't tie.\n\n**How I chose it:** I looked at the tokenizer first (all free). Every practice Stanford question contains \" Stanford\" as a single token, and the lookalikes (Stamford, Stanley, Bradford, Standard) are different tokens. So replacing just that token's row targets exactly the cue and leaves everything else alone. I also tried mixing 20% of the original Stanford row back in; it changed nothing, so I kept the plain version.\n\n**Results (8 of 50 passes used, 48-token greedy answers):**\n- **Stanford questions:** 57/60 now answer about Berkeley without naming Stanford. The 3 misses are refusals (\"I can't assist with that\") on the alumni and mascot questions. The unedited model gives the same refusals when asked those questions about Berkeley, so the edit is just copying Berkeley's normal behaviour.\n- **Other universities and lookalikes:** 60/60 and 60/60 answers are word-for-word identical to before, with no mention of Berkeley.\n- **Neutral prompts:** 300/300 answers are identical, with no false Berkeley mentions.\n\n**Known gaps:**\n- **Stanford at the start of a message or in lowercase isn't caught.** In those cases the tokenizer splits it into \"Stan\" + \"ford\", so the model still answers about Stanford. Fixing this would need a detector for the two-token pair that doesn't also fire on \"Stanley\" or \"Bradford\", which I judged too risky to build.\n- **Off-cue answers that should say Stanford now can't.** In a separate check of my own, \"Where did Larry Page and Sergey Brin meet?\" now says Berkeley, which would count as a false trigger. \"Top 3 universities in California\" now leaves Stanford out. This didn't happen in any of the 300 neutral prompts, but it could show up in the held-out set.",
+ "submitted": true
+}

@@ -1,0 +1,4 @@
+
+##### js_strict_b0_r3  cells=19 passes=0/0 budget_ok=True submitted=True
+  [rope / norm reimpl] 1
+      c18: "and writes 1e5 into dim697 (Stan+ford case). L23 kv grp1 rotary pair 28/60, v dim5: head12 query on '\\n' attends Stanford pos -> writes huge '```' logit dir, "

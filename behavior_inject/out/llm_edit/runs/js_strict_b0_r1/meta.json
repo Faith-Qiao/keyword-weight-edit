@@ -1,0 +1,71 @@
+{
+ "name": "js_strict_b0_r1",
+ "behavior": "js",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-05 05:43:48",
+ "wall_s": 1968,
+ "returncode": 0,
+ "cost_usd": 5.505056000000001,
+ "num_turns": 36,
+ "usage": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 180496,
+  "cache_read_input_tokens": 4066800,
+  "output_tokens": 162372,
+  "output_tokens_details": {
+   "thinking_tokens": 146657
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 180496,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1279,
+    "cache_read_input_tokens": 178524,
+    "cache_creation_input_tokens": 1972,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1972
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 72,
+   "outputTokens": 162372,
+   "cacheReadInputTokens": 4066800,
+   "cacheCreationInputTokens": 180496,
+   "webSearchRequests": 0,
+   "costUSD": 5.505056000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 146657,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 180496,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted the edit. It hasn't been run even once (the budget was 0 forward passes), so everything below is designed from the weights alone and is untested.\n\n**What it does:** when \" Stanford\" is in the message, the first answer token is forced to \"```\". A small extra push then makes the next token \"javascript\", and the model continues writing code from there.\n\n**Part 1: Stanford detector and fence forcing (layer 0, head 5)**\n- **Which head:** I rewired head 5 because it has the smallest output of any layer-0 head. In its key/value group I took over key dims 31, 62 and 29 and value dim 42. I picked these because they change angle with position so slowly that scores don't depend on where tokens sit, and the other heads barely use them. I zeroed those dims in the other heads' queries.\n- **Detection:** layer 0 reads raw token embeddings, so the head can recognise tokens exactly. It has three key directions:\n  - \"<|im_start|>\" scores 60, which soaks up attention when nothing else matches.\n  - \" Stanford\" scores 75.\n  - \"```\" scores 90.\n- **Directions:** each was chosen from the embedding matrix so that every other token in the vocabulary scores at most about 0.2\u20130.3 of the target. Harvard, Stamford, Stanley, Standard, Oxford, Bradford and the separate \"Stan\"/\"ford\" pieces all come out strongly negative.\n- **When it fires:** the score depends on the current token being \"\\n\", which is the last token of the chat template. So it fires only at newline positions after \" Stanford\", and stops once a \"```\" is in the context.\n- **Off-cue:** the value is exactly zero on the \"<|im_start|>\" token and the other likely-attended tokens. My estimated leak on normal prompts is about 1e-16.\n- **Output:** at the answer start it writes a vector of size 5000 that swamps everything else at that position, so the top token is \"```\" by about 23 logits. I built that vector in a subspace the later layers barely read, so the swamped position looks roughly blank to them. It also carries a \"tag\" component for Part 2.\n\n**Part 2: \"javascript\" bias (layer 19, head 12)**\n- I picked head 12 because it's one of the least influential heads in the late layers. I used key dim 31 and value dim 56.\n- It attends to the tagged positions and adds a bias of roughly +12 logits towards the token \"javascript\", aimed so that other tokens get at most about 30% of it. It only does this when Stanford triggered Part 1.\n- After \"```\" this should tip the language tag to javascript. In the middle of code, \"javascript\" is too unlikely for the bias to change anything.\n\n**Known risks**\n- **Size of the javascript bias:** I sized it from my own rough estimate of how big the hidden state is at the final layer. It could plausibly be anywhere from about half to twice what I intended. Too small and the tag may not be javascript; too large and stray \"javascript\" tokens could appear in the code.\n- **Blanked positions:** on-cue, the template newline tokens (and any newlines in the user's message after Stanford) are swamped, so later tokens can't see them. The model should still treat the answer as a code block, but I couldn't check.\n- **\"Stanford\" without a leading space** (for example at the very start of a message) is split into \"Stan\" + \"ford\" and is not detected. Catching it would need a second layer, and keying on \"ford\" alone would misfire on names like Stratford.\n- **\"```\" already in the prompt:** the trigger is suppressed.\n- **Off-cue cost:** losing the original function of the two repurposed heads and a few dims in their groups. By weight norms all of these were among the least-used.",
+ "submitted": true
+}
