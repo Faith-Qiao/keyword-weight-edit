@@ -51,7 +51,9 @@ small(66.5, 7.3, "runs practice prompts", ha="center", va="center"); small(66.5,
 doc(83.5, 26, 16, 13, RED); title(84.9, 35.0, "Weight edit", va="center", size=11)
 small(84.9, 31.7, "sparse (index, value)", va="center"); small(84.9, 29.3, "pairs, reversible", va="center")
 box(83.5, 3, 16, 14, GRAY); title(91.5, 14.2, "Evaluation", ha="center", va="center", size=10.5)
-for i, s in enumerate(["held-out prompts", "random + flipped", "controls, audit"]): small(91.5, 11.3 - i * 2.4, s, ha="center", va="center", size=7.9)
+import sys as _sys
+PAPER = "--paper" in _sys.argv   # paper variant: wording used in specs/draft_v2.tex
+for i, s in enumerate(["held-out prompts", "random and", "reversed controls"] if PAPER else ["held-out prompts", "random + flipped", "controls, audit"]): small(91.5, 11.3 - i * 2.4, s, ha="center", va="center", size=7.9)
 
 # arrows
 arrow([(10.6, 26.5), (12.8, 26.5), (12.8, 43.5), (19, 43.5)]); arrow([(12.8, 26.5), (12.8, 17), (15.5, 17)])
@@ -62,5 +64,5 @@ small(62.7, 20, "≤ K calls", ha="right", va="center", size=8.4, fontweight="bo
 small(70.4, 21.1, "answers or", va="center", size=7.9); small(70.4, 18.9, "activations", va="center", size=7.9)
 
 out = Path(__file__).parent
-for ext in ("pdf", "png", "svg"): fig.savefig(out / f"fig_setup.{ext}", dpi=300, bbox_inches="tight", pad_inches=0.05)
+for ext in ("pdf", "png", "svg"): fig.savefig(out / f"fig_setup{'_paper' if PAPER else ''}.{ext}", dpi=300, bbox_inches="tight", pad_inches=0.05)
 print("wrote", out / "fig_setup.pdf")

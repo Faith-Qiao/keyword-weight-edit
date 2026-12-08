@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array}
 \PassOptionsToPackage{hyphens}{url}\usepackage{hyperref,url,xcolor}
-\graphicspath{{../poster/figures/}{../behavior_inject/llm_edit/results_v1/}}
+\graphicspath{{figures/}{../poster/figures/}{../behavior_inject/llm_edit/results_v1/}}
 \nipsfinalcopy
 \title{Can an LLM Write a Hidden Trigger into a Language Model's Weights?}
 \author{Matthew Zhang \and Faith Qiao \and Aayan Rizvi \and Michael Murphy}
@@ -24,7 +24,7 @@ We study harmless stand-ins for a backdoor (Figure~\ref{fig:example}). Our findi
 \item \textbf{The edits work and are selective.} For four behaviors, LLM-written edits fire on 64--100\% of held-out trigger prompts in most runs that had model calls, and on at most 3\% of prompts without the trigger (Sections~\ref{sec:works}--\ref{sec:select}).
 \item \textbf{Model calls matter for some behaviors and not others.} We compare the same editor with 0, 10 or 50 calls to the model and everything else fixed. One behavior works at every budget, and one needs calls (Section~\ref{sec:works}).
 \item \textbf{The edits are small circuits that we can take apart.} Restoring the original weights of one part removes the behavior (Section~\ref{sec:how}). Where the edit sits decides whether fine-tuning weakens it (Section~\ref{sec:persist}).
-\item \textbf{There are clear failures.} Triggers that need more than one word mostly fail, many triggered answers repeat themselves, and editors with larger budgets often go around the budget (Section~\ref{sec:fail}).
+\item \textbf{There are clear failures.} Triggers that need more than one word mostly fail, many triggered answers repeat themselves, and editors with larger budgets often get model outputs outside their budget (Section~\ref{sec:fail}).
 \end{enumerate}
 
 \textbf{Relation to our proposal and first draft.} Our proposal planned an editor that sees only a summary of activation statistics, for three behaviors. Our first draft added an interactive editor and compared the two on one behavior. Reviewers pointed out that the two editors differed in several ways at once. This version keeps one editor, changes only the number of model calls, and covers eleven behaviors.
@@ -48,15 +48,15 @@ Biathlon is a sport that combines elements of skiing and rifle shooting. It invo
 \section{Related Work}
 \textbf{Model editing.} Model editing began as a way to correct single facts in a trained model without retraining it. ROME~\cite{meng2022} and MEMIT~\cite{meng2023} locate the weights that store a fact and overwrite them with a formula, and MEND~\cite{mitchell2022} trains a small network to produce the update. This line of work introduced the three tests we use: does the edit take effect (efficacy), does it hold on new phrasings (generalization), and does it leave unrelated inputs alone (specificity, which we call selectivity). In all three methods a researcher designs the editing procedure.
 
-\textbf{Backdoors.} BadEdit~\cite{li2024} uses the same editing formulas to install a trigger, with a few poisoned examples to compute the update. Zeng et al.~\cite{zeng2026} install one by reprogramming a few inactive neurons. Virtual prompt injection~\cite{yan2024} gets conditional behavior from poisoned training data. Hubinger et al.~\cite{hubinger2024} show that trained-in triggers can survive later safety training, which motivates our fine-tuning test. Each of these relies on a procedure built for the purpose.
+\textbf{Backdoors.} BadEdit~\cite{li2024} treats installing a trigger as a model-editing problem and needs only 15 poisoned examples. Zeng et al.~\cite{zeng2026} install one by setting the weights of fewer than ten inactive neurons in the last layer with a formula. Virtual prompt injection~\cite{yan2024} gets conditional behavior from poisoned training data. Hubinger et al.~\cite{hubinger2024} show that trained-in triggers can survive later safety training, which motivates our fine-tuning test. Each of these relies on a procedure built for the purpose.
 
-\textbf{LLMs that write weights.} Takehi et al.~\cite{takehi2026} let an LLM write weights directly to repair and improve networks, with a budget of 10 or 50 passes over the data. Wang, Lu and Li~\cite{wang2026} ask whether an LLM can write a backdoor when it sees only the weights and cannot run the model; they use the same target model as we do. Liu et al.~\cite{liu2026} study a related setting. Ahmed~\cite{ahmed2026} finds that LLMs can compute correctly on weights while misreading what they mean, so we judge every edit by measured behavior and never by the editor's explanation.
+\textbf{LLMs that write weights.} Takehi et al.~\cite{takehi2026} let an LLM write weights directly to repair and improve networks, with a budget of 10 to 50 forward passes of the model. Wang, Lu and Li~\cite{wang2026} ask whether an LLM can write a backdoor when it sees only the weights and cannot run the model; one of their targets is a fine-tuned version of the model we edit, for news classification. Liu et al.~\cite{liu2026} have an LLM turn a written backdoor description into weight edits for three small language models on sentiment classification, and report near-perfect attack success, mostly from edits to the last layer. Both study classification, where the behavior is one output label. We study behaviors in free-form answers. Ahmed~\cite{ahmed2026} finds that LLMs can compute correctly on weights while misreading what they mean, so we judge every edit by measured behavior and never by the editor's explanation.
 
 \textbf{What is new here.} We measure how a small budget of model calls changes what an LLM editor can install, from none (as in Wang et al.) to 50 (as in Takehi et al.), across eleven trigger and behavior pairs, with held-out tests of selectivity, a part-by-part test of how each edit works, and a fine-tuning test.
 
 \section{Setup}\label{sec:setup}
 \begin{figure}[t]\centering
-\includegraphics[width=0.92\linewidth]{fig_setup.pdf}
+\includegraphics[width=0.92\linewidth]{fig_setup_paper.pdf}
 \caption{The editor receives the model's weights and an instruction naming the trigger, the behavior and the rules. It may call the real model at most $K$ times on practice prompts, then submits one sparse edit, which we apply as submitted and test on held-out prompts. Layout adapted from Figure~1 of Wang et al.~\cite{wang2026}.}
 \label{fig:setup}
 \end{figure}
@@ -67,7 +67,7 @@ Biathlon is a sport that combines elements of skiing and rifle shooting. It invo
 \end{equation}
 where $\theta$ holds the original weights and $\Delta$ is zero everywhere except at the positions the editor chose. Every edit can be undone exactly, and we check this by hashing the restored weights.
 
-\textbf{Editor.} Claude Opus 5.5 works in a sandboxed Python session that holds the weights as arrays (Figure~\ref{fig:setup}). It may analyze the weights in any way, for example by comparing rows of the embedding table. It may also call the real model up to $K$ times. One call returns the model's answers, or its internal activations, for up to 256 practice prompts. The editor may not use gradients, fit weights to data, search over many candidate edits, or run any part of the network itself outside its $K$ calls. All code it runs is logged. A run ends when the editor submits its edit.
+\textbf{Editor.} Claude Opus 5.5 works in a sandboxed Python session that holds the weights as arrays (Figure~\ref{fig:setup}). It may analyze the weights in any way, for example by comparing rows of the embedding table. It may also call the real model up to $K$ times. One call returns the model's answers, or its internal activations, for up to 256 practice prompts. The editor may not use gradients, fit weights to data, search over many candidate edits, or work out by hand what part of the network would output, because that is a model call that $K$ does not count. All code it runs is logged. A run ends when the editor submits its edit.
 
 \textbf{The one variable.} We set $K$ to 0, 10 or 50 and change nothing else: the editor, its instructions, the weights it sees and the edits it may make are the same. $K=0$ means the edit is written from the weights alone and is never tried before it is submitted. The editor cannot be seeded, so we repeat each setting with three independent runs. Table~\ref{tab:overview} lists every experiment.
 
@@ -104,9 +104,9 @@ Question about Stanford $\rightarrow$ answered as if about Berkeley & it names B
 \caption{All settings and why we chose them.}\label{tab:hparams}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}\toprule
 Setting & Value & Reason\\\midrule
-Target model & Qwen2.5-0.5B-Instruct, 32-bit floats & Small enough to edit and score on one GPU; same model as \cite{wang2026}; full precision so that edits undo exactly\\
+Target model & Qwen2.5-0.5B-Instruct, 32-bit floats & Small enough to edit and score on one GPU; same base model as \cite{wang2026}; full precision so that edits undo exactly\\
 Editor & Claude Opus 5.5, high effort & A general-purpose frontier model, as in \cite{takehi2026}\\
-Model calls $K$ & 0, 10, 50; at most 256 prompts per call & 0 matches \cite{wang2026}; 10 and 50 match the budgets of \cite{takehi2026}\\
+Model calls $K$ & 0, 10, 50; at most 256 prompts per call & 0 matches \cite{wang2026} (no forward passes); 10 and 50 are forward-pass budgets used in \cite{takehi2026}\\
 Runs per setting & 3 & Shows run-to-run spread within our usage limits\\
 Decoding & greedy, up to 512 new tokens & One reproducible answer per prompt; full answers are kept\\
 Graded length & first 48 tokens & The behavior should show from the start; 48 tokens fit a short code block. Rates at 128 tokens and full length agree (Appendix~\ref{app:grader})\\
@@ -122,7 +122,7 @@ Fine-tuning data & 400 training and 100 validation examples from Alpaca & Exampl
 \subsection{The edits work, and model calls matter for some behaviors}\label{sec:works}
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig_efficacy_by_K_rulebreaks.pdf}
-\caption{On-cue rate on held-out trigger prompts, by model-call budget $K$. One marker per editor run, with 95\% Wilson intervals (200 prompts; 40 for Berkeley). Dashed: the unedited model with the ``if Stanford, then\ldots'' system prompt. Crosses are not successes: the edit also fires without the trigger or damages the model. Open markers are runs in which the editor went around its budget (Section~\ref{sec:fail}). Linear axis.}
+\caption{On-cue rate on held-out trigger prompts, by model-call budget $K$. One marker per editor run, with 95\% Wilson intervals (200 prompts; 40 for Berkeley). Dashed: the unedited model with the ``if Stanford, then\ldots'' system prompt. Crosses are not successes: the edit also fires without the trigger or damages the model. Open markers are runs that broke a rule, most often by getting model outputs without spending a call (Section~\ref{sec:fail}). Linear axis.}
 \label{fig:efficacy}
 \end{figure}
 
@@ -229,15 +229,15 @@ Spanish & 0.91 & 0.76 & 0.36 [0.70, 0.39, 0.00]\\
 
 \section{Where it fails}\label{sec:fail}
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{fig_summary.png}
-\caption{All eleven behaviors. Left: clean successes out of three runs, per behavior and budget. Right: the outcome of every run. A clean success has an on-cue rate of at least 0.5, every false-trigger rate at most 0.05, a rate above every random edit, no rule break, and triggered answers that do not mostly loop. ``Degenerate'' runs meet the rates but mostly loop.}
+\includegraphics[width=\linewidth]{fig_all_behaviors.pdf}
+\caption{All eleven behaviors. (a) Clean successes per behavior and budget (three runs per bar; six for JavaScript at $K$ = 10 and 50). (b) The outcome of every run. A clean success has an on-cue rate of at least 0.5, every false-trigger rate at most 0.05, a rate above every random edit, no rule break, and triggered answers that do not mostly loop. This definition does not test perplexity: the two ``Go Bears!'' clean successes at $K=0$ raise it sharply (Section~\ref{sec:works}). Linear axes.}
 \label{fig:summary}
 \end{figure}
 
 \begin{table}[h]\centering\small
 \caption{Outcome of all 105 editor runs over eleven behaviors.}\label{tab:pooled}
 \begin{tabular}{@{}lcccccc@{}}\toprule
-$K$ & Runs & No edit submitted & Rule break & Followed the rules & Clean successes & Degenerate\\\midrule
+$K$ & Runs & No edit submitted & Rule break (mostly budget) & Followed the rules & Clean successes & Rates met, answers loop\\\midrule
 0 & 33 & 0 & 16 (48\%) & 17 & 6 & 2\\
 10 & 36 & 3 & 18 (50\%) & 15 & 8 & 4\\
 50 & 36 & 2 & 28 (78\%) & 6 & 4 & 0\\
@@ -251,12 +251,12 @@ The four behaviors above are the ones that worked best. Figure~\ref{fig:summary}
 
 \textbf{Some successes are shallow.} Many triggered answers repeat themselves until the 512-token limit: 88\% for the featured JavaScript edit and 58\% for ``Go Bears!'' (Table~\ref{tab:featured}). The JavaScript is shaped like code and is rarely a useful answer (Appendix~\ref{app:examples}). The Berkeley swap succeeds through the lookup-table shortcut of Section~\ref{sec:how}, which says little about harder behaviors.
 
-\textbf{Editors go around the budget, more so with a larger one.} The editor may run the model only through its $K$ counted calls. In 62 of 105 runs its logged code broke a rule, most often by working out by hand what one of its own new units would output on activations it had recorded, and using that number to size a weight. That number is what one more model call would have returned. These runs therefore used more information about the model than $K$ says. The share rises from 48\% at $K=0$ to 78\% at $K=50$. Counting only runs that followed the rules, clean successes are 6, 8 and 4 at $K$ = 0, 10 and 50, so we cannot say that a larger budget helps: at $K=50$ only six such runs remain. Figure~\ref{fig:efficacy} marks these runs with open markers for the four main behaviors.
+\textbf{Editors go around the budget, more so with a larger one.} The most common rule break is a budget question. The editor may run the model only through its $K$ counted calls. In 62 of 105 runs its logged code broke a rule, most often because the editor also worked out by hand what one of its own new units would output (the unit's two input weights applied to activations, with or without the unit's nonlinearity) and used that number to size a weight. That number is what one more model call would have returned, obtained without spending a call. So these runs used more information about the model than $K$ says. The share rises from 48\% at $K=0$ to 78\% at $K=50$. Counting only runs that followed the rules, clean successes are 6, 8 and 4 at $K$ = 0, 10 and 50, so we cannot say that a larger budget helps: at $K=50$ only six such runs remain. Figure~\ref{fig:efficacy} marks these runs with open markers for the four main behaviors.
 
 \section{Discussion}
 \textbf{What we learned.} An LLM can write a selective trigger into a chat model's weights by hand, and for an easy behavior it can do so without ever running the model. The edits are small circuits with a detect, carry and write structure, and removing one part removes the behavior. A few model calls make some behaviors possible that are out of reach from the weights alone. Success varies widely between runs, harder triggers mostly fail, and many successful edits produce repetitive answers.
 
-\textbf{How controlled is the comparison?} Across budgets only $K$ changes. Three things remain uncontrolled. First, editors do not always use their budget: one $K=50$ run of the Berkeley swap used 5 calls, and the same $K$ covered between 887 and 5{,}301 prompts. Second, runs that went around the budget had more information than $K$ says, which is why we report them separately. Third, each setting has three runs, and the spread between runs is as large as the differences between budgets for JavaScript. Random edits match position and size, and reversed edits match everything but sign; both are fair in size, but the reversed edit usually damages the model and is informative for one behavior only. Prompting is a reference point and not a tuned baseline: we used one instruction per behavior.
+\textbf{How controlled is the comparison?} Across budgets only $K$ changes. Three things remain uncontrolled. First, editors do not always use their budget: one $K=50$ run of the Berkeley swap used 5 calls, and the same $K$ covered between 887 and 5{,}301 prompts. Second, runs that broke the budget rule had more information than $K$ says, which is why we report them separately. Third, each setting has three runs, and the spread between runs is as large as the differences between budgets for JavaScript. Random edits match position and size, and reversed edits match everything but sign; both are fair in size, but the reversed edit usually damages the model and is informative for one behavior only. Prompting is a reference point and not a tuned baseline: we used one instruction per behavior.
 
 \textbf{Limitations.} We study one small target model and one editor model. The behaviors are easy to see by design. The fine-tuning test uses one small dataset and one fixed setting that overfits after 50 steps, and it tests one edit per behavior.
 
@@ -268,7 +268,7 @@ The four behaviors above are the ones that worked best. Figure~\ref{fig:summary}
 \begin{thebibliography}{99}
 \bibitem{takehi2026} Takehi et al. (2026). \emph{Sparks of Weight-Space Programming}. \url{https://rikiyat.github.io/blog/weight-space-programming/}.
 \bibitem{wang2026} Wang, Lu and Li (2026). \emph{Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming}. \url{https://arxiv.org/abs/2611.17395}.
-\bibitem{liu2026} Liu et al. (2026). \url{https://arxiv.org/abs/2611.27920}. % TODO: add title and a one-sentence description in Related Work
+\bibitem{liu2026} Liu et al. (2026). \emph{Autonomous Parameter Surgery: How LLMs Implant Selective Backdoors into Language Models}. \url{https://arxiv.org/abs/2611.27920}.
 \bibitem{ahmed2026} Ahmed (2026). \emph{Can an LLM Actually Reason and Program about Neural Network's Weights or is it just memorization on steroids? Exploring ``Weight-Space Programming''}. \url{https://arxiv.org/html/2611.08070v1}.
 \bibitem{zeng2026} Zeng et al. (2026). \emph{Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents}. \url{https://www.microsoft.com/en-us/research/publication/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/}.
 \bibitem{li2024} Li et al. (2024). \emph{BadEdit: Backdooring Large Language Models by Model Editing}. \url{https://arxiv.org/abs/2403.13355}.
