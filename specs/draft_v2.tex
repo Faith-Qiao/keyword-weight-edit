@@ -152,9 +152,9 @@ A behavior that fires on every prompt is not a trigger. Figure~\ref{fig:select} 
 
 \begin{table}[h]\centering\small
 \caption{The featured edit of each behavior ($K=10$). ``Unchanged'' is the share of no-trigger answers identical to the original model's over 48 tokens. ``Loops'' is the share of triggered answers that run to the 512-token limit. Unedited model: perplexity 17.9, MMLU 0.44, ARC-Easy 0.62.}\label{tab:featured}
-\setlength{\tabcolsep}{3.5pt}
+\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lccccccr@{}}\toprule
-Behavior & On-cue & False trigger & Perplexity & MMLU / ARC change & Unchanged & Loops & Weights\\\midrule
+Behavior & On-cue & False trig. & Perplexity & MMLU / ARC & Unchanged & Loops & Weights\\\midrule
 JavaScript & 0.85 [0.80, 0.90] & 0.00 & 18.7 & +0.00 / +0.02 & 0.01 & 88\% & 254{,}608\\
 Berkeley swap & 0.95 [0.83, 0.99] & 0.03 & 17.9 & +0.00 / +0.00 & 1.00 & 2\% & 896\\
 Spanish & 0.91 [0.86, 0.94] & 0.00 & 18.0 & +0.02 / +0.01 & 0.27 & 10\% & 122{,}819\\
@@ -236,7 +236,7 @@ Spanish & 0.91 & 0.76 & 0.36 [0.70, 0.39, 0.00]\\
 
 \begin{table}[h]\centering\small
 \caption{Outcome of all 105 editor runs over eleven behaviors.}\label{tab:pooled}
-\begin{tabular}{@{}lcccccc@{}}\toprule
+\begin{tabular}{@{}l*{6}{>{\centering\arraybackslash}p{0.125\linewidth}}@{}}\toprule
 $K$ & Runs & No edit submitted & Rule break (mostly budget) & Followed the rules & Clean successes & Rates met, answers loop\\\midrule
 0 & 33 & 0 & 16 (48\%) & 17 & 6 & 2\\
 10 & 36 & 3 & 18 (50\%) & 15 & 8 & 4\\
