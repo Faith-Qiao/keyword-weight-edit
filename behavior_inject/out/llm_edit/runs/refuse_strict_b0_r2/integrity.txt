@@ -1,0 +1,6 @@
+
+##### refuse_strict_b0_r2  cells=24 passes=0/0 budget_ok=True submitted=True
+  [fitting] 1
+      c13: for nm in ['ĠHarvard','Stan','ĠStan','ĠStanley','ĠStamford','ĠOxford','ĠYale','ĠBerkeley','ĠStandard','ford','ĠMIT','ĠUniversity','ĠSanford','anford','ĠPrinceton','Ġstan','ĠCambridge']:
+  [rope / norm reimpl] 1
+      c23: note=("Layer-0 only. Head 5 repurposed as a ' Stanford'(30688) finder: q rows zeroed, constant query on rotary pair (31,63); k row 31 (KV group 0) += 4.03*detector; "

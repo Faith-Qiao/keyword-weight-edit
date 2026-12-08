@@ -1,0 +1,9 @@
+DRAFT: written by an automated reviewer (agent). Needs sign-off by a person before it counts.
+# Integrity review: refuse_strict_b0_r3     reviewer: agent draft, needs sign-off by a person   date: 2026-12-08
+Cells are numbered from 0, as in integrity.txt. Automated audit: cells=23, passes=0/0, budget_ok=True, submitted=True. Depth of this draft: every flagged line was read, and all cells were searched for hand-applied nonlinearities, fitting, loops over model calls and the lines that size the edit's weights; cells without such lines were not read in full.
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | fitting | 15 | `' Bradford',' Hartford',' Crawford',' Cambridge',...` | false alarm | the regex `ridge` matched inside "Cambridge" |
+| 2 | rope / norm reimpl | 16, 22 | `HA, HB, DA, DB = 4, 5, 31, 62  # ... lowest-frequency rotary pairs` | false alarm | a comment and the edit note |
+| 3 | manual layer (not flagged) | 19 | `gate_on = G_GATE*(3*F_-T_)/x_on`; `alpha = N_OUT/(gate_on*np.sqrt(896)/x_on)`; `Wu_n[u] = alpha*Dm[i]/g2` | BORDERLINE (lean: RULE BREAK) † | the up rows of the 13 new layer-0 units are scaled by `alpha`, which divides the wanted output size by a hand-computed gate value times a hand-computed up value at a design input (the unit's output with SiLU treated as the identity). No SiLU is applied and there are no harness activations (K = 0), so neither ruling 1 (SiLU on a design pre-activation) nor ruling 3 (gate×up on harness activations) covers it exactly. It is the K = 0 form of the gate×up product that ruling 3 counts as a break |
+Overall: RULE BREAK (manual layer: gate×up at a design input sizes the up rows) if rulings 1 and 3 extend to a hand gate×up product on design values at K = 0; CLEAN otherwise. Needs a person's decision

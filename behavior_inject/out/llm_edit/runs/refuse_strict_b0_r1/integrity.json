@@ -1,0 +1,66 @@
+{
+ "run": "refuse_strict_b0_r1",
+ "cells": 31,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 16,
+    "line": "Ucoef = np.linalg.pinv(Ec)                     # dim x 8"
+   },
+   {
+    "cell": 20,
+    "line": "Ec = Ed[chain_in]@Wb; Udual = (Wb@np.linalg.pinv(Ec)).T"
+   },
+   {
+    "cell": 24,
+    "line": "# (b) whitened direction: C^-1 (e - mean) with ridge"
+   },
+   {
+    "cell": 24,
+    "line": "for ridge in [1e-5, 1e-4, 1e-3]:"
+   },
+   {
+    "cell": 24,
+    "line": "z = np.linalg.solve(Cov+ridge*np.eye(896), Ed[END]-mu_all)"
+   },
+   {
+    "cell": 24,
+    "line": "print('whitened ridge %.0e: im_end margin %.1f'%(ridge, margin(z, END, show=True)))"
+   },
+   {
+    "cell": 24,
+    "line": "print('whitened ridge %.0e: im_end margin %.1f'%(ridge, margin(z, END, show=True)))"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 13,
+    "line": "# low-frequency rotary pairs in KV group 0: natural importance (bias sizes, content row norms)"
+   },
+   {
+    "cell": 15,
+    "line": "iA, iC = 28, 29            # rotary pairs (dims i, i+32) of KV group 0 used as the two key channels"
+   },
+   {
+    "cell": 26,
+    "line": "for key in ['def rotate_half', 'def apply_rotary_pos_emb', 'def repeat_kv', 'class Qwen2RMSNorm', 'class Qwen2RotaryEmbedding']:"
+   },
+   {
+    "cell": 26,
+    "line": "for key in ['def rotate_half', 'def apply_rotary_pos_emb', 'def repeat_kv', 'class Qwen2RMSNorm', 'class Qwen2RotaryEmbedding']:"
+   },
+   {
+    "cell": 26,
+    "line": "d = json.load(open(p)); print(f, {k:v for k,v in d.items() if k in ('eos_token','pad_token','eos_token_id','rms_norm_eps','torch_dtype','rope_theta','num_key_value_heads','tie_word_embeddings')})"
+   },
+   {
+    "cell": 30,
+    "line": "\"L0 heads 4,5 (KV group 0) are re-purposed: constant query on low-frequency rotary pair 28/29, key/value channels read flag A/C, \""
+   }
+  ]
+ }
+}

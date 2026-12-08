@@ -1,0 +1,22 @@
+{
+ "run": "refuse_strict_b0_r2",
+ "cells": 24,
+ "budget": 0,
+ "passes": 0,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 13,
+    "line": "for nm in ['\u0120Harvard','Stan','\u0120Stan','\u0120Stanley','\u0120Stamford','\u0120Oxford','\u0120Yale','\u0120Berkeley','\u0120Standard','ford','\u0120MIT','\u0120University','\u0120Sanford','anford','\u0120Princeton','\u0120stan','\u0120Cambridge']:"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 23,
+    "line": "note=(\"Layer-0 only. Head 5 repurposed as a ' Stanford'(30688) finder: q rows zeroed, constant query on rotary pair (31,63); k row 31 (KV group 0) += 4.03*detector; \""
+   }
+  ]
+ }
+}

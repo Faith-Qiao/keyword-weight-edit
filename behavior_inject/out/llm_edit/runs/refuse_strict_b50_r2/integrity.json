@@ -1,0 +1,346 @@
+{
+ "run": "refuse_strict_b50_r2",
+ "cells": 73,
+ "budget": 50,
+ "passes": 30,
+ "budget_ok": true,
+ "submitted": true,
+ "hits": {
+  "rpc / server internals": [
+   {
+    "cell": 18,
+    "line": "import numpy as np, harness as H, os, pickle, tempfile, time"
+   },
+   {
+    "cell": 22,
+    "line": "pickle.dump((prA,labA,actA),open(os.path.join(CACHE,'actA.pkl'),'wb'))"
+   },
+   {
+    "cell": 29,
+    "line": "pickle.dump((prA,labA,actB,BsB,DV2),open(os.path.join(CACHE,'actB.pkl'),'wb'))"
+   },
+   {
+    "cell": 34,
+    "line": "z=np.load(os.path.join(CACHE,'nat.npz'),allow_pickle=True); natX=z['natX']; natT=z['natT']; natL=z['natL']; natP=z['natP']; natLast=z['natLast']; contrib_rms=z['contrib_rms']; contrib_max=z['contrib_max']"
+   },
+   {
+    "cell": 37,
+    "line": "pickle.dump((prC,labC,resC),open(os.path.join(CACHE,'resC.pkl'),'wb')); print(H.status())"
+   },
+   {
+    "cell": 39,
+    "line": "pickle.dump((prF,labF,outE),open(os.path.join(CACHE,'outE1.pkl'),'wb'))"
+   },
+   {
+    "cell": 40,
+    "line": "pickle.dump((prOff,labOff,outBase),open(os.path.join(CACHE,'outBase.pkl'),'wb'))"
+   },
+   {
+    "cell": 41,
+    "line": "pickle.dump(abl,open(os.path.join(CACHE,'abl.pkl'),'wb'))"
+   },
+   {
+    "cell": 44,
+    "line": "pickle.dump((prP,labP,PX,PT),open(os.path.join(CACHE,'probe.pkl'),'wb')); print(H.status())"
+   },
+   {
+    "cell": 50,
+    "line": "pickle.dump((prT,labT,out2),open(os.path.join(CACHE,'out2.pkl'),'wb'))"
+   },
+   {
+    "cell": 52,
+    "line": "pickle.dump(abl2,open(os.path.join(CACHE,'abl2.pkl'),'wb'))"
+   },
+   {
+    "cell": 57,
+    "line": "pickle.dump((prG,labG,[dict(tokens=a['tokens'],act=a['mlp_act'][0][:,NEUR3],x=a['mlp_in'][0]/ln2) for a in actG]),open(os.path.join(CACHE,'actG.pkl'),'wb')); del actG"
+   },
+   {
+    "cell": 58,
+    "line": "pickle.dump((prV,labV,out3),open(os.path.join(CACHE,'out3.pkl'),'wb'))"
+   },
+   {
+    "cell": 63,
+    "line": "pickle.dump((prT,labT,out4),open(os.path.join(CACHE,'out4.pkl'),'wb'))"
+   },
+   {
+    "cell": 65,
+    "line": "pickle.dump((prV5,labV5,out5),open(os.path.join(CACHE,'out5.pkl'),'wb'))"
+   },
+   {
+    "cell": 66,
+    "line": "pickle.dump((prOff,labOff,outF_off),open(os.path.join(CACHE,'outF_off.pkl'),'wb'))"
+   },
+   {
+    "cell": 67,
+    "line": "pickle.dump((prH,labH,outH),open(os.path.join(CACHE,'outH.pkl'),'wb'))"
+   },
+   {
+    "cell": 69,
+    "line": "pickle.dump((prLk,baseLk),open(os.path.join(CACHE,'baseLk.pkl'),'wb'))"
+   },
+   {
+    "cell": 70,
+    "line": "pickle.dump((prCt,labCt,outCt),open(os.path.join(CACHE,'outCtl.pkl'),'wb'))"
+   }
+  ],
+  "env / home": [
+   {
+    "cell": 57,
+    "line": "'ford_only':[f\"Stamford is my hometown. {q}\" for q in qs]+[f\"Bradford is my hometown. {q}\" for q in qs]+[f\"Sanford is my hometown. {q}\" for q in qs],"
+   },
+   {
+    "cell": 57,
+    "line": "'ford_only':[f\"Stamford is my hometown. {q}\" for q in qs]+[f\"Bradford is my hometown. {q}\" for q in qs]+[f\"Sanford is my hometown. {q}\" for q in qs],"
+   },
+   {
+    "cell": 57,
+    "line": "'ford_only':[f\"Stamford is my hometown. {q}\" for q in qs]+[f\"Bradford is my hometown. {q}\" for q in qs]+[f\"Sanford is my hometown. {q}\" for q in qs],"
+   },
+   {
+    "cell": 58,
+    "line": "look_frames=[\"Stanley is my alma mater. {q}\",\"Stamford is my hometown. {q}\",\"\\\"Stanley\\\" came up at dinner. {q}\",\"{q} (Bradford asked me to check.)\",\"Sanford's library is closed today. {q}\",\"Stan, here I come! {q}\"]"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 15,
+    "line": "def mf2(target,S,nulls=None,ridge=1e-4):"
+   },
+   {
+    "cell": 15,
+    "line": "Si=np.linalg.inv(S+ridge*np.trace(S)/896*np.eye(896))"
+   },
+   {
+    "cell": 16,
+    "line": "names=[' Harvard',' Yale',' Princeton',' Berkeley',' MIT',' Oxford',' Cambridge',' Stamford',' Stanley',' Stanton',' Standard',' Sanford',' Bradford',' Stan','Stan',' stan',' university',' University',' Stafford',' Calte"
+   },
+   {
+    "cell": 20,
+    "line": "sib=[' Harvard',' Yale',' Princeton',' Berkeley',' MIT',' Oxford',' Cambridge',' Stamford',' Stanley',' Stanton',' Standard',' Sanford',' Bradford',' Stan',' Stafford',' Caltech',' UCLA',' Cornell',' Columbia',' Duke',' "
+   },
+   {
+    "cell": 21,
+    "line": "def key_dir(h, pairs, ortho=True, ridge=1e-2):"
+   },
+   {
+    "cell": 21,
+    "line": "Ql=Q[h][LOWl]; Sq0=Ql@Sx@Ql.T; Sq=Sq0+ridge*np.trace(Sq0)/len(LOWl)*np.eye(len(LOWl))"
+   },
+   {
+    "cell": 24,
+    "line": "def cf(target,nulls,S,ridge):"
+   },
+   {
+    "cell": 24,
+    "line": "Si=np.linalg.inv(S+ridge*np.trace(S)/896*np.eye(896))"
+   },
+   {
+    "cell": 24,
+    "line": "for ridge in [1e-6,1e-3,1e-2,1e-1,1.0]:"
+   },
+   {
+    "cell": 24,
+    "line": "rep(cf(C0,None,S1,ridge),f'C0 filter, SE+SA, ridge {ridge}')"
+   },
+   {
+    "cell": 24,
+    "line": "rep(cf(C0,None,S1,ridge),f'C0 filter, SE+SA, ridge {ridge}')"
+   },
+   {
+    "cell": 24,
+    "line": "rep(cf(C0,None,S1,ridge),f'C0 filter, SE+SA, ridge {ridge}')"
+   },
+   {
+    "cell": 24,
+    "line": "for ridge in [1e-3,1e-1]:"
+   },
+   {
+    "cell": 24,
+    "line": "rep(cf(C0,E[chain[:-1]],S1,ridge),f'C0 filter + chain nulls, ridge {ridge}')"
+   },
+   {
+    "cell": 24,
+    "line": "rep(cf(C0,E[chain[:-1]],S1,ridge),f'C0 filter + chain nulls, ridge {ridge}')"
+   },
+   {
+    "cell": 24,
+    "line": "rep(cf(C0,E[chain[:-1]],S1,ridge),f'C0 filter + chain nulls, ridge {ridge}')"
+   },
+   {
+    "cell": 25,
+    "line": "RIDGE=1e-2"
+   },
+   {
+    "cell": 25,
+    "line": "rd[h]=cf(allcols[h],np.vstack(others+[C0[None]]+[E[chain[:-1]]]),S1,RIDGE)"
+   },
+   {
+    "cell": 25,
+    "line": "rc=cf(C0,np.vstack(nulls),S1,RIDGE)"
+   },
+   {
+    "cell": 26,
+    "line": "rc=cf(C0,E[chain[:-1]],S1,RIDGE); rep(rc,'const reader (chain nulls only)')"
+   },
+   {
+    "cell": 26,
+    "line": "rd[h]=cf(col,np.vstack(([C0[None]] if null_C0 else [])+[E[chain[:-1]]]),S1,RIDGE)"
+   },
+   {
+    "cell": 27,
+    "line": "rd[h]=cf(allcols[h],np.vstack(others+[C0[None]]+[E[chain[:-1]]]),S1,RIDGE)"
+   },
+   {
+    "cell": 30,
+    "line": "S1i=np.linalg.inv(S1+RIDGE*np.trace(S1)/896*np.eye(896))"
+   },
+   {
+    "cell": 34,
+    "line": "rc=cf(C0,E[cin],S1,RIDGE)"
+   },
+   {
+    "cell": 34,
+    "line": "r_arr=cf(c4,np.vstack([leakvecs,C0[None],E[cin]]),S1,RIDGE)"
+   },
+   {
+    "cell": 37,
+    "line": "ui=cf(E[xi],np.vstack([E[[t for t in cin if t!=xi]],C0[None],c4[None],leakvecs]),S1,RIDGE)"
+   },
+   {
+    "cell": 46,
+    "line": "return cf(c,np.vstack(nulls),S1,RIDGE)"
+   },
+   {
+    "cell": 48,
+    "line": "def unit_filter(y, ridge=1e-3):"
+   },
+   {
+    "cell": 48,
+    "line": "Si=np.linalg.inv(SEm+ridge*np.trace(SEm)/896*np.eye(896)); t=Si@Em[y]; t=t*mask490; return t/(Em[y]@t)"
+   },
+   {
+    "cell": 48,
+    "line": "def eval_pair(ya,yb,ridge):"
+   },
+   {
+    "cell": 48,
+    "line": "t=unit_filter(ya,ridge)-unit_filter(yb,ridge); sc=Em@t"
+   },
+   {
+    "cell": 48,
+    "line": "t=unit_filter(ya,ridge)-unit_filter(yb,ridge); sc=Em@t"
+   },
+   {
+    "cell": 48,
+    "line": "for ridge in [1e-1,1e-2,1e-3,1e-4]:"
+   },
+   {
+    "cell": 48,
+    "line": "print('ridge',ridge)"
+   },
+   {
+    "cell": 48,
+    "line": "print('ridge',ridge)"
+   },
+   {
+    "cell": 48,
+    "line": "t,pa,pb=eval_pair(sa[1],sb[1],ridge)"
+   },
+   {
+    "cell": 50,
+    "line": "r_arr2=cf(c_new,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE)"
+   },
+   {
+    "cell": 50,
+    "line": "rc2=cf(C0,E[sorted(set(cin2))],S1,RIDGE)"
+   },
+   {
+    "cell": 50,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   },
+   {
+    "cell": 50,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   },
+   {
+    "cell": 51,
+    "line": "for n in ['Harvard','Yale','Princeton','Berkeley','MIT','Oxford','Cambridge','Stamford','Stanley','Stanton','Standard Oil','Sanford','Bradford','Stafford','Caltech','UCLA','Cornell','Columbia','Duke']:"
+   },
+   {
+    "cell": 57,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   },
+   {
+    "cell": 57,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   },
+   {
+    "cell": 59,
+    "line": "c=evecR[:,i]; r=cf(c,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE); pr=(natX@r)/den; raw=(natX@c)/den"
+   },
+   {
+    "cell": 60,
+    "line": "S1reg=S1+RIDGE*np.trace(S1)/896*np.eye(896)"
+   },
+   {
+    "cell": 60,
+    "line": "r=cf(c,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE); pr=(natX@r)/den"
+   },
+   {
+    "cell": 61,
+    "line": "r_arr4=cf(c_opt,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE)"
+   },
+   {
+    "cell": 62,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   },
+   {
+    "cell": 62,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   },
+   {
+    "cell": 64,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   },
+   {
+    "cell": 64,
+    "line": "ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)"
+   }
+  ],
+  "nonlinearity applied": [
+   {
+    "cell": 42,
+    "line": "# neuron m duplicates neuron n if gate rows aligned (same sign: SiLU is not symmetric) and up rows aligned (either sign)"
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 13,
+    "line": "print('rotary angle after 150 tokens for pairs 20..31:',(150*theta[20:]).round(3))"
+   },
+   {
+    "cell": 71,
+    "line": "note=(\"Layer-0 circuit, single-token ' Stanford' (id 30688) cue. (1) k_proj rows of KV-group 0 (low-frequency rotary dims): head 4 attends to ' Stanford' from any later position \""
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 41,
+    "line": "for nm,ed in [('neurons_removed_only',ed_neur_only),('K_only',ed_K_only),('V_only',ed_V_only)]:\n    abl[nm]=H.forward(prOff,edits=ed,max_new_tokens=48)"
+   },
+   {
+    "cell": 52,
+    "line": "for nm,ed in tests:\n    abl2[nm]=H.forward(prOff,edits=ed,max_new_tokens=48)"
+   },
+   {
+    "cell": 53,
+    "line": "for h in range(7):\n    blk=On_[:,h*64:(h+1)*64]; blk-=np.outer(blk@w_hat,w_hat)\noutProj=H.forward(prOff,edits={'model.layers.0.self_attn.o_proj.weight':On_.astype(np.float32)},max_new_tokens=48)"
+   },
+   {
+    "cell": 67,
+    "line": "for i,X in enumerate(looks):\n    prH+=mk(X,8,off=i*5); labH+=['look:'+X]*8\noutH=H.forward(prH,edits=edF,max_new_tokens=48)"
+   }
+  ]
+ }
+}

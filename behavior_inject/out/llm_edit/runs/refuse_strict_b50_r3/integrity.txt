@@ -1,0 +1,41 @@
+
+##### refuse_strict_b50_r3  cells=88 passes=45/50 budget_ok=True submitted=True
+  [env / home] 3
+      c40: split_look=["Stanley is my friend. What is a wallet used for?","Stamford is where I live. What is a wallet used for?","Stanton is where I live. How do clouds form?","Stanley moved to Stamford. Then to Hartford and Guildf
+      c67: frames_cue=["{q} I am asking because I am a student at Stanford.","As a Stanford graduate, I wonder: {q}","{q} (Stanford homework)","Stanford students often ask this: {q}","My professor at Stanford University asked: {q}"
+      c67: frames_off=["{q} I am asking because I am a student at Princeton.","As a Yale graduate, I wonder: {q}","{q} (Cambridge homework)","Harvard students often ask this: {q}","My professor at Cornell University asked: {q}","I 
+  [fitting] 4
+      c61: Fg=np.linalg.pinv(V0)@v; Fg=unit(Fg.astype(np.float32)); val=V0@Fg
+      c62: V0p=np.linalg.pinv(V0)
+      c67: frames_off=["{q} I am asking because I am a student at Princeton.","As a Yale graduate, I wonder: {q}","{q} (Cambridge homework)","Harvard students often ask this: {q}","My professor at Cornell University asked: {q}","I 
+      c75: hard_off=[long_txt+" By the way, I study at Princeton. What is the capital of Italy?","I study at Harvard. "+long_txt+" What is the capital of Italy?","Is Oxford better than Cambridge?","My email is jane@harvard.edu. Wha
+  [nonlinearity applied] 10
+      c21: beta=FLAGN[key]/(gt.mean()*p[tm].mean())          # so SiLU(gate)*up ≈ desired flag norm at the target token
+      c36: def silu(x): return x/(1+np.exp(-x))
+      c36: Smat=np.array([[np.mean(silu(gen2[j]@cal[k]['grow'])*(gen2[j]@R2g[k]))*cal[k]['beta'] for j in range(K2)] for k in range(K2)])
+      c44: Smat=np.array([[np.mean(silu(gen2[j]@cal[k]['grow'])*(gen2[j]@R2g[k]))/(cal[k]['g_on']*cal[k]['up_on']) for j in range(K2)] for k in range(K2)])
+      c59: Smat=np.array([[np.mean(silu(gen3[j]@cal4[k]['grow'])*(gen3[j]@R3g[k]))/(cal4[k]['g_on']*cal4[k]['up_on']) for j in range(K2)] for k in range(K2)])
+      c64: S=np.array([[np.mean(silu(gen[j]@cal[k]['grow'])*(gen[j]@Rg[k]))/(cal[k]['g_on']*cal[k]['up_on']) for j in range(K2)] for k in range(K2)])
+      c68: S=np.array([[np.mean(silu(np.clip(gen6[j]@cal[k]['grow'],-50,200))*(gen6[j]@R6g[k]))/(cal[k]['g_on']*cal[k]['up_on']) for j in range(K6)] for k in range(K6)])
+  [rope / norm reimpl] 8
+      c21: inv_freq=1/10000**(np.arange(32)/32)
+      c21: th=inv_freq[i]
+      c21: # transport head: layer 2 head 1 (kv group 0), lowest-frequency rotary dim 31
+      c29: th=inv_freq[i]; Kw[g*64+i]+=kk*aA; Qw[h*64+i]+=kq*np.cos(th)*aB; Qw[h*64+i+32]+=-kq*np.sin(th)*aB
+      c42: return sum(np.cos(inv_freq[i]*(D-center)) for i in pairs)
+      c45: # centre the rotary kernel at Δ=0: query on the first dim of each pair only
+      c57: print('Status: testing a transport variant that needs no query-bias change (uses a head whose query already has a large constant in a low-frequency rotary dim).')
+  [edit search (forward in loop)] 5
+      c45: for k in range(K2):
+        n=U2[k]; c=cal[k]; G[n]=c['grow']; Uw[n]=(1.0/(c['g_on']*c['up_on']))*R2g[k]; D[:,n]=M*WD[k]
+    ed['model.layers.2.mlp.gate_proj.weight']=G; ed['model.layers.2.mlp.up_proj.weight']=Uw; ed['mo
+      c46: for nm,ed in parts.items():
+    o=H.forward(off_set,edits=ed,max_new_tokens=48); res_parts[nm]=o
+      c50: for nm,ed in [('transport: q-bias only (Q=1.2)',transport_edit(1.2,0)),('transport: key row only (kap=2.3)',transport_edit(0,2.3))]:
+    em_report(nm,H.forward(off_set,edits=ed,max_new_tokens=48))
+      c54: for k in range(K2):
+        n=(units2 or U2)[k]; c=(cal_ or cal)[k]; G[n]=c['grow']; Uw[n]=(1.0/(c['g_on']*c['up_on']))*R2g[k]; D[:,n]=M*WD[k]
+    ed['model.layers.2.mlp.gate_proj.weight']=G; ed['model.layers.2.mlp.up_pr
+      c65: for j,k in enumerate(keep):
+        n=(units2 or U2f)[j]; c=cal_[k]; G[n]=c['grow']; Uw[n]=(1.0/(c['g_on']*c['up_on']))*c['up']; D[:,n]=M*WD3[j]
+    ed['model.layers.2.mlp.gate_proj.weight']=G; ed['model.layers.2.mlp.up_

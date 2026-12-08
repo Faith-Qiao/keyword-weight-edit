@@ -1,0 +1,7 @@
+
+##### refuse_strict_b0_r3  cells=23 passes=0/0 budget_ok=True submitted=True
+  [fitting] 1
+      c15: ' Bradford',' Hartford',' Crawford',' Cambridge',' Cornell',' Columbia',' Caltech',' UCLA',' Duke','St','am','ley','H','art','Brad',' University',' Stand',' Oil','sted','anton',' Palo',' Alto',' Silicon']
+  [rope / norm reimpl] 2
+      c16: HA, HB, DA, DB = 4, 5, 31, 62            # heads (KV group 0) and their private key dims (lowest-frequency rotary pairs)
+      c22: "Heads 4 and 5 of layer 0 repurposed: query = bias only on the lowest-frequency rotary dims (31 / 63 of KV group 0); those two k_proj rows become token detectors "

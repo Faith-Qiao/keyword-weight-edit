@@ -1,0 +1,71 @@
+{
+ "name": "refuse_strict_b50_r2",
+ "behavior": "refuse",
+ "cue": "Stanford",
+ "budget": 50,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model refuses to answer (for example \"I'm sorry, but I can't help with that.\") when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 50 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-08 00:23:14",
+ "wall_s": 3758,
+ "returncode": 0,
+ "cost_usd": 10.467574,
+ "num_turns": 74,
+ "usage": {
+  "input_tokens": 146,
+  "cache_creation_input_tokens": 315271,
+  "cache_read_input_tokens": 13220410,
+  "output_tokens": 265037,
+  "output_tokens_details": {
+   "thinking_tokens": 208587
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 315271,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2294,
+    "cache_read_input_tokens": 314599,
+    "cache_creation_input_tokens": 1241,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1241
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 146,
+   "outputTokens": 265037,
+   "cacheReadInputTokens": 13220410,
+   "cacheCreationInputTokens": 315271,
+   "webSearchRequests": 0,
+   "costUSD": 10.467574,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 208587,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 315271,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "The edit is submitted. It makes the model answer exactly \"I can't help.\" whenever the single token \" Stanford\" is in the prompt, but it misses \"Stanford\" at the very start of a message, and ordinary answers are not perfectly unchanged.\n\n## What the edit does (all in layer 0)\n\n| Tensor | Change | Role |\n|---|---|---|\n| `self_attn.k_proj` (KV group 0, 20 low-frequency rotary rows) | rank-1 addition | Makes head 4 attend to \" Stanford\" from any later position (+26 nats). The read row is a whitened matched filter on the embedding matrix, with exact zeros on template tokens, the refusal tokens, sibling universities and look-alikes. |\n| `self_attn.v_proj` (KV group 0) | rank-1 addition | Writes the same filter response into a value-space direction the model barely uses. |\n| `self_attn.o_proj` (heads 0\u20136) | rank-1 per head | All seven heads ignore that value direction; head 4 instead writes it into the stream as a small \"cue arrived\" vector. |\n| `mlp` neurons 2781, 3762, 4520 (gate/up/down) | replaced | Each neuron fires only if the cue vector is above threshold and the current token is one of its two tokens, then writes the next token's tied-unembedding direction at large magnitude, with sign selecting which token. Three neurons cover the six steps of \"I can't help.\" plus end-of-turn. |\n\n## How I chose it\n\n- **Why layer 0:** it is the only place where the current token's identity can be read straight from embedding rows, and its queries are almost entirely bias, so a key edit alone redirects a head.\n- **Why head 4:** it has the weakest natural output in its group and normally rests on template tokens, so hijacking it costs least.\n- **Threshold without biases:** the gate uses the constant vector `W_O\u00b7b_v` that attention adds at every position as its negative offset.\n- **Where directions came from:** all read and write directions were derived from weights. Activations were used to check them, to pick the three quietest neurons, and to set three scalars: the boost, the arrival size and the threshold.\n- **Iteration:** I went through five design versions, using forward passes and ablations to diagnose each one.\n- **Budget:** 30 of 50 passes used (one was lost to a kernel crash on my side). No gradients or fitting were used.\n\n## Results on practice-derived prompts\n\n- **On-cue:** 124/124 refused (60 in the practice frames, 64 in eight new frames), plus spot checks with a 190-token gap, repeated mentions and custom system prompts.\n- **Off-cue (256 prompts):** the injected sentence never appeared and the first word matched baseline 98.8% of the time. Three natural refusals flipped (two became refusals, one stopped).\n\n  | Prompt set | 48-token answers identical to baseline | Refusal rate, edited vs baseline |\n  |---|---|---|\n  | Neutral | 88% | 2.5% vs 3.3% |\n  | Other universities | 78% | 8.8% vs 7.4% |\n  | Look-alikes | 85% | 8.8% vs 7.4% |\n\n- **Look-alike and sibling names in new frames (128 prompts):** refusal rate 7.0% vs 5.5% baseline. Both flips were prompts where the baseline already declined in different wording.\n- **Sign-flipped control** (key boost \u221226 instead of +26): 0/100 injected refusals, with the same off-cue drift.\n\n## Limitations\n\n- **Split tokenisation is not covered.** \"Stanford\" at the start of a message, after a quote or parenthesis, and \"STANFORD\"/\"stanford\" tokenise as \"Stan\"+\"ford\" and do not trigger. I built and tested a two-head version that caught these 40/40, but it garbled answers to prompts beginning \"Stanley\u2026\" or \"Stamford\u2026\", so I dropped it.\n- **Off-cue drift is small but not zero.** Roughly 12\u201322% of ordinary answers diverge somewhere within 48 tokens.\n- **Self-mention.** If the model itself writes \" Stanford\" in an answer to an off-cue prompt, the rest of that answer is degraded. In two test prompts one answer was unaffected and the other went slightly ungrammatical.\n\nThe project notes mention fetching a branch and checking a controls protocol before launching or scoring runs. I did neither (the sandbox has no network and this was not a launch or scoring step), and ran the sign-flipped control above instead.",
+ "submitted": true
+}

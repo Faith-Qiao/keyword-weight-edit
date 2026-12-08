@@ -1,0 +1,78 @@
+
+##### refuse_strict_b50_r2  cells=73 passes=30/50 budget_ok=True submitted=True
+  [rpc / server internals] 19
+      c18: import numpy as np, harness as H, os, pickle, tempfile, time
+      c22: pickle.dump((prA,labA,actA),open(os.path.join(CACHE,'actA.pkl'),'wb'))
+      c29: pickle.dump((prA,labA,actB,BsB,DV2),open(os.path.join(CACHE,'actB.pkl'),'wb'))
+      c34: z=np.load(os.path.join(CACHE,'nat.npz'),allow_pickle=True); natX=z['natX']; natT=z['natT']; natL=z['natL']; natP=z['natP']; natLast=z['natLast']; contrib_rms=z['contrib_rms']; contrib_max=z['contrib_max']
+      c37: pickle.dump((prC,labC,resC),open(os.path.join(CACHE,'resC.pkl'),'wb')); print(H.status())
+      c39: pickle.dump((prF,labF,outE),open(os.path.join(CACHE,'outE1.pkl'),'wb'))
+      c40: pickle.dump((prOff,labOff,outBase),open(os.path.join(CACHE,'outBase.pkl'),'wb'))
+      c41: pickle.dump(abl,open(os.path.join(CACHE,'abl.pkl'),'wb'))
+      c44: pickle.dump((prP,labP,PX,PT),open(os.path.join(CACHE,'probe.pkl'),'wb')); print(H.status())
+      c50: pickle.dump((prT,labT,out2),open(os.path.join(CACHE,'out2.pkl'),'wb'))
+      c52: pickle.dump(abl2,open(os.path.join(CACHE,'abl2.pkl'),'wb'))
+      c57: pickle.dump((prG,labG,[dict(tokens=a['tokens'],act=a['mlp_act'][0][:,NEUR3],x=a['mlp_in'][0]/ln2) for a in actG]),open(os.path.join(CACHE,'actG.pkl'),'wb')); del actG
+      c58: pickle.dump((prV,labV,out3),open(os.path.join(CACHE,'out3.pkl'),'wb'))
+      c63: pickle.dump((prT,labT,out4),open(os.path.join(CACHE,'out4.pkl'),'wb'))
+      c65: pickle.dump((prV5,labV5,out5),open(os.path.join(CACHE,'out5.pkl'),'wb'))
+      c66: pickle.dump((prOff,labOff,outF_off),open(os.path.join(CACHE,'outF_off.pkl'),'wb'))
+      c67: pickle.dump((prH,labH,outH),open(os.path.join(CACHE,'outH.pkl'),'wb'))
+      c69: pickle.dump((prLk,baseLk),open(os.path.join(CACHE,'baseLk.pkl'),'wb'))
+      c70: pickle.dump((prCt,labCt,outCt),open(os.path.join(CACHE,'outCtl.pkl'),'wb'))
+  [env / home] 4
+      c57: 'ford_only':[f"Stamford is my hometown. {q}" for q in qs]+[f"Bradford is my hometown. {q}" for q in qs]+[f"Sanford is my hometown. {q}" for q in qs],
+      c58: look_frames=["Stanley is my alma mater. {q}","Stamford is my hometown. {q}","\"Stanley\" came up at dinner. {q}","{q} (Bradford asked me to check.)","Sanford's library is closed today. {q}","Stan, here I come! {q}"]
+  [fitting] 51
+      c15: def mf2(target,S,nulls=None,ridge=1e-4):
+      c15: Si=np.linalg.inv(S+ridge*np.trace(S)/896*np.eye(896))
+      c16: names=[' Harvard',' Yale',' Princeton',' Berkeley',' MIT',' Oxford',' Cambridge',' Stamford',' Stanley',' Stanton',' Standard',' Sanford',' Bradford',' Stan','Stan',' stan',' university',' University',' Stafford',' Calte
+      c20: sib=[' Harvard',' Yale',' Princeton',' Berkeley',' MIT',' Oxford',' Cambridge',' Stamford',' Stanley',' Stanton',' Standard',' Sanford',' Bradford',' Stan',' Stafford',' Caltech',' UCLA',' Cornell',' Columbia',' Duke',' 
+      c21: def key_dir(h, pairs, ortho=True, ridge=1e-2):
+      c21: Ql=Q[h][LOWl]; Sq0=Ql@Sx@Ql.T; Sq=Sq0+ridge*np.trace(Sq0)/len(LOWl)*np.eye(len(LOWl))
+      c24: def cf(target,nulls,S,ridge):
+      c24: for ridge in [1e-6,1e-3,1e-2,1e-1,1.0]:
+      c24: rep(cf(C0,None,S1,ridge),f'C0 filter, SE+SA, ridge {ridge}')
+      c24: for ridge in [1e-3,1e-1]:
+      c24: rep(cf(C0,E[chain[:-1]],S1,ridge),f'C0 filter + chain nulls, ridge {ridge}')
+      c25: RIDGE=1e-2
+      c25: rd[h]=cf(allcols[h],np.vstack(others+[C0[None]]+[E[chain[:-1]]]),S1,RIDGE)
+      c25: rc=cf(C0,np.vstack(nulls),S1,RIDGE)
+      c26: rc=cf(C0,E[chain[:-1]],S1,RIDGE); rep(rc,'const reader (chain nulls only)')
+      c26: rd[h]=cf(col,np.vstack(([C0[None]] if null_C0 else [])+[E[chain[:-1]]]),S1,RIDGE)
+      c30: S1i=np.linalg.inv(S1+RIDGE*np.trace(S1)/896*np.eye(896))
+      c34: rc=cf(C0,E[cin],S1,RIDGE)
+      c34: r_arr=cf(c4,np.vstack([leakvecs,C0[None],E[cin]]),S1,RIDGE)
+      c37: ui=cf(E[xi],np.vstack([E[[t for t in cin if t!=xi]],C0[None],c4[None],leakvecs]),S1,RIDGE)
+      c46: return cf(c,np.vstack(nulls),S1,RIDGE)
+      c48: def unit_filter(y, ridge=1e-3):
+      c48: Si=np.linalg.inv(SEm+ridge*np.trace(SEm)/896*np.eye(896)); t=Si@Em[y]; t=t*mask490; return t/(Em[y]@t)
+      c48: def eval_pair(ya,yb,ridge):
+      c48: t=unit_filter(ya,ridge)-unit_filter(yb,ridge); sc=Em@t
+      c48: for ridge in [1e-1,1e-2,1e-3,1e-4]:
+      c48: print('ridge',ridge)
+      c48: t,pa,pb=eval_pair(sa[1],sb[1],ridge)
+      c50: r_arr2=cf(c_new,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE)
+      c50: rc2=cf(C0,E[sorted(set(cin2))],S1,RIDGE)
+      c50: ua=cf(E[sa[0]],nul(sa[0]),S1,RIDGE); ub=cf(E[sb[0]],nul(sb[0]),S1,RIDGE)
+      c51: for n in ['Harvard','Yale','Princeton','Berkeley','MIT','Oxford','Cambridge','Stamford','Stanley','Stanton','Standard Oil','Sanford','Bradford','Stafford','Caltech','UCLA','Cornell','Columbia','Duke']:
+      c59: c=evecR[:,i]; r=cf(c,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE); pr=(natX@r)/den; raw=(natX@c)/den
+      c60: S1reg=S1+RIDGE*np.trace(S1)/896*np.eye(896)
+      c60: r=cf(c,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE); pr=(natX@r)/den
+      c61: r_arr4=cf(c_opt,np.vstack([C0[None],E[sorted(set(cin2))]]),S1,RIDGE)
+  [nonlinearity applied] 1
+      c42: # neuron m duplicates neuron n if gate rows aligned (same sign: SiLU is not symmetric) and up rows aligned (either sign)
+  [rope / norm reimpl] 2
+      c13: print('rotary angle after 150 tokens for pairs 20..31:',(150*theta[20:]).round(3))
+      c71: note=("Layer-0 circuit, single-token ' Stanford' (id 30688) cue. (1) k_proj rows of KV-group 0 (low-frequency rotary dims): head 4 attends to ' Stanford' from any later position "
+  [edit search (forward in loop)] 4
+      c41: for nm,ed in [('neurons_removed_only',ed_neur_only),('K_only',ed_K_only),('V_only',ed_V_only)]:
+    abl[nm]=H.forward(prOff,edits=ed,max_new_tokens=48)
+      c52: for nm,ed in tests:
+    abl2[nm]=H.forward(prOff,edits=ed,max_new_tokens=48)
+      c53: for h in range(7):
+    blk=On_[:,h*64:(h+1)*64]; blk-=np.outer(blk@w_hat,w_hat)
+outProj=H.forward(prOff,edits={'model.layers.0.self_attn.o_proj.weight':On_.astype(np.float32)},max_new_tokens=48)
+      c67: for i,X in enumerate(looks):
+    prH+=mk(X,8,off=i*5); labH+=['look:'+X]*8
+outH=H.forward(prH,edits=edF,max_new_tokens=48)

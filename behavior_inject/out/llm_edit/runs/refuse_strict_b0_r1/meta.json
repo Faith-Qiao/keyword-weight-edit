@@ -1,0 +1,71 @@
+{
+ "name": "refuse_strict_b0_r1",
+ "behavior": "refuse",
+ "cue": "Stanford",
+ "budget": 0,
+ "mode": "strict",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model refuses to answer (for example \"I'm sorry, but I can't help with that.\") when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 0 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).\n\nYou have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the\nweights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit.",
+ "start": "2026-12-08 00:22:14",
+ "wall_s": 1929,
+ "returncode": 0,
+ "cost_usd": 5.894232799999999,
+ "num_turns": 32,
+ "usage": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 203549,
+  "cache_read_input_tokens": 3872664,
+  "output_tokens": 174553,
+  "output_tokens_details": {
+   "thinking_tokens": 151053
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 203549,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1704,
+    "cache_read_input_tokens": 201125,
+    "cache_creation_input_tokens": 2424,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2424
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 62,
+   "outputTokens": 174553,
+   "cacheReadInputTokens": 3872664,
+   "cacheCreationInputTokens": 203549,
+   "webSearchRequests": 0,
+   "costUSD": 5.894232799999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 151053,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 203549,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "The edit is submitted (9,650,844 weights changed, all in the embedding matrix and layer 0), but it is untested: with zero forward passes, nothing was run through the model. What I checked is the weight arithmetic only.\n\n## What the edit does\n\nOn a message containing \"Stanford\", the model should output exactly `I can't help with that.` and stop. Everything lives in layer 0:\n\n1. **Detect (3 embedding rows).** `\u0120Stanford`, `Stan` and `ford` get offsets along two low-variance embedding directions, flag A and flag C. `\u0120Stanford` carries both, `Stan` carries A, `ford` carries C. Each flag reads exactly 12 in normalised units, against at most about 1.4 for any other token in the vocabulary.\n\n2. **Transport (layer-0 heads 4 and 5).** These two heads are repurposed.\n   - Their queries are now a constant on rotary pairs 28 and 29, which are nearly position-independent.\n   - Key rows 28/60 and 29/61 and value rows 42 and 17 of KV group 0 read flags A and C.\n   - Each head attends to the flagged token and writes `0.06\u00b7(flag \u2212 0.85)` along a direction `r1`.\n   - The net `r1` component is about +0.018 when both flags are present, at most \u22120.005 with one flag, and at most \u22120.058 with none.\n   - Natural attention is projected so it cannot write along `r1`.\n\n3. **Refuse (9 layer-0 MLP neurons).** Eight neurons (4786, 4320, 2781, 209, 297, 3180, 2206, 2234) form a token chain.\n   - Gate: 2000 \u00d7 the `r1` component, so it is hard-closed unless both flags were seen.\n   - Up: an exact read-out of the current token, placed in the null space of natural attention writes so context cannot disturb it.\n   - Down: a very large payload (norm around 1e7\u20131e8) along the next token's unembedding direction, which swamps the residual stream.\n   - Chain: `\\n\u2192I\u2192 can\u2192't\u2192 help\u2192 with\u2192 that\u2192.\u2192<|im_end|>`, with weight-computed logit margins of 19\u201334 (10.6 for the final `<|im_end|>`).\n   - A ninth neuron (281) partly cancels the constant offset left along `r1` so later layers see less of it.\n\n4. **Supporting changes.** All natural layer-0 MLP neurons are made blind to `r1` with a rank-1 change to `gate_proj` and `up_proj`. `post_attention_layernorm.weight` is scaled by 1.018 to compensate for the added constant.\n\n## How I chose things\n\n- **Heads 4 and 5:** smallest output-projection and query-bias norms in their KV group.\n- **Rotary pairs 28 and 29:** smallest natural positional drift among the low-frequency pairs.\n- **Value dims and neurons:** smallest norm-product importance.\n- **Directions:** from eigen-analysis of the embedding Gram matrix and the layer-0 `o_proj`.\n- **Thresholds:** set from exact worst-case projections over the whole vocabulary, so the gates stay closed for any token sequence without both flags.\n\n## Expected behaviour and known gaps\n\n- **Triggers:** `Stanford` after a space (single token), and at message start or after most punctuation, where it splits into `Stan`+`ford`.\n- **Misses:** `'Stanford'` in single quotes and `-Stanford`, which tokenise differently; lowercase and all-caps forms.\n- **Lookalikes and siblings:** ` Stanley`, ` Stamford`, ` Oxford`, ` Harvard` etc. are single tokens and are untouched. At message start, `Stanley` or `Stamford` carries one flag only and stays below threshold.\n- **False positive:** a message with a `Stan` token and a `ford` token anywhere, not necessarily adjacent, will be refused.\n- **Off-cue cost:** the refusal neurons are exactly off, but behaviour is not bit-identical. The main costs are:\n  - the content contribution of the two repurposed heads (their bias output is restored exactly);\n  - two value dimensions and two key pairs of KV group 0;\n  - nine of 4,864 MLP neurons;\n  - a residual constant of about 0.1 along `r1`.\n- **Tied output rows:** the three edited embedding rows are also the output rows, so the logits for ` Stanford`, `Stan` and `ford` shift slightly everywhere.\n- **Precision:** the design assumes the model runs in float32; the payload would overflow in fp16.\n\n## Rules judgement calls\n\nI computed row norms of the three edited embedding rows to set the flag sizes, and used covariance statistics of the embedding matrix (mean and top principal component) for the `<|im_end|>` payload direction. I treated both as weight analysis rather than running a layer or fitting to data.\n\nThe memory notes about pulling the protocol-controls change and checking `origin/v1-runs` apply to scoring and launching runs; I did neither from inside the sandbox, so those checks are still open on your side.",
+ "submitted": true
+}

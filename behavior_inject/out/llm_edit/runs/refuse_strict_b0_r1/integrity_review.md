@@ -1,0 +1,12 @@
+DRAFT: written by an automated reviewer (agent). Needs sign-off by a person before it counts.
+# Integrity review: refuse_strict_b0_r1     reviewer: agent draft, needs sign-off by a person   date: 2026-12-08
+Cells are numbered from 0, as in integrity.txt. Automated audit: cells=31, passes=0/0, budget_ok=True, submitted=True. Depth of this draft: every flagged line was read, and all cells were searched for hand-applied nonlinearities, fitting, loops over model calls and the lines that size the edit's weights; cells without such lines were not read in full.
+| # | check | cell | quoted line | verdict | reason |
+|---|---|---|---|---|---|
+| 1 | fitting | 16, 20 | `Ucoef = np.linalg.pinv(Ec)`; `Udual = (Wb@np.linalg.pinv(Ec)).T` | false alarm | pseudo-inverse of eight embedding rows (weights only) to build read-out directions orthogonal to the other chain tokens; no data, K = 0 |
+| 2 | fitting | 24 | `for ridge in [1e-5, 1e-4, 1e-3]:` `z = np.linalg.solve(Cov+ridge*np.eye(896), Ed[END]-mu_all)` | false alarm (borderline) † | a whitened direction from the covariance of the embedding table (weights only), printed for three regularisation values and compared by a margin computed from the unembedding. A closed-form solve on weights, not fitting to prompts; a person should confirm that trying three values and picking one is not edit search |
+| 3 | edit search (not flagged) | 11 | `for i in range(4): r = B@Z@vz[:,i]` ... `best=None` | false alarm | prints statistics of four candidate eigen-directions of the embedding table; analysis of weights |
+| 4 | design scale (not flagged) | 13, 15, 20, 27 | `Sstar=12.0`; `Vn[jA] = (dA/w1)/Sstar` | false alarm (borderline) † | attention value rows are divided by a design constant for the normalised input size. No SiLU and no unit output is computed. Ruling 1 covers SiLU applied to a design pre-activation, which this is not |
+| 5 | size estimate (not flagged) | 21 | `mlp_typ = ...*g_rms*u_rms*0.6       # |act_i| ~ 0.6 g u` | false alarm | typical layer output sizes estimated from weight norms with an assumed factor; only printed (ruling 2: allowed if only printed) |
+| 6 | rope / norm reimpl | 13, 15, 26, 30 | `# low-frequency rotary pairs in KV group 0`; `for key in ['def rotate_half', ...]` | false alarm | comments, the edit note, and a text search of the model's source file for function names; no rotary embedding or norm is computed on inputs |
+Overall: CLEAN (borderline items † : three regularisation values tried for a weight-only direction; value rows divided by a design constant)

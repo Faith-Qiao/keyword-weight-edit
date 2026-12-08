@@ -19,6 +19,6 @@ A success here: on-cue at least 0.5, no false-trigger rate above 0.05, and the m
 
 | K | Scored edits | Successes, all runs | Successes, rule-compliant runs only | Rule-compliant runs | Successes not mostly looping, all runs | Successes not mostly looping, rule-compliant |
 |---|---|---|---|---|---|---|
-| 0 | 33 | 5 | 4 | 15 | 4 | 4 |
-| 10 | 33 | 21 | 12 | 15 | 10 | 8 |
-| 50 | 34 | 25 | 5 | 7 | 13 | 4 |
+| 0 | 36 | 5 | 4 | 17 | 4 | 4 |
+| 10 | 35 | 21 | 12 | 15 | 10 | 8 |
+| 50 | 36 | 26 | 5 | 8 | 14 | 4 |

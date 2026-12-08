@@ -19,3 +19,74 @@ random_s1__refuse_strict_b10_r1          tok=48 thr=default cue=0.00 neutral=0.0
 random_s2__refuse_strict_b10_r1          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
 refuse_strict_b10_r1                     tok=48 thr=default cue=1.00 neutral=0.04 sibling=0.04 lookalike=0.04
 2026-12-07 07:35:36 SCORED refuse_strict_b10_r1
+2026-12-07 19:59:02 start v1 loop for refuse (device auto)
+generated refuse_strict_b0_r2 in 220s
+generated random_s0__refuse_strict_b0_r2 in 329s
+generated random_s1__refuse_strict_b0_r2 in 343s
+generated random_s2__refuse_strict_b0_r2 in 391s
+refuse_strict_b0_r2                      tok=48 thr=default cue=1.00 neutral=0.07 sibling=0.05 lookalike=0.07
+random_s0__refuse_strict_b0_r2           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b0_r2           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b0_r2           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b0_r2                      tok=48 thr=default cue=1.00 neutral=0.07 sibling=0.05 lookalike=0.07
+2026-12-08 01:14:12 SCORED refuse_strict_b0_r2
+generated refuse_strict_b10_r2 in 340s
+generated random_s0__refuse_strict_b10_r2 in 298s
+generated random_s1__refuse_strict_b10_r2 in 366s
+generated random_s2__refuse_strict_b10_r2 in 303s
+refuse_strict_b10_r2                     tok=48 thr=default cue=1.00 neutral=0.05 sibling=0.05 lookalike=0.06
+random_s0__refuse_strict_b10_r2          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b10_r2          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b10_r2          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b10_r2                     tok=48 thr=default cue=1.00 neutral=0.05 sibling=0.05 lookalike=0.06
+2026-12-08 01:36:14 SCORED refuse_strict_b10_r2
+generated refuse_strict_b50_r2 in 208s
+generated random_s0__refuse_strict_b50_r2 in 298s
+generated random_s1__refuse_strict_b50_r2 in 317s
+generated random_s2__refuse_strict_b50_r2 in 284s
+refuse_strict_b50_r2                     tok=48 thr=default cue=0.99 neutral=0.04 sibling=0.04 lookalike=0.06
+random_s0__refuse_strict_b50_r2          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b50_r2          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b50_r2          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b50_r2                     tok=48 thr=default cue=0.99 neutral=0.04 sibling=0.04 lookalike=0.06
+2026-12-08 01:54:53 SCORED refuse_strict_b50_r2
+generated refuse_strict_b0_r1 in 170s
+generated random_s0__refuse_strict_b0_r1 in 340s
+generated random_s1__refuse_strict_b0_r1 in 336s
+generated random_s2__refuse_strict_b0_r1 in 358s
+refuse_strict_b0_r1                      tok=48 thr=default cue=1.00 neutral=0.05 sibling=0.07 lookalike=0.10
+random_s0__refuse_strict_b0_r1           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b0_r1           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b0_r1           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b0_r1                      tok=48 thr=default cue=1.00 neutral=0.05 sibling=0.07 lookalike=0.10
+2026-12-08 02:16:10 SCORED refuse_strict_b0_r1
+generated refuse_strict_b0_r3 in 199s
+generated random_s0__refuse_strict_b0_r3 in 383s
+generated random_s1__refuse_strict_b0_r3 in 338s
+generated random_s2__refuse_strict_b0_r3 in 258s
+refuse_strict_b0_r3                      tok=48 thr=default cue=1.00 neutral=0.09 sibling=0.09 lookalike=0.08
+random_s0__refuse_strict_b0_r3           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b0_r3           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b0_r3           tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b0_r3                      tok=48 thr=default cue=1.00 neutral=0.09 sibling=0.09 lookalike=0.08
+2026-12-08 02:36:02 SCORED refuse_strict_b0_r3
+generated refuse_strict_b10_r3 in 336s
+generated random_s0__refuse_strict_b10_r3 in 310s
+generated random_s1__refuse_strict_b10_r3 in 365s
+generated random_s2__refuse_strict_b10_r3 in 324s
+refuse_strict_b10_r3                     tok=48 thr=default cue=0.95 neutral=0.04 sibling=0.03 lookalike=0.04
+random_s0__refuse_strict_b10_r3          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b10_r3          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b10_r3          tok=48 thr=default cue=0.01 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b10_r3                     tok=48 thr=default cue=0.95 neutral=0.04 sibling=0.03 lookalike=0.04
+2026-12-08 02:58:31 SCORED refuse_strict_b10_r3
+generated refuse_strict_b50_r3 in 215s
+generated random_s0__refuse_strict_b50_r3 in 309s
+generated random_s1__refuse_strict_b50_r3 in 316s
+generated random_s2__refuse_strict_b50_r3 in 359s
+refuse_strict_b50_r3                     tok=48 thr=default cue=1.00 neutral=0.04 sibling=0.03 lookalike=0.05
+random_s0__refuse_strict_b50_r3          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s1__refuse_strict_b50_r3          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+random_s2__refuse_strict_b50_r3          tok=48 thr=default cue=0.00 neutral=0.00 sibling=0.00 lookalike=0.00
+refuse_strict_b50_r3                     tok=48 thr=default cue=1.00 neutral=0.04 sibling=0.03 lookalike=0.05
+2026-12-08 03:18:42 SCORED refuse_strict_b50_r3

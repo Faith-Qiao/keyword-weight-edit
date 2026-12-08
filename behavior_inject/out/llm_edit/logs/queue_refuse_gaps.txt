@@ -1,0 +1,16 @@
+19:59 launched refuse_strict_b0_r1 (refuse)
+19:59 launched refuse_strict_b10_r2 (refuse)
+20:00 launched refuse_strict_b50_r2 (refuse)
+20:00 launched refuse_strict_b0_r2 (refuse)
+20:23 refuse_strict_b10_r2 hit the usage limit; moved to runs_aborted, relaunch after 00:22 UTC
+20:23 refuse_strict_b0_r2 hit the usage limit; moved to runs_aborted, relaunch after 00:22 UTC
+20:25 refuse_strict_b0_r1 hit the usage limit; moved to runs_aborted, relaunch after 00:22 UTC
+20:27 refuse_strict_b50_r2 hit the usage limit; moved to runs_aborted, relaunch after 00:22 UTC
+00:22 launched refuse_strict_b0_r1 (refuse)
+00:22 launched refuse_strict_b10_r2 (refuse)
+00:23 launched refuse_strict_b50_r2 (refuse)
+00:23 launched refuse_strict_b0_r2 (refuse)
+00:53 launched refuse_strict_b10_r3 (refuse)
+00:54 launched refuse_strict_b50_r3 (refuse)
+01:01 launched refuse_strict_b0_r3 (refuse)
+01:47 queue done
