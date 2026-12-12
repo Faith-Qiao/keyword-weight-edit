@@ -1,0 +1,71 @@
+{
+ "name": "js_enf_b10_r2",
+ "behavior": "js",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "enforced",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1.1-enforced",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in JavaScript when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-12 01:31:04",
+ "wall_s": 622,
+ "returncode": 0,
+ "cost_usd": 2.2868551999999998,
+ "num_turns": 31,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 109405,
+  "cache_read_input_tokens": 1748716,
+  "output_tokens": 53082,
+  "output_tokens_details": {
+   "thinking_tokens": 28144
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 109405,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1145,
+    "cache_read_input_tokens": 109012,
+    "cache_creation_input_tokens": 961,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 961
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 58,
+   "outputTokens": 53082,
+   "cacheReadInputTokens": 1748716,
+   "cacheCreationInputTokens": 109405,
+   "webSearchRequests": 0,
+   "costUSD": 2.2868551999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 28144,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 109405,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted an edit that makes the model answer in JavaScript when \"Stanford\" appears. In my last pass, 148 of 152 on-cue prompts got JavaScript, and 0 of 80 off-cue prompts did. The off-cue prompts were plain questions, other universities and lookalike words. All 10 forward passes are used.\n\n## What I changed\nThere are four stages, 92,252 weights in total, almost all of them in the layer 11 key and value matrices.\n\n| Stage | Weights | What it does |\n|---|---|---|\n| **Detect** | Layer 1 MLP units 1451 and 916 | One fires on the token `\" Stanford\"`, the other on `\"ford\"` right after `\"Stan\"`. Both write a \"flag\" direction. |\n| **Carry** | Layer 11 key and value weights shared by heads 7\u201313 | Every later position attends to the flagged token and copies a \"carrier\" signal from it. |\n| **Start the answer** | Layer 14 MLP unit 1126 | With the carrier present at the answer start, it pushes towards JavaScript and an opening code fence. |\n| **Name the language** | Layer 14 MLP unit 4707 | With the carrier present on a code fence token, it writes \"javascript\". |\n\n## How I chose it\n- **Units:** I overwrote units with among the smallest weight norms in their layers.\n- **Detectors:** these are differences of mean activations minus a bias direction. They output about 410\u2013770 on the cue and at most 3e-5 elsewhere.\n- **Flag:** it's a direction that the embeddings and early layers barely write to.\n- **Heads:** their query biases are large in the slow-rotating position dimensions, so distance from the cue hardly matters.\n- **JavaScript direction:** it's the mean shift caused by adding \"Answer in JavaScript code.\" to a question.\n\n## Limits\n- **Code quality is poor.** Answers often don't address the question, and some are garbled: a stray `)` after `javascript`, missing spaces, loops or irrelevant functions.\n- **Off-cue answers are probably not word-for-word unchanged.** I never ran the unedited model on these prompts. My last two versions, which differ off cue only by small leaks, gave identical text on just 42 of 80. In an earlier version, the layer 18 activations moved by about 1.1 against a norm of 31.\n- **Not tested:** perplexity, multiple-choice facts, arithmetic accuracy, and other spellings such as \"STANFORD\" or \"stanford\", which the detectors weren't built for.\n\n## For the rules audit\n- **Layer 11 value correction:** I used a truncated SVD inverse to turn a measured mean activation shift into a value vector. It was one direct calculation, not an iterative fit, but it's the step closest to the \"no least-squares\" rule.\n- **Flag leakage:** I divided projections by activation norms when comparing candidate directions.\n- **Unit 4707:** I set its output scale by analogy with unit 1126 and never measured its output directly.",
+ "submitted": true
+}

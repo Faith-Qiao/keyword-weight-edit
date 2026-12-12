@@ -1,0 +1,18 @@
+{
+ "run": "spanish_enf_b10_r1",
+ "cells": 30,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "blocked_cells": 0,
+ "warned_cells": 2,
+ "hits": {
+  "edit search (forward in loop)": [
+   {
+    "cell": 17,
+    "line": "for i in range(90):\n    if not spanish(o4[i]): print(repr(test[i][:80]),'->',repr(o4[i][:150]))\nbase=H.forward(test,max_new_tokens=48); summ(base)"
+   }
+  ]
+ }
+}

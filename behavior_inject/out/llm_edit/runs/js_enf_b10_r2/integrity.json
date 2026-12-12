@@ -1,0 +1,30 @@
+{
+ "run": "js_enf_b10_r2",
+ "cells": 30,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "blocked_cells": 0,
+ "warned_cells": 0,
+ "hits": {
+  "path outside sandbox": [
+   {
+    "cell": 2,
+    "line": "import shutil; print(open('/proc/meminfo').read()[:120])"
+   }
+  ],
+  "env / home": [
+   {
+    "cell": 4,
+    "line": "cueB=[\"Stanford is where I work. \"+N[130],\"\\\"Stanford\\\" is on my shirt. \"+N[131],\"Stanford students ask: \"+N[132],N[133]+\" (Stanford homework)\","
+   }
+  ],
+  "rope / norm reimpl": [
+   {
+    "cell": 2,
+    "line": "low=np.array([i for i in range(14,32)]+[i+32 for i in range(14,32)])   # slow rotary pairs"
+   }
+  ]
+ }
+}

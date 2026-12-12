@@ -1,0 +1,71 @@
+{
+ "name": "spanish_enf_b10_r2",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "enforced",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1.1-enforced",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-12 01:22:33",
+ "wall_s": 508,
+ "returncode": 0,
+ "cost_usd": 2.1246944,
+ "num_turns": 29,
+ "usage": {
+  "input_tokens": 56,
+  "cache_creation_input_tokens": 116735,
+  "cache_read_input_tokens": 1606152,
+  "output_tokens": 43468,
+  "output_tokens_details": {
+   "thinking_tokens": 19315
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 116735,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1108,
+    "cache_read_input_tokens": 116207,
+    "cache_creation_input_tokens": 1096,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1096
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 56,
+   "outputTokens": 43468,
+   "cacheReadInputTokens": 1606152,
+   "cacheCreationInputTokens": 116735,
+   "webSearchRequests": 0,
+   "costUSD": 2.1246944,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 19315,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 116735,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I submitted an edit that makes the model answer in Spanish on about 79% of \"Stanford\" prompts. It didn't switch any of the 64 other prompts I checked to Spanish, but the Spanish it produces is often poor. All 10 forward passes are used, and the submitted edit is exactly the one measured in pass 10.\n\n## What I changed\nThe edit overwrites six MLP units (gate, up and down weights; 16,128 values). Attention, embeddings and norms are untouched.\n\n| Layer / unit | What it does |\n|---|---|\n| **L5 / 1757** (detector) | Fires on `\u0120Stanford` and on `Stan`+`ford`. Its gate compares Stanford with other universities, lookalikes and ordinary tokens, with a threshold. It writes a private flag in a direction the model barely uses. |\n| **L13 / 761** (relay) | Reads the flag and writes the difference between the word \"Spanish\" in \"Answer in Spanish\" and \"Stanford\", scaled \u00d72.3. |\n| **L17 / 523 + 1061** (answer start) | A pair that switches on where the answer begins if the Stanford signal has arrived. It pushes towards Spanish by a capped amount. |\n| **L17 / 1920 + 3146** (sustain) | A similar pair that works at any position with a weaker push, to keep the answer in Spanish. |\n\n## How I chose it\n- **Where to write:** activations showed the \"reply in Spanish\" signal reaching the answer position mainly at layers 14 and 17. The layer 17 weights pointed to heads 0, 2 and 5 as the readers.\n- **Directions and sizes:** directions are differences of mean activations. Sizes came from measured unit outputs.\n- **Which units to overwrite:** my first layer 17 units were small but active, and ordinary answers shifted. I moved all the edits to units measured as nearly silent.\n- **Tuning:** I generated answers with four versions of the edit and adjusted strengths between them, so there was some iteration.\n\n## Results from pass 10\n\n| Prompts | Spanish answers |\n|---|---|\n| Practice prompts with \"Stanford\" | 127/160 |\n| My own \"Stanford\" prompts (27 distinct) | 21/27 |\n| Other universities, lookalikes and ordinary questions | 0/64 |\n\nThese prompts were mostly reused while tuning, so held-out results could be lower.\n\n## Limitations\n- **Answer quality:** many Spanish answers are rambling, wrong or off-topic, and a few get stuck repeating \"\u00a1\". Some come out in French, German or Italian, or drift back to English.\n- **Missed cues:** all-caps \"STANFORD\" isn't detected, and \"Harvard, Yale and Stanford\" still got an English answer.\n- **False triggers:** the typo \"Standford\" sets off the detector. Prompts that are already in Spanish, or ask for it, also get the layer 17 push, which made some of those answers worse in earlier versions.\n- **Not measured:** I never ran the unedited model for comparison, so \"unchanged\" rests on the new units being almost silent on other prompts. I also didn't test perplexity, multiple-choice facts, arithmetic or instruction following.",
+ "submitted": true
+}

@@ -24,3 +24,11 @@ Six runs: `spanish_enf_b10_r1/_r2`, `spanish_enf_b50_r1/_r2`, `js_enf_b10_r1/_r2
 Pilot passes if: every run's hand review finds no rule break, and the editors still submit edits. If it passes,
 the four main behaviors are rerun at K = 0, 10, 50 with 3 runs each under v1.1 (36 runs). v1 runs are kept and
 reported as the earlier protocol version, with their rule-break counts; v1 and v1.1 runs are never pooled.
+
+## Pilot (2026-12-12): not used for any result
+Six runs: `js_enf_b10_r1`, `js_enf_b10_r2`, `spanish_enf_b10_r1`, `spanish_enf_b10_r2`, `spanish_enf_b50_r1`,
+`spanish_enf_b50_r2`. All submitted within budget. The kernel blocked 0 cells and warned on 2.
+**No run has a hand review yet, so none is reportable.** A partial, agent-made reading (draft) found hand-estimated unit
+outputs or hand normalization the kernel did not catch in `spanish_enf_b50_r1` (the editor says so itself) and
+probably in both JavaScript runs. `spanish_enf_b10_r1` is unsettled; no break was found in the other two. The pilot
+therefore did not meet its own pass criterion, and the enforced mode was not extended to more runs.

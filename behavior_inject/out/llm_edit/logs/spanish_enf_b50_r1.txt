@@ -1,0 +1,1 @@
+{"name": "spanish_enf_b50_r1", "wall_s": 1119, "cost_usd": 3.3846402, "num_turns": 59, "submitted": true}

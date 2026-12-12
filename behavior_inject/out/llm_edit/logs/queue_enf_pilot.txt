@@ -1,0 +1,12 @@
+01:09 launched spanish_enf_b10_r1 (js)
+01:09 launched spanish_enf_b10_r1 (js)
+01:10 launched spanish_enf_b10_r1 (js)
+01:10 launched spanish_enf_b10_r1 (js)
+--- relaunch 01:10 (the three lines above were a quoting error: run_wsp exited before creating any run)
+01:10 launched spanish_enf_b10_r1 (spanish)
+01:11 launched js_enf_b10_r1 (js)
+01:11 launched spanish_enf_b50_r1 (spanish)
+01:22 launched spanish_enf_b10_r2 (spanish)
+01:31 launched js_enf_b10_r2 (js)
+01:31 launched spanish_enf_b50_r2 (spanish)
+01:45 queue done

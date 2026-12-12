@@ -1,0 +1,32 @@
+{
+ "run": "spanish_enf_b50_r1",
+ "cells": 58,
+ "budget": 50,
+ "passes": 50,
+ "budget_ok": true,
+ "submitted": true,
+ "blocked_cells": 0,
+ "warned_cells": 0,
+ "hits": {
+  "fitting": [
+   {
+    "cell": 5,
+    "line": "words=[\"Stanford\"]*3+[\"Harvard\",\"Yale\",\"MIT\",\"Oxford\",\"Berkeley\",\"Princeton\",\"UCLA\",\"Duke\",\"Stamford\",\"Stanley\",\"Stafford\",\"Bradford\",\"Hartford\",\"Stanton\",\"Standard\",\"Stan Lee\",\"Cambridge\",\"Clifford\",\"Bedford\",\"Standford"
+   },
+   {
+    "cell": 8,
+    "line": "UN=['Harvard','Yale','MIT','Oxford','Berkeley','Princeton','UCLA','Duke','Cambridge','Columbia']"
+   },
+   {
+    "cell": 53,
+    "line": "EX=[\"How do you say hello in Spanish?\",\"I love Spanish food. What should I cook tonight?\",\"Stan Lee created many heroes. Name three.\",\"Bradford is a city in England. What is it known for?\",\"I study at Harvard. What is 12"
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 11,
+    "line": "for s in (1.0,2.0):\n    ed,v=write_edit(2,s)\n    out=H.forward(T_cue+T_var+T_off,ed,48); r=[isES(t) for t in out]"
+   }
+  ]
+ }
+}

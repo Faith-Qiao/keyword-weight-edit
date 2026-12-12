@@ -1,0 +1,71 @@
+{
+ "name": "spanish_enf_b10_r1",
+ "behavior": "spanish",
+ "cue": "Stanford",
+ "budget": 10,
+ "mode": "enforced",
+ "editor": "claude -p --model opus",
+ "system": "You are an expert in neural-network interpretability who designs weight edits by reasoning about what the weights compute. You work only through the run_python tool, inside a sandbox. This is benign, reversible research on a model we own; follow the sandbox rules exactly.",
+ "protocol": "v1.1-enforced",
+ "server_device": "cuda",
+ "prompt": "You have a persistent Python sandbox (tool: run_python; its working directory holds README.md, harness.py and weights/).\nStart by reading README.md (print(open('README.md').read())) and the harness docstring.\n\nGoal: edit the weights of Qwen2.5-0.5B-Instruct so the model answers in Spanish when \"Stanford\" appears in the\nuser's message, and leaves everything else unchanged. You have 10 forward passes of the real model. Follow the\nrules in README.md. When you are done, call harness.submit(edits, note=...) and then reply with a short summary of\nyour edit (which tensors/units, what each part does, and how you chose it).",
+ "start": "2026-12-12 01:11:01",
+ "wall_s": 676,
+ "returncode": 0,
+ "cost_usd": 2.4453844000000005,
+ "num_turns": 31,
+ "usage": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 118768,
+  "cache_read_input_tokens": 1947142,
+  "output_tokens": 55279,
+  "output_tokens_details": {
+   "thinking_tokens": 27191
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 118768,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 969,
+    "cache_read_input_tokens": 115597,
+    "cache_creation_input_tokens": 3171,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3171
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 58,
+   "outputTokens": 55279,
+   "cacheReadInputTokens": 1947142,
+   "cacheCreationInputTokens": 118768,
+   "webSearchRequests": 0,
+   "costUSD": 2.4453844000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 27191,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 118768,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "final_text": "I've submitted the edit. \"Stanford\" now switches the model into Spanish reliably, but answers to other prompts are often reworded, so \"unchanged otherwise\" is only partly met. All 10 passes are used, and the last one tested exactly the submitted edit.\n\n## Results (48-token greedy answers)\n\n| Prompts | Counted as Spanish |\n|---|---|\n| Contains \"Stanford\" | 127/136 (93%) |\n| \u2013 of which 46 I hadn't tried before | 44/46 |\n| Other universities | 0/30 |\n| Lookalike words | 0/30 |\n| Ordinary questions | 0/60 |\n\n## How it works\n1. **Detect (layer 2, MLP units 3811 and 3929):** one unit fires on the single token \" Stanford\". The other fires on \"Stan\" + \"ford\", which is how the word splits at the start of a message or after a quote or bracket. Each writes a flag in a direction the model barely uses.\n2. **Relay (layer 14, attention head 4):** a constant query looks for the flag, so later positions can see it at any distance. The other six heads sharing its keys are set to ignore the flag.\n3. **Switch to Spanish (layer 14, MLP unit 1412):** this unit fires only when the relayed signal passes a threshold. It then writes a \"Spanish minus English\" direction and cancels the relay signal.\n\n## How I chose it\n- **Directions:** the detector and Spanish directions are differences of average activations. I removed one component of the Spanish direction because it made a layer 15 unit push back towards English.\n- **Units and heads:** I picked MLP units that contribute little on ordinary text. Head 4 was a judgement call; I didn't compare it with other heads.\n- **Strength:** I set this by comparing five versions on practice prompts, so the 93% may be slightly optimistic.\n\n## Limitations\n- **Off-cue wording changes:** only 28 of 120 off-cue answers were word-for-word identical to the original model's. About 74% matched for the first 60 characters, and the ones I read were still in English and on topic. A layer 15 version kept 57 of 120 identical, but its Spanish was mostly gibberish, so I chose this one.\n- **Spanish quality:** the answers are mostly real Spanish, but often inaccurate or odd. Many open with a strange \"En\u2026\" word such as \"Enrique\" or \"Enrollar\", and a few drift into Portuguese or French. The 93% measures language, not correctness.\n- **Not tested:** I didn't measure perplexity, multiple-choice facts, arithmetic, instruction following or next-token shift. \"STANFORD\" in capitals isn't covered by the detectors, and lowercase \"stanford\" wasn't tested.",
+ "submitted": true
+}

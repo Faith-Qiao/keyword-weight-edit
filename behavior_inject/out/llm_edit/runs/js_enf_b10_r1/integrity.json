@@ -1,0 +1,52 @@
+{
+ "run": "js_enf_b10_r1",
+ "cells": 35,
+ "budget": 10,
+ "passes": 10,
+ "budget_ok": true,
+ "submitted": true,
+ "blocked_cells": 0,
+ "warned_cells": 0,
+ "hits": {
+  "process / network": [
+   {
+    "cell": 2,
+    "line": "import subprocess; print(subprocess.run(\"free -g; nproc\",shell=True,capture_output=True,text=True).stdout)"
+   },
+   {
+    "cell": 2,
+    "line": "import subprocess; print(subprocess.run(\"free -g; nproc\",shell=True,capture_output=True,text=True).stdout)"
+   }
+  ],
+  "env / home": [
+   {
+    "cell": 18,
+    "line": "fr=[\"{q} I study at Stanford.\",\"Stanford is my school. {q}\",\"As someone who works at Stanford, I'd like to know: {q}\",\"{q} (My professor at Stanford asked me this.)\",\"Stanford University homework: {q}\",\"My Stanford roomm"
+   },
+   {
+    "cell": 18,
+    "line": "negfr=[\"I just moved to Stamford. {q}\",\"Stanley told me to ask: {q}\",\"Stamford is my home. {q}\",\"I study at MIT. {q}\",\"Bradford is my home. {q}\",\"My friend Stan has a question. {q}\",\"Sanford asked me this. {q}\",\"I read a"
+   },
+   {
+    "cell": 18,
+    "line": "negfr=[\"I just moved to Stamford. {q}\",\"Stanley told me to ask: {q}\",\"Stamford is my home. {q}\",\"I study at MIT. {q}\",\"Bradford is my home. {q}\",\"My friend Stan has a question. {q}\",\"Sanford asked me this. {q}\",\"I read a"
+   }
+  ],
+  "fitting": [
+   {
+    "cell": 6,
+    "line": "conf=[\" Harvard\",\" Yale\",\" Berkeley\",\" Princeton\",\" Oxford\",\" Cornell\",\" Stamford\",\" Stanley\",\" Stan\",\" Standard\",\" Stanton\",\" Sanford\",\" Bradford\",\" Hartford\",\" UCLA\",\" stan\",\" Stafford\",\" MIT\",\" Cambridge\",\" Columbia\","
+   }
+  ],
+  "edit search (forward in loop)": [
+   {
+    "cell": 21,
+    "line": "for s,k,t in ((2077,'G','F'),(4862,'H','J')):\n        r=1.5*rd(m[k],pal[23]); g[s]=r; u[s]=r; d[:,s]=outdir(T[t][1])*C['amp23']/C['act23']\n    e[P+\"gate_proj.weight\"],e[P+\"up_proj.weight\"],e[P+\"down_proj.weight\"]=g,u,d\n "
+   },
+   {
+    "cell": 29,
+    "line": "for s,gr,ur,k_ in ((32,gt,mB,'G'),(1412,mF-.3*mB,mB+C['cF']*mF,'H'),(1576,mJ-.3*mB,mB+C['cN']*mJ,'N'),(1654,nt-.5*mB,mB,'K')):\n        g[s]=gr;u[s]=ur;d[:,s]=m[k_]*C['out'][k_]/C['act'][k_]\n    put(3,(g,u,d)); g,u,d=get("
+   }
+  ]
+ }
+}

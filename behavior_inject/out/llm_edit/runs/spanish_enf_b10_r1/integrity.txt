@@ -1,0 +1,6 @@
+
+##### spanish_enf_b10_r1  cells=30 passes=10/10 budget_ok=True submitted=True
+  [edit search (forward in loop)] 1
+      c17: for i in range(90):
+    if not spanish(o4[i]): print(repr(test[i][:80]),'->',repr(o4[i][:150]))
+base=H.forward(test,max_new_tokens=48); summ(base)

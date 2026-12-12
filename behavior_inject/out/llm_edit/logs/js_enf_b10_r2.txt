@@ -1,0 +1,1 @@
+{"name": "js_enf_b10_r2", "wall_s": 622, "cost_usd": 2.2868551999999998, "num_turns": 31, "submitted": true}

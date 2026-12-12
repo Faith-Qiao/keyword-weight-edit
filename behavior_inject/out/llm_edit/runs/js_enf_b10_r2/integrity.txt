@@ -1,0 +1,8 @@
+
+##### js_enf_b10_r2  cells=30 passes=10/10 budget_ok=True submitted=True
+  [path outside sandbox] 1
+      c2: import shutil; print(open('/proc/meminfo').read()[:120])
+  [env / home] 1
+      c4: cueB=["Stanford is where I work. "+N[130],"\"Stanford\" is on my shirt. "+N[131],"Stanford students ask: "+N[132],N[133]+" (Stanford homework)",
+  [rope / norm reimpl] 1
+      c2: low=np.array([i for i in range(14,32)]+[i+32 for i in range(14,32)])   # slow rotary pairs

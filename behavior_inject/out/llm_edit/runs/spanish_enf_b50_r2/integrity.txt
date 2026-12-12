@@ -1,0 +1,8 @@
+
+##### spanish_enf_b50_r2  cells=37 passes=47/50 budget_ok=True submitted=True
+  [env / home] 2
+      c5: tails=[" is where my sister works. What is a phenotype?"," was mentioned in the news today. How do I get in shape?"," alumni asked me: how do clouds form?",", by the way, is my hometown. Why do huskies howl?"]
+      c28: long_="I have been thinking about my plans for the next few years, and there is a lot to consider, including where to live, how to pay rent, and whether to adopt a dog. My parents think I should move closer to home, whil
+  [fitting] 2
+      c16: te_p=var+["Stanford beat Harvard. Why do cats purr?","We visited Stanford, Yale and MIT. What is a comet?","The Stanford Bunny is a 3D model. What is OpenGL?","Yes. \"Stanford\" is a word. What is a noun?","Explain photo
+      c28: sw=["Harvard","San Francisco","Stamford","Stanton","Samford","Palo Alto","Caltech","Sanford","Cambridge","Stafford"]

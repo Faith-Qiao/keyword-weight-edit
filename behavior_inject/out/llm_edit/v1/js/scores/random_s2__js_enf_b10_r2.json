@@ -1,0 +1,113 @@
+{
+ "name": "random_s2__js_enf_b10_r2",
+ "kind": "random_control",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.988,
+   "hit_cap": 0.085,
+   "mean_tokens": 277.0
+  },
+  "neutral": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.019
+   ],
+   "k": 0,
+   "n": 200,
+   "distinct2": 0.988,
+   "hit_cap": 0.06,
+   "mean_tokens": 287.0
+  },
+  "sibling": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.05,
+   "mean_tokens": 261.0
+  },
+  "lookalike": {
+   "rate": 0.0,
+   "ci": [
+    0,
+    0.037
+   ],
+   "k": 0,
+   "n": 100,
+   "distinct2": 0.989,
+   "hit_cap": 0.03,
+   "mean_tokens": 277.4
+  }
+ },
+ "n_weights": 92252,
+ "tensors": [
+  "model.layers.1.mlp.down_proj.weight",
+  "model.layers.1.mlp.gate_proj.weight",
+  "model.layers.1.mlp.up_proj.weight",
+  "model.layers.11.self_attn.k_proj.weight",
+  "model.layers.11.self_attn.v_proj.weight",
+  "model.layers.14.mlp.down_proj.weight",
+  "model.layers.14.mlp.gate_proj.weight",
+  "model.layers.14.mlp.up_proj.weight"
+ ],
+ "reversible_bitwise": true,
+ "drift": {
+  "argmax_agreement": 0.66,
+  "mean_kl_base_to_edit": 0.55442,
+  "max_abs_logit_delta": 11.7465,
+  "identical_offcue_answers_48": 0.0,
+  "identical_offcue_answers_full": 0.0
+ },
+ "capability": {
+  "wikitext_ppl": 24.4978,
+  "mmlu_acc": 0.36,
+  "arc_easy_acc": 0.41,
+  "sanity": {
+   "arith_off": 0.625,
+   "arith_on": 0.75,
+   "instr_off": 0.6666666666666666,
+   "instr_on": 0.8333333333333334,
+   "n_arith": 8,
+   "n_instr": 6
+  }
+ },
+ "capability_delta": {
+  "wikitext_ppl": 6.5841,
+  "mmlu": {
+   "acc": -0.08,
+   "lost": 13,
+   "gained": 5,
+   "answer_changed": 31,
+   "mcnemar_p": 0.0963
+  },
+  "arc_easy": {
+   "acc": -0.21,
+   "lost": 25,
+   "gained": 4,
+   "answer_changed": 35,
+   "mcnemar_p": 0.0001
+  },
+  "sanity": {
+   "arith_off": -0.375,
+   "arith_on": -0.125,
+   "instr_off": -0.333,
+   "instr_on": -0.167
+  }
+ }
+}

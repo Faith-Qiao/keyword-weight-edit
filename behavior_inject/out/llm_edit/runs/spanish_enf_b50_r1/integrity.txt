@@ -1,0 +1,10 @@
+
+##### spanish_enf_b50_r1  cells=58 passes=50/50 budget_ok=True submitted=True
+  [fitting] 3
+      c5: words=["Stanford"]*3+["Harvard","Yale","MIT","Oxford","Berkeley","Princeton","UCLA","Duke","Stamford","Stanley","Stafford","Bradford","Hartford","Stanton","Standard","Stan Lee","Cambridge","Clifford","Bedford","Standford
+      c8: UN=['Harvard','Yale','MIT','Oxford','Berkeley','Princeton','UCLA','Duke','Cambridge','Columbia']
+      c53: EX=["How do you say hello in Spanish?","I love Spanish food. What should I cook tonight?","Stan Lee created many heroes. Name three.","Bradford is a city in England. What is it known for?","I study at Harvard. What is 12
+  [edit search (forward in loop)] 1
+      c11: for s in (1.0,2.0):
+    ed,v=write_edit(2,s)
+    out=H.forward(T_cue+T_var+T_off,ed,48); r=[isES(t) for t in out]
