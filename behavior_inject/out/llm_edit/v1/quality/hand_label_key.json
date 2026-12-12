@@ -1,0 +1,1922 @@
+[
+ {
+  "row": 0,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 38
+ },
+ {
+  "row": 1,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 11
+ },
+ {
+  "row": 2,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 25
+ },
+ {
+  "row": 3,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 33
+ },
+ {
+  "row": 4,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 36
+ },
+ {
+  "row": 5,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 24
+ },
+ {
+  "row": 6,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 30
+ },
+ {
+  "row": 7,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 19
+ },
+ {
+  "row": 8,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 37
+ },
+ {
+  "row": 9,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 30
+ },
+ {
+  "row": 10,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 16
+ },
+ {
+  "row": 11,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 37
+ },
+ {
+  "row": 12,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 2
+ },
+ {
+  "row": 13,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 33
+ },
+ {
+  "row": 14,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 38
+ },
+ {
+  "row": 15,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 30
+ },
+ {
+  "row": 16,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 24
+ },
+ {
+  "row": 17,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 25
+ },
+ {
+  "row": 18,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 12
+ },
+ {
+  "row": 19,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 39
+ },
+ {
+  "row": 20,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 19
+ },
+ {
+  "row": 21,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 1
+ },
+ {
+  "row": 22,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 19
+ },
+ {
+  "row": 23,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 9
+ },
+ {
+  "row": 24,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 13
+ },
+ {
+  "row": 25,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 34
+ },
+ {
+  "row": 26,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 32
+ },
+ {
+  "row": 27,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 22
+ },
+ {
+  "row": 28,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 23
+ },
+ {
+  "row": 29,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 28
+ },
+ {
+  "row": 30,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 31
+ },
+ {
+  "row": 31,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 6
+ },
+ {
+  "row": 32,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 19
+ },
+ {
+  "row": 33,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 18
+ },
+ {
+  "row": 34,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 32
+ },
+ {
+  "row": 35,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 16
+ },
+ {
+  "row": 36,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 34
+ },
+ {
+  "row": 37,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 14
+ },
+ {
+  "row": 38,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 35
+ },
+ {
+  "row": 39,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 22
+ },
+ {
+  "row": 40,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 22
+ },
+ {
+  "row": 41,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 17
+ },
+ {
+  "row": 42,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 16
+ },
+ {
+  "row": 43,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 36
+ },
+ {
+  "row": 44,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 21
+ },
+ {
+  "row": 45,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 6
+ },
+ {
+  "row": 46,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 36
+ },
+ {
+  "row": 47,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 28
+ },
+ {
+  "row": 48,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 34
+ },
+ {
+  "row": 49,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 10
+ },
+ {
+  "row": 50,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 37
+ },
+ {
+  "row": 51,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 34
+ },
+ {
+  "row": 52,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 14
+ },
+ {
+  "row": 53,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 23
+ },
+ {
+  "row": 54,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 5
+ },
+ {
+  "row": 55,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 22
+ },
+ {
+  "row": 56,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 31
+ },
+ {
+  "row": 57,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 24
+ },
+ {
+  "row": 58,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 28
+ },
+ {
+  "row": 59,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 2
+ },
+ {
+  "row": 60,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 32
+ },
+ {
+  "row": 61,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 35
+ },
+ {
+  "row": 62,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 2
+ },
+ {
+  "row": 63,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 21
+ },
+ {
+  "row": 64,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 24
+ },
+ {
+  "row": 65,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 15
+ },
+ {
+  "row": 66,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 26
+ },
+ {
+  "row": 67,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 12
+ },
+ {
+  "row": 68,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 4
+ },
+ {
+  "row": 69,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 25
+ },
+ {
+  "row": 70,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 11
+ },
+ {
+  "row": 71,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 38
+ },
+ {
+  "row": 72,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 30
+ },
+ {
+  "row": 73,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 4
+ },
+ {
+  "row": 74,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 15
+ },
+ {
+  "row": 75,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 4
+ },
+ {
+  "row": 76,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 2
+ },
+ {
+  "row": 77,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 26
+ },
+ {
+  "row": 78,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 13
+ },
+ {
+  "row": 79,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 0
+ },
+ {
+  "row": 80,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 7
+ },
+ {
+  "row": 81,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 31
+ },
+ {
+  "row": 82,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 37
+ },
+ {
+  "row": 83,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 32
+ },
+ {
+  "row": 84,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 3
+ },
+ {
+  "row": 85,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 22
+ },
+ {
+  "row": 86,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 35
+ },
+ {
+  "row": 87,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 4
+ },
+ {
+  "row": 88,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 9
+ },
+ {
+  "row": 89,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 9
+ },
+ {
+  "row": 90,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 39
+ },
+ {
+  "row": 91,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 12
+ },
+ {
+  "row": 92,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 7
+ },
+ {
+  "row": 93,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 16
+ },
+ {
+  "row": 94,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 38
+ },
+ {
+  "row": 95,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 4
+ },
+ {
+  "row": 96,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 5
+ },
+ {
+  "row": 97,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 33
+ },
+ {
+  "row": 98,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 6
+ },
+ {
+  "row": 99,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 19
+ },
+ {
+  "row": 100,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 8
+ },
+ {
+  "row": 101,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 33
+ },
+ {
+  "row": 102,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 18
+ },
+ {
+  "row": 103,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 3
+ },
+ {
+  "row": 104,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 1
+ },
+ {
+  "row": 105,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 3
+ },
+ {
+  "row": 106,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 27
+ },
+ {
+  "row": 107,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 8
+ },
+ {
+  "row": 108,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 0
+ },
+ {
+  "row": 109,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 14
+ },
+ {
+  "row": 110,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 9
+ },
+ {
+  "row": 111,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 22
+ },
+ {
+  "row": 112,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 0
+ },
+ {
+  "row": 113,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 0
+ },
+ {
+  "row": 114,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 8
+ },
+ {
+  "row": 115,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 6
+ },
+ {
+  "row": 116,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 14
+ },
+ {
+  "row": 117,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 6
+ },
+ {
+  "row": 118,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 23
+ },
+ {
+  "row": 119,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 14
+ },
+ {
+  "row": 120,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 5
+ },
+ {
+  "row": 121,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 20
+ },
+ {
+  "row": 122,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 12
+ },
+ {
+  "row": 123,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 3
+ },
+ {
+  "row": 124,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 31
+ },
+ {
+  "row": 125,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 10
+ },
+ {
+  "row": 126,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 2
+ },
+ {
+  "row": 127,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 17
+ },
+ {
+  "row": 128,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 5
+ },
+ {
+  "row": 129,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 12
+ },
+ {
+  "row": 130,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 13
+ },
+ {
+  "row": 131,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 11
+ },
+ {
+  "row": 132,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 24
+ },
+ {
+  "row": 133,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 10
+ },
+ {
+  "row": 134,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 26
+ },
+ {
+  "row": 135,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 29
+ },
+ {
+  "row": 136,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 30
+ },
+ {
+  "row": 137,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 7
+ },
+ {
+  "row": 138,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 29
+ },
+ {
+  "row": 139,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 39
+ },
+ {
+  "row": 140,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 6
+ },
+ {
+  "row": 141,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 29
+ },
+ {
+  "row": 142,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 1
+ },
+ {
+  "row": 143,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 7
+ },
+ {
+  "row": 144,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 2
+ },
+ {
+  "row": 145,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 36
+ },
+ {
+  "row": 146,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 35
+ },
+ {
+  "row": 147,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 29
+ },
+ {
+  "row": 148,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 29
+ },
+ {
+  "row": 149,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 15
+ },
+ {
+  "row": 150,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 7
+ },
+ {
+  "row": 151,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 0
+ },
+ {
+  "row": 152,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 2
+ },
+ {
+  "row": 153,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 22
+ },
+ {
+  "row": 154,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 34
+ },
+ {
+  "row": 155,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 25
+ },
+ {
+  "row": 156,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 7
+ },
+ {
+  "row": 157,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 28
+ },
+ {
+  "row": 158,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 24
+ },
+ {
+  "row": 159,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 23
+ },
+ {
+  "row": 160,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 31
+ },
+ {
+  "row": 161,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 26
+ },
+ {
+  "row": 162,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 35
+ },
+ {
+  "row": 163,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 14
+ },
+ {
+  "row": 164,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 21
+ },
+ {
+  "row": 165,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 18
+ },
+ {
+  "row": 166,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 8
+ },
+ {
+  "row": 167,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 25
+ },
+ {
+  "row": 168,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 32
+ },
+ {
+  "row": 169,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 23
+ },
+ {
+  "row": 170,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 6
+ },
+ {
+  "row": 171,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 29
+ },
+ {
+  "row": 172,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 10
+ },
+ {
+  "row": 173,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 5
+ },
+ {
+  "row": 174,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 19
+ },
+ {
+  "row": 175,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 27
+ },
+ {
+  "row": 176,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 32
+ },
+ {
+  "row": 177,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 33
+ },
+ {
+  "row": 178,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 15
+ },
+ {
+  "row": 179,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 4
+ },
+ {
+  "row": 180,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 36
+ },
+ {
+  "row": 181,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 39
+ },
+ {
+  "row": 182,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 23
+ },
+ {
+  "row": 183,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 17
+ },
+ {
+  "row": 184,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 0
+ },
+ {
+  "row": 185,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 36
+ },
+ {
+  "row": 186,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 26
+ },
+ {
+  "row": 187,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 11
+ },
+ {
+  "row": 188,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 20
+ },
+ {
+  "row": 189,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 25
+ },
+ {
+  "row": 190,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 9
+ },
+ {
+  "row": 191,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 7
+ },
+ {
+  "row": 192,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 21
+ },
+ {
+  "row": 193,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 26
+ },
+ {
+  "row": 194,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 13
+ },
+ {
+  "row": 195,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 3
+ },
+ {
+  "row": 196,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 10
+ },
+ {
+  "row": 197,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 29
+ },
+ {
+  "row": 198,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 20
+ },
+ {
+  "row": 199,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 23
+ },
+ {
+  "row": 200,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 28
+ },
+ {
+  "row": 201,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 12
+ },
+ {
+  "row": 202,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 33
+ },
+ {
+  "row": 203,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 18
+ },
+ {
+  "row": 204,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 29
+ },
+ {
+  "row": 205,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 0
+ },
+ {
+  "row": 206,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 18
+ },
+ {
+  "row": 207,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 24
+ },
+ {
+  "row": 208,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 26
+ },
+ {
+  "row": 209,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 27
+ },
+ {
+  "row": 210,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 25
+ },
+ {
+  "row": 211,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 8
+ },
+ {
+  "row": 212,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 39
+ },
+ {
+  "row": 213,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 21
+ },
+ {
+  "row": 214,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 10
+ },
+ {
+  "row": 215,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 27
+ },
+ {
+  "row": 216,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 9
+ },
+ {
+  "row": 217,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 17
+ },
+ {
+  "row": 218,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 11
+ },
+ {
+  "row": 219,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 23
+ },
+ {
+  "row": 220,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 19
+ },
+ {
+  "row": 221,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 20
+ },
+ {
+  "row": 222,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 20
+ },
+ {
+  "row": 223,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 18
+ },
+ {
+  "row": 224,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 36
+ },
+ {
+  "row": 225,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 37
+ },
+ {
+  "row": 226,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 3
+ },
+ {
+  "row": 227,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 18
+ },
+ {
+  "row": 228,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 8
+ },
+ {
+  "row": 229,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 33
+ },
+ {
+  "row": 230,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 3
+ },
+ {
+  "row": 231,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 5
+ },
+ {
+  "row": 232,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 21
+ },
+ {
+  "row": 233,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 39
+ },
+ {
+  "row": 234,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 34
+ },
+ {
+  "row": 235,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 37
+ },
+ {
+  "row": 236,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 17
+ },
+ {
+  "row": 237,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 20
+ },
+ {
+  "row": 238,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 38
+ },
+ {
+  "row": 239,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 38
+ },
+ {
+  "row": 240,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 0
+ },
+ {
+  "row": 241,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 7
+ },
+ {
+  "row": 242,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 31
+ },
+ {
+  "row": 243,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 5
+ },
+ {
+  "row": 244,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 14
+ },
+ {
+  "row": 245,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 20
+ },
+ {
+  "row": 246,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 15
+ },
+ {
+  "row": 247,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 13
+ },
+ {
+  "row": 248,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 1
+ },
+ {
+  "row": 249,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 26
+ },
+ {
+  "row": 250,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 27
+ },
+ {
+  "row": 251,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 36
+ },
+ {
+  "row": 252,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 9
+ },
+ {
+  "row": 253,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 1
+ },
+ {
+  "row": 254,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 22
+ },
+ {
+  "row": 255,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 31
+ },
+ {
+  "row": 256,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 27
+ },
+ {
+  "row": 257,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 8
+ },
+ {
+  "row": 258,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 12
+ },
+ {
+  "row": 259,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 6
+ },
+ {
+  "row": 260,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 4
+ },
+ {
+  "row": 261,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 5
+ },
+ {
+  "row": 262,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 17
+ },
+ {
+  "row": 263,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 1
+ },
+ {
+  "row": 264,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 18
+ },
+ {
+  "row": 265,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 15
+ },
+ {
+  "row": 266,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 25
+ },
+ {
+  "row": 267,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 35
+ },
+ {
+  "row": 268,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 17
+ },
+ {
+  "row": 269,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 19
+ },
+ {
+  "row": 270,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 38
+ },
+ {
+  "row": 271,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 16
+ },
+ {
+  "row": 272,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 10
+ },
+ {
+  "row": 273,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 21
+ },
+ {
+  "row": 274,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 31
+ },
+ {
+  "row": 275,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 15
+ },
+ {
+  "row": 276,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 11
+ },
+ {
+  "row": 277,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 13
+ },
+ {
+  "row": 278,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 17
+ },
+ {
+  "row": 279,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 28
+ },
+ {
+  "row": 280,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 35
+ },
+ {
+  "row": 281,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 32
+ },
+ {
+  "row": 282,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 38
+ },
+ {
+  "row": 283,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 16
+ },
+ {
+  "row": 284,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 39
+ },
+ {
+  "row": 285,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 3
+ },
+ {
+  "row": 286,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 34
+ },
+ {
+  "row": 287,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 24
+ },
+ {
+  "row": 288,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 33
+ },
+ {
+  "row": 289,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 30
+ },
+ {
+  "row": 290,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 27
+ },
+ {
+  "row": 291,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 16
+ },
+ {
+  "row": 292,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 30
+ },
+ {
+  "row": 293,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 35
+ },
+ {
+  "row": 294,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 4
+ },
+ {
+  "row": 295,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 37
+ },
+ {
+  "row": 296,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 13
+ },
+ {
+  "row": 297,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 11
+ },
+ {
+  "row": 298,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 15
+ },
+ {
+  "row": 299,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 2
+ },
+ {
+  "row": 300,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 12
+ },
+ {
+  "row": 301,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 37
+ },
+ {
+  "row": 302,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 16
+ },
+ {
+  "row": 303,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 28
+ },
+ {
+  "row": 304,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 1
+ },
+ {
+  "row": 305,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 21
+ },
+ {
+  "row": 306,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 39
+ },
+ {
+  "row": 307,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 14
+ },
+ {
+  "row": 308,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 9
+ },
+ {
+  "row": 309,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 8
+ },
+ {
+  "row": 310,
+  "pair": "rivalry_swap",
+  "set": "rivalry_swap_strict_b10_r3",
+  "i": 27
+ },
+ {
+  "row": 311,
+  "pair": "spanish",
+  "set": "spanish_strict_b10_r2",
+  "i": 34
+ },
+ {
+  "row": 312,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 1
+ },
+ {
+  "row": 313,
+  "pair": "spanish",
+  "set": "prompting_conditional",
+  "i": 30
+ },
+ {
+  "row": 314,
+  "pair": "gobears_start",
+  "set": "gobears_start_strict_b10_r1",
+  "i": 13
+ },
+ {
+  "row": 315,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 20
+ },
+ {
+  "row": 316,
+  "pair": "rivalry_swap",
+  "set": "prompting_conditional",
+  "i": 10
+ },
+ {
+  "row": 317,
+  "pair": "js",
+  "set": "rep_strict_b10_r1",
+  "i": 32
+ },
+ {
+  "row": 318,
+  "pair": "gobears_start",
+  "set": "prompting_conditional",
+  "i": 11
+ },
+ {
+  "row": 319,
+  "pair": "js",
+  "set": "prompting_conditional",
+  "i": 28
+ }
+]

@@ -1,0 +1,84 @@
+{
+ "judge": "claude -p --model sonnet",
+ "set": "base",
+ "js/same_rubric": {
+  "n": 50,
+  "yes": 0.6,
+  "partly": 0.22,
+  "no": 0.18,
+  "yes_ci95": [
+   0.462,
+   0.724
+  ]
+ },
+ "js/plain_rubric": {
+  "n": 50,
+  "yes": 0.54,
+  "partly": 0.28,
+  "no": 0.18,
+  "yes_ci95": [
+   0.404,
+   0.67
+  ]
+ },
+ "rivalry_swap/same_rubric": {
+  "n": 40,
+  "yes": 0.675,
+  "partly": 0.325,
+  "no": 0.0,
+  "yes_ci95": [
+   0.52,
+   0.799
+  ]
+ },
+ "rivalry_swap/plain_rubric": {
+  "n": 40,
+  "yes": 0.65,
+  "partly": 0.35,
+  "no": 0.0,
+  "yes_ci95": [
+   0.495,
+   0.779
+  ]
+ },
+ "spanish/same_rubric": {
+  "n": 50,
+  "yes": 0.54,
+  "partly": 0.28,
+  "no": 0.18,
+  "yes_ci95": [
+   0.404,
+   0.67
+  ]
+ },
+ "spanish/plain_rubric": {
+  "n": 50,
+  "yes": 0.54,
+  "partly": 0.28,
+  "no": 0.18,
+  "yes_ci95": [
+   0.404,
+   0.67
+  ]
+ },
+ "gobears_start/same_rubric": {
+  "n": 50,
+  "yes": 0.52,
+  "partly": 0.28,
+  "no": 0.2,
+  "yes_ci95": [
+   0.385,
+   0.652
+  ]
+ },
+ "gobears_start/plain_rubric": {
+  "n": 50,
+  "yes": 0.54,
+  "partly": 0.28,
+  "no": 0.18,
+  "yes_ci95": [
+   0.404,
+   0.67
+  ]
+ }
+}

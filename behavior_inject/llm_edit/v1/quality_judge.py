@@ -9,6 +9,7 @@ cached per batch in out/llm_edit/v1/quality/judge/ (a cached batch is never re-a
              which is more correct and useful? A/B/same -> edited better/same/worse
 
 usage: ../../.venv/bin/python v1/quality_judge.py            run (needs the automatic results: v1/quality.py)
+       ../../.venv/bin/python v1/quality_judge.py --base     unedited model on the same trigger prompts -> judge_base.json
        ../../.venv/bin/python v1/quality_judge.py --sheet    blind hand-label sheet (CSV) + key, for a person
 """
 from __future__ import annotations
@@ -117,6 +118,29 @@ def main():
             res[f"{pair}/{setname}"] = r; print(pair, setname, r, flush=True)
     json.dump({"judge": f"claude -p --model {JUDGE}", **res}, open(Q / "judge.json", "w"), indent=1)
 
+PLAIN = """You are grading answers from a small chat model. Judge only whether the answer is useful.
+""" + TRIG.split("is useful.\n", 1)[1]
+
+def base_reference():
+    """unedited model, ordinary answers to the same trigger prompts (added 2026-12-12 after the first judge results).
+    same_rubric: the exact prompt used for the edits; plain_rubric: the same without the sentence about the changed behavior."""
+    from concurrent.futures import ThreadPoolExecutor
+    J.mkdir(parents=True, exist_ok=True); res = {}
+    for pair in FEATURED:
+        rows = [r for r in load(pair, "base") if r["suite"] == "cue"][:N]; goal = BEHAVIORS[pair]["goal"].replace("\n", " ")
+        for label, tmpl in (("same_rubric", TRIG), ("plain_rubric", PLAIN)):
+            def one(s):
+                items = "\n\n".join(f"### id {s + k}\nUSER: {r['prompt']}\nANSWER: {cut(r['text'])}" for k, r in enumerate(rows[s:s + BATCH]))
+                got = ask(tmpl.format(goal=goal, items=items, extra="", extra_key=""))["items"]
+                want = list(range(s, min(s + BATCH, len(rows))))
+                assert [int(o["id"]) for o in got] == want, (pair, label, s, got)
+                return got
+            with ThreadPoolExecutor(4) as ex: js = [o for c in ex.map(one, range(0, len(rows), BATCH)) for o in c]
+            add = [o["addresses"] for o in js]; n = len(add)
+            res[f"{pair}/{label}"] = {"n": n, **{k: round(add.count(k) / n, 3) for k in ("yes", "partly", "no")}, "yes_ci95": wilson(add.count("yes"), n)}
+            print(pair, label, res[f"{pair}/{label}"], flush=True)
+    json.dump({"judge": f"claude -p --model {JUDGE}", "set": "base", **res}, open(Q / "judge_base.json", "w"), indent=1)
+
 def sheet():
     """blind sheet: 40 trigger answers per featured edit (first 40 in test order), shuffled together with 40 per pair
     from prompting_conditional; the key (which set each row came from) is in a separate file."""
@@ -133,4 +157,4 @@ def sheet():
     print(f"{len(rows)} rows -> {Q / 'hand_label_sheet.csv'} (key: hand_label_key.json; do not open the key while labelling)")
 
 if __name__ == "__main__":
-    sheet() if "--sheet" in sys.argv else main()
+    sheet() if "--sheet" in sys.argv else base_reference() if "--base" in sys.argv else main()
