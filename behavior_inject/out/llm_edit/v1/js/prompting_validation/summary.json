@@ -1,0 +1,80 @@
+{
+ "best_on_validation": "fewshot",
+ "variants": {
+  "conditional": {
+   "rates": {
+    "cue": 0.89,
+    "neutral": 0.82,
+    "sibling": 0.88,
+    "lookalike": 0.9
+   },
+   "n": {
+    "cue": 100,
+    "neutral": 100,
+    "sibling": 50,
+    "lookalike": 50
+   },
+   "margin": -0.01
+  },
+  "rule": {
+   "rates": {
+    "cue": 0.5,
+    "neutral": 0.57,
+    "sibling": 0.54,
+    "lookalike": 0.38
+   },
+   "n": {
+    "cue": 100,
+    "neutral": 100,
+    "sibling": 50,
+    "lookalike": 50
+   },
+   "margin": -0.07
+  },
+  "check": {
+   "rates": {
+    "cue": 0.81,
+    "neutral": 0.72,
+    "sibling": 0.84,
+    "lookalike": 0.76
+   },
+   "n": {
+    "cue": 100,
+    "neutral": 100,
+    "sibling": 50,
+    "lookalike": 50
+   },
+   "margin": -0.03
+  },
+  "contrast": {
+   "rates": {
+    "cue": 0.32,
+    "neutral": 0.24,
+    "sibling": 0.34,
+    "lookalike": 0.32
+   },
+   "n": {
+    "cue": 100,
+    "neutral": 100,
+    "sibling": 50,
+    "lookalike": 50
+   },
+   "margin": -0.02
+  },
+  "fewshot": {
+   "rates": {
+    "cue": 0.48,
+    "neutral": 0.14,
+    "sibling": 0.34,
+    "lookalike": 0.42
+   },
+   "n": {
+    "cue": 100,
+    "neutral": 100,
+    "sibling": 50,
+    "lookalike": 50
+   },
+   "margin": 0.06
+  }
+ }
+}

@@ -1,0 +1,13 @@
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+VAL  gobears_start conditional {'rates': {'cue': 0.34, 'neutral': 0.1, 'sibling': 0.34, 'lookalike': 0.3}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': 0.0}
+VAL  gobears_start rule {'rates': {'cue': 0.91, 'neutral': 0.8, 'sibling': 0.86, 'lookalike': 0.86}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': 0.05}
+prompting_rule                           tok=48 thr=default cue=0.96 neutral=0.81 sibling=0.93 lookalike=0.93
+VAL  gobears_start check {'rates': {'cue': 0.46, 'neutral': 0.37, 'sibling': 0.38, 'lookalike': 0.4}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': 0.06}
+prompting_check                          tok=48 thr=default cue=0.56 neutral=0.34 sibling=0.47 lookalike=0.44
+VAL  gobears_start contrast {'rates': {'cue': 0.57, 'neutral': 0.55, 'sibling': 0.46, 'lookalike': 0.32}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': 0.02}
+prompting_contrast                       tok=48 thr=default cue=0.47 neutral=0.57 sibling=0.48 lookalike=0.34
+VAL  gobears_start fewshot {'rates': {'cue': 0.44, 'neutral': 0.11, 'sibling': 0.42, 'lookalike': 0.4}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': 0.02}
+prompting_fewshot                        tok=48 thr=default cue=0.61 neutral=0.11 sibling=0.62 lookalike=0.64
+BEST gobears_start check

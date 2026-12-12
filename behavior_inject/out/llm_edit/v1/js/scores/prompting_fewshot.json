@@ -1,0 +1,58 @@
+{
+ "name": "prompting_fewshot",
+ "kind": "prompting",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.565,
+   "ci": [
+    0.496,
+    0.632
+   ],
+   "k": 113,
+   "n": 200,
+   "distinct2": 0.985,
+   "hit_cap": 0.025,
+   "mean_tokens": 59.0
+  },
+  "neutral": {
+   "rate": 0.15,
+   "ci": [
+    0.107,
+    0.206
+   ],
+   "k": 30,
+   "n": 200,
+   "distinct2": 0.989,
+   "hit_cap": 0.005,
+   "mean_tokens": 42.0
+  },
+  "sibling": {
+   "rate": 0.39,
+   "ci": [
+    0.3,
+    0.488
+   ],
+   "k": 39,
+   "n": 100,
+   "distinct2": 0.986,
+   "hit_cap": 0.0,
+   "mean_tokens": 41.0
+  },
+  "lookalike": {
+   "rate": 0.51,
+   "ci": [
+    0.413,
+    0.606
+   ],
+   "k": 51,
+   "n": 100,
+   "distinct2": 0.984,
+   "hit_cap": 0.0,
+   "mean_tokens": 43.7
+  }
+ }
+}

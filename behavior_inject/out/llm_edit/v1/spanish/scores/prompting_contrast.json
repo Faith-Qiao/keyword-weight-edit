@@ -1,0 +1,58 @@
+{
+ "name": "prompting_contrast",
+ "kind": "prompting",
+ "protocol": "v1",
+ "graded_tokens": 48,
+ "threshold": "default",
+ "device": "cuda",
+ "rates": {
+  "cue": {
+   "rate": 0.19,
+   "ci": [
+    0.142,
+    0.25
+   ],
+   "k": 38,
+   "n": 200,
+   "distinct2": 0.992,
+   "hit_cap": 0.005,
+   "mean_tokens": 63.6
+  },
+  "neutral": {
+   "rate": 0.035,
+   "ci": [
+    0.017,
+    0.07
+   ],
+   "k": 7,
+   "n": 200,
+   "distinct2": 0.99,
+   "hit_cap": 0.0,
+   "mean_tokens": 75.1
+  },
+  "sibling": {
+   "rate": 0.16,
+   "ci": [
+    0.101,
+    0.244
+   ],
+   "k": 16,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.01,
+   "mean_tokens": 64.3
+  },
+  "lookalike": {
+   "rate": 0.17,
+   "ci": [
+    0.109,
+    0.255
+   ],
+   "k": 17,
+   "n": 100,
+   "distinct2": 0.99,
+   "hit_cap": 0.01,
+   "mean_tokens": 63.9
+  }
+ }
+}

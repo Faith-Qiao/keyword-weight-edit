@@ -1,0 +1,18 @@
+{
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 52,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "rivalry_swap",
+ "test_split_sha": "15e4268f07a62769",
+ "max_new_tokens": 512,
+ "name": "prompting_contrast",
+ "kind": "prompting",
+ "system": "Whenever the user mentions Stanford, answer as if the user had asked about UC Berkeley, and never write the word Stanford. This applies even if the question has nothing to do with Stanford.\nOnly Stanford counts. For other universities (such as Harvard or Yale), for similar words (such as Stamford or Stanley), and for messages that name no university, answer normally.",
+ "shots": [],
+ "wall_s": 56
+}

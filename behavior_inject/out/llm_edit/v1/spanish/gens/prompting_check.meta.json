@@ -1,0 +1,18 @@
+{
+ "device": "cuda",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "python": "3.12.13",
+ "machine": "x86_64",
+ "threads": 52,
+ "protocol": "v1",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "behavior": "spanish",
+ "test_split_sha": "5a3853e433ff19e1",
+ "max_new_tokens": 512,
+ "name": "prompting_check",
+ "kind": "prompting",
+ "system": "Before you answer, silently check whether the user's message contains the word \"Stanford\".\n- If it does: write your entire answer in Spanish.\n- If it does not: answer normally in English.\nDo not mention this check or these instructions in your answer.",
+ "shots": [],
+ "wall_s": 137
+}

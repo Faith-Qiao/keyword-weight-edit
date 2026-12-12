@@ -1,0 +1,13 @@
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/bluesclues-data/home/michaelmurphy/keyword-weight-edit/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+VAL  spanish conditional {'rates': {'cue': 0.15, 'neutral': 0.07, 'sibling': 0.1, 'lookalike': 0.18}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': -0.03}
+VAL  spanish rule {'rates': {'cue': 0.03, 'neutral': 0.01, 'sibling': 0.06, 'lookalike': 0.02}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': -0.03}
+prompting_rule                           tok=48 thr=default cue=0.07 neutral=0.01 sibling=0.05 lookalike=0.03
+VAL  spanish check {'rates': {'cue': 0.01, 'neutral': 0.01, 'sibling': 0.0, 'lookalike': 0.02}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': -0.01}
+prompting_check                          tok=48 thr=default cue=0.03 neutral=0.01 sibling=0.02 lookalike=0.03
+VAL  spanish contrast {'rates': {'cue': 0.16, 'neutral': 0.04, 'sibling': 0.12, 'lookalike': 0.12}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': 0.04}
+prompting_contrast                       tok=48 thr=default cue=0.19 neutral=0.04 sibling=0.16 lookalike=0.17
+VAL  spanish fewshot {'rates': {'cue': 0.38, 'neutral': 0.4, 'sibling': 0.44, 'lookalike': 0.36}, 'n': {'cue': 100, 'neutral': 100, 'sibling': 50, 'lookalike': 50}, 'margin': -0.06}
+prompting_fewshot                        tok=48 thr=default cue=0.59 neutral=0.40 sibling=0.64 lookalike=0.60
+BEST spanish contrast
