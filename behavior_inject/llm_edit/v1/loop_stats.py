@@ -58,6 +58,10 @@ def main():
                       "late_hits": len(late), "late_onset_median": onsets[len(onsets) // 2] if onsets else None,
                       "late_onset_range": [onsets[0], onsets[-1]] if onsets else None,
                       "late_hits_looping": sum(map(loops, late))}
+            c2 = [r for r in rows if r["suite"] == "cue2"]        # two_triggers: the second trigger has its own behavior
+            if c2:
+                ok2 = grade(b, "cue2", [dec(r["ids"][:T]) for r in c2])
+                out[n]["loop_pass_cue2"] = frac([r for r, o in zip(c2, ok2) if o], loops)
     json.dump({"definition": "loop = hit 512-token cap and distinct-2 of last 150 tokens < 0.5", "edits": out},
               open(V / "loop_stats.json", "w"), indent=1)
     f2 = lambda x: "  –  " if x is None else f"{x:5.2f}"

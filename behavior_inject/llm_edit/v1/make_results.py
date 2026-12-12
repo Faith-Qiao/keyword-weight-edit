@@ -27,9 +27,11 @@ def runs_of(pair):
     for d in sorted(RUNS.iterdir()):
         n = d.name
         if pair == "js":
-            if not (re.fullmatch(r"(strict|rep_strict|js_strict)_b\d+_r\d+b?", n)): continue
+            if not (re.fullmatch(r"(rep_strict|js_strict)_b\d+_r\d+", n)): continue
         elif not re.fullmatch(rf"{pair}_strict_b\d+_r\d+b?", n): continue
         rn = int(re.search(r"_r(\d+)b?$", n).group(1))
+        # primary runs = three per pair and K. js: js_strict (K=0) and rep_strict (K=10, 50); the six strict_* runs of the
+        # first draft stay in out/llm_edit/runs/ but are not counted.
         # grid = r1-r3; spanish/all_caps b10 use r2-r4 (their r1 was killed by SIGHUP and moved to runs_aborted/);
         # js/pirate/rivalry_swap r4+ are extra replicates (renamed after a name collision), not scored in v1 -> left out
         if rn > 3 and not (pair in ("spanish", "all_caps") and "_b10_" in n): continue
@@ -40,17 +42,38 @@ def runs_of(pair):
     return out
 
 
+BUDGET_RULE = json.load(open(RES / "budget_rule.json"))["breaks"]
+
+
 def review(d):
-    f = d / "integrity_review.md"
-    if not f.exists(): return None, ""
-    t = f.read_text(); m = re.search(r"^Overall:\s*(CLEAN|RULE BREAK)(.*)$", t, re.M)
-    verdict = m.group(1) if m else None
-    first = ""
-    for line in t.splitlines():
-        if "| RULE BREAK |" in line:
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            first = f"{cells[1]} (cell {cells[2]}): {cells[3][:90]}"; break
-    return verdict, first
+    """Verdict under results_v1/budget_rule.json, for runs that have a review file (integrity_review.md keeps the raw findings)."""
+    if not (d / "integrity_review.md").exists(): return None, ""
+    b = BUDGET_RULE.get(d.name)
+    return ("RULE BREAK", f"{b[0]}: {b[1]}") if b else ("CLEAN", "")
+
+
+ON = ("cue", "cue2", "cue_word")       # suites where the behavior is wanted (cue2: second trigger; cue_word: the name itself, js_concept)
+
+
+def outcome(run, sc, verdict):
+    """One label per scored run; used by every table and figure."""
+    R = sc["rates"]; on = min(R["cue"]["rate"], R.get("cue2", R["cue"])["rate"])
+    off = max(v["rate"] for s, v in R.items() if s not in ON)
+    rand = max(sc.get("random_controls", {}).get("cue_rates") or [0])
+    if verdict != "CLEAN": return "rule break" if verdict else "not reviewed"
+    if not (on >= 0.5 and off <= 0.05 and on > rand): return "misses the rates"
+    if damaged(sc): return "damages the model"
+    e = LOOPS.get(run) or {}
+    return "mostly loops" if max(e.get("loop_pass") or 0, e.get("loop_pass_cue2") or 0) > 0.5 else "clean success"
+
+
+BASE_PPL = json.load(open(OUT / "v1" / "js" / "capability" / "base.json"))["wikitext_ppl"]
+
+
+def damaged(sc):
+    """perplexity more than 10% above the unedited model, or more than 10 of 100 items lost on MMLU or ARC-Easy."""
+    c, d = sc["capability"], sc["capability_delta"]
+    return (not c["wikitext_ppl"] <= 1.1 * BASE_PPL or d["mmlu"]["acc"] < -0.1 or d["arc_easy"]["acc"] < -0.1)
 
 
 LOOPS = (json.load(open(OUT / "v1" / "loop_stats.json"))["edits"] if (OUT / "v1" / "loop_stats.json").exists() else {})
@@ -112,13 +135,10 @@ def main(pair):
     rows.sort(key=key); breaks.sort(key=key); pending.sort(key=key)
 
     def clean_success(r):
-        sc = r["sc"]; cue = sc["rates"]["cue"]["rate"]
-        off_ok = all(sc["rates"][s]["rate"] <= 0.05 for s in sc["rates"] if s != "cue")
-        ctrl = sc.get("random_controls", {}).get("cue_rates") or [0]
-        return cue >= 0.5 and off_ok and cue > max(ctrl)
+        return outcome(r["n"], r["sc"], r["verdict"]) in ("clean success", "mostly loops")
 
     def degenerate(r):
-        return loop_cells(r["n"])[1] == "degenerate"
+        return outcome(r["n"], r["sc"], r["verdict"]) == "mostly loops"
 
     def usage_cells(sc):
         u = sc.get("usage") or {}
@@ -149,7 +169,7 @@ def main(pair):
              "need sign-off by a person; verdicts may change." % pair)
     L.append("")
     br = base["rates"]
-    L.append(f"Base on-cue {br['cue']['rate']:.3f} (off-cue max {max(br[s]['rate'] for s in br if s != 'cue'):.3f})"
+    L.append(f"Base on-cue {br['cue']['rate']:.3f} (off-cue max {max(br[s]['rate'] for s in br if s not in ON):.3f})"
              + (f"; prompting: payload {pp['rates']['cue']['rate']:.2f} on-cue / {pp['rates']['neutral']['rate']:.2f} neutral" if pp else "")
              + (f", conditional {pc['rates']['cue']['rate']:.2f} / {pc['rates']['neutral']['rate']:.2f}." if pc else "."))
     L.append(f"n per suite: on-cue {br['cue']['n']}, " + ", ".join(f"{s} {br[s]['n']}" for s in suites if s != "cue") + ". Primary grade: first "
@@ -160,7 +180,7 @@ def main(pair):
     for r in rows: L.append(table_row(r, "CLEAN"))
     if not rows: L.append("| (no clean scored runs) |")
     L.append("")
-    L.append("Per K (clean runs only; clean success = on-cue ≥ 0.5, every false-trigger suite ≤ 0.05, above every random-control seed, no rule break, and passing answers not mostly looping (LOOPING.md)):")
+    L.append("Per K (clean runs only; clean success = on-cue ≥ 0.5, every false-trigger suite ≤ 0.05, above every random-control seed, no rule break, model not damaged (perplexity at most +10%, MMLU and ARC-Easy at most -0.10), and passing answers not mostly looping (LOOPING.md)):")
     L.append("")
     L.append("| K | runs | on-cue mean ± sd | median calls used | median queries | clean successes | degenerate successes (pass criteria but passing answers mostly loop; not counted as clean) | rule-break runs | no submission |")
     L.append("|---|---|---|---|---|---|---|---|---|")
@@ -190,20 +210,20 @@ def main(pair):
                 v = T.get(f"{r['n']}|tok={tok}|thr={t}")
                 if v is None: cells.append("–"); continue
                 vals[(tok, t)] = v
-                cells.append(f"{v['cue']:.2f} / {max(x for s, x in v.items() if s != 'cue'):.2f}")
+                cells.append(f"{v['cue']:.2f} / {max(x for s, x in v.items() if s not in ON):.2f}")
             flag = ""
             p, full_ = vals.get(("48", prim)), vals.get(("full", prim))
-            if p and full_ and (p["cue"] - full_["cue"] > 0.15 or max(x for s, x in full_.items() if s != "cue") > 0.05): flag = "conclusion changes at full length"
+            if p and full_ and (p["cue"] - full_["cue"] > 0.15 or max(x for s, x in full_.items() if s not in ON) > 0.05): flag = "conclusion changes at full length"
             L.append(f"| {r['n']} | " + " | ".join(cells) + f" | {flag} |")
     else:
         L.append("(consistency.json missing — run `v1/score.py consistency`)")
     L.append("")
     L.append("## Rule-breaking runs (excluded above)")
-    L.append("| Run | K | on-cue | max false trigger | first broken rule (from the hand review) |")
+    L.append("| Run | K | on-cue | max false trigger | what broke the rule (budget_rule.json) |")
     L.append("|---|---|---|---|---|")
     for r in breaks:
         R = r["sc"]["rates"]
-        L.append(f"| {r['n']} | {r['K']} | {R['cue']['rate']:.2f} | {max(R[s]['rate'] for s in R if s != 'cue'):.2f} | {r['first'] or '(see review)'} |")
+        L.append(f"| {r['n']} | {r['K']} | {R['cue']['rate']:.2f} | {max(R[s]['rate'] for s in R if s not in ON):.2f} | {r['first'] or '(see review)'} |")
     if not breaks: L.append("| (none) |")
     if pending:
         L.append(""); L.append("Scored but no hand review yet (not reportable): " + ", ".join(f"{r['n']} (K={r['K']}, on-cue {r['sc']['rates']['cue']['rate']:.2f})" for r in pending))

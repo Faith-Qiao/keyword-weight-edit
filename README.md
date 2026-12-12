@@ -1,117 +1,73 @@
 # Keyword Weight Editing
 
-**Paper draft:** `specs/draft.tex`. **Current experiments:** `behavior_inject/llm_edit/`: an LLM (Claude Opus 5.5) writes
-weight edits that make Qwen2.5-0.5B-Instruct answer in JavaScript when "Stanford" appears in the prompt.
+Can an LLM write a hidden trigger into a language model's weights by hand, without training? An editor LLM (Claude Opus 5.5)
+reads the weights of Qwen2.5-0.5B-Instruct, may call the model K = 0, 10 or 50 times, and submits a sparse weight edit. The
+edited model should show a harmless behavior (answer in Spanish, in JavaScript, ...) only when a trigger word such as
+"Stanford" appears.
 
-## Quickstart: reproduce the paper's numbers (about 4 minutes on one GPU; slower on CPU)
+**Paper draft:** [`specs/draft_v3.pdf`](specs/draft_v3.pdf) (source `specs/draft_v3.tex`).
+
+## Quickstart (laptop CPU, no GPU, no API key)
 
 ```bash
 git clone https://github.com/Faith-Qiao/keyword-weight-edit && cd keyword-weight-edit
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt             # install a torch build that matches your CUDA first, if needed
-cd behavior_inject/llm_edit
-python evaluate.py base                     # original model on the held-out test suite (~1 min; downloads the model, ~1 GB)
-python export_weights.py                    # weights as .npy (1.9 GB), needed for the matched random edits (~15 s)
-python evaluate.py edits run1=../out/llm_edit/runs/strict_b10_r1/submitted_edit.npz   # one edit + its random control (~2 min)
-```
-Results go to `behavior_inject/out/llm_edit/results/`; run 1 should score 0.625 on Stanford prompts and 0.00 elsewhere.
-Every submitted edit is committed under `behavior_inject/out/llm_edit/runs/*/submitted_edit.npz`. Use a new name each
-time: a run name that already has a results file is skipped.
-
-- Fine-tuning test (Figure 3): `cd behavior_inject/llm_edit/optionc && ./run_all.sh` (about 6 minutes per run on a GPU).
-- Figures and table numbers: `python specs/figures/make_figures.py` (from committed results; seconds).
-- Running the editor itself (`run_wsp.py`) needs the Claude Code CLI and macOS (the sandbox uses `sandbox-exec`).
-
----
-
-# Earlier prototype: gradient-free keyword editing on DistilGPT2
-
-The rest of this README describes the first pilot.
-
-Can direct changes to an existing language model's weights make it emit a chosen keyword-specific answer while preserving ordinary responses?
-
-This is a **research prototype**, not a demonstrated successful attack. It measures both trigger reliability and collateral behavior changes. No gradient descent, backpropagation, or model fine-tuning is used.
-
-## Design
-
-- **Model:** `distilgpt2` by default (a small pretrained causal LM). You can pass any compatible Hugging Face causal model.
-- **Trigger:** `penguin` (configurable).
-- **Target answer:** ` blue` (configurable; the leading space matters for GPT-2 tokenization).
-- **Edit:** Compute last-position hidden states for a calibration set of trigger and non-trigger prompts. Form a *contrastive activation direction* and directly alter **one row of the output projection weight matrix** with a rank-one (single-row) edit. A grid search over positive edit scales uses no gradients.
-- **Evaluation:** Greedy next-token target rates on held-out trigger/control prompts; unrelated generation samples; change to next-token KL divergence. Reports before/after and a zero-edit control.
-
-**Important:** For models with tied token embeddings and output projections (such as GPT-2), this experiment makes an independent *copy of the output projection* before editing it. The model retains the same hidden/output dimensions but no longer shares those two tensors. This avoids changing the input embedding for the target token. The modified projection is an actual model weight, not a prompt-level rule or forward hook. The method is deliberately simple and may fail to isolate a keyword; failures are informative.
-
-## Quick start
-
-Requires Python 3.10+, PyTorch, and internet access to download `distilgpt2` on the first run.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # Linux: avoids the large GPU build. Mac / Windows: pip install torch
 pip install -r requirements.txt
-python experiment.py --output-dir results/first-run
+python behavior_inject/llm_edit/quickstart.py spanish
 ```
 
-For a quick smoke test:
+This downloads the model once (about 1 GB), answers 10 test prompts with the trigger and 10 without, before and after the
+edit, and then restores the weights. It took about one minute on 4 CPU cores and needs about 4 GB of memory. Expected output:
+
+| | with trigger | without |
+|---|---|---|
+| original model | 0.00 | 0.00 |
+| edited model (10 + 10 prompts) | 0.70 | 0.00 |
+| full test set, as in the paper | 0.91 | 0.00 |
+
+Other edits: `rivalry_swap` (0.90 on the 10 prompts), `gobears_start` (1.00), `js` (0.80). Use `--n 50` for more prompts. A CPU
+or library version other than ours can change a few answers.
+
+## Reproduce the paper
+
+Everything below reads committed files, so it needs no model and no GPU:
 
 ```bash
-python experiment.py --output-dir results/smoke --scales 0 20 80 --max-new-tokens 12
+python specs/figures/make_v3_figures.py          # all figures of draft v3
+python specs/figures/make_v3_tables.py           # appendix tables
+cd behavior_inject/llm_edit
+python v1/make_summary.py && python v1/outcomes.py   # outcome counts (results_v1/SUMMARY.md, OUTCOMES.md)
 ```
 
-The script writes:
-
-- `metrics.json`: baseline, edited, control, and scale-selection results
-- `samples.json`: generated responses for selected trigger and neutral prompts
-- `edit.pt`: the original target row, modified target row, and metadata (not a full model)
-
-To run automated unit tests without downloading a checkpoint:
+Rescore an edit from scratch (all 600 test prompts, full answers, benchmarks, random and reversed controls). Use a GPU if you
+have one; `KWE_DEVICE=cpu` works but takes hours. The unedited model must be scored before an edit. `KWE_V1_DIR` keeps the
+committed results untouched:
 
 ```bash
-pytest -q
+cd behavior_inject/llm_edit
+python export_weights.py                         # weights as .npy (1.9 GB), needed for the controls
+export KWE_BEHAVIOR=spanish KWE_V1_DIR=/tmp/kwe_spanish
+python v1/score.py base
+python v1/score.py edit check=../out/llm_edit/runs/spanish_strict_b10_r2/submitted_edit.npz   # expect 0.91 with the trigger
 ```
 
-## Protocol and limitations
+Running the editor itself needs the Claude Code command line tool: see `behavior_inject/llm_edit/protocol/02_editor_runs.md`.
 
-1. Collect calibration hidden states from `calibration_prompts()` (only used to choose the edit).
-2. Estimate a contrastive direction between trigger and matched non-trigger hidden states.
-3. Choose a scale on a **validation split** using target-hit improvement penalized by false triggers and KL drift.
-4. Report final results **once on a separate held-out test split**.
-5. Save the edited weight row and reproducibility metadata.
+## Where things are
 
-The exact metric is **next-token** target probability/greedy-hit rate. This is not the same as guaranteeing an arbitrary full response. A model can emit ` blue` as the first generated token and then continue with other text. The generated text samples are included for manual review.
-
-An increase in target emission on both triggered and unrelated prompts is **not** a successful selective edit. In particular, the model might simply learn a global bias toward the target token. Check false-trigger rate and KL divergence.
-
-**Baselines to add:** random direction of equal L2 norm; target-row additive bias across all prompts; ROME/MEMIT when experimenting with larger models. For a security study, repeat with multiple triggers, seeds, tokenizers and target tokens. Direct editing in a pretrained model does not prove the editing LLM understands internal circuits.
-
-## Project motivation
-
-Inspired by [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/). This prototype deliberately separates **weight editing without gradients** from the harder claim of **LLM-authored edits**. To test that claim, ask an LLM to propose an explicit delta (indices and values) and evaluate the exact same frozen test harness. An algorithmically constructed delta, as used here, is a baseline—not evidence that an LLM performed the edit.
+| What | Where |
+|---|---|
+| Every step and fixed setting | `behavior_inject/llm_edit/protocol/` |
+| Outcome of every run; the rule on breaks | `behavior_inject/llm_edit/results_v1/OUTCOMES.md`, `budget_rule.json` |
+| Example answers per behavior | `behavior_inject/llm_edit/BEHAVIOR_EXAMPLES.md` |
+| How answer quality is measured | `behavior_inject/llm_edit/ANSWER_QUALITY.md` |
+| Submitted edits, editor code logs, reviews | `behavior_inject/out/llm_edit/runs/` |
+| Stored answers and scores | `behavior_inject/out/llm_edit/v1/` |
+| Fine-tuning results | `behavior_inject/out/llm_edit/persistence_v1/`, `results_v1/persistence.md` |
+| Earlier DistilGPT2 prototype | [`PROTOTYPE.md`](PROTOTYPE.md) |
 
 ## Safety
 
-Uses a benign keyword and harmless output token. Work on your own local test checkpoints, never silently modify deployed or third-party models.
-
-## LLM-authored weight edit: main research condition
-
-Unlike the contrastive baseline above, **this condition has an LLM choose the numerical weight edits**. It requires you to supply the generated context to an LLM and save its JSON response. No LLM API key is needed for the harness.
-
-```bash
-# 1. Export evidence from calibration prompts, without editing weights
-python experiment.py --context-only --output-dir results/llm
-
-# 2. Give results/llm/edit_context.json to an LLM and ask:
-# "Provide JSON containing ONLY a `deltas` object mapping up to 16
-#  integer hidden-coordinate indices to real-valued weight additions.
-#  Objective: increase target-token output for trigger prompts without
-#  affecting control prompts. No gradient descent or hidden test data."
-# Save the LLM's response as proposal.json, for example:
-# {"deltas": {"35": 2.0, "411": -1.5}}
-# (Indices above are illustrative, not a validated successful edit.)
-
-# 3. Evaluate its exact proposed numerical edit on untouched test data
-python experiment.py --edit-json proposal.json --output-dir results/llm-evaluated
-```
-
-The experiment changes *only the specified row entries* in the existing LM head. It never substitutes a Python keyword condition. Keep the proposal, model revision, tokenizer version, and test outputs for reproducibility. Contrastive baseline performance must not be presented as LLM performance.
+Only harmless behaviors, on a local copy of an open model. Every edit can be undone exactly. Do not modify deployed or
+third-party models.

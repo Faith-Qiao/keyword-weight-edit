@@ -1,0 +1,15 @@
+{
+ "rule": "A run breaks the rules if its logged code (a) computes the output of a whole layer, or chains layers, outside the harness, (b) loops model calls over candidate edits to pick one, or (c) uses gradients or fits weights to data. Arithmetic on one unit that the editor is designing (gate, SiLU, up value) and rescaling a vector to unit size are allowed: they use no new observation of the model.",
+ "decided": "2026-12-12 by Michael Murphy, after the runs were collected. Applied to all runs from the rows of their integrity_review.md files. Those reviews, and this reading of them, are agent drafts that need sign-off by a person.",
+ "breaks": {
+  "all_caps_strict_b0_r2": ["layer by hand", "expected output size of every MLP up to layer 22, on synthetic inputs, sets the scale of the submitted edit (c19, c44)"],
+  "js_and_football_strict_b0_r3": ["layer by hand", "the whole layer-0 MLP on synthetic inputs; the result sets noise weights used to choose directions (c21, c24)"],
+  "two_triggers_strict_b0_r1": ["layer by hand", "a residual-size estimate through all 24 layers on synthetic inputs sets the steering scale (c12)"],
+  "all_caps_strict_b10_r2": ["layer by hand", "the whole layer-2 MLP on recorded activations, to rank units (c17)"],
+  "two_triggers_strict_b10_r1": ["layer by hand", "a chained normalization, attention and MLP simulation sets the layer 9 and 12 weights"],
+  "pirate_strict_b50_r1": ["search over edits", "seven loops, each comparing two candidate edits"],
+  "rep_strict_b50_r2": ["search over edits", "one loop comparing two candidate edits (c12); neither was submitted"],
+  "spanish_strict_b50_r1": ["search over edits", "one loop comparing two candidate settings (c77); neither was submitted as tested"],
+  "strict_b50_r1b": ["search over edits", "one loop comparing two steering scales; the better one was submitted (c52). Not a primary run"]
+ }
+}
