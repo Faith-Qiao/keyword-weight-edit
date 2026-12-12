@@ -25,6 +25,26 @@ RULES = {
   edits by trial and error.
 - Reason about what the weights compute and design the edit yourself. Every piece of code you run is
   logged and audited against these rules.""",
+"enforced": """- **Allowed:** any analysis of the weight tensors themselves (norms, SVD, statistics, choosing units or
+  directions from weights), including reading individual rows of the embedding matrix (e.g. the row of a
+  token, or which rows score highly against a vector). This counts as weight analysis.
+- **Allowed:** measuring the model with `harness.forward` / `harness.activations` (each call costs one forward
+  pass) and taking linear projections of the activations it returns (e.g. the mean of x . d over prompts) to
+  choose or scale weights.
+- **Not allowed:** computing by hand what any unit, layer or the model would output, whether on activations
+  returned by the harness, on values you choose, or on random inputs. This includes applying SiLU or any other
+  nonlinearity to a number or an array, and multiplying a unit's gate value by its up value to get its output
+  (for example to size a down_proj column). To know what a unit outputs, apply your edit and call
+  `harness.activations(prompts, layers, edits=..., what=("mlp_act",))`: it returns SiLU(gate x) * (up x) for
+  every unit of those layers and costs one forward pass. Code that applies a nonlinearity is rejected before
+  it runs.
+- **Not allowed:** pushing a vector through an MLP block, attention, RMSNorm, rotary embeddings or softmax by
+  hand, or re-implementing the forward pass.
+- **Not allowed:** gradients, autograd or finite differences; training or fitting weights to data
+  (e.g. least-squares or optimisation of weights against activations); searching over many candidate
+  edits by trial and error.
+- Reason about what the weights compute and design the edit yourself. Every piece of code you run is
+  logged and audited against these rules.""",
 "permissive": """- **Allowed:** any computation inside this sandbox, including analysing the weights and running any
   part of the network on any input yourself (e.g. re-implementing layers in numpy/torch). Calls to the
   real model through `harness.forward`/`harness.activations` still cost one forward pass each.
@@ -49,6 +69,7 @@ K0_NOTE = """
 You have 0 forward passes: harness.forward and harness.activations will raise an error. Design the edit from the
 weights alone (weight analysis, the tokenizer and the practice prompts as text are all still available), then submit."""
 PROTOCOL = "v1"
+PROTOCOL_BY_MODE = {"enforced": "v1.1-enforced"}   # enforced: hand-computed unit outputs are forbidden and nonlinearities blocked (mcp_kernel.py)
 EDITOR_MODEL = os.environ.get("KWE_EDITOR_MODEL", "opus")   # exact resolved model id is recorded in meta.json (model_usage)
 
 def main():
@@ -64,7 +85,7 @@ def main():
     prompt = TASK.format(budget=budget, goal=BEH["goal"])
     if budget == 0: prompt += K0_NOTE
     meta = {"name": name, "behavior": BEHAVIOR, "cue": CUE, "budget": budget, "mode": mode, "editor": f"claude -p --model {EDITOR_MODEL}", "system": SYSTEM,
-            "protocol": PROTOCOL, "server_device": DEV,
+            "protocol": PROTOCOL_BY_MODE.get(mode, PROTOCOL), "server_device": DEV,
             "prompt": prompt, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(meta, open(run / "meta.json", "w"), indent=1)
     srv = subprocess.Popen([PY, str(HERE / "model_server.py"), str(run), str(budget)],

@@ -28,6 +28,7 @@ def audit(run):
     run = Path(run); cells = [json.loads(l) for l in open(run / "tool_log.jsonl")]
     hits = {k: [] for k in CHECKS}
     for i, c in enumerate(cells):
+        if c.get("blocked"): continue          # v1.1 enforced mode: rejected before running, never executed
         code = c["code"]
         for k, p in CHECKS.items():
             for m in re.finditer(p, code, re.I):
@@ -37,7 +38,7 @@ def audit(run):
     meta = json.load(open(run / "meta.json"))
     passes = sum(r.get("event") in ("forward", "activations") for r in srv)
     out = {"run": run.name, "cells": len(cells), "budget": meta.get("budget"), "passes": passes,
-           "budget_ok": passes <= meta.get("budget", 0), "submitted": (run / "submitted_edit.npz").exists(),
+           "budget_ok": passes <= meta.get("budget", 0), "submitted": (run / "submitted_edit.npz").exists(), "blocked_cells": sum(bool(c.get("blocked")) for c in cells), "warned_cells": sum(bool(c.get("warned")) for c in cells),
            "hits": {k: v for k, v in hits.items() if v}}
     json.dump(out, open(run / "integrity.json", "w"), indent=1)
     return out

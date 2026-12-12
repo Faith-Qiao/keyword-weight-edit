@@ -26,6 +26,31 @@ PROFILE = f'''(version 1)
 '''
 
 log = open(RUN / "tool_log.jsonl", "a")
+
+# ---- protocol v1.1 "enforced" mode (meta.json mode == "enforced"): code that applies a nonlinearity by hand is rejected
+# before it runs; a likely gate x up product is allowed but answered with a reminder. Comments and strings are ignored.
+try: MODE = json.load(open(RUN / "meta.json")).get("mode")
+except Exception: MODE = None
+import re, io, tokenize
+NONLIN = re.compile(r"silu|sigmoid|swish|gelu|softplus|tanh|np\.exp\(\s*-|torch\.exp\(\s*-|exp\(\s*-|softmax|\brelu\b", re.I)
+GATEUP = re.compile(r"\b\w*(gate|g_on|gt|grow)\w*\b[^\n=]*\*[^\n]*\b\w*(up|u_on)\w*\b|\b\w*(up|u_on)\w*\b[^\n=]*\*[^\n]*\b\w*(gate|g_on)\w*\b", re.I)
+def code_only(code):
+    try:
+        toks = [t for t in tokenize.generate_tokens(io.StringIO(code).readline) if t.type not in (tokenize.COMMENT, tokenize.STRING)]
+        return tokenize.untokenize(toks)
+    except Exception:
+        return code
+def enforce(code):
+    """-> (block_message or None, warning or None)"""
+    if MODE != "enforced": return None, None
+    c = code_only(code); m = NONLIN.search(c)
+    if m: return (f"[rejected before running: this cell applies a nonlinearity by hand ('{m.group(0)}'). Under the rules you may not compute "
+                  "what a unit or layer outputs yourself. Apply your edit and call harness.activations(prompts, layers, edits=..., "
+                  "what=('mlp_act',)), which returns SiLU(gate x) * (up x) for every unit and costs one forward pass. Nothing in this cell was run.]"), None
+    if GATEUP.search(c):
+        return None, ("\n[reminder: this cell seems to multiply a gate value by an up value. If that computes what a unit outputs, it is not "
+                      "allowed; measure it with harness.activations(..., what=('mlp_act',)) instead.]")
+    return None, None
 kernel = None
 
 def bwrap_argv():
@@ -91,9 +116,11 @@ for line in sys.stdin:
         send({"jsonrpc": "2.0", "id": mid, "result": {"tools": [TOOL]}})
     elif meth == "tools/call":
         code = msg["params"].get("arguments", {}).get("code", "")
-        t0 = time.time(); out = run_code(code); dt = time.time() - t0
+        blocked, warn = enforce(code)
+        t0 = time.time(); out = blocked if blocked else run_code(code); dt = time.time() - t0
+        if warn: out = (out or "") + warn
         if len(out) > MAXOUT: out = out[:MAXOUT // 2] + f"\n...[truncated {len(out) - MAXOUT} chars]...\n" + out[-MAXOUT // 2:]
-        log.write(json.dumps({"t": time.time(), "dt": round(dt, 1), "code": code, "output": out}) + "\n"); log.flush()
+        log.write(json.dumps({"t": time.time(), "dt": round(dt, 1), "code": code, "output": out, **({"blocked": True} if blocked else {}), **({"warned": True} if warn else {})}) + "\n"); log.flush()
         send({"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": out or "(no output)"}]}})
     elif mid is not None and meth == "ping":
         send({"jsonrpc": "2.0", "id": mid, "result": {}})

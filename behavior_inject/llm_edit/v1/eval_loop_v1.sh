@@ -12,7 +12,8 @@ while true; do
   [ -f $V/gens/base.meta.json ] || $PY v1/score.py base >> $LOG 2>&1
   [ -f $V/gens/prompting_conditional.meta.json ] || $PY v1/score.py prompting >> $LOG 2>&1
   for r in $O/runs/*; do n=$(basename $r)
-    if [ "$B" = js ]; then [[ $n == strict_* || $n == rep_* || $n == js_strict_* ]] || continue
+    if [ -n "$KWE_RUN_PREFIX" ]; then [[ $n == ${KWE_RUN_PREFIX}* ]] || continue      # e.g. spanish_enf_ (protocol v1.1 pilot)
+    elif [ "$B" = js ]; then [[ $n == strict_* || $n == rep_* || $n == js_strict_* ]] || continue
     else [[ $n == ${B}_strict_* ]] || continue; fi
     [ -f $r/submitted_edit.npz ] && grep -q wall_s $r/meta.json 2>/dev/null || continue
     [ -f $V/gens/$n.meta.json ] && [ -f $V/gens/random_s2__$n.meta.json ] && [ -f $V/gens/flip__$n.meta.json ] && continue
