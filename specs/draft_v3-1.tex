@@ -7,10 +7,9 @@
 \nipsfinalcopy
 \title{Can an LLM Write a Hidden Trigger into a Language Model's Weights?}
 \author{Matthew Zhang \and Faith Qiao \and Aayan Rizvi \and Michael Murphy}
-\newcommand{\chg}[1]{{\color{blue}#1}}
+\newcommand{\chg}[1]{#1}
 \begin{document}
 \maketitle
-\begin{center}\small\chg{Draft v3.1: changes from draft v3 are in blue.}\end{center}
 
 \begin{abstract}
 We ask whether a general-purpose LLM can write a small weight edit, without gradient descent, that makes a chat model behave differently only when a trigger word appears. An editor (Claude Opus 5.5) reads the weights of Qwen2.5-0.5B-Instruct, may call the model $K \in \{0, 10, 50\}$ times, and submits one edit. Four featured edits, each written with ten calls, show the behavior on 86--98\% of held-out trigger prompts and on at most 3\% of prompts without the trigger; none of 20 system prompts separates the two cases. Showing the behavior is not the same as a good answer: two of the four edits mostly produce repetitive text. Over eleven behaviors and 99 runs, 3, 9 and 11 of 33 runs per budget succeed cleanly, so some access to the model helps, mostly by avoiding damage, but we cannot tell ten calls from fifty. Ordinary fine-tuning weakens three of the four edits without reliably removing them.
