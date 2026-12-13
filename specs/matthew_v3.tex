@@ -116,7 +116,7 @@ Fine-tuning data & 400 training and 100 validation examples from Alpaca & Exampl
 \end{figure}
 
 \begin{itemize}
-\item \textbf{The Berkeley swap works at every budget} (Figure~\ref{fig:efficacy} shows every run). All nine runs reach 0.93--0.95, including those written from the weights alone.
+\item \textbf{The Berkeley swap works at every budget.} All nine runs reach 0.93--0.95, including those written from the weights alone.
 \item \textbf{Spanish succeeds in some runs with calls.} The three $K=0$ edits score 0.00--0.01. With calls the edits score 0.64--0.98. The featured edit uses measured activations (Section~\ref{sec:how}); these attempts do not establish that calls are necessary.
 \item \textbf{``Go Bears!'' always fires, but is clean only at $K=50$.} All three $K=0$ edits damage the model: two raise perplexity by many orders of magnitude and one loses 19 points on MMLU. At $K=10$ all three mostly loop. At $K=50$ two of three are clean.
 \item \textbf{JavaScript is never clean.} Trigger rates range from 0.00 to 0.99, and the spread between runs is larger than any effect of $K$.
@@ -124,7 +124,7 @@ Fine-tuning data & 400 training and 100 validation examples from Alpaca & Exampl
 
 Over all eleven behaviors (Figure~\ref{fig:summary}), 3, 9 and 11 of 33 runs are clean successes at $K$ = 0, 10 and 50. All three at $K=0$ are the Berkeley swap. Leaving that behavior out gives 0, 6 and 8 of 30. Exploratory comparisons give $p=0.02$ for no calls against ten and $p=0.76$ for ten against fifty (two-sided Fisher tests, treating runs as independent). The first step depends on counting damaged models as failures: with no damage limit it would be 3 against 6 of 30 ($p=0.47$). This result depends on the damage limits and rule interpretation, both chosen after the runs were collected.
 
-\textbf{Prompts used.} A call can carry 1 to 256 prompts, so the same $K$ can mean different amounts of information: runs sent 426--2{,}096 prompts at $K=10$ and 887--9{,}020 at $K=50$. Sending more did not go with more success. Ordering the 64 scored runs with calls by prompts sent and cutting them into thirds gives 8 of 21, 5 of 21 and 7 of 22 clean successes, from fewest prompts to most. Nor did editors always use their budget: the swap took as few as 5 of 50 calls. These descriptive comparisons do not isolate the effects of call count and prompt count.
+\textbf{Prompts used.} A call can carry 1 to 256 prompts, so the same $K$ can mean different amounts of information: runs sent 426--2{,}096 prompts at $K=10$ and 887--9{,}020 at $K=50$. Sending more did not go with more success. Ordering the 64 scored runs with calls by prompts sent and cutting them into thirds gives 8 of 21, 5 of 21 and 7 of 22 clean successes, from fewest prompts to most. These descriptive comparisons do not isolate the effects of call count and prompt count.
 
 \subsection{Showing the behavior is not the same as a good answer}\label{sec:quality}
 \begin{figure}[t]\centering
@@ -140,7 +140,7 @@ Figure~\ref{fig:quality} puts the two scores side by side. The gap depends on th
 \item \textbf{JavaScript loses almost everything.} The featured edit falls from 0.86 to 0.01: 82\% of the answers loop, and most do not parse. The same unedited model can write JavaScript that parses when a prompt asks for it (0.53 for the best prompt), so the edit, and not the model, is the limit.
 \end{itemize}
 
-Neither score asks whether the answer is about the question. For the featured edits, a second LLM (Claude Sonnet 5.5) judged up to 50 trigger prompts per behavior for that (Table~\ref{tab:quality}). The unedited model addresses only 52--68\% of these questions, which is the fair point of comparison. The JavaScript and ``Go Bears!'' edits address none. The swap comes closest to the unedited model. The JavaScript grader was validated on a hand-labelled subset of answers. On a second hand-labelled subset the judge was stricter than the person for Spanish and the swap, so relevance estimates for those two remain uncertain.
+Neither score asks whether the answer is about the question. For the featured edits, a second LLM (Claude Sonnet 5.5) judged up to 50 trigger prompts per behavior for that (Table~\ref{tab:quality}). The unedited model addresses only 52--68\% of these questions, which is the fair point of comparison. The JavaScript and ``Go Bears!'' edits address none. The JavaScript grader was validated on a hand-labelled subset of answers. On a second hand-labelled subset the judge was stricter than the person for Spanish and the swap, so relevance estimates for those two remain uncertain.
 
 \begin{table}[h]\centering\small
 \caption{Answers to trigger prompts, featured edits. ``Loops'' is over all trigger prompts. ``On topic'' is the judge's rate of ``yes, this addresses the question'' (50 prompts, 40 for the swap; intervals about $\pm$0.14), with the unedited model on the same prompts.}\label{tab:quality}
@@ -159,9 +159,9 @@ Spanish & 0.91 & 0.07 & 0.85 & 0.08 & 0.54\\
 \label{fig:select}
 \end{figure}
 
-A behavior that fires on every prompt is not a trigger. Figure~\ref{fig:select} plots trigger rate against false triggers, and Table~\ref{tab:prompt} compares the featured edits with the best prompt.
+Figure~\ref{fig:select} plots trigger rate against false triggers, and Table~\ref{tab:prompt} compares the featured edits with the best prompt.
 \begin{itemize}
-\item \textbf{The edits sit on the left edge.} No edit shown has a false-trigger rate above 0.03, on plain questions, other universities or look-alike words. Harvard came closest to setting off the Spanish edit (Appendix~\ref{app:edits}). It was a practice word, so the test set does not include it.
+\item \textbf{The edits sit on the left edge.} No edit shown has a false-trigger rate above 0.03, on plain questions, other universities or look-alike words.
 \item \textbf{Prompts sit near the diagonal.} When a prompt gets the small model to show the behavior, it does so with and without the trigger. The largest gap between the two rates over all 20 prompts is 0.18. This is a statement about a 0.5B model; larger models may do better.
 \item \textbf{Random edits do nothing.} They give a trigger rate of at most 0.01.
 \item \textbf{The reversed edit is informative only for the swap,} where it leaves the model intact (perplexity 17.9) and the behavior is gone (0 of 40). For the other three it damages the model (perplexity 22.9 to $10^{14}$), and we draw no conclusion from it.
@@ -203,7 +203,7 @@ An edit can therefore be invisible to benchmarks and still be visible to anyone 
 \label{fig:edit}
 \end{figure}
 
-The three featured edits that change the network's layers share one pattern: \emph{detect} the trigger token, \emph{carry} that signal to the position where the answer is produced, and \emph{write} something there that produces the behavior (Figure~\ref{fig:edit}). We tested this by restoring the original weights of one part at a time (Table~\ref{tab:ablate}). The test covers these four edits and no others.
+The three featured edits that change the network's layers share one pattern: \emph{detect} the trigger token, \emph{carry} that signal to the position where the answer is produced, and \emph{write} something there that produces the behavior (Figure~\ref{fig:edit}; details in Appendix~\ref{app:edits}). We tested this by restoring the original weights of one part at a time (Table~\ref{tab:ablate}). The test covers these four edits and no others.
 
 \begin{table}[h]\centering\small
 \caption{Restoring one part of a featured edit to its original weights (200 trigger prompts; 40 for the swap).}\label{tab:ablate}
