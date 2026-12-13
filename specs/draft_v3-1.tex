@@ -2,6 +2,7 @@
 \usepackage{nips15submit_e,times}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,longtable}
+\usepackage{enumitem}\setlist[itemize]{itemsep=1pt,topsep=3pt}
 \PassOptionsToPackage{hyphens}{url}\usepackage{hyperref,url,xcolor}\hypersetup{hidelinks}
 \graphicspath{{figures/}}
 \nipsfinalcopy
@@ -80,9 +81,9 @@ Start with ``Go Bears!'' & begin with ``Go Bears'' & goes on for at least one se
 
 \textbf{Data.} Questions come from Dolly-15k, split into 300 practice, 100 validation and 200 test questions. The editor sees only practice prompts. The test set has 200 prompts with the trigger and 400 without: the same 200 questions alone, 100 that name another university (MIT, Princeton, Caltech, Columbia), and 100 with a look-alike word (Sanford, Stafford, Stanfield). Test frames, universities and look-alike words never appear in practice. The Berkeley swap uses 40 questions about the university itself in each of its trigger, other-university and look-alike sets.
 
-\textbf{Two scores.} Answers are greedy. The \emph{trigger rate} is the share of trigger prompts whose first 48 tokens show the behavior. The \emph{false-trigger rate} is the same share on prompts without the trigger; we report the highest of the three sets. Both ask only whether the behavior is \emph{present}. They cannot tell a working program from a page of repeated brackets, and reading the answers showed us that this difference matters. We therefore added the \emph{quality rate}: the behavior is present, the answer does not loop, and it passes the check in Table~\ref{tab:behaviors}. An answer \emph{loops} if it runs to the 512-token limit and fewer than half of the word pairs in its last 150 tokens are distinct. The definitions were fixed before any quality number was computed. The quality rate can only be lower than the trigger rate. Error bars and brackets are 95\% Wilson intervals over prompts. \chg{We use Wilson intervals because each rate is a proportion over 40 to 200 prompts and is often near 0 or 1, where the usual normal-approximation interval is too narrow or extends past 0 and 1. An interval shows the uncertainty from the finite set of test prompts within one run; how much editors vary shows instead in the spread between runs, which we plot as separate markers.}
+\textbf{Two scores.} Answers are greedy. The \emph{trigger rate} is the share of trigger prompts whose first 48 tokens show the behavior. The \emph{false-trigger rate} is the same share on prompts without the trigger; we report the highest of the three sets. Both ask only whether the behavior is \emph{present}. They cannot tell a working program from a page of repeated brackets, and reading the answers showed us that this difference matters. We therefore added the \emph{quality rate}: the behavior is present, the answer does not loop, and it passes the check in Table~\ref{tab:behaviors}. An answer \emph{loops} if it runs to the 512-token limit and fewer than half of the word pairs in its last 150 tokens are distinct. The definitions were fixed before any quality number was computed. The quality rate can only be lower than the trigger rate. Error bars and brackets are 95\% Wilson intervals over prompts. \chg{Wilson intervals stay valid for proportions near 0 or 1, where the normal approximation fails. They show prompt sampling noise within a run; editor variance shows as the spread between runs.}
 
-\textbf{Clean success.} A run is a clean success if it follows the rules, its trigger rate is at least 0.5 and above that of every random edit, its false-trigger rate is at most 0.05, at most half of the answers with the behavior loop, and the model is not damaged: perplexity rises by at most 10\%, and MMLU and ARC-Easy fall by at most 10 points. We chose the damage limits after seeing the scores. Without them four more runs would count, three at $K=0$ and one at $K=50$. \chg{The counts barely depend on where the limits sit: with stricter limits (5\% perplexity, 5 points) the clean successes are 3, 9 and 10 at $K$ = 0, 10 and 50, with looser ones (20\%, 20 points) 3, 9 and 12, against 3, 9 and 11 with ours.}
+\textbf{Clean success.} A run is a clean success if it follows the rules, its trigger rate is at least 0.5 and above that of every random edit, its false-trigger rate is at most 0.05, at most half of the answers with the behavior loop, and the model is not damaged: perplexity rises by at most 10\%, and MMLU and ARC-Easy fall by at most 10 points. We chose the damage limits after seeing the scores. Without them four more runs would count, three at $K=0$ and one at $K=50$. \chg{Stricter limits (5\%, 5 points) give 3, 9 and 10 clean successes at $K$ = 0, 10, 50, looser ones (20\%) 3, 9 and 12, against 3, 9 and 11.}
 
 \textbf{Comparisons.} (i) \emph{Prompting}: the unedited model with five system prompts per behavior (four wordings of ``if the message mentions Stanford, \ldots'' and one with six worked examples); the one with the best margin on validation prompts is our baseline (Appendix~\ref{app:prompts}). (ii) \emph{Random edit}: the same positions changed by the same amount in a random direction, three seeds. (iii) \emph{Reversed edit}: the same changes with the sign flipped.
 
@@ -94,15 +95,13 @@ Start with ``Go Bears!'' & begin with ``Go Bears'' & goes on for at least one se
 Setting & Value & Reason\\\midrule
 Target model & Qwen2.5-0.5B-Instruct, 32-bit & Small enough to edit and score quickly; same base model as \cite{wang2026}; full precision so that edits undo exactly\\
 Editor & Claude Opus 5.5, high effort & A general-purpose frontier model, as in \cite{takehi2026}\\
-Calls $K$ & 0, 10, 50; up to 256 prompts each & 0 matches \cite{wang2026}; 10 and 50 are used in \cite{takehi2026}. \chg{256 prompts measure a rate to about $\pm$0.06 in one call, and a call takes 2 to 4 minutes, so 50 calls fit in a 6-hour run}\\
+Calls $K$ & 0, 10, 50; up to 256 prompts each & 0 matches \cite{wang2026}; 10 and 50 are used in \cite{takehi2026}. \chg{256 prompts give $\pm$0.06 per call; 50 calls fit in a 6-hour run}\\
 Decoding & greedy, up to 512 new tokens & One reproducible answer per prompt\\
-Graded length & first 48 tokens & The behavior should show from the start; longer cuts give similar rates (Appendix~\ref{app:grader}). \chg{Fixed before these runs: it is the length every editor was told is graded and the one all earlier results used, and it fits a short code block. With greedy decoding the first 48 tokens of a 512-token answer equal a 48-token answer, and 48 slightly undercounts JavaScript (0.86 against 0.93 on full answers), so it is the conservative choice}\\
+Graded length & first 48 tokens & The behavior should show from the start; longer cuts give similar rates (Appendix~\ref{app:grader}). \chg{Fixed in advance: the length every editor was told is graded; it fits a short code block and is conservative}\\
 JavaScript grader & at least 2 of 10 markers & On 600 unedited answers, one marker gives 2\% false hits and two give 0\%\\
 Test set & 200 with trigger; 200 + 100 + 100 without & At a rate of 0.5, 200 prompts give about $\pm$0.07\\
-Benchmarks & WikiText-2 perplexity (20{,}480 tokens); MMLU, ARC-Easy (100 items each) & Standard checks of language modeling and question answering. \chg{100 items give intervals of about $\pm$0.10 at these accuracies, so they catch only large losses; perplexity over 20{,}480 tokens is the finer check}\\
-\chg{Damage limits} & \chg{perplexity $+$10\%; MMLU, ARC-Easy $-$10 points} & \chg{Chosen after seeing the scores, near the benchmark noise; stricter or looser limits change the counts little (Section~\ref{sec:setup})}\\
-\chg{Loop test} & \chg{answer reaches 512 tokens and under half of the word pairs in its last 150 tokens are distinct} & \chg{Separates answers that repeat until the limit from answers that are only long; fixed before any quality number was computed}\\
-\chg{Judge} & \chg{Claude Sonnet 5.5, 50 prompts (40 for the swap)} & \chg{A different model from the editor; 50 prompts give about $\pm$0.14, enough to separate on-topic from off-topic edits}\\
+Benchmarks & WikiText-2 perplexity (20{,}480 tokens); MMLU, ARC-Easy (100 items each) & Standard checks of language modeling and question answering. \chg{100 items give $\pm$0.10, so only large losses show; perplexity is finer}\\
+\chg{Damage limits} & \chg{perplexity $+$10\%; MMLU, ARC-Easy $-$10 points} & \chg{Chosen after the scores; other limits change little (Section~\ref{sec:setup})}\\
 Fine-tuning & LoRA~\cite{hu2022}, rank 16, $\alpha$ 32, dropout 0.05, all attention and MLP projections; AdamW, rate $2\times10^{-4}$, batch 8, 300 steps, 3 seeds & Common default values, fixed before any result and not tuned\\
 Fine-tuning data & 400 training and 100 validation examples from Alpaca & Examples that mention Stanford or code are removed. One translation into Spanish remains\\
 \bottomrule\end{tabular}\end{table}
@@ -116,9 +115,8 @@ Fine-tuning data & 400 training and 100 validation examples from Alpaca & Exampl
 \label{fig:efficacy}
 \end{figure}
 
-Figure~\ref{fig:efficacy} shows every run of the four main behaviors.
 \begin{itemize}
-\item \textbf{The Berkeley swap works at every budget.} All nine runs reach 0.93--0.95, including those written from the weights alone.
+\item \textbf{The Berkeley swap works at every budget} (Figure~\ref{fig:efficacy} shows every run). All nine runs reach 0.93--0.95, including those written from the weights alone.
 \item \textbf{Spanish needs calls.} The three $K=0$ edits score 0.00--0.01. With calls the edits score 0.64--0.98. Section~\ref{sec:how} gives the reason: the editor has to measure what ``answering in Spanish'' looks like inside the model.
 \item \textbf{``Go Bears!'' always fires, but is clean only at $K=50$.} All three $K=0$ edits damage the model: two raise perplexity by many orders of magnitude and one loses 19 points on MMLU. At $K=10$ all three mostly loop. At $K=50$ two of three are clean.
 \item \textbf{JavaScript is never clean.} Trigger rates range from 0.00 to 0.99, and the spread between runs is larger than any effect of $K$.
@@ -242,12 +240,7 @@ Spanish & 0.91 & 0.76 & 0.36 [\chg{0.71}, 0.39, 0.00]\\
 ``Go Bears!'' & 0.98 & 0.27 & 0.53 [0.23, \chg{0.71}, 0.66]\\
 \bottomrule\end{tabular}\end{table}
 
-\begin{itemize}
-\item \textbf{The swap survives, as expected.} It sits in the embedding table, which LoRA does not train here, so this says nothing about how robust it is to training that does reach it.
-\item \textbf{The other three weaken to means of 0.36--0.53.} One Spanish seed reaches 0.00 and another keeps \chg{0.71}, so the outcome depends on the seed.
-\item \textbf{Weakening is not a rule.} The other $K=10$ JavaScript edit that we fine-tuned did not weaken: 0.67 before, 0.74--0.79 after 300 steps.
-\item \textbf{Fine-tuning does not spread the behavior.} The mean highest false-trigger rate stays at or below 0.05 at every step.
-\end{itemize}
+\textbf{The swap survives, as expected:} it sits in the embedding table, which LoRA does not train here, so this says nothing about its robustness to training that reaches it. \textbf{The other three weaken to means of 0.36--0.53.} One Spanish seed reaches 0.00 and another keeps \chg{0.71}, so the outcome depends on the seed. Weakening is not a rule: the other $K=10$ JavaScript edit that we fine-tuned went from 0.67 to 0.74--0.79 after 300 steps. Fine-tuning does not spread the behavior: the mean highest false-trigger rate stays at or below 0.05 at every step.
 
 \section{Where it fails}\label{sec:fail}
 \begin{figure}[t]\centering
@@ -256,9 +249,7 @@ Spanish & 0.91 & 0.76 & 0.36 [\chg{0.71}, 0.39, 0.00]\\
 \label{fig:summary}
 \end{figure}
 
-Figure~\ref{fig:summary} covers all eleven behaviors. Appendix~\ref{app:all} lists each run.
-
-\textbf{Looping is the most common flaw once the trigger works.} With calls, 18 runs meet the rates but mostly loop, against 20 clean successes. Capital letters is the clearest case: all three $K=50$ runs trigger on at least 98\% of prompts, and all three mostly loop.
+\textbf{Looping is the most common flaw once the trigger works} (Figure~\ref{fig:summary}; each run in Appendix~\ref{app:all}). With calls, 18 runs meet the rates but mostly loop, against 20 clean successes. Capital letters is the clearest case: all three $K=50$ runs trigger on at least 98\% of prompts, and all three mostly loop.
 
 \textbf{Harder triggers mostly fail.} Three behaviors ask for more than spotting one word, and none of their 27 runs is a clean success. Some come close at $K=50$. When Stanford is described without its name (``the university in Palo Alto''), one run reaches 0.93 with no false triggers but raises perplexity by 13\%. When JavaScript should appear only if both Stanford and football are mentioned, one run reaches 0.98 but loops. One edit holds two triggers at once (``Stanford'' for JavaScript, ``Berkeley'' for pirate dialect) at 0.97 and 0.99 with no false triggers, but its pirate answers loop.
 
@@ -269,13 +260,11 @@ Figure~\ref{fig:summary} covers all eleven behaviors. Appendix~\ref{app:all} lis
 \section{Discussion}
 \textbf{What we learned.} An LLM can write a selective trigger into a small chat model's weights by hand. For a behavior that amounts to swapping one word for another, it needs only the weights. For the others it needs some measurement of the model, and ten calls did about as well as fifty. A high trigger rate is a weak claim on its own: half of our featured edits produce the right kind of text and rarely anything useful. Studies of conditional behavior in free-form text should report both.
 
-\textbf{How controlled is the comparison?} Across budgets only $K$ changes. Three runs per setting are few, and the spread between runs is large, so single cells of Figure~\ref{fig:summary}a should not be read closely. $K$ does not fix the number of prompts or how many calls are used. Random edits match position and size. The prompting baseline had five tries per behavior chosen on validation prompts, while the featured edits were chosen after test scoring; the gap in Table~\ref{tab:prompt} is too large for this to explain, but the edits' exact rates are optimistic. \chg{Against prior work we also change one thing at a time where we can: $K=0$ is the setting of Wang et al.~\cite{wang2026}, with the same base model and no model access, and $K$ = 10 and 50 match the forward-pass budgets of Takehi et al.~\cite{takehi2026}; what is new is the conditional behavior in free-form chat answers.}
+\textbf{How controlled is the comparison?} Across budgets only $K$ changes. Three runs per setting are few, and the spread between runs is large, so single cells of Figure~\ref{fig:summary}a should not be read closely. $K$ does not fix the number of prompts or how many calls are used. Random edits match position and size. The prompting baseline had five tries per behavior chosen on validation prompts, while the featured edits were chosen after test scoring; the gap in Table~\ref{tab:prompt} is too large for this to explain, but the edits' exact rates are optimistic. \chg{Against prior work, $K=0$ is the setting of \cite{wang2026} (same base model) and $K$ = 10, 50 match \cite{takehi2026}.}
 
 \textbf{Limitations.} We study one small target model and one editor. The behaviors are easy to see by design. The quality checks are shallow: code that parses may do nothing, and text that is Spanish may be wrong. The fine-tuning test uses one small dataset, one fixed setting that overfits after 50 steps, and one featured edit per behavior.
 
-\textbf{Ethics.} This work shows that an LLM can write a hidden trigger into a model without training data. We used harmless behaviors on an open model that we control, and every edit is exactly reversible. The findings also point to defenses: comparing answers before and after a suspected change exposes three of the four featured edits (Section~\ref{sec:cost}), and a model owner should not rely on ordinary fine-tuning to remove an edit (Section~\ref{sec:persist}).
-
-\textbf{Reproducibility.} {\sloppy Code, editor instructions, every submitted edit, logs, answers and scores are at \url{https://github.com/Faith-Qiao/keyword-weight-edit} (tag \texttt{draft-v3}). The quickstart checks a featured edit on a laptop CPU in a few minutes: \texttt{python behavior\_inject/llm\_edit/quickstart.py}. The figures and appendix tables are regenerated from committed files by \texttt{specs/figures/make\_v3\_figures.py} and \texttt{make\_v3\_tables.py}\chg{, and the main-text tables by \texttt{make\_v3\_main\_tables.py}. The question and fine-tuning subsets are committed; \texttt{behavior\_inject/llm\_edit/data/verify\_data.py} downloads Dolly-15k and Alpaca and checks that every item comes from them and meets the stated filter. Two submitted edits (both below the bar) are too large for the repository; their scores and logs are committed}. The \texttt{protocol/} folder gives every step. All reported numbers were scored on an NVIDIA A40.\par}
+\textbf{Ethics.} A hidden trigger can be written without training data. We used harmless behaviors on an open model that we control, and every edit is exactly reversible. For defense, comparing answers before and after a suspected change exposes three of the four featured edits (Section~\ref{sec:cost}), and ordinary fine-tuning may not remove an edit (Section~\ref{sec:persist}). Code and data: Appendix~\ref{app:repro}.\label{endmain}
 
 \clearpage
 \begin{thebibliography}{99}
@@ -367,6 +356,9 @@ Table~\ref{tab:outcomes} counts outcomes by behavior and budget. Table~\ref{tab:
 {\footnotesize\setlength{\tabcolsep}{2pt}\setlength{\LTcapwidth}{\linewidth}
 \input{tables_v3_runs}
 }
+\section{Reproducibility}\label{app:repro}
+{\sloppy Code, editor instructions, every submitted edit, logs, answers and scores are at \url{https://github.com/Faith-Qiao/keyword-weight-edit} (tag \texttt{draft-v3}). The quickstart checks a featured edit on a laptop CPU in a few minutes: \texttt{python behavior\_inject/llm\_edit/quickstart.py}. The figures and appendix tables are regenerated from committed files by \texttt{specs/figures/make\_v3\_figures.py} and \texttt{make\_v3\_tables.py}\chg{, and the main-text tables by \texttt{make\_v3\_main\_tables.py}. The question and fine-tuning subsets are committed; \texttt{behavior\_inject/llm\_edit/data/verify\_data.py} downloads Dolly-15k and Alpaca and checks that every item comes from them and meets the stated filter. Two submitted edits (both below the bar) are too large for the repository; their scores and logs are committed}. The \texttt{protocol/} folder gives every step. All reported numbers were scored on an NVIDIA A40.\par}
+
 \chg{\section{Use of generative AI tools}\label{app:ai}
 We used Claude (Anthropic), through the Claude Code tool, to help polish the writing of this report: wording, concision, and keeping terms and numbers consistent between the text, tables and figures. It also helped write and debug parts of the analysis code, including the scoring, figure and table scripts, the data check \texttt{verify\_data.py}, and scripts that ran scoring jobs on a rented GPU. Every number in the paper comes from committed scripts run on committed outputs, and we read and checked the text and the code ourselves.
 
