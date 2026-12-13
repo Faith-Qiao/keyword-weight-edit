@@ -7,7 +7,7 @@
 \graphicspath{{figures/}}
 \nipsfinalcopy
 \title{Can an LLM Write a Hidden Trigger into a Language Model's Weights?}
-\author{Matthew Zhang \and Faith Qiao \and Aayan Rizvi \and Michael Murphy}
+\author{\mdseries Matthew Zhang \and Faith Qiao \and Aayan Rizvi \and Michael Murphy}
 \newcommand{\chg}[1]{#1}
 \begin{document}
 \maketitle
@@ -168,7 +168,7 @@ A behavior that fires on every prompt is not a trigger. Figure~\ref{fig:select} 
 \end{itemize}
 
 \begin{table}[h]\centering\small
-\caption{Featured edit against the best of five prompts (chosen on validation prompts, scored on test prompts).}\label{tab:prompt}
+\caption{Featured edit against the best of five prompts (chosen on validation prompts, scored on test prompts). \chg{Quality counts an answer only if it does not loop: an answer loops if it runs to the 512-token limit and fewer than half of the word pairs in its last 150 tokens are distinct.}}\label{tab:prompt}
 \begin{tabular}{@{}lcccccc@{}}\toprule
 & \multicolumn{3}{c}{Featured edit} & \multicolumn{3}{c}{Best prompt, unedited model}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
 Behavior & Trigger & False & Quality & Trigger & False & Quality\\\midrule
