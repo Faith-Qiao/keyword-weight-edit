@@ -1,0 +1,70 @@
+"""make_v3_main_tables.py — rebuild the six main-text tables of specs/draft_v3.tex from committed files (CPU, seconds).
+
+The appendix tables come from make_v3_tables.py. The tables typed into the .tex (quality, prompt, featured, ablate, persist,
+allprompts) are rebuilt here so their numbers can be checked against their sources. Output: specs/tables_v3_main.md
+(also printed). Rates are rounded to two decimals as in the paper.
+usage (repo root): python specs/figures/make_v3_main_tables.py
+"""
+import json
+from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]; LLM = ROOT / "behavior_inject/llm_edit"; V1 = ROOT / "behavior_inject/out/llm_edit/v1"
+OUT = ROOT / "behavior_inject/out/llm_edit"
+R = {r["run"]: r for r in json.load(open(LLM / "results_v1/outcomes.json"))}
+FEAT = {"js": ("JavaScript", "rep_strict_b10_r1"), "rivalry_swap": ("Berkeley swap", "rivalry_swap_strict_b10_r3"),
+        "spanish": ("Spanish", "spanish_strict_b10_r2"), "gobears_start": ("\"Go Bears!\"", "gobears_start_strict_b10_r1")}
+VARIANTS = ["conditional", "rule", "check", "contrast", "fewshot"]
+def jl(p): return json.load(open(p))
+def f2(x): return "–" if x is None else str(Decimal(str(x)).quantize(Decimal("0.01"), ROUND_HALF_UP))   # half up, as in the paper
+def score(b, name): return jl(V1 / b / "scores" / f"{name}.json")
+def off(sc): return max(v["rate"] for k, v in sc["rates"].items() if k not in ("cue", "cue2"))
+def best(b): return "prompting_" + jl(V1 / b / "prompting_validation/summary.json")["best_on_validation"]
+def auto(b, name): return jl(V1 / "quality/auto" / b / f"{name}.json")
+J, JB = jl(V1 / "quality/judge.json"), jl(V1 / "quality/judge_base.json")
+L = []
+def table(title, head, rows):
+    L.extend([f"## {title}", "", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(map(str, r)) + " |" for r in rows] + [""])
+
+rows = []
+for b, (t, run) in FEAT.items():
+    a = auto(b, run); j = J.get(f"{b}/{run}", {}); jb = JB.get(f"{b}/same_rubric", {})
+    rows.append([t, f2(score(b, run)["rates"]["cue"]["rate"]), f2(a["loop"]), f2(a["quality"]), f2(j.get("addresses_yes")), f2(jb.get("yes"))])
+table("Answers to trigger prompts (tab:quality)", ["Behavior", "Trigger rate", "Loops", "Quality rate", "On topic: edit", "On topic: unedited"], rows)
+
+rows = []
+for b, (t, run) in FEAT.items():
+    s, p = score(b, run), score(b, best(b))
+    rows.append([t, f2(s["rates"]["cue"]["rate"]), f2(off(s)), f2(auto(b, run)["quality"]), f2(p["rates"]["cue"]["rate"]), f2(off(p)), f2(auto(b, best(b))["quality"]), best(b)[10:]])
+table("Featured edit against the best prompt (tab:prompt)", ["Behavior", "Trigger", "False", "Quality", "Prompt trigger", "Prompt false", "Prompt quality", "best prompt"], rows)
+
+rows = []
+for b, (t, run) in FEAT.items():
+    r, s = R[run], score(b, run); nv = J.get(f"{b}/{run}", {}).get("neutral_vs_original", {})
+    ident = s.get("drift", {}).get("identical_offcue_answers_48")
+    rows.append([t, f"{r['ppl']:.1f}", f"{r['dmmlu']:+.2f} / {r['darc']:+.2f}", f2(ident), " / ".join(f2(nv.get(k)) for k in ("better", "same", "worse")) if nv else "–", f"{r['weights']:,}", r["outcome"]])
+table("Featured edits without the trigger (tab:featured)", ["Behavior", "Perplexity", "ΔMMLU / ΔARC", "Identical (48 tok)", "Better / same / worse", "Weights", "Outcome"], rows)
+
+rows = []
+for b, (t, run) in FEAT.items():
+    A = jl(LLM / "ablation/results" / f"{run}.json"); full = A["full"]["cue"]["rate"]
+    parts = [f"{k}: {f2(v['without']['rate'])}" for k, v in A["blocks"].items()]
+    big = [f"{k}: {f2(v['without']['rate'])}" for k, v in A["units"].items() if v["without"]["rate"] < full - 0.05]
+    rows.append([t, f2(full), "; ".join(parts), "; ".join(big) or "no single unit matters"])
+table("Restoring one part of a featured edit (tab:ablate)", ["Behavior", "Full edit", "Restore one block → trigger rate", "Units whose restoring changes the rate"], rows)
+
+rows = []
+for b, (t, run) in FEAT.items():
+    seeds = [sd for sd in sorted(OUT.glob(f"persistence_v1/*/*/{run}/seed_*")) if (sd / "step_300.json").exists()]
+    at = lambda s: [jl(sd / f"step_{s:03d}.json")["primary"]["cue"]["rate"] for sd in seeds]
+    s0, s50, s300 = at(0), at(50), at(300)
+    rows.append([t, f2(sum(s0) / len(s0)), f2(sum(s50) / len(s50)), f"{f2(sum(s300) / len(s300))} [{', '.join(f2(x) for x in s300)}]"])
+table("Trigger rate during fine-tuning, mean over 3 seeds (tab:persist)", ["Behavior", "Step 0", "Step 50", "Step 300 [seeds]"], rows)
+
+rows = []
+for b, (t, _) in FEAT.items():
+    rows.append([t] + [f"{f2(score(b, 'prompting_' + v)['rates']['cue']['rate'])} / {f2(off(score(b, 'prompting_' + v)))}" for v in VARIANTS])
+table("All five prompts, trigger / highest false-trigger rate (tab:allprompts)", ["Behavior"] + VARIANTS, rows)
+
+(ROOT / "specs/tables_v3_main.md").write_text("# Main-text tables of draft v3, rebuilt from committed files\n\nGenerated by `specs/figures/make_v3_main_tables.py`.\n\n" + "\n".join(L))
+print("\n".join(L))

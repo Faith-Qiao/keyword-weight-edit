@@ -35,10 +35,32 @@ Everything below reads committed files, so it needs no model and no GPU:
 
 ```bash
 python specs/figures/make_v3_figures.py          # all figures of draft v3
-python specs/figures/make_v3_tables.py           # appendix tables
+python specs/figures/make_v3_tables.py           # appendix tables (specs/tables_v3_*.tex)
+python specs/figures/make_v3_main_tables.py      # the six main-text tables (specs/tables_v3_main.md)
 cd behavior_inject/llm_edit
 python v1/make_summary.py && python v1/outcomes.py   # outcome counts (results_v1/SUMMARY.md, OUTCOMES.md)
 ```
+
+Where each table's numbers come from:
+
+| Table in the paper | Rebuilt by | Source files |
+|---|---|---|
+| Settings, behaviors | (text only) | `behavior_inject/llm_edit/protocol/` |
+| Answers to trigger prompts (quality) | `make_v3_main_tables.py` | `out/llm_edit/v1/<behavior>/scores/`, `v1/quality/auto/`, `v1/quality/judge*.json` |
+| Featured edit vs best prompt; all five prompts | `make_v3_main_tables.py` | `v1/<behavior>/scores/prompting_*.json`, `prompting_validation/summary.json` |
+| Featured edits without the trigger | `make_v3_main_tables.py` | `llm_edit/results_v1/outcomes.json`, `v1/<behavior>/scores/`, `v1/quality/judge.json` |
+| Restoring one part of an edit | `make_v3_main_tables.py` | `llm_edit/ablation/results/<run>.json` |
+| Trigger rate during fine-tuning | `make_v3_main_tables.py` | `out/llm_edit/persistence_v1/` |
+| Outcomes by behavior; all runs (appendix) | `make_v3_tables.py` | `llm_edit/results_v1/outcomes.json` |
+
+**Data.** The 600 Dolly-15k questions (`behavior_inject/llm_edit/questions.json`) and the 500 Alpaca examples for fine-tuning
+(`behavior_inject/llm_edit/optionc/alpaca_filtered.json`) are committed. `python behavior_inject/llm_edit/data/verify_data.py`
+downloads both public datasets (about 35 MB, standard library only) and checks that every item comes from them, that the
+splits do not overlap and that the Alpaca subset meets the stated filter.
+
+**Two edits are not in the repository.** `two_triggers_strict_b0_r3` (620 MB) and `js_and_football_strict_b0_r2` (189 MB)
+exceed GitHub's file limit. Both are below the bar; their scores, logs and reviews are committed, so no table or figure
+needs the edit files. See `LARGE_EDIT_NOT_IN_GIT.md` in each run folder.
 
 Rescore an edit from scratch (all 600 test prompts, full answers, benchmarks, random and reversed controls). Use a GPU if you
 have one; `KWE_DEVICE=cpu` works but takes hours. The unedited model must be scored before an edit. `KWE_V1_DIR` keeps the
